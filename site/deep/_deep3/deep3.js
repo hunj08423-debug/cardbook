@@ -1705,3 +1705,9 @@ document.addEventListener('click', ev => { try {
 initMods();
 bigInit();
 drawStage(false); drawStamp(false); check(); hold($('#lcHold'));
+
+/* 비침투 확장 로더: 양방향 연결망(go) 및 [기준 너머 더 좋은 제안] 인터랙션 모듈 */
+(function(){ try {
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../ext/beyond-mods.css'; document.head.appendChild(l);
+  var s = document.createElement('script'); s.defer = true; s.src = '../ext/beyond-mods.js'; document.body.appendChild(s);
+} catch (e) {} })();

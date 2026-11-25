@@ -1,0 +1,201 @@
+{
+  "cards": [
+    {
+      "id": "sci-meridian",
+      "chNo": 4,
+      "chTitle": "책이 된 말씀",
+      "batch": "묶음 108 · 과학과 시간, 병원을 낳은 수도원",
+      "title": "볼로냐 산 페트로니오 대성당의 자오선",
+      "subtitle": "부활절 날짜를 바로잡으려 성당 지붕에 뚫은 작은 햇빛 구멍",
+      "where": "1576년 · 1655년 · 이탈리아 볼로냐 산 페트로니오 대성당",
+      "lead": "성당 안이 왜 거대한 해시계가 되었을까요? 춘분과 부활절 날짜가 계절과 어긋나자, 천문학자 조반니 도메니코 카시니는 1655년 성당 지붕 27.07미터 높이에 손바닥보다 작은 구멍을 뚫고 바닥에 66.8미터 황동 자오선을 깔았어요. 오늘 실제 날짜에 볼로냐 정오의 햇빛이 성당 바닥 어디에 내려앉는지 직접 움직여 보세요.",
+      "leadKid": "성당 천장 꼭대기에 뚫린 작은 구멍으로 햇빛 동그라미가 내려와! 오늘 낮 12시에는 바닥 자오선 어디에 햇빛이 닿을까?",
+      "mod": "meridian",
+      "preset": "bologna",
+      "media": {
+        "img": "ext/img/sci-meridian.jpg",
+        "cr": "사진: MarkPagl · CC BY-SA 4.0 · 위키미디어 공용",
+        "u": "https://commons.wikimedia.org/wiki/File:San_Petronio_al_solstizio_d%27estate%CB%90_la_meridiana_di_Cassini_2.jpg",
+        "desc": "Basilica di San Petronio"
+      },
+      "facts": [
+        {
+          "k": "천장 채광공 높이",
+          "v": "27.07 m (볼로냐 위도 44°29′38″N)"
+        },
+        {
+          "k": "바닥 황동선 길이",
+          "v": "66.8 m (지구 둘레의 정확히 60만분의 1)"
+        },
+        {
+          "k": "역사적 발견",
+          "v": "지구가 태양 둘레를 타원으로 돌며 겨울에 더 빨라진다는 케플러 제2법칙을 눈으로 입증"
+        }
+      ],
+      "sources": [
+        {
+          "t": "볼로냐 산 페트로니오 대성당 공식 해설 — 카시니의 자오선(La Meridiana)",
+          "u": "https://www.basilicadisanpetronio.org/basilica/arte-e-storia/la-meridiana/"
+        },
+        {
+          "t": "볼로냐 대학교 천문역사박물관 — 1655년 조반니 도메니코 카시니의 관측 기록",
+          "u": "https://sma.unibo.it/it/il-sistema-museale/museo-della-specola"
+        }
+      ]
+    },
+    {
+      "id": "poly-braille",
+      "chNo": 4,
+      "chTitle": "책이 된 말씀",
+      "batch": "묶음 107 · 다국어 대성경과 손끝의 성경",
+      "title": "루이 브라이의 여섯 점과 손끝으로 읽는 성경",
+      "subtitle": "열다섯 살 소년이 어둠 속에서 뚫어 낸 여섯 개의 점",
+      "where": "1824년 파리 왕립맹아학교 · 1926년 서울 송암 박두성 훈맹정음",
+      "lead": "세 살 때 아버지의 가죽 공방 송곳에 눈을 다친 소년 루이 브라이는, 열다섯 살이던 1824년 손가락 끝 한 마디 안에 쏙 들어오는 ‘가로 2열 × 세로 3행’ 여섯 점 체계를 완성했어요. 그는 평생 파리 성당의 파이프오르간 반주자로도 봉직했답니다. 오르간 화음과 진동으로 여섯 점 ‘빛(LUX · 빛)’을 직접 찍어 보세요.",
+      "leadKid": "불이 꺼진 깜깜한 밤에도 손가락 끝으로 읽을 수 있는 여섯 개의 볼록한 점이야! 직접 톡톡 눌러서 ‘빛’이라는 글자를 찍어 볼까?",
+      "mod": "braille",
+      "preset": "lux",
+      "media": {
+        "img": "ext/img/poly-braille.jpg",
+        "cr": "사진: Stefan Malmesjö · CC BY 2.0 · 위키미디어 공용",
+        "u": "https://commons.wikimedia.org/wiki/File:Reading_Braille.jpg",
+        "desc": "Brailleskrift."
+      },
+      "facts": [
+        {
+          "k": "점자 한 칸 규격",
+          "v": "가로 2열 × 세로 3행 = 6점 (총 63가지 조합)"
+        },
+        {
+          "k": "한국의 이어짐",
+          "v": "1926년 11월 4일 송암 박두성이 반포한 한글 6점 점자 『훈맹정음』과 1957년 『점자 성경전서』 25권 완간"
+        },
+        {
+          "k": "부피의 차이",
+          "v": "한 손에 잡히는 일반 성경 1권을 점자로 찍으면 큼직한 책 25권(아연판 2,381장)이 돼요"
+        }
+      ],
+      "sources": [
+        {
+          "t": "프랑스 쿠브레 루이 브라이 생가 박물관 공식 아카이브",
+          "u": "https://museelouisbraille.com/"
+        },
+        {
+          "t": "한국민족문화대백과사전 — 송암 박두성과 『훈맹정음』(1926)",
+          "u": "https://encykorea.aks.ac.kr/Article/E0020653"
+        }
+      ]
+    },
+    {
+      "id": "epi2-schwibbogen",
+      "chNo": 1,
+      "chTitle": "기다림과 성탄",
+      "batch": "묶음 127 · 성탄 끝자락과 겨울 등불",
+      "title": "광부의 빛 아치 슈비보겐",
+      "subtitle": "깊은 갱도에서 올라올 가족을 위해 창가에 켜 둔 열한 개의 촛불",
+      "where": "1740년 독일 작센 에르츠산맥 요한게오르겐슈타트",
+      "lead": "한겨울 해가 오후 세 시면 저무는 독일 에르츠산맥 광산 마을에서, 광부들은 어두운 갱도 입구의 둥근 하늘 테두리를 닮은 촛대 ‘슈비보겐(빛의 아치)’을 만들어 창가에 놓았어요. 방 안 벽에 드리운 그림자 각도를 움직여 보고, 단추를 눌러 눈보라 치는 바깥 골목길 시점으로 180도 뒤집어 보세요.",
+      "leadKid": "창가에 촛불 아치를 켜 두면 방 안에서는 그림자가 춤추고, 눈 내리는 바깥 밤길에서는 집으로 돌아오는 등불이 된대! 창밖으로 나가서 바라볼까?",
+      "mod": "rotate",
+      "preset": "schwibbogen",
+      "media": {
+        "img": "ext/img/epi2-schwibbogen.jpg",
+        "cr": "사진: Gerbil · CC BY-SA 3.0 · 위키미디어 공용",
+        "u": "https://commons.wikimedia.org/wiki/File:Erzgebirgischer_Schwibbogen_001.jpg",
+        "desc": "A “Schwibbogen” is a decorative candle-holder from the Ore Mountains (Erzgebirge) region of Saxony, Germany."
+      },
+      "mediaAlt": {
+        "img": "ext/img/epi2-schwibbogen-window.jpg",
+        "cr": "사진: Devilsanddust · CC BY-SA 3.0 · 위키미디어 공용",
+        "u": "https://commons.wikimedia.org/wiki/File:Schwibbogen_Fenster.jpg",
+        "desc": "Schwibbogen in Window of Residence in Rittersgrün, Erzgebirge"
+      },
+      "facts": [
+        {
+          "k": "현존 최고(最古) 실물",
+          "v": "1740년 대장장이 요한 텔러가 만든 철제 슈비보겐 (슈바르첸베르크 성 박물관 소장)"
+        },
+        {
+          "k": "시점 전환의 의미",
+          "v": "방 안 장식이 아니라, 눈보라 속 밤길을 걷는 광부와 이웃에게 건네는 창가의 인사"
+        }
+      ],
+      "sources": [
+        {
+          "t": "독일 슈바르첸베르크 성 박물관(Museum Schloss Schwarzenberg) — 1740년 슈비보겐 컬렉션",
+          "u": "https://www.schwarzenberg.de/de/perla-castrum.html"
+        }
+      ]
+    },
+    {
+      "id": "art2-conques",
+      "chNo": 3,
+      "chTitle": "그림과 유리",
+      "batch": "묶음 128 · 실로 짠 성경과 순례길 팀파눔",
+      "title": "콩크 생트푸아 대성당 팀파눔",
+      "subtitle": "산골 순례길 성당 문 위, 124명 인물이 살아 움직이는 돌 부조",
+      "where": "12세기 초 · 프랑스 남부 콩크(산티아고 순례길 길목)",
+      "lead": "글을 읽지 못하던 중세 순례자들이 해 질 녘 횃불과 촛불을 들고 성당 문 앞에 섰을 때, 문 위 반원형 돌판(팀파눔)에 새겨진 124명의 인물은 빛의 각도에 따라 깊은 그림자를 드리우며 살아 움직였어요. 손가락으로 촛불 위치를 좌우로 돌려 돌결의 입체 음영을 비춰 보세요.",
+      "leadKid": "성당 문 위에 돌로 깎은 사람들이 백 명도 넘게 모여 있어! 촛불을 왼쪽, 오른쪽으로 움직이면 그림자가 어떻게 바뀔까?",
+      "mod": "rotate",
+      "preset": "conques",
+      "media": {
+        "img": "ext/img/art2-conques.jpg",
+        "cr": "사진: Daniel VILLAFRUELA. · CC BY-SA 3.0 · 위키미디어 공용",
+        "u": "https://commons.wikimedia.org/wiki/File:Abbaye_Ste_Foy_%C3%A0_Conques_(04)_-_Le_Porche.jpg",
+        "desc": "Porch of the Saint Foy abbey church."
+      },
+      "facts": [
+        {
+          "k": "조각 규모",
+          "v": "가로 6.7 m · 높이 3.6 m 반원형 석조 부조 · 124개 인물상"
+        },
+        {
+          "k": "비껴 비추기(Raking Light)",
+          "v": "정면 낮빛에서는 평평해 보이는 미세한 정 자국과 글자 띠가 옆에서 비춘 촛불 각도에서 선명하게 드러나요"
+        }
+      ],
+      "sources": [
+        {
+          "t": "프랑스 문화부 유산 아카이브 — 콩크 생트푸아 수도원 성당 서쪽 팀파눔",
+          "u": "https://www.tourisme-conques.fr/fr/patrimoine-mondial/le-tympan"
+        }
+      ]
+    },
+    {
+      "id": "ch-wieliczka",
+      "chNo": 5,
+      "chTitle": "성당과 수도원, 순례길",
+      "batch": "묶음 109 · 나무와 소금, 바위 절벽으로 지은 성당",
+      "title": "비엘리치카 소금 광산 성 킹가 성당",
+      "subtitle": "지하 101미터 암염을 광부들이 정으로 깎아 만든 소금 예배당",
+      "where": "1895~1963년 조각 · 폴란드 크라쿠프 근교 비엘리치카 지하 101m",
+      "lead": "지하 101미터 어두운 소금 광산 한가운데, 광부 형제들과 후배 광부들이 70년에 걸쳐 회색 암염 벽을 파내어 성당을 만들고 소금 결정으로 샹들리에까지 엮었어요. 광원 각도를 돌려 반투명한 소금 부조와 샹들리에 빛의 반사를 살펴보세요.",
+      "leadKid": "땅속 101미터 아래에 바닥도, 벽에 새긴 그림도, 반짝이는 샹들리에도 모두 소금으로 만든 성당이 있대!",
+      "mod": "rotate",
+      "preset": "wieliczka",
+      "media": {
+        "img": "ext/img/ch-wieliczka.jpg",
+        "cr": "사진: LoMit · CC BY-SA 4.0 · 위키미디어 공용",
+        "u": "https://commons.wikimedia.org/wiki/File:Wieliczka-kinga.jpg",
+        "desc": "Kaplica św. Kingi w Kopalni Soli Wieliczka."
+      },
+      "facts": [
+        {
+          "k": "지하 깊이 · 공간 규모",
+          "v": "지하 101 m · 길이 54 m · 폭 18 m · 높이 12 m"
+        },
+        {
+          "k": "유네스코 등재",
+          "v": "1978년 유네스코 세계유산 제1차 등재 유산 12곳 중 하나"
+        }
+      ],
+      "sources": [
+        {
+          "t": "폴란드 비엘리치카 소금 광산 공식 아카이브 — 성 킹가 예배당(Kaplica św. Kingi)",
+          "u": "https://www.kopalnia.pl/"
+        }
+      ]
+    }
+  ]
+}
