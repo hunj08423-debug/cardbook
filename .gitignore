@@ -4,3 +4,5 @@ briefs/
 sidecars/
 tools/master_corpus.xml
 tools/delta_pack.json
+tools/deep/prep/
+deep_src/
