@@ -1,3 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
 .agent/
 raw_sources/
 briefs/
@@ -5,4 +8,7 @@ sidecars/
 tools/master_corpus.xml
 tools/delta_pack.json
 tools/deep/prep/
+tools/deep/cards_staged/
 deep_src/
+tools/deep/prep/.sync_drive_delta_state.json
+

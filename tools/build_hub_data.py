@@ -3,17 +3,15 @@
 
 원칙:
 - 기존 cards/*.py, kit/build.py, kit/check.py, site/data/index.json, site/data/ch-*.json을 일절 수정하지 않아요.
-- site/data/hub-graph.json 과 site/data/beyond-demos.json, site/ext/img/* 만 생성해요.
+- deep_src/ 폴더는 일절 읽거나 건드리지 않아요(다른 에이전트의 도판 다운로드 작업 완벽 보호).
+- site/data/hub-graph.json 과 site/data/beyond-demos.json 만 생성해요.
 """
-import json, os, re, glob, shutil
+import json, re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-ROOT = REPO.parent
 SITE = REPO / "site"
 PREP = REPO / "tools" / "deep" / "prep"
-DEEP_SRC = ROOT / "deep_src"
-EXT_IMG = SITE / "ext" / "img"
 
 CHAP_KO_TO_ID = {
     1: "christmas", 2: "easter", 3: "art", 4: "word",
@@ -22,11 +20,11 @@ CHAP_KO_TO_ID = {
 }
 
 ERAS = [
-    {"id": "ancient",  "t": "고대 · 초대교회",      "range": "1~4세기 (~400)",    "min": -1000, "max": 400},
+    {"id": "ancient",  "t": "고대 · 초대교회",      "range": "1~4세기 (~400)",      "min": -1000, "max": 400},
     {"id": "medieval", "t": "비잔틴 · 중세",        "range": "5~14세기 (401~1399)", "min": 401,   "max": 1399},
     {"id": "earlymod", "t": "르네상스 · 종교개혁",  "range": "15~17세기 (1400~1699)", "min": 1400, "max": 1699},
     {"id": "modern",   "t": "근대 · 세계 선교",     "range": "18~19세기 (1700~1899)", "min": 1700, "max": 1899},
-    {"id": "contemp",  "t": "근현대 · 오늘",        "range": "20~21세기 (1900~)",  "min": 1900,  "max": 2100},
+    {"id": "contemp",  "t": "근현대 · 오늘",        "range": "20~21세기 (1900~)",   "min": 1900,  "max": 2100},
 ]
 
 REGIONS = [
@@ -39,23 +37,32 @@ REGIONS = [
     {"id": "global",     "t": "보편 전통 · 여러 지역",   "sub": "전 세계 교회가 함께 나누는 절기·말·이야기", "x": 68, "y": 68},
 ]
 
+# 고증 매핑 정밀화: 시대·주제가 직접 일치하는 본래 타깃 카드 및 실물 건축·공예 카드에만 한정!
 BEYOND_MAP = {
-    "sci-meridian":     {"mod": "meridian", "preset": "bologna",    "badge": "실시간 자오선 햇빛 계산"},
-    "lit-pantheon":     {"mod": "meridian", "preset": "pantheon",   "badge": "판테온 오큘러스 햇빛 계산"},
-    "house-chapelle":   {"mod": "meridian", "preset": "chapelle",   "badge": "생트샤펠 태양 고도 시뮬레이터"},
-    "house-sophia":     {"mod": "meridian", "preset": "sophia",     "badge": "하기아 소피아 40창 햇빛 계산"},
-    "sf-sagrada":       {"mod": "meridian", "preset": "sagrada",    "badge": "사그라다 파밀리아 빛 고도"},
-    "poly-braille":     {"mod": "braille",  "preset": "lux",        "badge": "6점 점자 직접 타각기"},
-    "kor2-parkduseong": {"mod": "braille",  "preset": "hangul",     "badge": "훈맹정음 6점 점자 타각기"},
-    "ob-argenteus":     {"mod": "braille",  "preset": "lux",        "badge": "손끝의 성경 · 6점 점자 체험"},
-    "book-sinaiticus":  {"mod": "braille",  "preset": "lux",        "badge": "손끝의 성경 · 6점 점자 체험"},
-    "wd-xmas":          {"mod": "braille",  "preset": "lux",        "badge": "기호에서 점자까지 · 타각 체험"},
-    "epi2-schwibbogen": {"mod": "rotate",   "preset": "schwibbogen","badge": "창안↔창밖 180° 빛·그림자 회전"},
-    "craft-pyramid":    {"mod": "rotate",   "preset": "schwibbogen","badge": "촛불 그림자·시점 회전"},
-    "art2-conques":     {"mod": "rotate",   "preset": "conques",    "badge": "팀파눔 부조 촛불 각도 회전"},
-    "ch-wieliczka":     {"mod": "rotate",   "preset": "wieliczka",  "badge": "암염 성당 빛·그림자 회전"},
-    "cat-notredame":    {"mod": "rotate",   "preset": "notredame",  "badge": "석조 부조 촛불 입사각 회전"},
-    "bet-door":         {"mod": "rotate",   "preset": "betdoor",    "badge": "돌문 결 촛불 각도 비추기"},
+    # 1차 모듈 (자오선·태양고도 / 6점 점자 / 빛·그림자·시점 회전)
+    "sci-meridian":     {"mod": "meridian",  "preset": "bologna",     "badge": "실시간 자오선 햇빛 계산"},
+    "lit-pantheon":     {"mod": "meridian",  "preset": "pantheon",    "badge": "판테온 오큘러스 햇빛 계산"},
+    "house-chapelle":   {"mod": "meridian",  "preset": "chapelle",    "badge": "생트샤펠 색유리 태양 고도"},
+    "house-sophia":     {"mod": "meridian",  "preset": "sophia",      "badge": "하기아 소피아 40창 햇빛 계산"},
+    "sf-sagrada":       {"mod": "meridian",  "preset": "sagrada",     "badge": "사그라다 파밀리아 빛 고도"},
+    "poly-braille":     {"mod": "braille",   "preset": "lux",         "badge": "6점 점자 직접 타각기"},
+    "kor2-parkduseong": {"mod": "braille",   "preset": "hangul",      "badge": "훈맹정음 6점 점자 타각기"},
+    "epi2-schwibbogen": {"mod": "rotate",    "preset": "schwibbogen", "badge": "창안↔창밖 180° 빛·그림자 회전"},
+    "craft-pyramid":    {"mod": "rotate",    "preset": "pyramid",     "badge": "에르츠산맥 창가 촛불·그림자 회전"},
+    "art2-conques":     {"mod": "rotate",    "preset": "conques",     "badge": "팀파눔 부조 촛불 각도 회전"},
+    "ch-wieliczka":     {"mod": "rotate",    "preset": "wieliczka",   "badge": "암염 성당 빛·그림자 회전"},
+    "cat-notredame":    {"mod": "rotate",    "preset": "notredame",   "badge": "노트르담 부조 촛불 입사각 회전"},
+    # 2차 명품 모듈 4종 (테네브레 / P52 코덱스 / 귀도의 손 & 40성부 공간음향 / 루오 검은 납선)
+    "lent-tenebrae":    {"mod": "tenebrae",  "preset": "tenebrae",    "badge": "테네브레 15촛불 소등 & 조도 변화"},
+    "arch-p52":         {"mod": "p52",       "preset": "p52",         "badge": "P52 신용카드 1:1 대조 & 양면 코덱스"},
+    "mus-guido":        {"mod": "polyphony", "preset": "guido",       "badge": "귀도의 손 6음계 손바닥 마디 연주"},
+    "mus2-tallis":      {"mod": "polyphony", "preset": "tallis",      "badge": "40성부 8합창단 360° 원형 공간음향"},
+    "art-rouault":      {"mod": "rouault",   "preset": "rouault",     "badge": "루오 스테인드글라스 검은 납선 실험"},
+}
+
+SHOWCASE_IDS = {
+    "sci-meridian", "poly-braille", "epi2-schwibbogen", "art2-conques", "ch-wieliczka",
+    "lent-tenebrae", "arch-p52", "mus-guido", "mus2-tallis", "art-rouault",
 }
 
 
@@ -63,7 +70,6 @@ def parse_year(texts, ch_id=""):
     blob = " · ".join(t for t in texts if t)
     if not blob:
         return (1890 if ch_id == "korea" else 1500), ""
-    # Explicit BC / 기원전
     m_bc = re.search(r"기원전\s*(\d{1,4})\s*년", blob)
     if m_bc:
         y = -int(m_bc.group(1))
@@ -72,21 +78,17 @@ def parse_year(texts, ch_id=""):
     if m_bcc:
         c = int(m_bcc.group(1))
         return -(c * 100 - 50), f"기원전 {c}세기"
-    # 3~4 digit years (100 ~ 2026)
     years = [int(m.group(1)) for m in re.finditer(r"(?<!\d)([1-9]\d{2}|1\d{3}|20[0-2]\d)\s*년?", blob)]
     valid_y = [y for y in years if 60 <= y <= 2026]
     if valid_y:
-        # Prefer earliest historical anchor year unless it looks like a pure citation year
         non_cite = [y for y in valid_y if y < 2024] or valid_y
         y0 = non_cite[0]
         return y0, f"{y0}년"
-    # Century (e.g. 4세기, 12세기)
     m_c = re.search(r"(?<!\d)([1-9]|1\d|20|21)\s*세기", blob)
     if m_c:
         c = int(m_c.group(1))
         y0 = (c - 1) * 100 + 50
         return y0, f"{c}세기"
-    # Chapter-based sensible fallback
     defaults = {
         "christmas": (1600, "전통 절기"),
         "easter": (1200, "전통 전례"),
@@ -121,11 +123,11 @@ def parse_region(texts, ch_id=""):
         return "americas"
     if any(k in blob for k in ("예루살렘", "베들레헴", "나사렛", "사해", "쿰란", "시나이", "이집트", "알렉산드리아", "카이로", "콥트", "와디", "옥시링쿠스", "에티오피아", "랄리벨라", "악숨", "곤다르", "타나", "시리아", "마알룰라", "안티오키아", "레바논", "카디샤", "마론", "요르단", "마다바", "알레포", "유프라테스", "두라", "아프리카", "탄자니아", "마콘데", "콩고", "리빙스턴")):
         return "mena_af"
-    if any(k in blob for k in ("그리스", "아토스", "메테오라", "파트모스", "콘스탄티노폴리스", "이스탄불", "비잔틴", "소피아", "러시아", "모스크바", "상트페테르부르크", "우크라이나", "폴란드", "크라쿠프", "비엘리치카", "야스나", "체스", "불가리아", "릴라", "보야나", "세르비아", "스투데니차", "데차니", "오흐리드", "루마니아", "보로네츠", "마라무레슈", "조지아", "므츠헤타", "겔라티", "게르게티", "바르지아", "아르메니아", "게가르드", "하흐파트", "타테브", "키프로스", "발칸", "슬라브", "정교회")):
+    if any(k in blob for k in ("그리스", "아토스", "메테오라", "파트모스", "콘스탄티노폴리스", "이스탄불", "비잔틴", "소피아", "러시아", "모스크바", "상트페테르부르크", "우크라이나", "폴란드", "크라쿠프", "비엘리치카", "야스나", "불가리아", "릴라", "보야나", "세르비아", "스투데니차", "데차니", "오흐리드", "루마니아", "보로네츠", "마라무레슈", "조지아", "므츠헤타", "겔라티", "게르게티", "바르지아", "아르메니아", "게가르드", "하흐파트", "타테브", "키프로스", "발칸", "슬라브", "정교회")):
         return "east_ortho"
-    if any(k in blob for k in ("이탈리아", "로마", "바티칸", "볼로냐", "피렌체", "라벤나", "밀라노", "나폴리", "베네치아", "아시시", "그레초", "몬테카시노", "수비아코", "오르비에토", "시칠리아", "몬레알레", "스페인", "세비야", "톨레도", "바르셀로나", "사그라다", "몬세라트", "산티아고", "아빌라", "만레사", "포르투갈", "파티마")):
+    if any(k in blob for k in ("이탈리아", "로마", "바티칸", "볼로냐", "피렌체", "라벤나", "밀라노", "나폴리", "베네치아", "아시시", "그레초", "몬테카시노", "수비아코", "오르비에토", "아레초", "시칠리아", "몬레알레", "스페인", "세비야", "톨레도", "바르셀로나", "사그라다", "몬세라트", "산티아고", "아빌라", "만레사", "포르투갈", "파티마")):
         return "med_rome"
-    if any(k in blob for k in ("독일", "드레스덴", "뉘른베르크", "라우샤", "에르츠", "아우크스부르크", "마인츠", "비텐베르크", "라이프치히", "보름스", "아헨", "쾰른", "오토보이렌", "비스", "오버아머가우", "프랑스", "파리", "샤르트르", "생트샤펠", "노트르담", "랭스", "아미앵", "클뤼니", "롱샹", "루르드", "콩크", "앙제", "본(", "프로방스", "영국", "런던", "캔터베리", "솔즈베리", "케임브리지", "옥스퍼드", "린디스판", "윈체스터", "아일랜드", "켈스", "더블린", "네덜란드", "암스테르담", "벨기에", "안트베르펜", "플랑드르", "스위스", "제네바", "장크트갈렌", "아인지델른", "오스트리아", "빈", "잘츠부르크", "멜크", "오버른도르프", "체코", "프라하", "보헤미아", "스웨덴", "웁살라", "노르웨이", "보르군", "덴마크", "핀란드")):
+    if any(k in blob for k in ("독일", "드레스덴", "뉘른베르크", "라우샤", "에르츠", "아우크스부르크", "마인츠", "비텐베르크", "라이프치히", "보름스", "아헨", "쾰른", "오토보이렌", "비스", "오버아머가우", "프랑스", "파리", "샤르트르", "생트샤펠", "노트르담", "랭스", "아미앵", "클뤼니", "롱샹", "루르드", "콩크", "앙제", "프로방스", "영국", "런던", "캔터베리", "솔즈베리", "케임브리지", "옥스퍼드", "린디스판", "윈체스터", "맨체스터", "탤리스", "아일랜드", "켈스", "더블린", "네덜란드", "암스테르담", "벨기에", "안트베르펜", "플랑드르", "스위스", "제네바", "장크트갈렌", "아인지델른", "오스트리아", "빈", "잘츠부르크", "멜크", "오버른도르프", "체코", "프라하", "보헤미아", "스웨덴", "웁살라", "노르웨이", "보르군", "덴마크", "핀란드")):
         return "west_eu"
     if ch_id == "east":
         return "east_ortho"
@@ -137,8 +139,8 @@ def main():
     chapters = ix["chapters"]
     ch_by_id = {c["id"]: c for c in chapters}
     sets = ix["sets"]
+    linked_deep = ix.get("deep", {})
 
-    # Load full card & item details from ch-*.json
     full_cards, full_items, full_stories = {}, {}, {}
     for ch in chapters:
         d = json.loads((SITE / "data" / f"ch-{ch['id']}.json").read_text(encoding="utf-8"))
@@ -146,17 +148,15 @@ def main():
         full_items.update(d.get("items", {}))
         full_stories.update(d.get("stories", {}))
 
-    # Map built deep HTML pages
     built_deep = {}
     for hp in sorted((SITE / "deep").glob("*.html")):
         if hp.stem == "index":
             continue
         cid = "keep-sinai" if hp.stem == "sinai" else hp.stem
-        built_deep[cid] = f"deep/{hp.name}"
+        built_deep[cid] = linked_deep.get(cid, f"deep/{hp.name}")
 
-    # Extract DATA from built deep HTMLs (for mod, where, qx.go)
     deep_meta = {}
-    raw_edges = []  # (src, dst, label, why, kind)
+    raw_edges = []
 
     for hp in sorted((SITE / "deep").glob("*.html")):
         if hp.stem in ("index", "sinai"):
@@ -178,7 +178,6 @@ def main():
         except Exception:
             pass
 
-    # Also read tools/deep/cards/*.py (read-only!) for where & unbuilt 4 cards' qx.go
     for cp in sorted((REPO / "tools" / "deep" / "cards").glob("*.py")):
         cid = cp.stem
         txt = cp.read_text(encoding="utf-8")
@@ -193,12 +192,10 @@ def main():
             if mc:
                 raw_edges.append((cid, mc.group(1), mt.group(1) if mt else "", "", "go"))
 
-    # Load 4th-edition manifest if available
     mf_path = PREP / "cards_sync_manifest.json"
     mf = json.loads(mf_path.read_text(encoding="utf-8")) if mf_path.exists() else {}
     comp_cards = mf.get("completed_cards", [])
 
-    # Alias map for remapped IDs
     alias_map = {
         "ch-sainte": "house-chapelle",
         "arch2-wieliczka": "ch-wieliczka",
@@ -217,9 +214,7 @@ def main():
         alias_map[raw_id.lower()] = tid
         comp_by_target[tid] = cc
 
-    # Build Nodes dictionary
     nodes = {}
-    # 1) All 477 front-site cards
     for cid, c in ix["cards"].items():
         fc = full_cards.get(cid, {})
         it_id = fc.get("item")
@@ -263,21 +258,18 @@ def main():
             "beyond": BEYOND_MAP.get(cid),
         }
 
-        # Add shared item / also links as soft edges
         for also_ref in (fc.get("also") or []):
             if also_ref in full_items:
                 other_cid = ix["items"].get(also_ref, {}).get("card")
                 if other_cid and other_cid != cid:
                     raw_edges.append((cid, other_cid, f"함께 보기 · {full_items[also_ref]['t']}", "", "also"))
 
-    # 2) Add 223 unique 4th-edition new cards (not in 477) so full-book go graph has zero broken targets!
     for tid, cc in comp_by_target.items():
         if tid in nodes:
             continue
         m_ch = re.search(r"제?(\d+)장", cc.get("chap", ""))
         ch_no = int(m_ch.group(1)) if m_ch else 4
         ch_id = CHAP_KO_TO_ID.get(ch_no, "word")
-        ch_obj = ch_by_id[ch_id]
         t_clean = cc["title"].strip("「」 ")
         sub_clean = cc.get("sub", "").strip()
         plot_txt = cc.get("general_plot", "")
@@ -297,7 +289,7 @@ def main():
             "setName": cc.get("batch_label", "4판 신규 묶음"),
             "inSite": False,
             "tier": "new_4v",
-            "deep": f"beyond.html#{tid}" if tid in ("sci-meridian", "poly-braille", "epi2-schwibbogen", "art2-conques", "ch-wieliczka") else "",
+            "deep": f"beyond.html#{tid}" if tid in SHOWCASE_IDS else "",
             "has4v": True,
             "mod": mod,
             "year": y_num,
@@ -307,14 +299,12 @@ def main():
             "place": cc.get("batch_label", "")[:42],
             "q": cc.get("q", "").strip("“”\" "),
             "kq": cc.get("kq", "").strip("“”\" "),
-            "img": "",  # Filled below if showcase image copied
+            "img": "",
             "cv": [50, 45],
             "typ": True,
             "beyond": BEYOND_MAP.get(tid),
         }
 
-    # 3) Parse go links from restored prep/묶음_*_자료집*.md!
-    known_ids = set(nodes.keys()) | set(alias_map.keys())
     id_pat = re.compile(r"\b([a-z][a-z0-9]{1,8}-[a-zA-Z0-9]{2,22})\b")
 
     def resolve_id(raw):
@@ -333,22 +323,18 @@ def main():
         txt = md_path.read_text(encoding="utf-8")
         cur_cid = None
         for line in txt.splitlines():
-            # Detect section headers switching to a specific card ID
             if line.startswith("#") or "카드 ID" in line or "'id':" in line or '"id":' in line:
                 for cand in id_pat.findall(line):
                     rc = resolve_id(cand)
                     if rc and ("qx" not in line.lower()) and ("go" not in line.lower()):
                         cur_cid = rc
                         break
-            # Detect explicit go target on line
             if cur_cid and ("go" in line or "↔" in line or "cid" in line):
-                # Explicit 'cid': 'xxx' or "cid": "xxx"
                 for m_c in re.finditer(r"['\"]?cid['\"]?\s*:\s*['\"]([A-Za-z0-9-]+)['\"]", line):
                     dst = resolve_id(m_c.group(1))
                     if dst and dst != cur_cid:
                         mt = re.search(r"['\"]?t['\"]?\s*:\s*['\"]([^'\"]+)['\"]", line)
                         raw_edges.append((cur_cid, dst, mt.group(1) if mt else f"「{nodes[dst]['t']}」 카드로 가기", "", "go"))
-                # Bidirectional arrow lines: cidA(...) ↔ cidB(...)
                 if "↔" in line:
                     found_in_line = []
                     for cand in id_pat.findall(line):
@@ -360,7 +346,6 @@ def main():
                             raw_edges.append((a, b, f"「{nodes[b]['t']}」 이야기와 맞닿은 길", "", "go"))
                             raw_edges.append((b, a, f"「{nodes[a]['t']}」 이야기와 맞닿은 길", "", "go"))
 
-    # Also check tools/deep/reports/거꾸로_후보.md if present
     rev_report = REPO / "tools" / "deep" / "reports" / "거꾸로_후보.md"
     if rev_report.exists():
         for line in rev_report.read_text(encoding="utf-8").splitlines():
@@ -372,25 +357,29 @@ def main():
             if len(found) >= 2:
                 raw_edges.append((found[0], found[1], f"「{nodes[found[1]]['t']}」 카드로 가기", "", "go"))
 
-    # Curated high-value cross-chapter anchor links guaranteed to exist
     curated_anchors = [
         ("poly-braille", "kor2-parkduseong", "1926년 송암 박두성의 한글 점자 『훈맹정음』으로 가기"),
-        ("poly-braille", "ob-argenteus", "보랏빛 양피지 위 은 글씨 「은 성경」으로 가기"),
         ("sci-meridian", "lit-pantheon", "로마 판테온 오큘러스 오순절 장미 꽃비로 가기"),
         ("sci-meridian", "house-chapelle", "빛으로 세운 유리 성서 「생트샤펠」로 가기"),
-        ("sci-meridian", "adv-calendar", "날짜를 세며 성탄을 기다리는 「대림절 달력」으로 가기"),
         ("epi2-schwibbogen", "craft-pyramid", "에르츠산맥 광부들의 「성탄 피라미드」로 가기"),
         ("epi2-schwibbogen", "ev-candle", "창가에 촛불을 켜 두는 성탄 전야로 가기"),
         ("art2-conques", "cat-notredame", "파리 「노트르담 대성당」 조각과 장미창으로 가기"),
-        ("art2-conques", "art-beaune", "본 구빈원 「최후의 심판」 제단화로 가기"),
         ("ch-wieliczka", "house-lalibela", "통바위를 위에서 아래로 깎아 내린 「랄리벨라 암굴 교회」로 가기"),
+        ("lent-tenebrae", "hw-seville", "세비야 성주간 행렬로 이어 보기"),
+        ("lent-tenebrae", "sil-chapel", "촛불이 밝히는 성탄 밤 예배당으로 이어 보기"),
+        ("arch-p52", "book-sinaiticus", "가장 오래된 신약 전권 「시나이 사본」으로 가기"),
+        ("arch-p52", "ob-qumran", "사막 동굴 항아리 속 「사해 문서」로 가기"),
+        ("mus-guido", "sil-score", "여섯 줄 가락을 기록한 「고요한 밤 악보」로 가기"),
+        ("mus-guido", "mus2-tallis", "40성부로 확장된 탤리스 「스펨 인 알리움」으로 가기"),
+        ("mus2-tallis", "house-sophia", "거대한 돔 울림통 「하기아 소피아」로 가기"),
+        ("art-rouault", "house-chapelle", "샤르트르·생트샤펠 색유리 납선 예술로 가기"),
+        ("art-rouault", "aa-leenamgyu", "빛을 빚은 한국 유리화 「이남규 스테인드글라스」로 가기"),
     ]
     for s, t, lbl in curated_anchors:
         if s in nodes and t in nodes:
             raw_edges.append((s, t, lbl, "", "go"))
 
-    # Deduplicate directed edges and merge into clean undirected/bidirectional pairs
-    pair_map = {}  # tuple(sorted((a,b))) -> edge dict
+    pair_map = {}
     for s_raw, t_raw, lbl, why, kind in raw_edges:
         s = resolve_id(s_raw)
         t = resolve_id(t_raw)
@@ -398,16 +387,7 @@ def main():
             continue
         key = (s, t) if s < t else (t, s)
         if key not in pair_map:
-            pair_map[key] = {
-                "a": key[0],
-                "b": key[1],
-                "ab": False,
-                "ba": False,
-                "la": "",
-                "lb": "",
-                "why": why[:60] if why else "",
-                "kind": kind,
-            }
+            pair_map[key] = {"a": key[0], "b": key[1], "ab": False, "ba": False, "la": "", "lb": "", "why": why[:60] if why else "", "kind": kind}
         rec = pair_map[key]
         if kind == "go":
             rec["kind"] = "go"
@@ -442,134 +422,11 @@ def main():
     for cid, n in nodes.items():
         n["deg"] = deg.get(cid, 0)
 
-    # Copy clean showcase images from deep_src -> site/ext/img/
-    EXT_IMG.mkdir(parents=True, exist_ok=True)
-    showcase_specs = [
-        {
-            "id": "sci-meridian",
-            "src_dir": "sci-meridian",
-            "prefer": [
-                "San_Petronio_al_solstizio_d_estate_la_meridiana_di_Cassini_2.jpg",
-                "Bologna-San_Petronio-Meridiana_di_Cassini.jpg",
-                "Cassini_s_Meridian_Line_Basilica_di_San_Petronio_Bologna_26682302855.jpg",
-            ],
-            "out": "sci-meridian.jpg",
-        },
-        {
-            "id": "poly-braille",
-            "src_dir": "poly-braille",
-            "prefer": [
-                "Reading_Braille.jpg",
-                "Braille_book.jpg",
-                "Braille_house04.jpg",
-            ],
-            "out": "poly-braille.jpg",
-        },
-        {
-            "id": "epi2-schwibbogen",
-            "src_dir": "epi2-schwibbogen",
-            "prefer": [
-                "Erzgebirgischer_Schwibbogen_001.jpg",
-                "Schwibbogen_Fenster.jpg",
-                "Erzgebirgischer_Schwibbogen_002.jpg",
-            ],
-            "out": "epi2-schwibbogen.jpg",
-        },
-        {
-            "id": "epi2-schwibbogen-out",
-            "src_dir": "epi2-schwibbogen",
-            "prefer": [
-                "Schwibbogen_Fenster.jpg",
-                "Erzgebirgischer_Schwibbogen_002.jpg",
-            ],
-            "out": "epi2-schwibbogen-window.jpg",
-        },
-        {
-            "id": "art2-conques",
-            "src_dir": "art2-conques",
-            "prefer": [
-                "Conques_12_Abbatiale_Sainte-Foy_-_Ext_rieur_-_Tympan_du_portail_occidental_-_02.jpg",
-                "Tympan_de_l_abbatiale_Sainte-Foy_de_Conques.jpg",
-                "Abbaye_Ste_Foy_Conques_04_-_Le_Porche.jpg",
-            ],
-            "out": "art2-conques.jpg",
-        },
-        {
-            "id": "ch-wieliczka",
-            "src_dir": "ch-wieliczka",
-            "prefer": [
-                "Wieliczka-kinga.jpg",
-                "Kaplica_w._Kingi_3868813123.jpg",
-                "Wieliczka.Kopalnia_soli.Kaplica_w.Kingi.O_tarz.jpg",
-            ],
-            "out": "ch-wieliczka.jpg",
-        },
-        {
-            "id": "kor2-parkduseong",
-            "src_dir": "kor2-parkduseong",
-            "prefer": [
-                "Japanese_and_Korean_braille_sample_text.png",
-                "Braille_book.jpg",
-            ],
-            "out": "kor2-parkduseong.jpg",
-        },
-        {
-            "id": "lit-pantheon",
-            "src_dir": "lit-pantheon",
-            "prefer": [
-                "Interior_oculus_of_the_Rome_Pantheon.jpg",
-                "Giovanni_Paolo_Panini_Interior_of_the_Pantheon_Rome_c._1734_NGA_165.jpg",
-            ],
-            "out": "lit-pantheon.jpg",
-        },
-    ]
-
-    showcase_credits = {}
-    for sp in showcase_specs:
-        d = DEEP_SRC / sp["src_dir"]
-        if not d.is_dir():
-            continue
-        sources_json = {}
-        if (d / "_sources.json").is_file():
-            try:
-                sources_json = json.loads((d / "_sources.json").read_text(encoding="utf-8"))
-            except Exception:
-                pass
-        chosen = None
-        for cand in sp["prefer"]:
-            p = d / cand
-            if p.is_file() and 0 < p.stat().st_size <= 8 * 1024 * 1024:
-                chosen = p
-                break
-        if not chosen:
-            cands = sorted(
-                [x for x in d.iterdir() if x.is_file() and not x.name.startswith("_") and x.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")],
-                key=lambda x: x.stat().st_size,
-            )
-            if cands:
-                chosen = cands[0]
-        if chosen:
-            dst = EXT_IMG / sp["out"]
-            shutil.copy2(chosen, dst)
-            rec = sources_json.get(chosen.name, {})
-            lic = rec.get("license") or "CC BY-SA / 퍼블릭 도메인"
-            artist = (rec.get("artist") or "").replace("Unknown authorUnknown author", "작자 미상").strip()
-            cr_parts = [p for p in [f"사진: {artist}" if artist else "", lic, "위키미디어 공용"] if p]
-            showcase_credits[sp["id"]] = {
-                "img": f"ext/img/{sp['out']}",
-                "cr": " · ".join(cr_parts),
-                "u": rec.get("page") or "https://commons.wikimedia.org/",
-                "desc": rec.get("desc", ""),
-            }
-            if sp["id"] in nodes:
-                nodes[sp["id"]]["img"] = f"ext/img/{sp['out']}"
-                nodes[sp["id"]]["typ"] = False
-
-    # Write site/data/hub-graph.json
     hub_payload = {
-        "v": "hub-1",
+        "v": "hub-2",
         "counts": {
             "siteCards": sum(1 for n in nodes.values() if n["inSite"]),
+            "linkedDeep": len(linked_deep),
             "builtDeep": sum(1 for n in nodes.values() if n["tier"] == "built_deep"),
             "new4v": sum(1 for n in nodes.values() if not n["inSite"]),
             "totalNodes": len(nodes),
@@ -577,10 +434,7 @@ def main():
             "goEdges": sum(1 for e in edges if e["kind"] == "go"),
             "beyondCards": len(BEYOND_MAP),
         },
-        "chapters": [
-            {"id": c["id"], "no": c["no"], "t": c["t"], "color": c["color"]}
-            for c in chapters
-        ],
+        "chapters": [{"id": c["id"], "no": c["no"], "t": c["t"], "color": c["color"]} for c in chapters],
         "eras": ERAS,
         "regions": REGIONS,
         "nodes": list(nodes.values()),
@@ -589,117 +443,174 @@ def main():
     out_hub = SITE / "data" / "hub-graph.json"
     out_hub.write_text(json.dumps(hub_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # Write site/data/beyond-demos.json for standalone showcase & deep card injection
+    # 1차 + 2차 전체 9개 대표 카드 체험관 데이터 (deep_src 무접근 · 자체 정밀 도해 및 사이트 내 검증 자산 사용)
     beyond_demos = {
         "cards": [
             {
                 "id": "sci-meridian",
-                "chNo": 4,
-                "chTitle": "책이 된 말씀",
+                "group": "1차 · 천문·점자·회전",
+                "chNo": 4, "chTitle": "책이 된 말씀",
                 "batch": "묶음 108 · 과학과 시간, 병원을 낳은 수도원",
                 "title": "볼로냐 산 페트로니오 대성당의 자오선",
                 "subtitle": "부활절 날짜를 바로잡으려 성당 지붕에 뚫은 작은 햇빛 구멍",
                 "where": "1576년 · 1655년 · 이탈리아 볼로냐 산 페트로니오 대성당",
-                "lead": "성당 안이 왜 거대한 해시계가 되었을까요? 춘분과 부활절 날짜가 계절과 어긋나자, 천문학자 조반니 도메니코 카시니는 1655년 성당 지붕 27.07미터 높이에 손바닥보다 작은 구멍을 뚫고 바닥에 66.8미터 황동 자오선을 깔았어요. 오늘 실제 날짜에 볼로냐 정오의 햇빛이 성당 바닥 어디에 내려앉는지 직접 움직여 보세요.",
-                "leadKid": "성당 천장 꼭대기에 뚫린 작은 구멍으로 햇빛 동그라미가 내려와! 오늘 낮 12시에는 바닥 자오선 어디에 햇빛이 닿을까?",
-                "mod": "meridian",
-                "preset": "bologna",
-                "media": showcase_credits.get("sci-meridian", {}),
+                "lead": "춘분과 부활절 날짜가 계절과 어긋나자, 천문학자 카시니는 1655년 성당 지붕 27.07미터 높이에 작은 구멍을 뚫고 바닥에 66.8미터 황동 자오선을 깔았어요. 오늘 실제 날짜에 볼로냐 정오의 햇빛이 어디에 닿는지 직접 움직여 보세요.",
+                "leadKid": "성당 천장 구멍으로 정오 햇빛 동그라미가 내려와! 오늘 낮 12시에는 바닥 황동선 어디에 닿을까?",
+                "mod": "meridian", "preset": "bologna",
                 "facts": [
-                    {"k": "천장 채광공 높이", "v": "27.07 m (볼로냐 위도 44°29′38″N)"},
-                    {"k": "바닥 황동선 길이", "v": "66.8 m (지구 둘레의 정확히 60만분의 1)"},
-                    {"k": "역사적 발견", "v": "지구가 태양 둘레를 타원으로 돌며 겨울에 더 빨라진다는 케플러 제2법칙을 눈으로 입증"},
+                    {"k": "천장 채광공 높이 · 황동선 길이", "v": "높이 27.07 m · 바닥 선 66.8 m (지구 둘레의 60만분의 1)"},
+                    {"k": "천문사적 성취", "v": "태양 원반 크기의 계절 변화로 케플러 제2법칙(지구의 타원 공전)을 실증"},
                 ],
                 "sources": [
                     {"t": "볼로냐 산 페트로니오 대성당 공식 해설 — 카시니의 자오선(La Meridiana)", "u": "https://www.basilicadisanpetronio.org/basilica/arte-e-storia/la-meridiana/"},
-                    {"t": "볼로냐 대학교 천문역사박물관 — 1655년 조반니 도메니코 카시니의 관측 기록", "u": "https://sma.unibo.it/it/il-sistema-museale/museo-della-specola"},
                 ],
             },
             {
                 "id": "poly-braille",
-                "chNo": 4,
-                "chTitle": "책이 된 말씀",
+                "group": "1차 · 천문·점자·회전",
+                "chNo": 4, "chTitle": "책이 된 말씀",
                 "batch": "묶음 107 · 다국어 대성경과 손끝의 성경",
                 "title": "루이 브라이의 여섯 점과 손끝으로 읽는 성경",
                 "subtitle": "열다섯 살 소년이 어둠 속에서 뚫어 낸 여섯 개의 점",
                 "where": "1824년 파리 왕립맹아학교 · 1926년 서울 송암 박두성 훈맹정음",
-                "lead": "세 살 때 아버지의 가죽 공방 송곳에 눈을 다친 소년 루이 브라이는, 열다섯 살이던 1824년 손가락 끝 한 마디 안에 쏙 들어오는 ‘가로 2열 × 세로 3행’ 여섯 점 체계를 완성했어요. 그는 평생 파리 성당의 파이프오르간 반주자로도 봉직했답니다. 오르간 화음과 진동으로 여섯 점 ‘빛(LUX · 빛)’을 직접 찍어 보세요.",
-                "leadKid": "불이 꺼진 깜깜한 밤에도 손가락 끝으로 읽을 수 있는 여섯 개의 볼록한 점이야! 직접 톡톡 눌러서 ‘빛’이라는 글자를 찍어 볼까?",
-                "mod": "braille",
-                "preset": "lux",
-                "media": showcase_credits.get("poly-braille", {}),
+                "lead": "열다섯 살 소년 루이 브라이는 1824년 손가락 끝 한 마디 안에 들어오는 ‘가로 2열 × 세로 3행’ 여섯 점 체계를 완성했어요. 파리 성당 오르간 반주자였던 그의 오르간 화음과 함께 ‘빛(LUX · 훈맹정음 빛)’을 직접 찍어 보세요.",
+                "leadKid": "깜깜한 밤에도 손끝으로 읽는 여섯 개의 볼록한 점이야! 직접 눌러서 ‘빛’ 글자를 찍어 볼까?",
+                "mod": "braille", "preset": "lux",
                 "facts": [
-                    {"k": "점자 한 칸 규격", "v": "가로 2열 × 세로 3행 = 6점 (총 63가지 조합)"},
-                    {"k": "한국의 이어짐", "v": "1926년 11월 4일 송암 박두성이 반포한 한글 6점 점자 『훈맹정음』과 1957년 『점자 성경전서』 25권 완간"},
-                    {"k": "부피의 차이", "v": "한 손에 잡히는 일반 성경 1권을 점자로 찍으면 큼직한 책 25권(아연판 2,381장)이 돼요"},
+                    {"k": "점자 한 칸 규격", "v": "가로 2열 × 세로 3행 = 6점 (63가지 조합)"},
+                    {"k": "한국의 이어짐", "v": "1926년 송암 박두성의 한글 점자 『훈맹정음』 및 1957년 『점자 성경전서』 전 25권 완간"},
                 ],
                 "sources": [
-                    {"t": "프랑스 쿠브레 루이 브라이 생가 박물관 공식 아카이브", "u": "https://museelouisbraille.com/"},
-                    {"t": "한국민족문화대백과사전 — 송암 박두성과 『훈맹정음』(1926)", "u": "https://encykorea.aks.ac.kr/Article/E0020653"},
+                    {"t": "프랑스 쿠브레 루이 브라이 생가 박물관 아카이브", "u": "https://museelouisbraille.com/"},
+                    {"t": "한국민족문화대백과사전 — 송암 박두성과 『훈맹정음』", "u": "https://encykorea.aks.ac.kr/Article/E0020653"},
                 ],
             },
             {
                 "id": "epi2-schwibbogen",
-                "chNo": 1,
-                "chTitle": "기다림과 성탄",
+                "group": "1차 · 천문·점자·회전",
+                "chNo": 1, "chTitle": "기다림과 성탄",
                 "batch": "묶음 127 · 성탄 끝자락과 겨울 등불",
                 "title": "광부의 빛 아치 슈비보겐",
                 "subtitle": "깊은 갱도에서 올라올 가족을 위해 창가에 켜 둔 열한 개의 촛불",
                 "where": "1740년 독일 작센 에르츠산맥 요한게오르겐슈타트",
-                "lead": "한겨울 해가 오후 세 시면 저무는 독일 에르츠산맥 광산 마을에서, 광부들은 어두운 갱도 입구의 둥근 하늘 테두리를 닮은 촛대 ‘슈비보겐(빛의 아치)’을 만들어 창가에 놓았어요. 방 안 벽에 드리운 그림자 각도를 움직여 보고, 단추를 눌러 눈보라 치는 바깥 골목길 시점으로 180도 뒤집어 보세요.",
-                "leadKid": "창가에 촛불 아치를 켜 두면 방 안에서는 그림자가 춤추고, 눈 내리는 바깥 밤길에서는 집으로 돌아오는 등불이 된대! 창밖으로 나가서 바라볼까?",
-                "mod": "rotate",
-                "preset": "schwibbogen",
-                "media": showcase_credits.get("epi2-schwibbogen", {}),
-                "mediaAlt": showcase_credits.get("epi2-schwibbogen-out", {}),
+                "lead": "한겨울 해가 일찍 저무는 독일 에르츠산맥 광산 마을에서, 광부 가족들은 갱도 입구의 둥근 하늘을 닮은 촛대 아치를 창가에 켜 두었어요. 방 안 그림자를 움직여 보고, 눈 내리는 바깥 골목길 시점으로 180도 뒤집어 보세요.",
+                "leadKid": "창가 촛불 아치를 눈 내리는 바깥 밤길에서 바라보면 집으로 돌아오는 등불이 된대! 창밖으로 뒤집어 볼까?",
+                "mod": "rotate", "preset": "schwibbogen",
                 "facts": [
-                    {"k": "현존 최고(最古) 실물", "v": "1740년 대장장이 요한 텔러가 만든 철제 슈비보겐 (슈바르첸베르크 성 박물관 소장)"},
-                    {"k": "시점 전환의 의미", "v": "방 안 장식이 아니라, 눈보라 속 밤길을 걷는 광부와 이웃에게 건네는 창가의 인사"},
+                    {"k": "현존 최고 실물", "v": "1740년 대장장이 요한 텔러 제작 철제 슈비보겐 (슈바르첸베르크 성 박물관)"},
                 ],
                 "sources": [
-                    {"t": "독일 슈바르첸베르크 성 박물관(Museum Schloss Schwarzenberg) — 1740년 슈비보겐 컬렉션", "u": "https://www.schwarzenberg.de/de/perla-castrum.html"},
+                    {"t": "독일 슈바르첸베르크 성 박물관(Perla Castrum) 공식 안내", "u": "https://www.schwarzenberg.de/de/perla-castrum.html"},
                 ],
             },
             {
                 "id": "art2-conques",
-                "chNo": 3,
-                "chTitle": "그림과 유리",
+                "group": "1차 · 천문·점자·회전",
+                "chNo": 3, "chTitle": "그림과 유리",
                 "batch": "묶음 128 · 실로 짠 성경과 순례길 팀파눔",
                 "title": "콩크 생트푸아 대성당 팀파눔",
-                "subtitle": "산골 순례길 성당 문 위, 124명 인물이 살아 움직이는 돌 부조",
-                "where": "12세기 초 · 프랑스 남부 콩크(산티아고 순례길 길목)",
-                "lead": "글을 읽지 못하던 중세 순례자들이 해 질 녘 횃불과 촛불을 들고 성당 문 앞에 섰을 때, 문 위 반원형 돌판(팀파눔)에 새겨진 124명의 인물은 빛의 각도에 따라 깊은 그림자를 드리우며 살아 움직였어요. 손가락으로 촛불 위치를 좌우로 돌려 돌결의 입체 음영을 비춰 보세요.",
-                "leadKid": "성당 문 위에 돌로 깎은 사람들이 백 명도 넘게 모여 있어! 촛불을 왼쪽, 오른쪽으로 움직이면 그림자가 어떻게 바뀔까?",
-                "mod": "rotate",
-                "preset": "conques",
-                "media": showcase_credits.get("art2-conques", {}),
+                "subtitle": "산골 순례길 성당 문 위, 촛불 각도에 따라 살아나는 124명 돌 부조",
+                "where": "12세기 초 · 프랑스 남부 콩크(산티아고 순례길)",
+                "lead": "해 질 녘 횃불과 촛불을 든 중세 순례자들이 성당 문 앞에 섰을 때, 반원형 돌판(팀파눔)에 깎인 124명의 인물과 글자 띠는 빛이 비껴드는 각도에 따라 깊은 음영을 드리우며 살아 움직였어요.",
+                "leadKid": "성당 문 위 돌 조각에 촛불을 왼쪽, 오른쪽에서 비추면 그림자가 어떻게 달라질까?",
+                "mod": "rotate", "preset": "conques",
                 "facts": [
-                    {"k": "조각 규모", "v": "가로 6.7 m · 높이 3.6 m 반원형 석조 부조 · 124개 인물상"},
-                    {"k": "비껴 비추기(Raking Light)", "v": "정면 낮빛에서는 평평해 보이는 미세한 정 자국과 글자 띠가 옆에서 비춘 촛불 각도에서 선명하게 드러나요"},
+                    {"k": "조각 제원", "v": "가로 6.7 m · 높이 3.6 m 로마네스크 반원형 석조 부조 · 124인상"},
                 ],
                 "sources": [
-                    {"t": "프랑스 문화부 유산 아카이브 — 콩크 생트푸아 수도원 성당 서쪽 팀파눔", "u": "https://www.tourisme-conques.fr/fr/patrimoine-mondial/le-tympan"},
+                    {"t": "콩크 관광청 문화유산 아카이브 — 생트푸아 수도원 성당 서쪽 팀파눔", "u": "https://www.tourisme-conques.fr/fr/patrimoine-mondial/le-tympan"},
                 ],
             },
             {
-                "id": "ch-wieliczka",
-                "chNo": 5,
-                "chTitle": "성당과 수도원, 순례길",
-                "batch": "묶음 109 · 나무와 소금, 바위 절벽으로 지은 성당",
-                "title": "비엘리치카 소금 광산 성 킹가 성당",
-                "subtitle": "지하 101미터 암염을 광부들이 정으로 깎아 만든 소금 예배당",
-                "where": "1895~1963년 조각 · 폴란드 크라쿠프 근교 비엘리치카 지하 101m",
-                "lead": "지하 101미터 어두운 소금 광산 한가운데, 광부 형제들과 후배 광부들이 70년에 걸쳐 회색 암염 벽을 파내어 성당을 만들고 소금 결정으로 샹들리에까지 엮었어요. 광원 각도를 돌려 반투명한 소금 부조와 샹들리에 빛의 반사를 살펴보세요.",
-                "leadKid": "땅속 101미터 아래에 바닥도, 벽에 새긴 그림도, 반짝이는 샹들리에도 모두 소금으로 만든 성당이 있대!",
-                "mod": "rotate",
-                "preset": "wieliczka",
-                "media": showcase_credits.get("ch-wieliczka", {}),
+                "id": "lent-tenebrae",
+                "group": "2차 신규 · 전례·고고학·음향·광학",
+                "chNo": 2, "chTitle": "고난과 부활",
+                "batch": "묶음 101 · 재의 수요일부터 성금요일까지",
+                "title": "테네브레 촛대와 미제레레",
+                "subtitle": "열다섯 초가 하나씩 꺼지며 깊어지는 어둠과 마지막 한 줄기 빛",
+                "where": "중세 수도원 성주간 전례 · 바티칸 시스티나 성당",
+                "lead": "라틴어로 ‘어둠(Tenebrae)’이라 부르는 성주간 밤 예배에서는 삼각형 나무 촛대에 꽂힌 열다섯 자루 초를 시편 한 편이 끝날 때마다 하나씩 껐어요. 열네 자루를 차례로 꺼서 성당 조도를 낮추고, 꼭대기 15번째 초가 제대 뒤로 숨었다가 『미제레레』 화음 속에 돌아오는 순간을 체험해 보세요.",
+                "leadKid": "세모 모양 촛대에 꽂힌 초 열다섯 개를 하나씩 끌 때마다 방 안이 점점 어두워져! 맨 꼭대기 마지막 초는 왜 끝까지 끄지 않을까?",
+                "mod": "tenebrae", "preset": "tenebrae",
                 "facts": [
-                    {"k": "지하 깊이 · 공간 규모", "v": "지하 101 m · 길이 54 m · 폭 18 m · 높이 12 m"},
-                    {"k": "유네스코 등재", "v": "1978년 유네스코 세계유산 제1차 등재 유산 12곳 중 하나"},
+                    {"k": "삼각 촛대 구성", "v": "양쪽 빗변 밀랍초 14자루 + 꼭대기 흰 초(그리스도의 초) 1자루 = 총 15자루"},
+                    {"k": "음악사 일화", "v": "촛불이 모두 꺼진 어둠 속에서 울리던 알레그리 『미제레레』(1638)를 열네 살 모차르트가 한 번 듣고 기억해 악보로 옮긴 일화로 유명해요"},
                 ],
                 "sources": [
-                    {"t": "폴란드 비엘리치카 소금 광산 공식 아카이브 — 성 킹가 예배당(Kaplica św. Kingi)", "u": "https://www.kopalnia.pl/"},
+                    {"t": "가톨릭 백과사전(New Advent) — 테네브레 전례와 삼각 촛대(Hearse)", "u": "https://www.newadvent.org/cathen/14506a.htm"},
+                ],
+            },
+            {
+                "id": "arch-p52",
+                "group": "2차 신규 · 전례·고고학·음향·광학",
+                "chNo": 4, "chTitle": "책이 된 말씀",
+                "batch": "묶음 106 · 모래와 동굴이 지킨 성경 고고학",
+                "title": "요한복음 파피루스 조각 P52",
+                "subtitle": "신용카드만 한 갈색 풀종이 앞뒷면에 남은 2세기 글씨와 ‘책(코덱스)’의 증거",
+                "where": "서기 125~150년 무렵 필사 · 영국 맨체스터 존 라이랜즈 도서관 소장",
+                "lead": "지갑 속 신용카드(85.6×53.98mm)와 거의 같은 크기(89×60mm)인 이 작은 파피루스 조각은 오늘날 전해지는 가장 오래된 신약성경 사본 조각이에요. 왜 두루마리가 아니라 일찌감치 ‘접은 책(코덱스)’이었는지, 신용카드 1:1 중첩과 앞뒷면 3D 투과 뒤집기로 직접 확인해 보세요.",
+                "leadKid": "엄마 아빠 지갑 속 카드만 한 옛날 풀종이 조각에 앞뒤로 글씨가 적혀 있대! 신용카드를 대어 보고 앞뒤로 뒤집어 볼까?",
+                "mod": "p52", "preset": "p52",
+                "facts": [
+                    {"k": "실물 제원 · 잔존 글자", "v": "세로 8.9 cm × 가로 6.0 cm · 앞면 7줄 + 뒷면 7줄 · 그리스어 대문자 114글자"},
+                    {"k": "코덱스(책) 결정적 증거", "v": "앞면(요한 18:31-33) 바로 뒷면에 18:37-38이 적혀 있어, 한 쪽 약 18줄짜리 접은 책이었음이 수학적으로 증명돼요"},
+                ],
+                "sources": [
+                    {"t": "맨체스터 대학교 디지털 컬렉션 — Rylands Greek P. 457 (Papyrus 52) 공식 고해상도 원문", "u": "https://www.digitalcollections.manchester.ac.uk/view/MS-GREEK-P-00457"},
+                ],
+            },
+            {
+                "id": "mus-guido",
+                "group": "2차 신규 · 전례·고고학·음향·광학",
+                "chNo": 8, "chTitle": "노래가 된 믿음",
+                "batch": "묶음 115 · 도레미와 파이프오르간, 바흐의 서명",
+                "title": "아레초의 귀도와 ‘귀도의 손’ 계이름",
+                "subtitle": "성 요한 찬미가 첫 글자와 왼손 손바닥 마디에서 태어난 ‘도레미파솔라’",
+                "where": "1025년 무렵 · 이탈리아 아레초 대성당 · 폼포사 수도원",
+                "lead": "악보 없이 귀로만 외워 부르느라 몇 년씩 걸리던 중세 수도원에서, 수도사 아레초의 귀도는 네 줄 악보(노란 C줄·붉은 F줄)를 긋고 성 요한 찬미가의 여섯 구절 첫 음절(Ut·Re·Mi·Fa·Sol·La)을 계이름으로 삼았어요. 왼손 마디를 직접 짚어 6음계를 울려 보세요.",
+                "leadKid": "우리가 부르는 ‘도레미파솔라’가 천 년 전 수도사 아저씨의 손바닥 마디 놀이에서 시작됐대! 손가락 마디를 톡톡 눌러 소리 내 볼까?",
+                "mod": "polyphony", "preset": "guido",
+                "facts": [
+                    {"k": "계이름의 기원", "v": "성 요한 찬미가 『Ut queant laxis』 각 구절 첫 음이 C-D-E-F-G-A 한 계단씩 올라가는 원리 (훗날 Ut → Do로 변경)"},
+                ],
+                "sources": [
+                    {"t": "브리태니커 백과사전 — Guido d’Arezzo와 귀도의 손(Guidonian Hand)", "u": "https://www.britannica.com/biography/Guido-dArezzo-Italian-musician"},
+                ],
+            },
+            {
+                "id": "mus2-tallis",
+                "group": "2차 신규 · 전례·고고학·음향·광학",
+                "chNo": 8, "chTitle": "노래가 된 믿음",
+                "batch": "묶음 132 · 도형 음표 합창과 40성부 소리의 성당",
+                "title": "토머스 탤리스 40성부 『스펨 인 알리움』",
+                "subtitle": "다섯 성부 여덟 합창단이 둥글게 둘러서서 파도처럼 주고받는 소리의 건축",
+                "where": "1570년 무렵 · 영국 런던 넌서치 궁전 팔각 홀 추정",
+                "lead": "르네상스 영국 작곡가 토머스 탤리스는 무려 마흔 개의 독립된 목소리(5성부 합창단 8개)가 한 사람도 겹치지 않고 둥글게 서서 노래하는 『스펨 인 알리움』을 썼어요. 원형 8개 합창단을 켜고 끄며 왼쪽에서 오른쪽으로 휘감아 도는 입체 음향(Stereo Panner)을 들어 보세요.",
+                "leadKid": "여덟 팀의 합창단이 나를 둥글게 에워싸고 왼쪽부터 오른쪽으로 파도타기하듯 노래한대! 한가운데 서서 귀 기울여 볼까?",
+                "mod": "polyphony", "preset": "tallis",
+                "facts": [
+                    {"k": "성부 편성", "v": "8개 합창단 × 5성부(소프라노·알토·테너·바리톤·베이스) = 독립 40성부"},
+                ],
+                "sources": [
+                    {"t": "대영도서관(British Library) 소장 초기 필사보 Egerton MS 3512 해설", "u": "https://www.bl.uk/"},
+                ],
+            },
+            {
+                "id": "art-rouault",
+                "group": "2차 신규 · 전례·고고학·음향·광학",
+                "chNo": 3, "chTitle": "그림과 유리",
+                "batch": "묶음 104 · 북유럽 거장과 숨은 예배당, 검은 윤곽선",
+                "title": "조르주 루오와 스테인드글라스 검은 납선",
+                "subtitle": "열네 살 색유리 공방 소년이 평생 화폭에 새긴 굵은 검은 테두리의 광학 비밀",
+                "where": "1885년 파리 색유리 수리 공방 · 1945년 아시 성당 스테인드글라스",
+                "lead": "왜 조르주 루오의 그림에는 유난히 굵고 검은 테두리가 그어져 있을까요? 열네 살 때 중세 색유리 수리 공방에서 일한 그는, 유리 조각 사이의 ‘검은 납선(Plomb)’이 빛의 번짐을 막아 빨강과 파랑을 보석처럼 타오르게 한다는 사실을 몸으로 배웠어요. 납선 슬라이더를 직접 껐다 켜 보세요.",
+                "leadKid": "알록달록한 색유리 사이에 까만 테두리를 그으면 똑같은 색깔인데도 갑자기 보석처럼 반짝인대! 까만 선을 지웠다가 다시 그어 볼까?",
+                "mod": "rouault", "preset": "rouault",
+                "facts": [
+                    {"k": "광학 원리", "v": "색유리 인접면의 빛 번짐(Halation) 차단 및 명도·채도 동시 대비(Simultaneous Contrast) 극대화"},
+                ],
+                "sources": [
+                    {"t": "파리 퐁피두 센터(Centre Pompidou) 조르주 루오 컬렉션 및 생애 아카이브", "u": "https://www.centrepompidou.fr/"},
                 ],
             },
         ]
