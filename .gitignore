@@ -1,0 +1,6 @@
+.agent/
+raw_sources/
+briefs/
+sidecars/
+tools/master_corpus.xml
+tools/delta_pack.json
