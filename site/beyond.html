@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>[기준 너머 더 좋은 제안] 인터랙티브 카드 체험관 · 처음 만나는 기독교 문화</title>
+<title>[기준 너머 더 좋은 제안] 1·2차 인터랙티브 카드 체험관 · 처음 만나는 기독교 문화</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,45 +27,27 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.72 var(--sans); word-break: keep-all; }
 a { color: inherit; }
-.topbar {
-  position: sticky; top: 0; z-index: 20;
-  background: color-mix(in srgb, var(--ground) 90%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
-}
+.topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
 .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
 .topbar .wrap { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
 .brand-link { font: 600 14px var(--sans); text-decoration: none; color: var(--ink2); margin-right: auto; }
 .brand-link b { color: var(--ink); font-family: var(--serif); }
-.card-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 14px; }
-.card-tab {
-  border: 1px solid var(--rule); background: var(--leaf); color: var(--ink2);
-  border-radius: 999px; padding: 8px 14px; font: 600 13.5px/1.2 var(--sans); cursor: pointer; text-decoration: none;
-}
+.grp-label { font: 700 12px/1.2 var(--sans); color: var(--verm); margin: 16px 0 6px; letter-spacing: 0.04em; }
+.card-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.card-tab { border: 1px solid var(--rule); background: var(--leaf); color: var(--ink2); border-radius: 999px; padding: 7px 13px; font: 600 13px/1.2 var(--sans); cursor: pointer; text-decoration: none; }
 .card-tab.on { background: var(--ink); color: var(--ground); border-color: var(--ink); }
-.showcase-card {
-  background: var(--leaf); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; margin-bottom: 24px;
-}
+.showcase-card { background: var(--leaf); border: 1px solid var(--rule); border-radius: 16px; padding: 22px 24px; margin: 14px 0 20px; }
 @media (max-width: 520px) { .showcase-card { padding: 16px; } }
 .where-line { font-size: 13px; color: var(--verm); font-weight: 600; margin: 0 0 6px; }
-.showcase-card h1 { font: 700 clamp(26px, 6vw, 36px)/1.22 var(--serif); margin: 0 0 6px; }
-.subtitle { font: 500 16px/1.5 var(--serif); color: var(--ink2); margin: 0 0 16px; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: center; margin-bottom: 18px; }
-@media (max-width: 720px) { .hero-grid { grid-template-columns: 1fr; } }
-.hero-fig { margin: 0; border-radius: 12px; overflow: hidden; background: #15110c; border: 1px solid var(--rule); }
-.hero-fig img { width: 100%; max-height: 310px; object-fit: cover; display: block; }
-.hero-fig figcaption { padding: 8px 12px; font-size: 12px; color: #cfc3ae; background: #1c1711; }
-.hero-fig figcaption a { color: #f0d38c; }
+.showcase-card h1 { font: 700 clamp(25px, 5.8vw, 34px)/1.22 var(--serif); margin: 0 0 6px; }
+.subtitle { font: 500 15.5px/1.5 var(--serif); color: var(--ink2); margin: 0 0 14px; }
 .lead-p { font: 17px/1.85 var(--serif); margin: 0 0 14px; }
 .fact-dl { margin: 0; display: grid; gap: 8px; padding: 12px 14px; border-radius: 10px; background: var(--ground); font-size: 13.5px; }
 .fact-dl dt { font-weight: 700; color: var(--verm); }
 .fact-dl dd { margin: 2px 0 0; color: var(--ink); }
-.kid-pill {
-  border: 1px solid var(--rule); background: var(--leaf); border-radius: 999px;
-  padding: 6px 13px; font: 600 13px var(--sans); cursor: pointer;
-}
+.kid-pill { border: 1px solid var(--rule); background: var(--leaf); border-radius: 999px; padding: 6px 13px; font: 600 13px var(--sans); cursor: pointer; }
 .kid-pill[aria-pressed="true"] { background: var(--gold); color: #1f1606; border-color: var(--gold); }
-.src-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }
+.src-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }
 .src-box ul { margin: 6px 0 0; padding-left: 18px; }
 </style>
 </head>
@@ -79,9 +61,9 @@ a { color: inherit; }
 </header>
 
 <main class="wrap" style="padding-bottom:48px">
-  <nav class="card-tabs" id="cardTabs" aria-label="기준 너머 대표 카드 선택"></nav>
-  <article id="cardStage"></article>
+  <div id="tabsArea"></div>
   <div id="modMount"></div>
+  <article id="cardStage"></article>
   <div id="goMount"></div>
 </main>
 
@@ -89,7 +71,7 @@ a { color: inherit; }
 <script>
 (async function () {
   'use strict';
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':"&gt;",'"':'&quot;',"'":'&#39;'}[c]));
   let kid = false;
   const [demosRes, graphRes] = await Promise.all([
     fetch('data/beyond-demos.json'),
@@ -102,45 +84,44 @@ a { color: inherit; }
 
   function curId() {
     const h = decodeURIComponent(location.hash.slice(1));
-    return DEMOS.some(c => c.id === h) ? h : DEMOS[0].id;
+    return DEMOS.some(c => c.id === h) ? h : 'lent-tenebrae';
   }
 
   function render() {
     const id = curId();
     const C = DEMOS.find(x => x.id === id) || DEMOS[0];
-    document.getElementById('cardTabs').innerHTML = DEMOS.map(d =>
-      `<a class="card-tab${d.id === C.id ? ' on' : ''}" href="#${esc(d.id)}">${esc(d.title)}</a>`
-    ).join('');
+    const g2 = DEMOS.filter(d => (d.group || '').startsWith('2차'));
+    const g1 = DEMOS.filter(d => !(d.group || '').startsWith('2차'));
 
-    const M = C.media || {};
+    document.getElementById('tabsArea').innerHTML = `
+      <p class="grp-label">✦ 2차 신규 명품 인터랙션 모듈 (테네브레 · P52 코덱스 · 귀도의 손 & 40성부 · 루오 납선)</p>
+      <nav class="card-tabs" aria-label="2차 신규 인터랙션 카드">
+        ${g2.map(d => `<a class="card-tab${d.id === C.id ? ' on' : ''}" href="#${esc(d.id)}">${esc(d.title)}</a>`).join('')}
+      </nav>
+      <p class="grp-label">✦ 1차 핵심 인터랙션 모듈 (성당 자오선 · 6점 점자 · 시점·부조 회전)</p>
+      <nav class="card-tabs" aria-label="1차 핵심 인터랙션 카드">
+        ${g1.map(d => `<a class="card-tab${d.id === C.id ? ' on' : ''}" href="#${esc(d.id)}">${esc(d.title)}</a>`).join('')}
+      </nav>`;
+
+    const modEl = document.getElementById('modMount');
+    modEl.innerHTML = '';
+    window.BeyondMods.mount(modEl, C.mod, { preset: C.preset });
+
     document.getElementById('cardStage').innerHTML = `
       <div class="showcase-card">
         <p class="where-line">제${C.chNo}장 ${esc(C.chTitle)} · ${esc(C.batch)} · ${esc(C.where)}</p>
         <h1>${esc(C.title)}</h1>
         <p class="subtitle">${esc(C.subtitle)}</p>
-        <div class="hero-grid">
-          ${M.img ? `<figure class="hero-fig">
-            <img src="${esc(M.img)}" alt="${esc(C.title)}">
-            <figcaption>${esc(M.cr || '')}${M.u ? ` · <a href="${esc(M.u)}" target="_blank" rel="noopener">원본 출처 확인</a>` : ''}</figcaption>
-          </figure>` : ''}
-          <div>
-            <p class="lead-p">${esc(kid ? C.leadKid : C.lead)}</p>
-            <dl class="fact-dl">
-              ${(C.facts || []).map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}
-            </dl>
-          </div>
-        </div>
+        <p class="lead-p">${esc(kid ? C.leadKid : C.lead)}</p>
+        <dl class="fact-dl">
+          ${(C.facts || []).map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}
+        </dl>
         <div class="src-box">
           <b>1차 검증 출처</b>
           <ul>${(C.sources || []).map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ul>
         </div>
       </div>`;
 
-    const modEl = document.getElementById('modMount');
-    modEl.innerHTML = '';
-    window.BeyondMods.mount(modEl, C.mod, { preset: C.preset, img: M.img || '' });
-
-    // Render bidirectional go neighbors
     const goEl = document.getElementById('goMount');
     if (GRAPH) {
       const nbs = [];
@@ -169,9 +150,7 @@ a { color: inherit; }
   }
 
   document.getElementById('kidBtn').onclick = function () {
-    kid = !kid;
-    this.setAttribute('aria-pressed', String(kid));
-    render();
+    kid = !kid; this.setAttribute('aria-pressed', String(kid)); render();
   };
   window.addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   render();
