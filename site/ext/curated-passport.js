@@ -1,6 +1,6 @@
 /* -*- coding: utf-8 -*-
- * 첫 방문자 6대 테마 추천 순례 코스 · 12장 순례자 도장 여권 · ?kid=1 눈높이 자동 스위치 & 자매 공간 연동
- * (비침투 확장 모듈: curated-passport.js — 기존 cards/*.py, kit/build.py, kit/check.py 무수정)
+ * 여섯 갈래 산책 · 산티아고 크레덴시알 4×3 판화지 인장첩 · 최하단 서재 링크 줄
+ * (비침투 확장 모듈: curated-passport.js — 컬러 이모지 0건, 모달 이중 스크롤 0건)
  */
 (function () {
   'use strict';
@@ -16,6 +16,24 @@
   const PASSPORT_KEY = 'pilgrim-passport-v1';
   const ACTIVE_COURSE_SS = 'pilgrim-active-course-v1';
 
+  const CH_ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  const COUNT_WORD_KO = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+  // 실제 나무 전각 인주(#9E3426)와 깊은 먹빛(#23201C), 원형/방형 낙관 배정
+  const SEAL_STYLE_BY_CH = {
+    1:  { ink: '#9E3426', kind: 'verm', shape: 'round'  },
+    2:  { ink: '#23201C', kind: 'sumi', shape: 'square' },
+    3:  { ink: '#9E3426', kind: 'verm', shape: 'round'  },
+    4:  { ink: '#9E3426', kind: 'verm', shape: 'square' },
+    5:  { ink: '#23201C', kind: 'sumi', shape: 'round'  },
+    6:  { ink: '#9E3426', kind: 'verm', shape: 'square' },
+    7:  { ink: '#23201C', kind: 'sumi', shape: 'square' },
+    8:  { ink: '#9E3426', kind: 'verm', shape: 'round'  },
+    9:  { ink: '#23201C', kind: 'sumi', shape: 'square' },
+    10: { ink: '#23201C', kind: 'sumi', shape: 'round'  },
+    11: { ink: '#9E3426', kind: 'verm', shape: 'round'  },
+    12: { ink: '#9E3426', kind: 'verm', shape: 'square' }
+  };
+
   let DATA_CACHE = null;
   let DATA_LOADING = null;
   let activeTab = 'stamps';
@@ -25,12 +43,53 @@
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  function formatStampDate(raw) {
+    const m = /^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/.exec(String(raw || '').trim());
+    if (!m) return raw ? String(raw) : '';
+    return `${m[1]}. ${m[2].padStart(2, '0')}. ${m[3].padStart(2, '0')}.`;
+  }
+
+  function buildVisitedProse(stampedCount) {
+    if (!stampedCount || stampedCount <= 0) {
+      return '열두 장의 빈 종이가 고요히 펼쳐져 있습니다.';
+    }
+    if (stampedCount >= 12) {
+      return '열두 장 모든 곳에 발길이 머물렀습니다.';
+    }
+    const w = COUNT_WORD_KO[stampedCount] || String(stampedCount);
+    return `열두 장 가운데 ${w} 곳에 발길이 머물렀습니다.`;
+  }
+
   /* =========================================================================
-   * 1. URL 파라미터 정규화 & ?kid=1 눈높이 자동 스위치
+   * 0. 단색 미세 펜선 SVG 엠블럼 (코스 아이브로우 · 내비게이션용, 컬러 이모지 0건)
+   * ========================================================================= */
+  function penEmblemSVG(kind, cls) {
+    const c = cls || 'pas-ico';
+    switch (kind) {
+      case 'candle':
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2c1.6 2 1.8 3.6 0 4.6-1.8-1-1.6-2.6 0-4.6z"/><rect x="7.8" y="9.2" width="4.4" height="7.3" rx="0.8"/><path d="M5.2 16.5h9.6"/></svg>`;
+      case 'wheat':
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17V4.5"/><path d="M10 7c-2.2-.3-3.2-1.6-3-3.2 2 .2 3 1.4 3 3.2zm0 0c2.2-.3 3.2-1.6 3-3.2-2 .2-3 1.4-3 3.2zm0 3.6c-2.2-.3-3.2-1.6-3-3.2 2 .2 3 1.4 3 3.2zm0 0c2.2-.3 3.2-1.6 3-3.2-2 .2-3 1.4-3 3.2zm0 3.6c-2.2-.3-3.2-1.6-3-3.2 2 .2 3 1.4 3 3.2zm0 0c2.2-.3 3.2-1.6 3-3.2-2 .2-3 1.4-3 3.2z"/></svg>`;
+      case 'rose_window':
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><circle cx="10" cy="10" r="2.4"/><path d="M10 3.2v4.4M10 12.4v4.4M3.2 10h4.4M12.4 10h4.4M5.2 5.2l3.1 3.1M11.7 11.7l3.1 3.1M14.8 5.2l-3.1 3.1M8.3 11.7l-3.1 3.1"/></svg>`;
+      case 'astrolabe':
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10.5" r="6.2"/><path d="M10 2.5v1.8M5.2 10.5h9.6M6.8 6.8l6.4 7.4M13.2 6.8l-6.4 7.4"/></svg>`;
+      case 'hanok':
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 9.6c3.4-.6 5.6-2.4 7.4-4.8 1.8 2.4 4 4.2 7.4 4.8"/><path d="M4.8 9.8v5.7M15.2 9.8v5.7M3.6 15.5h12.8M8.2 15.5v-3.5h3.6v3.5"/></svg>`;
+      case 'lantern':
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.8 5.2a2.2 2.2 0 0 1 4.4 0"/><path d="M6.2 6.5h7.6l-1 9H7.2zM5.4 6.5h9.2M6.2 15.5h7.6"/><path d="M10 9.4c.9 1.1 1 2.1 0 2.8-1-.7-.9-1.7 0-2.8z"/></svg>`;
+      case 'bookmark':
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8a1 1 0 0 1 1 1v12l-5-3.2-5 3.2v-12a1 1 0 0 1 1-1z"/></svg>`;
+      case 'seal':
+      default:
+        return `<svg class="${c}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4.6" stroke-dasharray="2.2 1.4"/><path d="M10 7.4v5.2M7.4 10h5.2"/></svg>`;
+    }
+  }
+
+  /* =========================================================================
+   * 1. URL 파라미터 정규화 & 조용한 눈높이 자동 스위치
    * ========================================================================= */
   function normalizeHashQueryIfNeeded() {
-    // 자매 사이트 등에서 index.html#c-adv-stollen?kid=1 형태로 진입했을 때
-    // index.html 기본 라우터(^c-([a-z0-9-]+)$)가 깨지지 않도록 search 영역으로 안전 이관
     if (IS_DEEP || IS_BEYOND) return;
     const rawHash = location.hash || '';
     const m = /^#(c|i|s|ch)-([a-z0-9-]+)\?(.+)$/i.exec(rawHash);
@@ -76,11 +135,8 @@
   function activateKidModeSilently() {
     if (IS_DEEP) {
       const kb = document.getElementById('kid');
-      if (kb && !document.body.classList.contains('kid')) {
-        kb.click();
-      } else if (!kb) {
-        document.body.classList.add('kid');
-      }
+      if (kb && !document.body.classList.contains('kid')) kb.click();
+      else if (!kb) document.body.classList.add('kid');
       return;
     }
     if (IS_BEYOND) {
@@ -88,7 +144,6 @@
       if (kb && kb.getAttribute('aria-pressed') !== 'true') kb.click();
       return;
     }
-    // 메인 사이트 (index.html): book-v1 저장소에도 먼저 반영하고, 뷰가 준비되면 #kid 토글 동기화
     try {
       const raw = JSON.parse(localStorage.getItem('book-v1') || '{}') || {};
       if (!raw.kid) {
@@ -119,12 +174,12 @@
   }
 
   /* =========================================================================
-   * 2. 데이터 로더 & 100% localStorage 여권 저장소 동기화
+   * 2. 데이터 로더 & localStorage 여권 저장소 동기화
    * ========================================================================= */
   async function ensureData() {
     if (DATA_CACHE) return DATA_CACHE;
     if (!DATA_LOADING) {
-      DATA_LOADING = fetch(`${BASE}data/curated-courses.json`)
+      DATA_LOADING = fetch(`${BASE}data/curated-courses.json?v=3`)
         .then(r => {
           if (!r.ok) throw new Error('curated-courses ' + r.status);
           return r.json();
@@ -160,7 +215,6 @@
   function collectAllLocalRecords() {
     const pas = loadPassport();
     const gotCards = {};
-    // 1) 메인 사이트 book-v1
     try {
       const bk = JSON.parse(localStorage.getItem('book-v1') || 'null');
       if (bk && bk.got && typeof bk.got === 'object') {
@@ -170,12 +224,10 @@
       }
     } catch (e) {}
 
-    // 2) 순례 여권 방문 기록
     for (const [cid, dt] of Object.entries(pas.visited || {})) {
       if (dt && !gotCards[cid]) gotCards[cid] = typeof dt === 'string' ? dt : todayStr();
     }
 
-    // 3) 깊은 카드 deep2-* / deep3-* 방문·성취·한줄 기록 스캔
     const deepQuotes = [];
     try {
       for (let i = 0; i < localStorage.length; i++) {
@@ -197,6 +249,7 @@
             id: `deep-${cid}`,
             source: 'deep',
             cardId: cid,
+            cardTitle: cid,
             text: String(v.line).trim(),
             date: (v.ach && v.ach.s3) || (Array.isArray(v.visits) && v.visits[v.visits.length - 1]) || todayStr()
           });
@@ -249,7 +302,7 @@
         id: q.id || ('q-' + Math.random().toString(36).slice(2, 8)),
         source: q.source || 'custom',
         cardId: q.cardId || '',
-        cardTitle: q.cardTitle || (q.cardId ? getCardTitle(q.cardId) : '순례 중 직접 적은 메모'),
+        cardTitle: q.cardTitle || (q.cardId ? getCardTitle(q.cardId) : '산책 중 적은 메모'),
         text: q.text,
         date: q.date || todayStr(),
         href: q.cardId ? (IS_DEEP ? `../#c-${q.cardId}` : `#c-${q.cardId}`) : ''
@@ -273,7 +326,12 @@
         }
       }
       if (count > 0) stampedCount++;
+      const sealSpec = SEAL_STYLE_BY_CH[ch.no] || { ink: '#9E3426', kind: 'verm', shape: 'round' };
       return Object.assign({}, ch, {
+        roman: ch.roman || CH_ROMAN[ch.no] || String(ch.no),
+        sealInk: sealSpec.ink,
+        sealKind: sealSpec.kind,
+        sealShape: ch.shape || sealSpec.shape,
         stamped: count > 0,
         readCount: count,
         stampDate: latestDate
@@ -330,75 +388,100 @@
   }
 
   /* =========================================================================
-   * 3. 12장 전통 인장(도장) 수제 벡터 SVG 생성기
+   * 3. 12장 전각 인장(찍힌 칸 2.3px 목판 인주/먹선 vs 빈칸 또렷한 음각선) SVG
    * ========================================================================= */
-  function motifInnerSVG(motif) {
+  function motifInnerSVG(motif, sw) {
+    const w = sw || 2.25;
+    const wSub = (w * 0.85).toFixed(2);
     switch (motif) {
-      case 'candle': // 1장: 촛불
-        return `<path d="M50 25c4 6 5 11 0 14-5-3-4-8 0-14z" fill="currentColor"/>
-                <circle cx="50" cy="33" r="9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <rect x="45.5" y="41" width="9" height="20" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path d="M36 61h28M41 61c1 4 17 4 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
-      case 'palm': // 2장: 종려가지
-        return `<path d="M38 64c4-16 12-28 24-36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M44 53l-9-4M47 47l-9-5M51 41l-8-6M56 35l-7-6M46 55l10-1M50 49l10-1M54 43l10-2M58 37l9-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                <path d="M38 30v10M33 35h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`;
-      case 'stained_glass': // 3장: 색유리 창
-        return `<path d="M37 63V43c0-9 13-17 13-17s13 8 13 17v20z" fill="none" stroke="currentColor" stroke-width="2.1"/>
-                <circle cx="50" cy="43" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M50 36v14M43 43h14M37 53h26M50 50v13" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
-      case 'scroll': // 4장: 두루마리
-        return `<rect x="34" y="30" width="5" height="32" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/>
-                <rect x="61" y="30" width="5" height="32" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path d="M39 34h22M39 58h22" fill="none" stroke="currentColor" stroke-width="1.9"/>
-                <path d="M43 41h14M43 46h14M43 51h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`;
-      case 'arch': // 5장: 아치 회랑
-        return `<path d="M32 62V43a9 9 0 0 1 18 0v19M50 62V43a9 9 0 0 1 18 0v19M29 62h42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <path d="M50 27l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="currentColor"/>`;
-      case 'dome': // 6장: 동방 돔
-        return `<path d="M50 24v8M46.5 27h7M47.5 30l5 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                <path d="M50 32c-9 6-12 11-9 16h18c3-5 0-10-9-16z" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path d="M37 48v14h26V48M44 53v9M50 53v9M56 53v9" fill="none" stroke="currentColor" stroke-width="1.7"/>`;
-      case 'type_block': // 7장: 인쇄 활자
-        return `<rect x="36" y="30" width="28" height="26" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/>
-                <path d="M36 56l5 6h18l5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M44 49l6-14 6 14M46.2 44.5h7.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`;
-      case 'organ': // 8장: 파이프오르간
-        return `<path d="M35 60V42M41 60V35M47 60V28M53 60V28M59 60V35M65 60V42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-                <rect x="32" y="57" width="36" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>`;
-      case 'storybook': // 9장: 이야기책
-        return `<path d="M32 35c6-2 13-1 18 3 5-4 12-5 18-3v24c-6-2-13-1-18 3-5-4-12-5-18-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M50 38v24M55 37v12l3-2.2 3 2.2V36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`;
-      case 'projector': // 10장: 활동사진기
-        return `<circle cx="40" cy="35" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
-                <circle cx="53" cy="35" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
-                <rect x="36" y="42" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path d="M56 46l11-5v15l-11-5M42 55l-5 8M50 55l5 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
-      case 'lantern': // 11장: 밤길 등불
-        return `<path d="M44 31a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M40 35h20l-2.5 22h-15zM38 35h24M39 57h22M41 61h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M50 41c2.8 3.6 3.2 7 0 9.4-3.2-2.4-2.8-5.8 0-9.4z" fill="currentColor"/>`;
-      case 'hanok_tile': // 12장: 한옥 기와
+      case 'candle': // I. 기다림과 성탄
+        return `<path d="M50 22c4.4 6.2 5.2 11.4 0 14.6-5.2-3.2-4.4-8.4 0-14.6z" fill="currentColor"/>
+                <circle cx="50" cy="31" r="10.5" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-dasharray="2.4 2.4"/>
+                <rect x="45" y="40" width="10" height="21" rx="1.4" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <path d="M35 61.5h30M40 61.5c1.5 4.2 18.5 4.2 20 0" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/>`;
+      case 'palm': // II. 고난과 부활
+        return `<path d="M37 65c4.5-17 13-29.5 25.5-38" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/>
+                <path d="M43 54l-9.5-4.2M46.5 47.5l-9.5-5M51 41l-8.5-6M56 35l-7.5-6M45.5 55.5l10.5-1M50 49.5l10.5-1.2M54.5 43l10-2M59 36.5l9-2" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linecap="round"/>
+                <path d="M37 27v11M31.5 32.5h11" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linecap="round"/>`;
+      case 'stained_glass': // III. 그림과 유리
+        return `<path d="M35.5 64V42.5c0-10 14.5-18.5 14.5-18.5s14.5 8.5 14.5 18.5V64z" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <circle cx="50" cy="42.5" r="7.6" fill="none" stroke="currentColor" stroke-width="${wSub}"/>
+                <path d="M50 34.9v15.2M42.4 42.5h15.2M35.5 53.5h29M50 50.1V64" fill="none" stroke="currentColor" stroke-width="${wSub}"/>`;
+      case 'scroll': // IV. 책이 된 말씀
+        return `<rect x="32.5" y="28" width="5.8" height="35" rx="2.4" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <rect x="61.7" y="28" width="5.8" height="35" rx="2.4" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <path d="M38.3 32.5h23.4M38.3 58.5h23.4" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <path d="M42.5 40h15M42.5 45.5h15M42.5 51h10.5" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linecap="round"/>`;
+      case 'arch': // V. 성당과 수도원, 순례길
+        return `<path d="M31 63V42.5a9.5 9.5 0 0 1 19 0V63M50 63V42.5a9.5 9.5 0 0 1 19 0V63M27.5 63h45" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/>
+                <path d="M50 24.5v7M46.5 28h7" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linecap="round"/>`;
+      case 'dome': // VI. 동방의 교회
+        return `<path d="M50 22.5v8.5M46.2 25.8h7.6" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linecap="round"/>
+                <path d="M50 31c-10 6.5-13 12-9.8 17.5h19.6C63 43 60 37.5 50 31z" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <path d="M36 48.5V63h28V48.5M43.5 53.5V63M50 53.5V63M56.5 53.5V63" fill="none" stroke="currentColor" stroke-width="${wSub}"/>`;
+      case 'type_block': // VII. 종교개혁과 그 뒤
+        return `<rect x="34.5" y="28" width="31" height="28" rx="2.5" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <path d="M34.5 56l5.5 6.5h20l5.5-6.5" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linejoin="round"/>
+                <path d="M43.5 49l6.5-14.5L56.5 49M45.8 44.5h8.4" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      case 'organ': // VIII. 노래가 된 믿음
+        return `<path d="M34 60V41M40.4 60V34M46.8 60V26.5M53.2 60V26.5M59.6 60V34M66 60V41" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="31" y="57.5" width="38" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
+      case 'storybook': // IX. 책 속 이야기
+        return `<path d="M30 33c6.8-2.4 14-1.2 20 3.4 6-4.6 13.2-5.8 20-3.4v26.5c-6.8-2.2-14-1-20 3.4-6-4.4-13.2-5.6-20-3.4z" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round"/>
+                <path d="M50 36.4v26.5M56 35.2v13.5l3.3-2.4 3.3 2.4V34.2" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linejoin="round"/>`;
+      case 'projector': // X. 화면과 놀이
+        return `<circle cx="39.5" cy="33.5" r="6.5" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <circle cx="53.5" cy="33.5" r="6.5" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <rect x="34.5" y="41.5" width="22" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <path d="M56.5 45.5L68 40v17l-11.5-5.5M41.5 55.5l-5.5 8.5M50.5 55.5l5.5 8.5" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      case 'lantern': // XI. 곁을 지킨 사람들
+        return `<path d="M43.5 29.5a6.5 6.5 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="${wSub}"/>
+                <path d="M39 34h22l-2.8 23.5H41.8zM36.5 34h27M38 57.5h24M40.5 62h19" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M50 40.5c3 3.8 3.4 7.4 0 10-3.4-2.6-3-6.2 0-10z" fill="currentColor"/>`;
+      case 'hanok_tile': // XII. 이 땅의 이야기
       default:
-        return `<path d="M28 45c10-2 17-8 22-15 5 7 12 13 22 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M32 49c8-1 14-4 18-8 4 4 10 7 18 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="50" cy="54" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="50" cy="54" r="2" fill="currentColor"/>`;
+        return `<path d="M26 44.5c10.8-2.2 18.4-8.6 24-16.2 5.6 7.6 13.2 14 24 16.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 49.5c8.4-1.2 14.8-4.4 19-8.8 4.2 4.4 10.6 7.6 19 8.8" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linecap="round"/>
+                <circle cx="50" cy="55.5" r="6.8" fill="none" stroke="currentColor" stroke-width="${w}"/>
+                <circle cx="50" cy="55.5" r="2.2" fill="currentColor"/>`;
     }
   }
 
-  function renderStampSVG(ch) {
+  /* 빈칸용 음각 문양: 군더더기 글자 없이 상징 문양과 얇은 음각 테만 선명하게 표현 */
+  function renderEmptyEmbossSVG(ch) {
+    const frame = ch.sealShape === 'square'
+      ? `<rect x="13" y="13" width="74" height="74" rx="5" fill="none" stroke="currentColor" stroke-width="1.45"/>`
+      : `<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.45"/>`;
+    return `<svg class="pas-emboss-svg" viewBox="0 0 100 100" aria-hidden="true">
+      ${frame}
+      <g transform="translate(0, 4)">${motifInnerSVG(ch.motif, 2.05)}</g>
+    </svg>`;
+  }
+
+  /* 찍힌 칸용 전각 인장: 목판/돌도장 테두리(2.8~3.2px) + 2.35px 문양 + 하단 전각 명칭 */
+  function renderStampedSealSVG(ch) {
+    const isSq = ch.sealShape === 'square';
+    const frame = isSq
+      ? `<rect x="8" y="8" width="84" height="84" rx="5.5" fill="none" stroke="currentColor" stroke-width="3.1" stroke-dasharray="34 1.8 48 1.5"/>
+         <rect x="12.5" y="12.5" width="75" height="75" rx="3" fill="none" stroke="currentColor" stroke-width="1.15"/>`
+      : `<circle cx="50" cy="50" r="43.5" fill="none" stroke="currentColor" stroke-width="3.1" stroke-dasharray="28 1.8 44 1.5"/>
+         <circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="1.15"/>`;
     return `<svg class="pas-seal-svg" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="18 1.6 32 1.4"/>
-      <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.1"/>
-      <text x="50" y="21" text-anchor="middle" font-size="8.6" font-weight="700" fill="currentColor" font-family="Gowun Batang, serif" letter-spacing="1.2">제 ${ch.no} 장</text>
-      ${motifInnerSVG(ch.motif)}
-      <text x="50" y="77.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="currentColor" font-family="Gowun Batang, serif">${esc(ch.motifKo)}</text>
+      ${frame}
+      <g transform="translate(0, -3)">${motifInnerSVG(ch.motif, 2.35)}</g>
+      <text x="50" y="79" text-anchor="middle" font-size="9.4" font-weight="700" fill="currentColor" font-family="Gowun Batang, serif" letter-spacing="0.8">${esc(ch.motifKo)}</text>
+    </svg>`;
+  }
+
+  function renderMiniSlotSealSVG(ch) {
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="24 3 30 3"/>
+      <g transform="translate(0, 4)">${motifInnerSVG(ch.motif, 3.0)}</g>
     </svg>`;
   }
 
   /* =========================================================================
-   * 4. 코스 스텝 이동 URL 빌더 & 하단 이어 걷기 바 (?course=<id>&step=<n>)
+   * 4. 산책 스텝 이동 URL 빌더 & 하단 이어 걷기 바
    * ========================================================================= */
   function buildStepHref(course, stepObj, forceKid) {
     const useKid = forceKid != null ? forceKid : (course.kidAuto || isKidActive());
@@ -415,7 +498,7 @@
   }
 
   function navigateCourseStepInPlaceIfMain(ev, course, stepObj) {
-    if (IS_DEEP || IS_BEYOND || stepObj.hasDeep) return; // deep 이동은 일반 링크 전환
+    if (IS_DEEP || IS_BEYOND || stepObj.hasDeep) return;
     ev.preventDefault();
     const useKid = course.kidAuto || isKidActive();
     const qs = new URLSearchParams(location.search);
@@ -448,7 +531,6 @@
     const course = data.courses.find(c => c.id === cid);
     if (!course) return null;
 
-    // 현재 열려 있는 카드 ID와 대조
     let currentCardId = '';
     if (IS_DEEP && window.DATA && window.DATA.id) currentCardId = window.DATA.id;
     else {
@@ -498,7 +580,6 @@
       sessionStorage.setItem(ACTIVE_COURSE_SS, JSON.stringify({ course: course.id, step: stepNo }));
     } catch (e) {}
 
-    // 현재 정거장 발자취 자동 기록
     if ((IS_DEEP && window.DATA && window.DATA.id === stepObj.id) || (!IS_DEEP && location.hash === `#c-${stepObj.id}`)) {
       recordCardFootprint(stepObj.id, course.id);
     }
@@ -510,9 +591,8 @@
     const bar = existing || document.createElement('aside');
     bar.id = 'courseStepperBar';
     bar.className = 'course-stepper';
-    bar.setAttribute('aria-label', '추천 순례 코스 이어 걷기');
+    bar.setAttribute('aria-label', '산책 코스 이어 걷기');
 
-    // 2분 영화 재생 중에는 자막을 가리지 않도록 숨김
     const filmEl = document.getElementById('film');
     if (filmEl && !filmEl.hidden) bar.hidden = true;
     else bar.hidden = false;
@@ -520,22 +600,22 @@
     bar.innerHTML = `
       <div class="cs-top">
         <div class="cs-kicker">
-          <span>${course.icon}</span>
-          <b>${esc(course.shortTitle)} · 현재 ${stepNo}/${course.steps.length}</b>
+          ${penEmblemSVG(course.emblem)}
+          <b>산책 ${esc(course.roman || course.no)} · ${esc(course.shortTitle)} (${stepNo}/${course.steps.length})</b>
           <span class="cs-dots" aria-hidden="true">
             ${course.steps.map(s => `<i class="${s.step === stepNo ? 'cur' : (gotCards[s.id] ? 'done' : '')}"></i>`).join('')}
           </span>
         </div>
-        <button type="button" class="cs-close" id="csCloseBtn" aria-label="코스 안내 닫기">✕ 코스 닫기</button>
+        <button type="button" class="cs-close" id="csCloseBtn" aria-label="산책 안내 닫기">닫기</button>
       </div>
       <p class="cs-why">${esc(stepObj.why)}</p>
       <div class="cs-acts">
         ${prevStep
-          ? `<a class="cs-btn" href="${esc(buildStepHref(course, prevStep))}" data-cs-step="${prevStep.step}">← 이전</a>`
-          : `<button type="button" class="cs-btn" id="csOpenPasMini">📖 여권 도장첩</button>`}
+          ? `<a class="cs-btn" href="${esc(buildStepHref(course, prevStep))}" data-cs-step="${prevStep.step}">← 이전 이야기</a>`
+          : `<button type="button" class="cs-btn" id="csOpenPasMini">${penEmblemSVG('seal')} 인장첩 보기</button>`}
         ${nextStep
-          ? `<a class="cs-btn primary" href="${esc(buildStepHref(course, nextStep))}" data-cs-step="${nextStep.step}"><span class="trunc">다음 이야기: 「${esc(nextStep.title)}」</span> →</a>`
-          : `<button type="button" class="cs-btn gold" id="csFinishBtn">🎉 마지막 정거장 완주 · 순례 여권 도장 확인</button>`}
+          ? `<a class="cs-btn primary" href="${esc(buildStepHref(course, nextStep))}" data-cs-step="${nextStep.step}"><span class="trunc">다음 · 「${esc(nextStep.title)}」</span> →</a>`
+          : `<button type="button" class="cs-btn primary" id="csFinishBtn">산책 마침 · 여권 인장 확인 →</button>`}
       </div>`;
 
     if (!existing) document.body.appendChild(bar);
@@ -568,7 +648,7 @@
   }
 
   /* =========================================================================
-   * 5. 홈(#home) & 탐색 허브(#hub) '6대 테마 추천 순례 코스' 선반 + 자매 공간 배너
+   * 5. 홈(#home) & 탐색 허브(#hub) 큐레이션 + 최하단 푸터 서재 링크 줄
    * ========================================================================= */
   function resolveSisterHref(rawHref) {
     const custom = (window.CARDBOOK_SISTER_SPACES || window.SISTER_SITES || {});
@@ -583,79 +663,191 @@
     return u;
   }
 
-  function renderSisterBannerHTML(data) {
-    const spaces = (data && data.sisterSpaces) || [];
-    if (!spaces.length) return '';
+  /* 자매 서재 3곳: 구 명칭을 '그림과 질문 노트'로 확정 교체하고 푸터에만 정갈한 타이포그래피 한 줄로 배치 */
+  function getCanonicalSisterSpaces(data) {
+    const fallback = [
+      { id: 'hun',           title: '그림과 질문 노트', href: '../hun/' },
+      { id: 'vcs-ko',        title: '성경 미술 주석',   href: '../vcs-ko/' },
+      { id: 'bible-journey', title: '별밤 성경 여정',   href: '../bible-journey/' }
+    ];
+    const raw = (data && Array.isArray(data.sisterSpaces) && data.sisterSpaces.length) ? data.sisterSpaces : fallback;
+    return raw.map(sp => {
+      let t = sp.title || '';
+      if (sp.id === 'hun' || t.includes('질문')) t = '그림과 질문 노트';
+      else if (sp.id === 'vcs-ko' || t.includes('미술 주석')) t = '성경 미술 주석';
+      else if (sp.id === 'bible-journey' || t.includes('별밤')) t = '별밤 성경 여정';
+      return { id: sp.id, title: t, href: sp.href };
+    });
+  }
+
+  function resolveStudyHref(relPath) {
+    let u = BASE + relPath;
+    if (isKidActive() && !/[?&]kid=/.test(u)) {
+      u += (u.includes('?') ? '&' : '?') + 'kid=1';
+    }
+    return u;
+  }
+
+  function renderFooterSisterLinksHTML(data) {
+    const spaces = getCanonicalSisterSpaces(data);
     return `
-      <div class="sister-sec" aria-label="함께 거니는 자매 공간">
-        <div class="sister-hd">
-          <span>✦ 함께 거니는 이웃 공간 ${isKidActive() ? '· 어린이 눈높이(?kid=1) 연동' : ''}</span>
-          <h3>이야기가 더 궁금할 때, 옆방의 문도 열어 보세요</h3>
+      <footer class="sister-foot-line" aria-label="특별 서재 및 이웃 서재">
+        <span class="sister-foot-k">특별 서재</span>
+        <a class="sister-foot-a is-study" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재 — 질문하는 지성들</a>
+        <span class="sister-foot-dot" aria-hidden="true">|</span>
+        <span class="sister-foot-k">이웃 서재</span>
+        ${spaces.map((sp, i) => `${i > 0 ? '<span class="sister-foot-dot" aria-hidden="true">·</span>' : ''}<a class="sister-foot-a" href="${esc(resolveSisterHref(sp.href))}">${esc(sp.title)}</a>`).join('')}
+      </footer>`;
+  }
+
+  function renderPassportStripBarHTML(summary) {
+    const angles = [-2.8, 2.2, -1.8, 2.5, -2.4, 1.9, 2.3, -2.0, 1.6, -2.7, 2.1, -1.5];
+    const subCopy = buildVisitedProse(summary.stampedCount);
+    return `
+      <button type="button" class="cur-pas-strip" data-open-passport="stamps" aria-label="순례자의 작은 여권 인장첩 열기">
+        <div class="cur-pas-meta">
+          <span class="cur-pas-emblem" aria-hidden="true">${penEmblemSVG('seal')}</span>
+          <span class="cur-pas-meta-tx">
+            <b>순례자의 작은 여권</b>
+            <span>${esc(subCopy)}</span>
+          </span>
         </div>
-        <div class="sister-grid">
-          ${spaces.map(sp => `
-            <a class="sister-card" href="${esc(resolveSisterHref(sp.href))}">
-              <span class="sister-ic" aria-hidden="true">${sp.icon}</span>
-              <span class="sister-tx">
-                <b>${esc(sp.title)}</b>
-                <span>${esc(sp.sub)}</span>
-              </span>
-            </a>`).join('')}
+        <div class="cur-pas-slots" aria-hidden="true">
+          ${summary.chStates.map((ch, idx) => ch.stamped
+            ? `<span class="cur-slot stamped" title="${ch.roman} · ${esc(ch.title)}" style="--slot-ink:${esc(ch.sealInk)};--slot-rot:${angles[idx % angles.length]}deg">${renderMiniSlotSealSVG(ch)}</span>`
+            : `<span class="cur-slot empty" title="${ch.roman} · ${esc(ch.title)}">${esc(ch.roman)}</span>`
+          ).join('')}
         </div>
+        <span class="cur-pas-open-lbl">인장첩 펼치기 →</span>
+      </button>`;
+  }
+
+  function renderCourseTopRowHTML(cs, gotCards) {
+    const countLabel = cs.countKo || `${cs.stepCount}편`;
+    const cls = cs.isDone ? 'done' : (cs.doneSteps > 0 ? 'active' : '');
+    const progTxt = cs.isDone ? '완주' : `${cs.doneSteps}/${cs.stepCount}`;
+    return `
+      <div class="cur-top-row">
+        <p class="cur-card-eyebrow">
+          ${penEmblemSVG(cs.emblem)}
+          <span class="cur-roman">산책 ${esc(cs.roman || cs.no)}</span>
+          <span aria-hidden="true">·</span>
+          <span>${esc(countLabel)}</span>
+          <span aria-hidden="true">·</span>
+          <span>${cs.minutes}분</span>
+          ${cs.readingHint ? `<span aria-hidden="true">·</span><span class="cur-hint">${esc(cs.readingHint)}</span>` : ''}
+        </p>
+        <span class="cur-quiet-prog ${cls}" title="산책 진도 ${cs.doneSteps}/${cs.stepCount}">
+          <span class="cur-quiet-dots" aria-hidden="true">
+            ${cs.steps.map(st => `<i class="${gotCards[st.id] ? 'on' : ''}"></i>`).join('')}
+          </span>
+          <span>${esc(progTxt)}</span>
+        </span>
       </div>`;
   }
 
-  function renderCourseCardsGridHTML(summary) {
-    const { courses, gotCards } = summary;
+  function renderFilmstripHTML(cs, entryStep, gotCards) {
+    const defaultNo = String(entryStep.step).padStart(2, '0');
+    const defaultSub = entryStep.tag || entryStep.place || '';
     return `
+      <div class="cur-filmstrip-wrap" data-strip-box>
+        <div class="cur-strip" style="--strip-n:${cs.steps.length}" role="list" aria-label="${esc(cs.title)} 수록 도판 미리보기">
+          ${cs.steps.map(st => {
+            const done = !!gotCards[st.id];
+            const isDefault = st.step === entryStep.step;
+            const noPad = String(st.step).padStart(2, '0');
+            return `
+              <a class="cur-thumb${done ? ' done' : ''}${isDefault ? ' is-active' : ''}"
+                 role="listitem"
+                 href="${esc(buildStepHref(cs, st))}"
+                 data-course-go="${esc(cs.id)}"
+                 data-step-go="${st.step}"
+                 data-cap-no="${noPad}"
+                 data-cap-title="${esc(st.title)}"
+                 data-cap-sub="${esc(st.tag || st.place || '')}"
+                 aria-label="${st.step}번째 이야기 ${esc(st.title)} 열기">
+                <img src="${esc(BASE + st.img)}" alt="" loading="lazy" decoding="async" style="object-position:${st.cv[0]}% ${st.cv[1]}%">
+              </a>`;
+          }).join('')}
+        </div>
+        <p class="cur-strip-cap" data-strip-cap aria-live="polite">
+          <span class="cur-cap-no">${defaultNo}</span><b>${esc(entryStep.title)}</b>${defaultSub ? ` — ${esc(defaultSub)}` : ''}
+        </p>
+      </div>`;
+  }
+
+  function renderCourseFootHTML(cs, entryStep) {
+    const ctaLabel = cs.doneSteps === 0
+      ? '첫 이야기 열기'
+      : (cs.isDone ? '다시 거닐기' : `이어 읽기 (${cs.doneSteps + 1}/${cs.stepCount})`);
+    let studyCompanion = '';
+    if (cs.id === 'stars-science-books') {
+      studyCompanion = `<a class="cur-study-link" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재 5편 →</a>`;
+    } else if (cs.id === 'night-neighbors-care') {
+      studyCompanion = `<a class="cur-study-link" href="${esc(resolveStudyHref('study/dostoevsky-weil.html'))}">밤의 서재 · 도스토옙스키·베유 →</a>`;
+    }
+    return `
+      <div class="cur-foot">
+        <a class="cur-start-btn" href="${esc(buildStepHref(cs, entryStep))}" data-course-go="${esc(cs.id)}" data-step-go="${entryStep.step}">
+          <span>${esc(ctaLabel)}</span><span class="arr" aria-hidden="true">→</span>
+        </a>
+        ${studyCompanion}
+      </div>`;
+  }
+
+  function renderEditorialCoursesHTML(summary) {
+    const { courses, gotCards } = summary;
+    if (!courses.length) return '';
+
+    const featured = courses.find(c => c.featured) || courses[0];
+    const rest = courses.filter(c => c.id !== featured.id);
+
+    const featNextIdx = featured.steps.findIndex(s => !gotCards[s.id]);
+    const featEntry = featNextIdx >= 0 ? featured.steps[featNextIdx] : featured.steps[0];
+
+    const featuredHTML = `
+      <article class="cur-featured">
+        <a class="cur-feat-plate" href="${esc(buildStepHref(featured, featEntry))}" data-course-go="${esc(featured.id)}" data-step-go="${featEntry.step}" aria-label="${esc(featured.title)} 첫 이야기 열기">
+          <img src="${esc(BASE + featured.coverImg)}" alt="${esc(featured.coverTitle || featured.title)}" loading="eager" decoding="async" style="object-position:${featured.coverCv[0]}% ${featured.coverCv[1]}%">
+        </a>
+        <div class="cur-feat-body">
+          ${featured.seasonalNote ? `<p class="cur-season-kicker">${esc(featured.seasonalNote)}</p>` : ''}
+          ${renderCourseTopRowHTML(featured, gotCards)}
+          <h3 class="cur-feat-t">
+            <a href="${esc(buildStepHref(featured, featEntry))}" data-course-go="${esc(featured.id)}" data-step-go="${featEntry.step}">${esc(featured.title)}</a>
+          </h3>
+          <p class="cur-atmo">${esc(featured.atmosphere)}</p>
+          <p class="cur-desc">${esc(featured.desc)}</p>
+          ${renderFilmstripHTML(featured, featEntry, gotCards)}
+          ${renderCourseFootHTML(featured, featEntry)}
+        </div>
+      </article>`;
+
+    const gridHTML = `
       <div class="cur-grid">
-        ${courses.map(cs => {
+        ${rest.map(cs => {
           const nextIdx = cs.steps.findIndex(s => !gotCards[s.id]);
           const entryStep = nextIdx >= 0 ? cs.steps[nextIdx] : cs.steps[0];
-          const ctaLabel = cs.doneSteps === 0
-            ? '첫 이야기 시작 →'
-            : (cs.isDone ? '다시 걸어 보기 ↺' : `이어 걷기 (${cs.doneSteps + 1}/${cs.stepCount}) →`);
-          const progText = cs.isDone
-            ? '✦ 완주 도장 찍힘'
-            : (cs.doneSteps > 0 ? `${cs.stepCount}편 가운데 ${cs.doneSteps}편 읽음` : `엄선 ${cs.stepCount}편 · 약 ${cs.minutes}분`);
           return `
-            <article class="cur-card" style="--cur-acc:${esc(cs.accent)}">
-              <a class="cur-cover" href="${esc(buildStepHref(cs, entryStep))}" data-course-go="${esc(cs.id)}" data-step-go="${entryStep.step}">
-                <img src="${esc(BASE + cs.coverImg)}" alt="" loading="lazy" decoding="async" style="object-position:${cs.coverCv[0]}% ${cs.coverCv[1]}%">
-                <span class="cur-cover-shade"></span>
-                <span class="cur-cover-top">
-                  <span class="cur-badge">${esc(cs.badge)}</span>
-                  <span class="cur-meta-pill">${cs.stepCount}선 · ${cs.minutes}분</span>
-                </span>
-                <span class="cur-cover-bot">${esc(cs.audience)}</span>
+            <article class="cur-card">
+              <a class="cur-cover" href="${esc(buildStepHref(cs, entryStep))}" data-course-go="${esc(cs.id)}" data-step-go="${entryStep.step}" aria-label="${esc(cs.title)} 첫 이야기 열기">
+                <img src="${esc(BASE + cs.coverImg)}" alt="${esc(cs.coverTitle || cs.title)}" loading="lazy" decoding="async" style="object-position:${cs.coverCv[0]}% ${cs.coverCv[1]}%">
               </a>
               <div class="cur-body">
+                ${renderCourseTopRowHTML(cs, gotCards)}
                 <h3 class="cur-card-t">
-                  <a href="${esc(buildStepHref(cs, entryStep))}" data-course-go="${esc(cs.id)}" data-step-go="${entryStep.step}">
-                    ${cs.icon} ${esc(cs.title)}
-                  </a>
+                  <a href="${esc(buildStepHref(cs, entryStep))}" data-course-go="${esc(cs.id)}" data-step-go="${entryStep.step}">${esc(cs.title)}</a>
                 </h3>
+                <p class="cur-atmo">${esc(cs.atmosphere)}</p>
                 <p class="cur-desc">${esc(cs.desc)}</p>
-                <ol class="cur-stops">
-                  ${cs.steps.map(st => {
-                    const done = !!gotCards[st.id];
-                    return `<li>
-                      <a class="cur-stop-link${done ? ' done' : ''}" href="${esc(buildStepHref(cs, st))}" data-course-go="${esc(cs.id)}" data-step-go="${st.step}">
-                        <span class="cur-stop-no">${done ? '✓' : st.step}</span>
-                        <b>${esc(st.title)}</b>
-                        <span class="cur-stop-mode">${st.hasDeep ? '깊이·영화' : '카드 이야기'}</span>
-                      </a>
-                    </li>`;
-                  }).join('')}
-                </ol>
-                <div class="cur-foot">
-                  <span class="cur-prog-txt${cs.isDone ? ' done' : ''}">${esc(progText)}</span>
-                  <a class="cur-start-btn" href="${esc(buildStepHref(cs, entryStep))}" data-course-go="${esc(cs.id)}" data-step-go="${entryStep.step}">${esc(ctaLabel)}</a>
-                </div>
+                ${renderFilmstripHTML(cs, entryStep, gotCards)}
+                ${renderCourseFootHTML(cs, entryStep)}
               </div>
             </article>`;
         }).join('')}
       </div>`;
+
+    return featuredHTML + gridHTML;
   }
 
   function wireCourseLinks(container, data) {
@@ -669,6 +861,26 @@
         a.addEventListener('click', ev => navigateCourseStepInPlaceIfMain(ev, cs, st));
       }
     });
+
+    container.querySelectorAll('[data-strip-box]').forEach(box => {
+      const cap = box.querySelector('[data-strip-cap]');
+      const thumbs = Array.from(box.querySelectorAll('.cur-thumb'));
+      if (!cap || !thumbs.length) return;
+
+      const updateCap = th => {
+        thumbs.forEach(t => t.classList.toggle('is-active', t === th));
+        const no = th.dataset.capNo || '01';
+        const title = th.dataset.capTitle || '';
+        const sub = th.dataset.capSub || '';
+        cap.innerHTML = `<span class="cur-cap-no">${esc(no)}</span><b>${esc(title)}</b>${sub ? ` — ${esc(sub)}` : ''}`;
+      };
+
+      thumbs.forEach(th => {
+        th.addEventListener('pointerenter', () => updateCap(th));
+        th.addEventListener('focus', () => updateCap(th));
+      });
+    });
+
     container.querySelectorAll('[data-open-passport]').forEach(b => {
       b.addEventListener('click', () => openPassportModal(b.dataset.openPassport || 'stamps'));
     });
@@ -684,7 +896,6 @@
 
     const summary = computeChapterSummary(data);
 
-    // 1) 홈 상단(표지·오늘의 카드 바로 아래) 6대 테마 순례 코스 선반
     let curSec = document.getElementById('curatedHomeSec');
     if (!curSec) {
       curSec = document.createElement('section');
@@ -695,78 +906,62 @@
     curSec.innerHTML = `
       <div class="cur-shell">
         <div class="cur-head">
-          <div>
-            <p class="cur-eyebrow">🧭 처음 오신 분을 위한 테마 길잡이 · 빈 페이지 없는 엄선 코스</p>
-            <h2 class="cur-title">어디서부터 읽을지 망설여진다면, 여섯 갈래 순례길</h2>
-            <p class="cur-sub">신앙이 없어도, 초등학생 아이나 어르신과 함께여도 바로 첫 이야기를 시작할 수 있어요. 코스를 따라 걸으면 순례 여권에 열두 장 먹빛 도장이 조용히 남습니다.</p>
+          <div class="cur-head-copy">
+            <p class="cur-eyebrow">CURATED WALKS · 여섯 갈래 테마 산책</p>
+            <h2 class="cur-title">어느 쪽부터 펼칠지 망설여질 때, 여섯 갈래 산책</h2>
+            <p class="cur-sub">일백예순세 편의 깊은 카드와 앞면 이야기 가운데 계절의 빛과 풍경이 또렷한 서른한 편을 여섯 갈래로 엮었습니다. 산책길에서 만난 장마다 아래 도장첩에 인주가 남습니다.</p>
           </div>
-          <div class="cur-head-acts">
-            <button type="button" class="cur-pas-cta" data-open-passport="stamps">📖 순례자의 작은 여권 · 도장 ${summary.stampedCount}/12</button>
+          ${renderPassportStripBarHTML(summary)}
+        </div>
+        ${renderEditorialCoursesHTML(summary)}
+        <div class="cur-night-banner">
+          <div class="cur-night-copy">
+            <span class="cur-night-k">NIGHT STUDY · 특별 섹션</span>
+            <h3>밤의 서재 — 질문하는 지성들</h3>
+            <p>아우구스티누스 · 파스칼 · 맥스웰 · 르메트르 · 도스토옙스키와 시몬 베유. 성급한 확신과 값싼 위로에 맞서 지성과 양심의 선을 지킨 다섯 편의 1차 사료와 전체 화면 암실 감상실입니다.</p>
+          </div>
+          <div class="cur-night-links">
+            <a class="cur-night-cta" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재 열기 →</a>
           </div>
         </div>
-        ${renderCourseCardsGridHTML(summary)}
       </div>`;
     wireCourseLinks(curSec, data);
 
-    // 2) 홈 하단 자매 공간 배너
+    // 메인 페이지 최하단 푸터(.foot-links 바로 아래)에 정갈한 타이포그래피 서재 링크 줄 배치
     const footNav = document.querySelector('#view .foot-links');
-    if (footNav && !document.getElementById('sisterHomeSec')) {
-      const sisWrap = document.createElement('section');
-      sisWrap.id = 'sisterHomeSec';
-      sisWrap.className = 'wrap';
-      sisWrap.innerHTML = renderSisterBannerHTML(data);
-      footNav.insertAdjacentElement('beforebegin', sisWrap);
+    if (footNav) {
+      let sisWrap = document.getElementById('sisterHomeSec');
+      if (!sisWrap) {
+        sisWrap = document.createElement('div');
+        sisWrap.id = 'sisterHomeSec';
+        sisWrap.className = 'wrap';
+        footNav.insertAdjacentElement('afterend', sisWrap);
+      }
+      sisWrap.innerHTML = renderFooterSisterLinksHTML(data);
     }
   }
 
   async function injectHubSections() {
     if (IS_DEEP || IS_BEYOND) return;
-    const hubWrap = document.querySelector('#view .hub-wrap');
+    const hubWrap = document.querySelector('#view .hub-page') || document.querySelector('#view .hub-wrap');
     if (!hubWrap) return;
     let data;
     try { data = await ensureData(); } catch (e) { return; }
-    if (!document.querySelector('#view .hub-wrap')) return;
+    if (!(document.querySelector('#view .hub-page') || document.querySelector('#view .hub-wrap'))) return;
 
-    const summary = computeChapterSummary(data);
+    // 상단 중복 여권 버튼 및 테마 산책 접힘 바는 제거하고, 최하단 이웃 서재 타이포그래피 푸터만 조용히 유지
+    const oldFold = document.getElementById('curatedHubFold');
+    if (oldFold) oldFold.remove();
 
-    // 허브 상단 영웅 배너에 순례 여권 버튼 추가
-    const heroActs = hubWrap.querySelector('.hub-hero-top > div:last-child');
-    if (heroActs && !heroActs.querySelector('[data-open-passport]')) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hub-btn';
-      btn.dataset.openPassport = 'stamps';
-      btn.innerHTML = `📖 순례 여권 (${summary.stampedCount}/12)`;
-      btn.onclick = () => openPassportModal('stamps');
-      heroActs.insertBefore(btn, heroActs.firstChild);
-    }
-
-    // 허브 툴바 위에 접이식 6대 추천 순례 코스 선반 장착
-    const toolbar = hubWrap.querySelector('.hub-toolbar');
-    if (toolbar && !document.getElementById('curatedHubFold')) {
-      const fold = document.createElement('details');
-      fold.id = 'curatedHubFold';
-      fold.className = 'cur-hub-fold';
-      fold.open = true;
-      fold.innerHTML = `
-        <summary>
-          <span>🧭 첫 방문자를 위한 6대 테마 추천 순례 코스 (즉시 감상 가능한 엄선 31선)</span>
-          <small>펼치기 / 접기 · 내 도장 ${summary.stampedCount}/12장</small>
-        </summary>
-        <div class="cur-hub-fold-body">
-          ${renderCourseCardsGridHTML(summary)}
-        </div>`;
-      toolbar.insertAdjacentElement('beforebegin', fold);
-      wireCourseLinks(fold, data);
-    }
-
-    // 허브 맨 아래에 자매 공간 배너 장착
-    if (!document.getElementById('sisterHubSec')) {
-      const sis = document.createElement('div');
+    let sis = document.getElementById('sisterHubSec');
+    if (!sis) {
+      sis = document.createElement('div');
       sis.id = 'sisterHubSec';
-      sis.innerHTML = renderSisterBannerHTML(data);
+      hubWrap.appendChild(sis);
+    } else if (sis.parentElement !== hubWrap || sis !== hubWrap.lastElementChild) {
       hubWrap.appendChild(sis);
     }
+    sis.innerHTML = renderFooterSisterLinksHTML(data);
   }
 
   /* =========================================================================
@@ -795,9 +990,11 @@
       const saved = (pas.quotes || []).some(q => q.cardId === cid && q.text === cleanQuote);
       bar.innerHTML = `
         <button type="button" class="pas-line-btn${saved ? ' saved' : ''}" id="pasSaveLineBtn">
-          ${saved ? '✓ 순례 여권에 갈무리한 문장이에요' : '🔖 이 한 줄 순례 여권에 갈무리'}
+          ${penEmblemSVG('bookmark')}
+          <span>${saved ? '순례 여권에 갈무리됨' : '이 한 줄 여권에 갈무리'}</span>
         </button>
-        ${saved ? `<button type="button" class="pas-line-btn" id="pasViewQuotesBtn">📖 여권에서 보기</button>` : ''}`;
+        ${saved ? `<button type="button" class="pas-line-btn" id="pasViewQuotesBtn">여권에서 보기 →</button>` : ''}`;
+
       const sb = bar.querySelector('#pasSaveLineBtn');
       if (sb) {
         sb.onclick = () => {
@@ -829,14 +1026,14 @@
   }
 
   /* =========================================================================
-   * 7. 상단 바 '📖 순례 여권' 버튼 & 산티아고 도장첩 모달 렌더링
+   * 7. 상단 내비게이션 버튼 & 산티아고 크레덴시알 4×3 판화지 모달
+   *    - 모달 안에는 오직 종이 도장첩 하나만 표시 (진도표·배너·성적표 숫자 바 0개)
    * ========================================================================= */
   async function refreshPassportButtons() {
     let data;
     try { data = await ensureData(); } catch (e) { return; }
     const summary = computeChapterSummary(data);
 
-    // 1) 메인 사이트 .bar .wrap 또는 깊은 카드 .top .wrap
     if (IS_DEEP) {
       const topWrap = document.querySelector('.top .wrap');
       const kidBtn = document.getElementById('kid');
@@ -874,8 +1071,8 @@
 
     const btn = document.getElementById('pasTopBtn');
     if (btn) {
-      btn.setAttribute('aria-label', `순례자의 작은 여권 열기, 12장 가운데 ${summary.stampedCount}장 도장 찍힘`);
-      btn.innerHTML = `📖 <span class="pas-lbl-full">순례 여권</span><span class="pas-lbl-short">여권</span><span class="pas-cnt">${summary.stampedCount}/12</span>`;
+      btn.setAttribute('aria-label', `순례자의 작은 여권 열기, 열두 장 중 ${summary.stampedCount}곳 방문`);
+      btn.innerHTML = `${penEmblemSVG('seal')}<span class="pas-lbl-full">순례 여권</span><span class="pas-lbl-short">여권</span><span class="pas-cnt">${summary.stampedCount}/12</span>`;
     }
   }
 
@@ -923,7 +1120,6 @@
 
   function mergePortableBackup(payload) {
     if (!payload || typeof payload !== 'object') throw new Error('올바른 여권 백업 형식이 아니에요.');
-    // 1) passport 병합
     const curPas = loadPassport();
     const inPas = payload.passport || {};
     Object.assign(curPas.visited, inPas.visited || {});
@@ -939,7 +1135,6 @@
     }
     savePassport(curPas);
 
-    // 2) book-v1 병합 (내 카드 책 백업 파일과도 상호 호환)
     if (payload.book && typeof payload.book === 'object') {
       try {
         const curBook = JSON.parse(localStorage.getItem('book-v1') || '{}') || {};
@@ -950,7 +1145,6 @@
       } catch (e) {}
     }
 
-    // 3) deep2/3 병합
     if (payload.deep && typeof payload.deep === 'object') {
       for (const [k, v] of Object.entries(payload.deep)) {
         if (!/^deep[23]-[a-z0-9-]+$/.test(k) || !v) continue;
@@ -970,17 +1164,20 @@
 
   function buildPlainTextDiary(summary) {
     const quotes = getMergedQuotes();
-    const stampedNames = summary.chStates.filter(c => c.stamped).map(c => `${c.no}장 ${c.motifKo}(${c.stampDate.slice(5)})`);
-    const doneCourses = summary.courses.filter(c => c.isDone).map(c => `${c.icon} ${c.shortTitle}`);
+    const stampedNames = summary.chStates
+      .filter(c => c.stamped)
+      .map(c => `${c.roman} · ${c.title} (${formatStampDate(c.stampDate)})`);
     const lines = [
-      `📖 [순례자의 작은 여권 · ${todayStr()}]`,
-      `• 열두 장 도장첩: 12장 가운데 ${summary.stampedCount}장 찍힘${stampedNames.length ? ' — ' + stampedNames.join(', ') : ''}`,
-      `• 걸어 본 이야기: ${summary.totalRead}편${doneCourses.length ? ` · 완주 코스: ${doneCourses.join(', ')}` : ''}`
+      `[순례자의 작은 여권 · ${formatStampDate(todayStr())}]`,
+      buildVisitedProse(summary.stampedCount)
     ];
+    if (stampedNames.length) {
+      lines.push(`- 찍힌 인장: ${stampedNames.join(', ')}`);
+    }
     if (quotes.length) {
-      lines.push('• 내 마음에 남은 한 줄:');
+      lines.push('- 남긴 문장:');
       quotes.slice(0, 5).forEach(q => {
-        lines.push(`  “${q.text}” — 「${q.cardTitle}」 (${q.date})`);
+        lines.push(`  “${q.text}” — 「${q.cardTitle}」 (${formatStampDate(q.date)})`);
       });
     }
     return lines.join('\n');
@@ -1000,47 +1197,38 @@
       document.body.appendChild(bd);
     }
     bd.hidden = false;
+    document.body.classList.add('pas-modal-lock');
 
     const renderModalInner = () => {
       const summary = computeChapterSummary(data);
       const quotes = getMergedQuotes();
-      const angles = [-3.2, 2.4, -1.8, 3.1, -2.6, 1.9, 2.8, -2.1, 1.6, -3.0, 2.2, -1.5];
+      // 칸마다 -3deg ~ +2.5deg 사이의 자연스러운 수제 인장 각도
+      const angles = [-2.7, 2.1, -1.6, 2.4, -2.5, 1.8, 2.2, -2.0, 1.5, -2.9, 2.0, -1.4];
 
       let bodyHTML = '';
       if (activeTab === 'stamps') {
         bodyHTML = `
-          <div class="pas-stamps-grid">
+          <div class="pas-credencial" role="list" aria-label="열두 장 크레덴시알 인장첩">
             ${summary.chStates.map((ch, idx) => {
               const chHref = IS_DEEP ? `../#ch-${ch.id}` : `#ch-${ch.id}`;
               return `
-                <a class="pas-cell ${ch.stamped ? 'stamped' : 'empty'}" href="${esc(chHref)}" data-pas-ch="${esc(ch.id)}" style="--stamp-ink:${esc(ch.ink)};--stamp-rot:${angles[idx % angles.length]}deg">
-                  <span class="pas-cell-ch">${ch.no}장 · ${esc(ch.place)}</span>
-                  <span class="pas-seal-wrap">${renderStampSVG(ch)}</span>
-                  <span class="pas-cell-title">${esc(ch.title)}</span>
-                  <span class="pas-cell-motif">${esc(ch.motifKo)} 도장</span>
-                  <span class="pas-cell-date">${ch.stamped ? `${esc(ch.stampDate)} · ${ch.readCount}편` : '첫 이야기를 만나면 찍혀요'}</span>
+                <a class="pas-cell ${ch.stamped ? 'stamped' : 'empty'}"
+                   role="listitem"
+                   href="${esc(chHref)}"
+                   data-pas-ch="${esc(ch.id)}"
+                   data-ink-kind="${esc(ch.sealKind)}"
+                   style="--stamp-ink:${esc(ch.sealInk)};--stamp-rot:${angles[idx % angles.length]}deg">
+                  <span class="pas-cell-head">${esc(ch.roman)} · ${esc(ch.title)}</span>
+                  <span class="pas-seal-wrap">${ch.stamped ? renderStampedSealSVG(ch) : renderEmptyEmbossSVG(ch)}</span>
+                  <span class="pas-cell-foot">${ch.stamped ? `<time class="pas-stamp-date">${esc(formatStampDate(ch.stampDate))}</time>` : ''}</span>
                 </a>`;
             }).join('')}
-          </div>
-          <div class="pas-course-box">
-            <h3 class="pas-sub-h">🧭 여섯 갈래 추천 순례길 발자취</h3>
-            <div class="pas-course-list">
-              ${summary.courses.map(cs => {
-                const st0 = cs.steps.find(s => !summary.gotCards[s.id]) || cs.steps[0];
-                return `
-                  <a class="pas-course-row${cs.isDone ? ' done' : ''}" href="${esc(buildStepHref(cs, st0))}" data-course-go="${esc(cs.id)}" data-step-go="${st0.step}">
-                    <b>${cs.icon} ${esc(cs.title)}</b>
-                    <small>${cs.isDone ? '✦ 완주 인장' : `${cs.doneSteps}/${cs.stepCount} 걸음 →`}</small>
-                  </a>`;
-              }).join('')}
-            </div>
-          </div>
-          ${renderSisterBannerHTML(data)}`;
+          </div>`;
       } else if (activeTab === 'quotes') {
         bodyHTML = `
           <form class="pas-note-form" id="pasNoteForm">
-            <input type="text" class="pas-note-in" id="pasNoteIn" maxlength="220" placeholder="오늘 읽으며 마음에 남은 문장이나 생각을 한 줄로 남겨 보세요…">
-            <button type="submit" class="cs-btn primary" style="flex:0 0 auto">한 줄 남기기</button>
+            <input type="text" class="pas-note-in" id="pasNoteIn" maxlength="220" placeholder="오늘 읽으며 마음에 남은 문장이나 생각을 한 줄로 적어 두세요…">
+            <button type="submit" class="cs-btn primary" style="flex:0 0 auto">문장 적기</button>
           </form>
           ${quotes.length ? `
             <ul class="pas-quotes-list">
@@ -1048,37 +1236,37 @@
                 <li class="pas-quote-item">
                   <p class="pas-quote-q">“${esc(q.text)}”</p>
                   <div class="pas-quote-meta">
-                    <span>${q.href ? `<a href="${esc(q.href)}" data-pas-qjump="1"><b>${esc(q.cardTitle)}</b></a>` : `<b>${esc(q.cardTitle)}</b>`} · ${esc(q.date)}</span>
-                    ${q.source !== 'deep' ? `<button type="button" class="pas-quote-del" data-del-q="${esc(q.id)}">지우기</button>` : '<span>깊이 읽기 도장 문장</span>'}
+                    <span>${q.href ? `<a href="${esc(q.href)}" data-pas-qjump="1"><b>${esc(q.cardTitle)}</b></a>` : `<b>${esc(q.cardTitle)}</b>`} · ${esc(formatStampDate(q.date))}</span>
+                    ${q.source !== 'deep' ? `<button type="button" class="pas-quote-del" data-del-q="${esc(q.id)}">지우기</button>` : '<span>깊이 읽기 문장</span>'}
                   </div>
                 </li>`).join('')}
             </ul>
-          ` : `<p style="margin:18px 0;color:var(--pas-ink2);font:14.5px/1.7 var(--serif)">아직 갈무리한 문장이 없어요. 깊이 읽기의 ‘나의 자리’에서 도장을 찍거나, 카드 시트의 문장 아래 ‘여권에 갈무리’를 누르면 이곳에 차곡차곡 모입니다.</p>`}`;
+          ` : `<p style="margin:18px 0;color:var(--pas-body);font:14.5px/1.75 var(--serif)">아직 적어 둔 문장이 없습니다. 깊이 읽기의 ‘나의 자리’에서 인장을 찍거나, 카드 시트의 문장 아래 ‘이 한 줄 여권에 갈무리’를 누르면 이곳에 조용히 모입니다.</p>`}`;
       } else {
         const diaryText = buildPlainTextDiary(summary);
         bodyHTML = `
           <div class="pas-port-grid">
             <div class="pas-port-card">
-              <h3>📋 오늘까지의 순례 갈무리 복사하기</h3>
-              <p>찍힌 도장과 마음에 남은 문장을 깔끔한 글상자로 복사해 메모장이나 대화방에 간직할 수 있어요.</p>
+              <h3>여권 기록 글로 복사하기</h3>
+              <p>찍힌 인장과 남긴 문장을 담백한 텍스트로 복사해 개인 노트나 편지에 간직할 수 있습니다.</p>
               <textarea class="pas-port-ta" id="pasDiaryTa" readonly>${esc(diaryText)}</textarea>
               <div class="pas-port-acts">
-                <button type="button" class="cs-btn primary" id="pasCopyDiaryBtn" style="flex:0 0 auto">요약 글 복사하기</button>
+                <button type="button" class="cs-btn primary" id="pasCopyDiaryBtn" style="flex:0 0 auto">기록 복사하기</button>
               </div>
               <p class="pas-msg" id="pasDiaryMsg" hidden></p>
             </div>
             <div class="pas-port-card">
-              <h3>📦 다른 휴대폰·컴퓨터로 여권 옮기기 (100% 기기 내 보관)</h3>
-              <p>서버에 회원가입하지 않아도 아래 이동용 여권 코드나 백업 파일(.json)로 다른 기기에서 그대로 이어 걸을 수 있어요.</p>
+              <h3>다른 기기로 여권 옮기기</h3>
+              <p>별도 가입 없이 아래 여권 코드나 백업 파일(.json)로 다른 휴대폰·컴퓨터에서 기록을 그대로 이어 볼 수 있습니다.</p>
               <div class="pas-port-acts" style="margin-bottom:10px">
-                <button type="button" class="cs-btn" id="pasCopyCodeBtn">이동용 여권 코드 복사</button>
-                <button type="button" class="cs-btn" id="pasSaveJsonBtn">여권 파일(.json) 내려받기</button>
-                <label class="cs-btn" for="pasLoadJsonIn" style="cursor:pointer">여권 파일 불러오기</label>
+                <button type="button" class="cs-btn" id="pasCopyCodeBtn">여권 코드 복사</button>
+                <button type="button" class="cs-btn" id="pasSaveJsonBtn">백업 파일(.json) 저장</button>
+                <label class="cs-btn" for="pasLoadJsonIn" style="cursor:pointer">백업 파일 불러오기</label>
                 <input type="file" id="pasLoadJsonIn" accept=".json,application/json" hidden>
               </div>
-              <textarea class="pas-port-ta" id="pasImportTa" placeholder="다른 기기에서 복사한 'PAS1:...' 여권 코드를 여기에 붙여넣고 아래 합치기 단추를 눌러 주세요."></textarea>
+              <textarea class="pas-port-ta" id="pasImportTa" placeholder="다른 기기에서 복사한 'PAS1:...' 여권 코드를 붙여넣고 아래 합치기 단추를 눌러 주세요."></textarea>
               <div class="pas-port-acts">
-                <button type="button" class="cs-btn" id="pasMergeCodeBtn">붙여넣은 코드와 지금 기록 합치기</button>
+                <button type="button" class="cs-btn" id="pasMergeCodeBtn">붙여넣은 코드 합치기</button>
               </div>
               <p class="pas-msg" id="pasPortMsg" hidden></p>
             </div>
@@ -1091,21 +1279,17 @@
             <div class="pas-hd-top">
               <div>
                 <p class="pas-kicker">CREDENCIAL · 순례자의 작은 여권</p>
-                <h2 id="pasModalTitle">열두 장 도장첩과 마음의 갈피</h2>
-                <p class="pas-hd-sub">경쟁도 숙제도 없어요. 발길이 닿은 장마다 먹빛 인장과 날짜가 조용히 남습니다.</p>
+                <h2 id="pasModalTitle">열두 장 인장첩</h2>
+                <p class="pas-hd-prose">${esc(buildVisitedProse(summary.stampedCount))}</p>
               </div>
               <button type="button" class="pas-x" id="pasCloseBtn">닫기</button>
             </div>
-            <div class="pas-stats">
-              <span class="pas-stat">열두 장 도장 <b>${summary.stampedCount} / 12</b></span>
-              <span class="pas-stat">만난 이야기 <b>${summary.totalRead}편</b></span>
-              <span class="pas-stat">완주 순례길 <b>${summary.completedCourseCount} / ${summary.courses.length}</b></span>
-              <span class="pas-stat">남긴 한 줄 <b>${summary.quoteCount}구절</b></span>
-            </div>
-            <div class="pas-tabs" role="tablist">
-              <button type="button" class="pas-tab" role="tab" data-ptab="stamps" aria-selected="${activeTab === 'stamps'}">💮 열두 장 도장첩</button>
-              <button type="button" class="pas-tab" role="tab" data-ptab="quotes" aria-selected="${activeTab === 'quotes'}">🔖 마음에 남은 한 줄 (${summary.quoteCount})</button>
-              <button type="button" class="pas-tab" role="tab" data-ptab="port" aria-selected="${activeTab === 'port'}">📦 갈무리 · 기기 이동</button>
+            <div class="pas-tabs" role="tablist" aria-label="여권 색인">
+              <button type="button" class="pas-tab" role="tab" data-ptab="stamps" aria-selected="${activeTab === 'stamps'}">열두 장 인장</button>
+              <span class="pas-tab-sep" aria-hidden="true">|</span>
+              <button type="button" class="pas-tab" role="tab" data-ptab="quotes" aria-selected="${activeTab === 'quotes'}">남긴 문장</button>
+              <span class="pas-tab-sep" aria-hidden="true">|</span>
+              <button type="button" class="pas-tab" role="tab" data-ptab="port" aria-selected="${activeTab === 'port'}">여권 옮기기</button>
             </div>
           </header>
           <div class="pas-body">${bodyHTML}</div>
@@ -1116,10 +1300,6 @@
         tb.onclick = () => { activeTab = tb.dataset.ptab; renderModalInner(); };
       });
       bd.querySelectorAll('[data-pas-ch], [data-pas-qjump]').forEach(a => {
-        a.addEventListener('click', () => closePassportModal());
-      });
-      wireCourseLinks(bd, data);
-      bd.querySelectorAll('[data-course-go]').forEach(a => {
         a.addEventListener('click', () => closePassportModal());
       });
 
@@ -1135,7 +1315,7 @@
             id: 'note-' + Date.now(),
             source: 'custom',
             cardId: IS_DEEP && window.DATA ? window.DATA.id : '',
-            cardTitle: IS_DEEP && window.DATA ? getCardTitle(window.DATA.id) : '오늘의 순례 메모',
+            cardTitle: IS_DEEP && window.DATA ? getCardTitle(window.DATA.id) : '산책 중 적은 메모',
             text: txt,
             date: todayStr()
           });
@@ -1168,7 +1348,7 @@
             document.execCommand('copy');
           }
           msg.hidden = false;
-          msg.textContent = '순례 요약 글을 복사했어요. 원하는 곳에 붙여넣어 간직하세요.';
+          msg.textContent = '여권 기록을 복사했습니다.';
         };
       }
 
@@ -1185,10 +1365,10 @@
           if (ta) ta.value = code;
           try {
             await navigator.clipboard.writeText(code);
-            showPortMsg('이동용 여권 코드를 클립보드에 복사했어요.');
+            showPortMsg('여권 코드를 클립보드에 복사했습니다.');
           } catch (e) {
             if (ta) { ta.select(); document.execCommand('copy'); }
-            showPortMsg('아래 칸에 생성된 이동용 여권 코드를 복사해 주세요.');
+            showPortMsg('아래 칸에 생성된 여권 코드를 복사해 주세요.');
           }
         };
       }
@@ -1204,7 +1384,7 @@
           document.body.appendChild(a);
           a.click();
           setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-          showPortMsg(`여권 백업 파일(${name})을 저장했어요.`);
+          showPortMsg(`백업 파일(${name})을 저장했습니다.`);
         };
       }
 
@@ -1217,9 +1397,10 @@
             mergePortableBackup(parsed);
             refreshPassportButtons();
             renderModalInner();
-            showPortMsg('여권 기록을 안전하게 합쳤어요!');
+            injectHomeSections();
+            showPortMsg('여권 기록을 합쳤습니다.');
           } catch (e) {
-            showPortMsg('코드를 읽지 못했어요. PAS1:... 코드 전체가 맞는지 확인해 주세요.');
+            showPortMsg('코드를 읽지 못했습니다. PAS1:... 코드 전체가 맞는지 확인해 주세요.');
           }
         };
       }
@@ -1234,9 +1415,10 @@
             mergePortableBackup(JSON.parse(txt));
             refreshPassportButtons();
             renderModalInner();
-            showPortMsg('여권 파일 기록을 안전하게 합쳤어요!');
+            injectHomeSections();
+            showPortMsg('백업 파일 기록을 합쳤습니다.');
           } catch (e) {
-            showPortMsg('올바른 여권 백업(.json) 파일이 아니에요.');
+            showPortMsg('올바른 여권 백업(.json) 파일이 아닙니다.');
           }
         };
       }
@@ -1248,6 +1430,7 @@
   function closePassportModal() {
     const bd = document.getElementById('pasBackdrop');
     if (bd) bd.hidden = true;
+    document.body.classList.remove('pas-modal-lock');
   }
 
   /* =========================================================================
@@ -1261,7 +1444,6 @@
       activateKidModeSilently();
     }
 
-    // 깊은 카드 진입 시 자동으로 여권 발자취에 추가
     if (IS_DEEP && window.DATA && window.DATA.id) {
       recordCardFootprint(window.DATA.id, getUrlParams().get('course') || '');
       const stampBtn = document.getElementById('stampBtn');

@@ -1,5 +1,5 @@
 /* -*- coding: utf-8 -*-
- * 전권 양방향 연결망(go) & 양피지 역사 아틀라스 · 지역 문화 배지 탐색 허브 (explore-hub.js)
+ * 전권 탐색 허브 — 단일 무대 집중형 아틀라스 · 열 갈래 전파 길 · 이야기 연결망 (explore-hub.js)
  */
 (function () {
   'use strict';
@@ -12,16 +12,16 @@
   let G = null, ATLAS = null, byId = {}, chById = {}, sphColorById = {}, routeById = {}, adj = {};
   let loadingGraph = null, loadingAtlas = null;
 
-  /* 5대 역사 권역 렌즈 프리셋: '세계 전체'는 서쪽 아메리카(-160°)부터 동쪽 한반도·일본·오세아니아(+175°)까지 한 화면에 수록 */
+  /* 지도 좌상단 반투명 권역 렌즈 프리셋 */
   const LENS_PRESETS = [
-    { id: 'world',    t: '세계 전체',               lon: 8.0,   lat: 18.0, zoom: 1.0 },
-    { id: 'west_eu',  t: '서유럽·중동부 유럽 확대', lon: 10.5,  lat: 49.2, zoom: 5.0 },
-    { id: 'med_east', t: '남유럽·지중해·성지 확대', lon: 24.5,  lat: 37.5, zoom: 3.9 },
-    { id: 'korea_ea', t: '한반도·동아시아 확대',    lon: 126.9, lat: 36.9, zoom: 8.2 },
-    { id: 'am_af',    t: '아메리카·아프리카 확대',  lon: -32.0, lat: 8.0,  zoom: 1.65 }
+    { id: 'world',    t: '세계 전체',       lon: 8.0,   lat: 18.0, zoom: 1.0 },
+    { id: 'west_eu',  t: '서유럽·중유럽',   lon: 10.5,  lat: 49.2, zoom: 5.0 },
+    { id: 'med_east', t: '지중해·성지',     lon: 24.5,  lat: 37.5, zoom: 3.9 },
+    { id: 'korea_ea', t: '한반도·동아시아', lon: 126.9, lat: 36.9, zoom: 8.2 },
+    { id: 'am_af',    t: '아메리카·아프리카', lon: -32.0, lat: 8.0, zoom: 1.65 }
   ];
 
-  /* 아틀라스 상단 알약 버튼용 짧은 여정 라벨 */
+  /* 열 갈래 전파 길 선택 라벨 */
   const SHORT_ROUTE_LABELS = {
     'route-nativity-creche':      '① 성탄 구유 전파',
     'route-braille-touch':        '② 점자·훈맹정음',
@@ -35,23 +35,48 @@
     'route-pilgrim-progress':     '⑩ 천로역정 세계번역'
   };
 
+  /* 기본 진입 시 723장 나열 대신 보여주는 3줄 엄선 큐레이션 선반 (각 6장) */
+  const CURATED_HUB_SHELVES = [
+    {
+      title: '빛과 돌, 손끝으로 빚은 성소',
+      desc: '색유리 예배당부터 바위를 깎은 교회와 나무 성탄 탑까지',
+      ids: ['house-chapelle', 'house-sophia', 'craft-pyramid', 'house-lalibela', 'cat-notredame', 'orth-kizhi']
+    },
+    {
+      title: '사막에서 인쇄소까지, 천 년을 건넌 책',
+      desc: '양피지 사본과 금속활자, 전쟁 속에서도 지켜 낸 도서관 이야기',
+      ids: ['book-sinaiticus', 'book-lindisfarne', 'pr-gutenberg', 'il-kells', 'lib-admont', 'keep-najeeb']
+    },
+    {
+      title: '어둠을 건넌 노래와 이 땅의 이웃들',
+      desc: '작은 마을에서 시작된 선율과 곁을 지킨 사람들의 발자취',
+      ids: ['sil-score', 'hymn-grace', 'res-chambon', 'kor-sorokdo', 'kor-kwon', 'kor-leetaeseok']
+    }
+  ];
+
+  const PAGE_STEP = 24;
+
   const STATE = {
-    view: 'net',
+    view: 'map',          // 기본 첫 무대: 세계 지도 (Above the fold)
     scope: 'all',
     ch: '',
     era: '',
     region: '',
     sphere: '',
     q: '',
+    filtersOpen: false,
+    showAllCards: false,
+    pageLimit: PAGE_STEP,
     focus: 'sci-meridian',
     lens: 'world',
     routeId: '',
+    routeStepIdx: 0,
     mapCam: { lon: 8.0, lat: 18.0, zoom: 1.0 },
     clusterCards: null,
     clusterLabel: ''
   };
 
-  /* 고지도풍 짧은 도시명 추출 (최대 6자 이내 · 괄호/행정구역 수식어 정제) */
+  /* 고지도풍 짧은 도시명 추출 (최대 6자 이내) */
   const SHORT_PLACE_BY_SITE = {
     jerusalem: '예루살렘', ketef_hinnom: '예루살렘', bethphage: '올리브산', bethlehem: '베들레헴',
     marsaba: '마르사바', qumran: '쿰란', nazareth: '나사렛', tiberias: '갈릴리', madaba: '마다바',
@@ -123,7 +148,7 @@
     varmland: '베름란드', helsinki: '헬싱키',
     cavendish_pei: '캐번디시', plymouth_ma: '플리머스', cambridge_ma: '보스턴',
     concord_ma: '콩코드', hancock_ma: '핸콕', new_york: '뉴욕', mount_holly: '뉴저지',
-    philadelphia: '필라델피아', bethlehem_pa: '베들레헴(미)', lancaster_pa: '랭커스터',
+    philadelphia: '필라델피아', bethlehem_pa: '베들레헴', lancaster_pa: '랭커스터',
     maryland_shore: '메릴랜드', cleveland: '클리블랜드', chicago: '시카고', boscobel_wi: '위스콘신',
     collegeville_mn: '미네소타', iowa: '아이오와', nashville: '내슈빌', savannah_ga: '서배너',
     americus_ga: '조지아', selma_al: '셀마', jacksonville_fl: '잭슨빌', tarpon_springs: '플로리다',
@@ -134,7 +159,7 @@
     antigua_gt: '안티구아', san_salvador: '산살바도르', las_lajas: '이피알레스', cusco: '쿠스코',
     amazon_br: '아마존', san_ignacio: '산이그나시오', christchurch: '크라이스트처치',
     seoul_jeongdong: '정동', seoul_myeongdong: '명동', seoul_yakhyeon: '약현·서소문',
-    seoul_jongno: '서울 종로', seoul_jangchung: '장충동', seoul_yanghwajin: '양화진',
+    seoul_jongno: '종로', seoul_jangchung: '장충동', seoul_yanghwajin: '양화진',
     seoul_sinchon: '신촌', seoul_sangdo: '상도동', seoul_seocho: '서초', seoul_jingwan: '진관동',
     incheon: '인천', bucheon: '부천', ganghwa_eup: '강화도', ganghwa_onsuri: '강화 온수리',
     chonjinam: '천진암', jeamri: '제암리', hongcheon: '홍천', pungsuwon: '풍수원',
@@ -146,7 +171,7 @@
     miryang: '밀양', busan: '부산', geoje: '거제', jeju_seongan: '제주', jeju_yongsu: '제주 용수',
     haeju: '해주', pyongyang: '평양', jeongju: '정주', tumen_border: '두만강',
     yongjeong: '북간도 용정', shenyang: '선양', beijing: '베이징', weihsien: '산둥',
-    xian: '시안(장안)', dunhuang: '둔황', macau: '마카오', puli_tw: '푸리',
+    xian: '시안', dunhuang: '둔황', macau: '마카오', puli_tw: '푸리',
     san_fernando_ph: '산페르난도', kolkata: '콜카타', kerala: '케랄라', isfahan: '이스파한',
     nagasaki: '나가사키', okinawa: '오키나와', osaka_ibaraki: '오사카', kobe: '고베',
     yokohama: '요코하마', tokyo: '도쿄', asahikawa: '아사히카와'
@@ -162,6 +187,45 @@
     raw = raw.replace(/^(전북|전남|경북|경남|충북|충남|강원|경기|제주)\s+/, '');
     const tok = raw.split(/\s+/)[0] || raw;
     return tok.length > 6 ? tok.slice(0, 6) : tok;
+  }
+
+  /* 개별 카드용 깔끔한 회갈색 단 한 줄 장소 표기 (예: '독일 자이펜', '이탈리아 볼로냐', '전남 소록도') */
+  function cleanPlaceLine(n) {
+    if (!n) return '';
+    if (n.lat == null) return '보편 전통';
+    const raw = String(n.place_label || n.place || '').replace(/\([^)]*\)/g, '').trim();
+    if (!raw) return '보편 전통';
+    const parts = raw.split('·').map(s => s.trim()).filter(Boolean);
+    const country = parts[0] || '';
+    const city = (n.site_key && SHORT_PLACE_BY_SITE[n.site_key]) ? SHORT_PLACE_BY_SITE[n.site_key] : shortPlaceName(n);
+    if (!country) return city || raw;
+    if (country === '한국' && parts[1]) {
+      const provMatch = /^(서울|인천|부산|대구|광주|대전|제주|경기|강원|충북|충남|전북|전남|경북|경남|평양|황해|평북|함북|북간도)/.exec(parts[1]);
+      if (provMatch) {
+        const prov = provMatch[1];
+        if (city && !city.startsWith(prov)) return `${prov} ${city}`;
+        return city || parts[1];
+      }
+    }
+    if (!city || city === country || country.includes(city)) return country;
+    if (city.includes(country)) return city;
+    return `${country} ${city}`;
+  }
+
+  /* 개별 카드용 호기심을 끄는 짧은 한 줄 부제 (예: '1726년 · 촛불로 도는 나무 탑') */
+  function cleanShortYear(n) {
+    if (!n || !n.yearLabel) return '';
+    let y = String(n.yearLabel).replace(/\([^)]*\)/g, '').split('·')[0].trim();
+    y = y.replace(/\s*(착공|초연지|첫 기록|필사|설립|부임|내한|활동|찬송 작시|영어 신약|시나이 반출|루터 수도원|소록도 봉사|모곡학교|남수단.*|현 성당)$/g, '').trim();
+    if (y === '전통 절기') return '';
+    return y;
+  }
+
+  function cleanCardSub(n) {
+    const yr = cleanShortYear(n);
+    const hook = String(n.sub || n.q || n.setName || '').trim();
+    if (yr && hook) return `${yr} · ${hook}`;
+    return hook || yr;
   }
 
   async function ensureGraph() {
@@ -189,7 +253,7 @@
               isHist, histDir,
               histWhy: h ? h.why : '',
               histSpan: (fromN && toN) ? `${fromN.yearLabel || fromN.year} → ${toN.yearLabel || toN.year}` : '',
-              dir: isHist ? (histDir === 'out' ? '📜 역사 계승 →' : '📜 전래 뿌리 ←') : (e.kind === 'also' ? '◦ 함께 보기' : '◦ 주제 공명 · 함께 읽기'),
+              dir: isHist ? (histDir === 'out' ? '역사 계승 →' : '전래 뿌리 ←') : '함께 읽기',
               label: e.la
             });
           }
@@ -203,12 +267,11 @@
               isHist, histDir,
               histWhy: h ? h.why : '',
               histSpan: (fromN && toN) ? `${fromN.yearLabel || fromN.year} → ${toN.yearLabel || toN.year}` : '',
-              dir: isHist ? (histDir === 'out' ? '📜 역사 계승 →' : '📜 전래 뿌리 ←') : (e.kind === 'also' ? '◦ 함께 보기' : '◦ 주제 공명 · 함께 읽기'),
+              dir: isHist ? (histDir === 'out' ? '역사 계승 →' : '전래 뿌리 ←') : '함께 읽기',
               label: e.lb
             });
           }
         });
-        // 사료 검증된 역사 계승 고리를 목록 최상단에 우선 정렬
         Object.keys(adj).forEach(k => {
           adj[k].sort((x, y) => (Number(y.isHist) - Number(x.isHist)) || ((y.node.deep ? 1 : 0) - (x.node.deep ? 1 : 0)));
         });
@@ -282,6 +345,12 @@
     return 4.8;
   }
 
+  function routeStopZoomFor(rt, n) {
+    const base = (rt && rt.cam && rt.cam.zoom) ? rt.cam.zoom * 1.45 : 3.2;
+    if (n && n.region === 'korea_asia') return Math.max(base, 5.2);
+    return Math.min(6.2, Math.max(2.9, base));
+  }
+
   function sameSiteNodesFor(node, pool) {
     if (!node || node.lat == null) return [];
     const sk = node.site_key;
@@ -294,12 +363,13 @@
     STATE.focus = cid;
     STATE.view = 'map';
     STATE.routeId = '';
+    STATE.pageLimit = PAGE_STEP;
     if (n.lat != null && n.lon != null) {
       STATE.lens = '';
       STATE.mapCam = { lon: n.lon, lat: n.lat, zoom: cityZoomFor(n) };
       const siblings = sameSiteNodesFor(n, filterNodes());
       STATE.clusterCards = siblings.length > 1 ? siblings : null;
-      STATE.clusterLabel = siblings.length > 1 ? (n.place_label || shortPlaceName(n)) : '';
+      STATE.clusterLabel = siblings.length > 1 ? cleanPlaceLine(n) : '';
     } else {
       STATE.lens = 'world';
       STATE.mapCam = { lon: 8.0, lat: 18.0, zoom: 1.0 };
@@ -346,17 +416,8 @@
     return `#hub?focus=${n.id}`;
   }
 
-  function renderGeoBadgeBtn(n, compact) {
-    if (!n) return '';
-    const pl = n.place_label || n.place || '보편 전통';
-    const sp = n.culture_sphere || '';
-    return `<button type="button" class="geo-cul-badge${compact ? ' compact' : ''}" data-geo-jump="${esc(n.id)}" title="지도에서 이 지역과 이웃 문화권 카드 모아 보기">
-      <span>📍 ${esc(pl)}</span>${sp ? `<span class="g-sep">·</span><span class="g-sph">${esc(sp)}</span>` : ''}
-    </button>`;
-  }
-
   /* =========================================================================
-   * 1. 연결 그물망 (Force-Directed Network Canvas)
+   * 1. 이야기 연결망 (Force-Directed Network Canvas)
    * ========================================================================= */
   let netCleanup = null;
   function mountNetworkCanvas(box, filtered, onSelectNode) {
@@ -505,7 +566,7 @@
   }
 
   /* =========================================================================
-   * 2. 양피지 역사 아틀라스 (충돌 감지 지명 · 비중첩 소형 클러스터 · 단일 플로팅 툴팁)
+   * 2. 양피지 역사 아틀라스 (세계 지도 + 열 갈래 전파 길 정거장 투어 공용)
    * ========================================================================= */
   let atlasCleanup = null;
   function mountAtlasCanvas(sectionEl, mappedNodes, onSelectPin, onSelectCluster) {
@@ -513,7 +574,7 @@
     const box = sectionEl && sectionEl.querySelector('#hubAtlasBox');
     const canvas = box && box.querySelector('canvas');
     const tipEl = box && box.querySelector('#hubAtlasTip');
-    if (!canvas || !ATLAS) return;
+    if (!canvas || !ATLAS) return null;
     const ctx = canvas.getContext('2d');
 
     const ASPECT_X = 0.84;
@@ -531,10 +592,8 @@
       return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
-    /* zoom = 1.0 (세계 전체)일 때 서쪽 -160°(하와이·알래스카·아메리카)부터 동쪽 +176°(한반도·일본·뉴질랜드)까지
-     * 좌우 24px, 상하 22px 여백을 남기고 어떤 화면 비율에서도 100% 한눈에 들어오도록 기준 스케일 산출 */
     function baseScale(W, H) {
-      const padX = 48, padY = 44;
+      const padX = 48, padY = 58;
       const availW = Math.max(120, W - padX);
       const availH = Math.max(100, H - padY);
       return Math.min(availW / (336 * ASPECT_X), availH / 122);
@@ -542,13 +601,13 @@
 
     function project(lon, lat, W, H, bs) {
       const x = W * 0.5 + (lon - cam.lon) * bs * cam.zoom * ASPECT_X;
-      const y = H * 0.5 - (lat - cam.lat) * bs * cam.zoom;
+      const y = H * 0.52 - (lat - cam.lat) * bs * cam.zoom;
       return [x, y];
     }
 
     function unproject(sx, sy, W, H, bs) {
       const lon = cam.lon + (sx - W * 0.5) / (bs * cam.zoom * ASPECT_X);
-      const lat = cam.lat - (sy - H * 0.5) / (bs * cam.zoom);
+      const lat = cam.lat - (sy - H * 0.52) / (bs * cam.zoom);
       return [lon, lat];
     }
 
@@ -568,8 +627,8 @@
       if (hit.kind === 'routeStop') {
         const n = hit.node, st = hit.stop;
         tipEl.innerHTML = `
-          <span class="hub-atlas-tip-loc">📜 제${st.step}거점 · ${esc(st.role)} · ${esc(n.yearLabel || '')}</span>
-          <b class="hub-atlas-tip-t">${esc(n.t)} (${esc(shortPlaceName(n))})</b>
+          <span class="hub-atlas-tip-loc">${st.step}번째 정거장 · ${esc(st.role)}${n.yearLabel ? ' · ' + esc(cleanShortYear(n) || n.yearLabel) : ''}</span>
+          <b class="hub-atlas-tip-t">${esc(n.t)} (${esc(cleanPlaceLine(n))})</b>
           <span class="hub-atlas-tip-ctx">${esc(st.note || n.geo_context || '')}</span>`;
       } else if (hit.kind === 'cluster') {
         const nodes = hit.nodes;
@@ -581,14 +640,14 @@
         const cityPreview = cities.slice(0, 4).join(' · ') + (cities.length > 4 ? ` 외 ${cities.length - 4}곳` : '');
         const singleSite = cities.length <= 1;
         tipEl.innerHTML = `
-          <span class="hub-atlas-tip-loc">📍 ${esc(singleSite ? (nodes[0].place_label || cityPreview) : cityPreview)}</span>
-          <b class="hub-atlas-tip-t">${singleSite ? `이 도시의 이야기 ${nodes.length}장` : `밀집 권역 · 카드 ${nodes.length}장`}</b>
-          <span class="hub-atlas-tip-ctx">${singleSite ? '클릭하면 우측 서랍에 이 도시의 카드 목록을 모두 펼쳐요.' : '클릭하면 지도를 확대하고 우측 서랍에 목록을 펼쳐요.'}</span>`;
+          <span class="hub-atlas-tip-loc">${esc(singleSite ? cleanPlaceLine(nodes[0]) : cityPreview)}</span>
+          <b class="hub-atlas-tip-t">${singleSite ? `이 도시의 이야기 ${nodes.length}장` : `이 권역의 이야기 ${nodes.length}장`}</b>
+          <span class="hub-atlas-tip-ctx">${singleSite ? '누르면 우측 패널에 이 도시의 이야기를 펼쳐요.' : '누르면 지도를 확대하고 목록을 펼쳐요.'}</span>`;
       } else {
         const n = hit.node;
         const sibCount = hit.nodes ? hit.nodes.length : 1;
         tipEl.innerHTML = `
-          <span class="hub-atlas-tip-loc">📍 ${esc(n.place_label || '')}${n.yearLabel ? ' · ' + esc(n.yearLabel) : ''}${n.culture_sphere ? ' · ' + esc(n.culture_sphere) : ''}</span>
+          <span class="hub-atlas-tip-loc">${esc(cleanPlaceLine(n))}${n.yearLabel ? ' · ' + esc(cleanShortYear(n) || n.yearLabel) : ''}</span>
           <b class="hub-atlas-tip-t">${esc(n.t)}${sibCount > 1 ? ` (외 ${sibCount - 1}장)` : ''}</b>
           ${n.geo_context ? `<span class="hub-atlas-tip-ctx">${esc(n.geo_context)}</span>` : ''}`;
       }
@@ -598,7 +657,7 @@
       let left = hit.sx + 14;
       let top = hit.sy - th - 12;
       if (left + tw > W - 12) left = Math.max(10, hit.sx - tw - 14);
-      if (top < 12) top = Math.min(H - th - 10, hit.sy + 14);
+      if (top < 46) top = Math.min(H - th - 10, hit.sy + 14);
       tipEl.style.left = `${Math.round(left)}px`;
       tipEl.style.top = `${Math.round(top)}px`;
     }
@@ -607,7 +666,7 @@
       cancelAnimationFrame(animRaf);
       hideTip();
       const sLon = cam.lon, sLat = cam.lat, sZ = cam.zoom;
-      const t0 = performance.now(), dur = 340;
+      const t0 = performance.now(), dur = 400;
       function tick(now) {
         const p = Math.min(1, (now - t0) / dur);
         const e = 1 - Math.pow(1 - p, 3);
@@ -672,7 +731,6 @@
       ctx.restore();
     }
 
-    /* 단정하고 작게 축소한 클러스터 반지름 산출 (최대 13px) */
     function itemRadius(item) {
       const cnt = item.nodes.length;
       if (cnt === 1) {
@@ -686,12 +744,9 @@
       return 12.8;
     }
 
-    /* 1단계: 동일 도시(site_key) 묶기 -> 2단계: 원끼리 절대 겹치지 않을 때까지 반복 병합(Iterative Agglomerative Clustering) */
     function buildNonOverlappingItems(W, H, bs) {
       const focusId = STATE.focus;
       const egoIds = new Set([focusId, ...(adj[focusId] || []).map(x => x.id)]);
-
-      // 동일 site_key(같은 도시·현장) 카드들을 먼저 하나의 대표 거점으로 묶어 고배율에서도 핀 겹침 원천 차단
       const bySite = new Map();
       mappedNodes.forEach(n => {
         if (n.lat == null || n.lon == null) return;
@@ -714,22 +769,11 @@
         const lat = g.latSum / g.nodes.length;
         const [sx, sy] = project(lon, lat, W, H, bs);
         if (sx < -36 || sx > W + 36 || sy < -36 || sy > H + 36) return;
-        // 포커스 카드가 속해 있으면 그 카드를 대표 노드로 앞세움
         g.nodes.sort((a, b) => (b.id === focusId ? 1 : 0) - (a.id === focusId ? 1 : 0) || ((b.deep ? 1 : 0) - (a.deep ? 1 : 0)));
-        items.push({
-          sx, sy,
-          lonSum: g.lonSum,
-          latSum: g.latSum,
-          nodes: g.nodes,
-          sites: g.sites,
-          hasFocus: g.hasFocus,
-          hasNb: g.hasNb
-        });
+        items.push({ sx, sy, lonSum: g.lonSum, latSum: g.latSum, nodes: g.nodes, sites: g.sites, hasFocus: g.hasFocus, hasNb: g.hasNb });
       });
 
-      // 배율별 병합 기준 거리(넓은 배율일수록 넉넉히 병합 + 어떤 배율에서도 두 원 반지름 합 + 7px 이상 간격 보장!)
       const baseMergePx = cam.zoom < 1.6 ? 44 : (cam.zoom < 3.0 ? 36 : (cam.zoom < 5.5 ? 28 : (cam.zoom < 9.0 ? 20 : 0)));
-
       let merged = true;
       while (merged && items.length > 1) {
         merged = false;
@@ -740,9 +784,7 @@
             const b = items[j], rB = itemRadius(b);
             const minAllowed = Math.max(rA + rB + 7, baseMergePx);
             const d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-            if (d < minAllowed && d < bestDist) {
-              bestDist = d; bestI = i; bestJ = j;
-            }
+            if (d < minAllowed && d < bestDist) { bestDist = d; bestI = i; bestJ = j; }
           }
         }
         if (bestI !== -1) {
@@ -780,7 +822,6 @@
       const [lonMin, latMax] = unproject(0, 0, W, H, bs);
       const [lonMax, latMin] = unproject(W, H, W, H, bs);
 
-      // 1) 바다 양피지 워시 배경
       const seaGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
       if (dark) {
         seaGrad.addColorStop(0, '#141e38');
@@ -793,7 +834,6 @@
       ctx.fillStyle = seaGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // 2) 위경도 격자선(Graticule)
       const lonStep = cam.zoom >= 7 ? 2 : (cam.zoom >= 3.2 ? 5 : (cam.zoom >= 1.8 ? 15 : 30));
       const latStep = cam.zoom >= 7 ? 2 : (cam.zoom >= 3.2 ? 5 : (cam.zoom >= 1.8 ? 15 : 20));
       ctx.save();
@@ -816,7 +856,6 @@
       }
       ctx.restore();
 
-      // 3) 대륙·국가 폴리곤
       const landTintsLight = ['#f6f0e2', '#efe7d4', '#f3ebd9', '#ece2cc', '#f7f2e7'];
       const landTintsDark = ['#202a46', '#1c2540', '#232e4d', '#1e2844', '#253152'];
       const tints = dark ? landTintsDark : landTintsLight;
@@ -851,7 +890,6 @@
         });
       });
 
-      // 4) 내해·호수
       ctx.fillStyle = dark ? '#111a31' : '#d8cbb2';
       ctx.strokeStyle = dark ? 'rgba(170, 192, 235, 0.24)' : 'rgba(98, 76, 48, 0.36)';
       ctx.lineWidth = 0.6;
@@ -869,7 +907,6 @@
         ctx.stroke();
       });
 
-      // 5) 고배율 확대 시 한반도·성지·에게해 1:10m 정밀 해안선
       if (cam.zoom >= 2.6) {
         ctx.strokeStyle = dark ? 'rgba(225, 195, 128, 0.50)' : 'rgba(86, 63, 35, 0.58)';
         ctx.lineWidth = cam.zoom >= 5 ? 1.1 : 0.8;
@@ -889,24 +926,20 @@
       }
       ctx.restore();
 
-      // 6) 은은한 바다 지명 워터마크만 최소 표시 (대륙 위 핀·클러스터와 겹치지 않도록 바다 라벨 위주)
       ctx.save();
       ctx.textAlign = 'center';
       (ATLAS.waterLabels || []).forEach(wl => {
         if (cam.zoom < (wl.minZ || 0.8) || cam.zoom > (wl.maxZ || 30)) return;
         if (wl.lon < lonMin || wl.lon > lonMax || wl.lat < latMin || wl.lat > latMax) return;
         const [wx, wy] = project(wl.lon, wl.lat, W, H, bs);
-        if (wx < 40 || wx > W - 40 || wy < 24 || wy > H - 24) return;
+        if (wx < 40 || wx > W - 40 || wy < 48 || wy > H - 24) return;
         ctx.font = `italic 600 ${Math.max(10, (wl.sz || 12) - 1)}px "Gowun Batang", serif`;
         ctx.fillStyle = dark ? 'rgba(155, 178, 224, 0.28)' : 'rgba(84, 67, 44, 0.36)';
         ctx.fillText(wl.t, wx, wy);
       });
       ctx.restore();
 
-      // 7) 연결 곡선 및 『검증된 역사 전파 길』 렌더링
-      //    원칙: 일반 독서 추천 고리(go/also)에는 절대 화살표 촉을 달지 않고 차분한 점선으로만 표시하며,
-      //          오직 원고 사료에 전래·번역·계승 관계가 검증되고 (출발 연도 < 도착 연도)가 성립하는 관계에만 방향 화살표(→)를 부여합니다.
-      const activeRoute = STATE.routeId ? routeById[STATE.routeId] : null;
+      const activeRoute = (STATE.view === 'routes' && STATE.routeId) ? routeById[STATE.routeId] : null;
       const focusNode = byId[STATE.focus];
 
       function drawVerifiedArc(ux, uy, vx, vy, emph) {
@@ -943,18 +976,17 @@
       }
 
       if (activeRoute) {
-        // [검증된 역사 전파 길 모드] 배경 일반 핀은 은은하게 낮추고, 선택된 여정의 검증 전파 화살표와 번호 인장(①→②→③)을 선명히 부각
         hitTargets = [];
         const routeStopIds = new Set(activeRoute.stops.map(s => s.id));
 
         ctx.save();
-        ctx.globalAlpha = dark ? 0.20 : 0.22;
+        ctx.globalAlpha = dark ? 0.18 : 0.20;
         mappedNodes.forEach(n => {
           if (n.lat == null || n.lon == null || routeStopIds.has(n.id)) return;
           const [px, py] = project(n.lon, n.lat, W, H, bs);
           if (px < -10 || px > W + 10 || py < -10 || py > H + 10) return;
           ctx.beginPath();
-          ctx.arc(px, py, 3.0, 0, Math.PI * 2);
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
           ctx.fillStyle = sphColorById[n.sphere_id] || '#5a4632';
           ctx.fill();
         });
@@ -973,15 +1005,15 @@
 
         const routeOccupied = [];
         const stopProjected = [];
-        activeRoute.stops.forEach(st => {
+        activeRoute.stops.forEach((st, idx) => {
           const n = byId[st.id];
           if (!n || n.lat == null || n.lon == null) return;
           const [sx, sy] = project(n.lon, n.lat, W, H, bs);
           const isFocus = n.id === STATE.focus;
-          const rad = isFocus ? 12.2 : 10.6;
+          const rad = isFocus ? 12.4 : 10.6;
           const key = `rt-${st.id}`;
           const isHov = hoverTarget && hoverTarget.key === key;
-          hitTargets.push({ key, kind: 'routeStop', sx, sy, r: rad + 5, node: n, stop: st });
+          hitTargets.push({ key, kind: 'routeStop', sx, sy, r: rad + 5, node: n, stop: st, stepIdx: idx });
           routeOccupied.push({ x0: sx - rad - 4, y0: sy - rad - 4, x1: sx + rad + 4, y1: sy + rad + 4 });
           stopProjected.push({ st, n, sx, sy, rad, isFocus, isHov });
         });
@@ -990,8 +1022,8 @@
           ctx.save();
           if (isFocus || isHov) {
             ctx.beginPath();
-            ctx.arc(sx, sy, rad + 5.2, 0, Math.PI * 2);
-            ctx.fillStyle = dark ? 'rgba(255, 216, 117, 0.32)' : 'rgba(158, 38, 27, 0.24)';
+            ctx.arc(sx, sy, rad + 5.6, 0, Math.PI * 2);
+            ctx.fillStyle = dark ? 'rgba(255, 216, 117, 0.34)' : 'rgba(158, 38, 27, 0.25)';
             ctx.fill();
           }
           ctx.beginPath();
@@ -1010,12 +1042,11 @@
           ctx.restore();
         });
 
-        // 번호 거점 지명 + 연도 라벨 (상·하·우·좌 4방향 충돌 회피 배치)
         ctx.save();
         ctx.lineJoin = 'round';
         ctx.miterLimit = 2;
         stopProjected.forEach(({ st, n, sx, sy, rad, isFocus }) => {
-          const shortYr = String(n.yearLabel || '').split('(')[0].split('·')[0].trim();
+          const shortYr = cleanShortYear(n);
           const labelTxt = `${st.step}. ${shortPlaceName(n)}${shortYr ? ' (' + shortYr + ')' : ''}`;
           ctx.font = `${isFocus ? '700 12px' : '700 11px'} "Gowun Batang", serif`;
           const tw = ctx.measureText(labelTxt).width;
@@ -1027,7 +1058,7 @@
             { align: 'right',  tx: sx - rad - 6, ty: sy + 4, box: { x0: sx - rad - 8 - tw, y0: sy - 7, x1: sx - rad - 4, y1: sy + 6 } }
           ];
           for (const cPos of candidates) {
-            if (cPos.box.x0 < 12 || cPos.box.x1 > W - 12 || cPos.box.y0 < 12 || cPos.box.y1 > H - 12) continue;
+            if (cPos.box.x0 < 12 || cPos.box.x1 > W - 12 || cPos.box.y0 < 14 || cPos.box.y1 > H - 14) continue;
             if (!rectsOverlap(cPos.box, routeOccupied)) {
               routeOccupied.push(cPos.box);
               ctx.textAlign = cPos.align;
@@ -1046,7 +1077,6 @@
           const [fx, fy] = project(focusNode.lon, focusNode.lat, W, H, bs);
           const nbs = adj[focusNode.id] || [];
           ctx.save();
-          // 먼저 일반 주제 공명(go/also) 연결을 화살표 없는 차분한 점선으로 그림
           nbs.forEach(nb => {
             if (nb.isHist) return;
             const tn = nb.node;
@@ -1057,7 +1087,6 @@
             const lift = Math.min(95, Math.max(14, dist * 0.18));
             const mx = (fx + tx) * 0.5;
             const my = (fy + ty) * 0.5 - lift;
-
             ctx.beginPath();
             ctx.moveTo(fx, fy);
             ctx.quadraticCurveTo(mx, my, tx, ty);
@@ -1067,7 +1096,6 @@
             ctx.stroke();
             ctx.setLineDash([]);
           });
-          // 이어서 사료 검증 역사 계승(hist) 연결만 반드시 (출발 연도 < 도착 연도) 방향으로 실선 + 화살표 표시!
           nbs.forEach(nb => {
             if (!nb.isHist) return;
             const tn = nb.node;
@@ -1079,10 +1107,13 @@
           ctx.restore();
         }
 
-        // 8) 비중첩 클러스터 & 원형 핀 그리기 (흰색 말풍선 상자 0개!)
         const items = buildNonOverlappingItems(W, H, bs);
         hitTargets = [];
-        const occupied = [];
+        const occupied = [
+          // 좌상단 플로팅 렌즈 바 및 우하단 줌 컨트롤 영역과 지명 라벨 충돌 회피
+          { x0: 0, y0: 0, x1: W, y1: 42 },
+          { x0: W - 140, y0: H - 46, x1: W, y1: H }
+        ];
         const labelCandidates = [];
 
         items.forEach((item, idx) => {
@@ -1168,7 +1199,6 @@
           }
         });
 
-        // 9) 충돌 감지(Collision Culling) 통과 대표 거점에만 흰 상자 없는 고지도풍 짧은 도시명(Halo) 표시
         labelCandidates.sort((a, b) => b.prio - a.prio);
         const maxLabels = cam.zoom < 1.6 ? 6 : (cam.zoom < 3.2 ? 10 : (cam.zoom < 6.0 ? 15 : 22));
         let placedCount = 0;
@@ -1191,7 +1221,7 @@
           ];
 
           for (const pos of tryPositions) {
-            if (pos.box.x0 < 16 || pos.box.x1 > W - 16 || pos.box.y0 < 14 || pos.box.y1 > H - 14) continue;
+            if (pos.box.x0 < 16 || pos.box.x1 > W - 16 || pos.box.y0 < 44 || pos.box.y1 > H - 14) continue;
             if (!rectsOverlap(pos.box, occupied)) {
               occupied.push(pos.box);
               ctx.lineWidth = c.isFocus ? 3.6 : 3.1;
@@ -1207,10 +1237,9 @@
         ctx.restore();
       }
 
-      // 10) 고지도 이중 테두리(Neatline) & 방위표
       ctx.save();
-      ctx.strokeStyle = dark ? 'rgba(211, 176, 103, 0.36)' : 'rgba(98, 73, 40, 0.55)';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = dark ? 'rgba(211, 176, 103, 0.36)' : 'rgba(98, 73, 40, 0.52)';
+      ctx.lineWidth = 1.4;
       ctx.strokeRect(5, 5, W - 10, H - 10);
       ctx.lineWidth = 0.7;
       ctx.strokeRect(9, 9, W - 18, H - 18);
@@ -1276,9 +1305,9 @@
         if (hit) {
           hideTip();
           if (hit.kind === 'routeStop') {
-            onSelectPin(hit.node.id);
+            onSelectPin(hit.node.id, hit.stepIdx);
           } else if (hit.kind === 'pin') {
-            onSelectPin(hit.node.id);
+            onSelectPin(hit.node.id, null);
           } else if (hit.kind === 'cluster') {
             const cLon = hit.lonSum / hit.nodes.length;
             const cLat = hit.latSum / hit.nodes.length;
@@ -1286,13 +1315,13 @@
             if (!singleCity && cam.zoom < 7.5) {
               STATE.lens = '';
               flyTo(cLon, cLat, Math.min(9.2, cam.zoom * 2.1));
-              onSelectCluster(hit.nodes, singleCity ? (hit.nodes[0].place_label || '') : '이 권역에 모인 도시들');
+              onSelectCluster(hit.nodes, singleCity ? cleanPlaceLine(hit.nodes[0]) : '이 권역의 도시 이야기');
             } else {
               if (cam.zoom < 6.2) {
                 STATE.lens = '';
                 flyTo(cLon, cLat, 6.8);
               }
-              onSelectCluster(hit.nodes, singleCity ? (hit.nodes[0].place_label || '') : '이 주변 지역의 이야기');
+              onSelectCluster(hit.nodes, singleCity ? cleanPlaceLine(hit.nodes[0]) : '이 주변 지역의 이야기');
             }
           }
         }
@@ -1309,7 +1338,7 @@
       const factor = ev.deltaY < 0 ? 1.2 : 0.84;
       cam.zoom = Math.max(0.95, Math.min(24.0, cam.zoom * factor));
       cam.lon = mLon - (mx - rect.width * 0.5) / (bs * cam.zoom * ASPECT_X);
-      cam.lat = mLat + (my - rect.height * 0.5) / (bs * cam.zoom);
+      cam.lat = mLat + (my - rect.height * 0.52) / (bs * cam.zoom);
       STATE.lens = '';
       clampCam();
       draw();
@@ -1323,7 +1352,7 @@
     if (zWorld) zWorld.onclick = () => {
       STATE.lens = 'world';
       STATE.clusterCards = null;
-      if (STATE.routeId && routeById[STATE.routeId]) {
+      if (STATE.view === 'routes' && STATE.routeId && routeById[STATE.routeId]) {
         const rc = routeById[STATE.routeId].cam;
         flyTo(rc.lon, rc.lat, rc.zoom);
         return;
@@ -1333,12 +1362,26 @@
     };
 
     atlasCleanup = () => { cancelAnimationFrame(animRaf); ro.disconnect(); };
-    return { flyTo };
+    return { flyTo, redraw: draw };
   }
 
   /* =========================================================================
    * 3. 허브 메인 화면 렌더링
    * ========================================================================= */
+  function ensureDefaultRouteSelection() {
+    const routesList = (G && G.historicalRoutes) || [];
+    if (!routesList.length) return null;
+    let rt = STATE.routeId ? routeById[STATE.routeId] : null;
+    if (!rt) {
+      rt = routesList[0];
+      STATE.routeId = rt.id;
+      STATE.routeStepIdx = 0;
+    }
+    const idx = Math.max(0, Math.min(rt.stops.length - 1, STATE.routeStepIdx || 0));
+    STATE.routeStepIdx = idx;
+    return rt;
+  }
+
   async function renderHub() {
     const viewEl = document.getElementById('view');
     if (!viewEl) return;
@@ -1347,76 +1390,120 @@
     if (sheet) sheet.hidden = true;
 
     const hp = parseHubHash();
-    viewEl.innerHTML = `<div class="wrap hub-page"><div class="hub-hero"><h1>전권 탐색 허브를 펼치는 중이에요…</h1></div></div>`;
+    viewEl.innerHTML = `<div class="wrap hub-page"><div class="hub-loading">탐색 지도를 펼치는 중입니다…</div></div>`;
     try {
       await Promise.all([ensureGraph(), ensureAtlas()]);
     } catch (e) {
-      viewEl.innerHTML = `<div class="wrap hub-page"><div class="hub-hero"><h1>탐색 데이터를 불러오지 못했어요</h1></div></div>`;
+      viewEl.innerHTML = `<div class="wrap hub-page"><div class="hub-loading">탐색 데이터를 불러오지 못했습니다. 새로고침해 주세요.</div></div>`;
       return;
     }
 
     if (hp) {
       if (hp.focus && byId[hp.focus]) STATE.focus = hp.focus;
-      if (hp.view) STATE.view = hp.view;
+      if (hp.view && ['map', 'routes', 'era', 'net', 'beyond'].includes(hp.view)) {
+        STATE.view = hp.view;
+      }
       if (hp.ch) STATE.ch = hp.ch;
       if (hp.era) STATE.era = hp.era;
       if (hp.region) STATE.region = hp.region;
       if (hp.sphere) STATE.sphere = hp.sphere;
       if (hp.route && routeById[hp.route]) {
         const rt = routeById[hp.route];
-        STATE.view = 'map';
+        STATE.view = 'routes';
         STATE.routeId = rt.id;
+        STATE.routeStepIdx = 0;
         STATE.lens = '';
         STATE.clusterCards = null;
         STATE.mapCam = { lon: rt.cam.lon, lat: rt.cam.lat, zoom: rt.cam.zoom };
         if (!hp.focus && rt.stops && rt.stops[0]) STATE.focus = rt.stops[0].id;
       } else if (hp.lens) {
         const lObj = LENS_PRESETS.find(l => l.id === hp.lens);
-        if (lObj) { STATE.lens = lObj.id; STATE.routeId = ''; STATE.mapCam = { lon: lObj.lon, lat: lObj.lat, zoom: lObj.zoom }; }
+        if (lObj) {
+          STATE.view = 'map';
+          STATE.lens = lObj.id;
+          STATE.routeId = '';
+          STATE.mapCam = { lon: lObj.lon, lat: lObj.lat, zoom: lObj.zoom };
+        }
       }
       if (hp.zoom === 'city' && byId[STATE.focus]) {
         const fn = byId[STATE.focus];
+        STATE.view = 'map';
         STATE.routeId = '';
         if (fn.lat != null && fn.lon != null) {
           STATE.lens = '';
           STATE.mapCam = { lon: fn.lon, lat: fn.lat, zoom: cityZoomFor(fn) };
           const sibs = sameSiteNodesFor(fn, filterNodes());
           STATE.clusterCards = sibs.length > 1 ? sibs : null;
-          STATE.clusterLabel = sibs.length > 1 ? (fn.place_label || '') : '';
+          STATE.clusterLabel = sibs.length > 1 ? cleanPlaceLine(fn) : '';
         }
-      } else if (hp.view === 'map' && !hp.zoom && !hp.lens && !hp.route) {
+      } else if ((!hp.view || hp.view === 'map') && !hp.zoom && !hp.lens && !hp.route) {
+        STATE.view = 'map';
+        STATE.routeId = '';
         STATE.lens = 'world';
         STATE.mapCam = { lon: 8.0, lat: 18.0, zoom: 1.0 };
       }
     }
+    if (STATE.view === 'routes') {
+      const rt = ensureDefaultRouteSelection();
+      if (rt && rt.stops[STATE.routeStepIdx]) STATE.focus = rt.stops[STATE.routeStepIdx].id;
+    }
     if (!byId[STATE.focus]) STATE.focus = 'sci-meridian';
     await drawHubDOM(viewEl);
+    window.scrollTo(0, 0);
+  }
+
+  function renderDietCardHTML(n) {
+    const ch = chById[n.ch] || { color: '#233A7C' };
+    const subLine = cleanCardSub(n);
+    const locLine = cleanPlaceLine(n);
+    return `<article class="hub-card-item" style="--pc:${ch.color}">
+      <a class="hub-card-th" href="${esc(cardHref(n))}" data-card-id="${esc(n.id)}" aria-label="${esc(n.t)} 열기">${n.img && !n.typ ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : esc([...n.t][0] || '글')}</a>
+      <div class="hub-card-main">
+        <a class="hub-card-link" href="${esc(cardHref(n))}" data-card-id="${esc(n.id)}">
+          <b>${esc(n.t)}</b>
+          <span class="hub-card-sub">${esc(subLine)}</span>
+        </a>
+        <button type="button" class="hub-card-loc" data-geo-jump="${esc(n.id)}" title="지도에서 이 장소 보기">${esc(locLine)}</button>
+      </div>
+    </article>`;
+  }
+
+  function renderTourStepperInnerHTML(rt) {
+    if (!rt || !rt.stops || !rt.stops.length) return '';
+    const idx = Math.max(0, Math.min(rt.stops.length - 1, STATE.routeStepIdx || 0));
+    const st = rt.stops[idx];
+    const sn = byId[st.id];
+    const placeTxt = sn ? cleanPlaceLine(sn) : '';
+    const yrTxt = sn ? cleanShortYear(sn) : '';
+    return `
+      <button type="button" class="hub-tour-nav" data-tour-prev>← 이전 정거장</button>
+      <span class="hub-tour-status">${idx + 1} / ${rt.stops.length} · ${esc(placeTxt)}${yrTxt ? ` (${esc(yrTxt)})` : ''}</span>
+      <span class="hub-tour-dots" role="group" aria-label="정거장 바로가기">
+        ${rt.stops.map((s, i) => `<button type="button" class="hub-tour-dot${i === idx ? ' on' : ''}" data-tour-idx="${i}" title="${i + 1}번째 정거장">${i + 1}</button>`).join('')}
+      </span>
+      <button type="button" class="hub-tour-nav" data-tour-next>다음 정거장 →</button>`;
   }
 
   function renderInspectorHTML(focusNode, focusCh, focusNbs, forAtlas, filteredPool) {
-    const activeRoute = (forAtlas && STATE.routeId) ? routeById[STATE.routeId] : null;
+    const activeRoute = (forAtlas && STATE.view === 'routes' && STATE.routeId) ? routeById[STATE.routeId] : null;
     const routeDrawerHTML = activeRoute
       ? `<div class="hub-route-drawer">
-          <div class="hub-route-drawer-hd">
-            <span class="hub-route-k">📜 사료·연도 검증 역사 전파 여정</span>
-            <button type="button" class="hub-route-exit" data-route-clear>전체 지도로</button>
-          </div>
           <b class="hub-route-title">${esc(activeRoute.title)}</b>
           <span class="hub-route-span">${esc(activeRoute.eraSpan)}</span>
           <p class="hub-route-sum">${esc(activeRoute.summary)}</p>
-          <ol class="hub-route-stops">
-            ${activeRoute.stops.map(st => {
+          <ol class="hub-route-stops hub-thin-scroll">
+            ${activeRoute.stops.map((st, idx) => {
               const sn = byId[st.id];
               if (!sn) return '';
               return `<li>
-                <div class="hub-route-stop${sn.id === focusNode.id ? ' on' : ''}" data-route-stop="${esc(sn.id)}" role="button" tabindex="0">
+                <div class="hub-route-stop${sn.id === focusNode.id ? ' on' : ''}" data-route-stop="${esc(sn.id)}" data-route-idx="${idx}" role="button" tabindex="0">
                   <span class="hub-route-num">${st.step}</span>
                   <span class="hub-route-body">
                     <span class="hub-route-st-top">
                       <b>${esc(sn.t)}</b>
                       ${(sn.deep || sn.inSite) ? `<a class="hub-city-open" href="${esc(cardHref(sn))}">열기</a>` : ''}
                     </span>
-                    <span class="hub-route-st-meta">${esc(sn.yearLabel || '')} · 📍 ${esc(sn.place_label || '')} · <em>${esc(st.role)}</em></span>
+                    <span class="hub-route-st-meta">${esc(cleanShortYear(sn) || sn.yearLabel || '')} · ${esc(cleanPlaceLine(sn))} · <em>${esc(st.role)}</em></span>
                     <span class="hub-route-st-note">${esc(st.note)}</span>
                   </span>
                 </div>
@@ -1426,33 +1513,29 @@
         </div>`
       : '';
 
-    // 동일 도시에 카드가 여러 장이거나 클러스터를 클릭한 경우 정갈한 '이 도시의 이야기 목록' 서랍 표시 (전파 여정 모드 아닐 때)
     let cityList = (!activeRoute && forAtlas && STATE.clusterCards && STATE.clusterCards.length > 1) ? STATE.clusterCards : null;
     let cityTitle = STATE.clusterLabel || '';
     if (!activeRoute && forAtlas && !cityList && focusNode && focusNode.lat != null) {
       const sibs = sameSiteNodesFor(focusNode, filteredPool);
       if (sibs.length > 1) {
         cityList = sibs;
-        cityTitle = focusNode.place_label || shortPlaceName(focusNode);
+        cityTitle = cleanPlaceLine(focusNode);
       }
     }
 
     const cityDrawerHTML = (!activeRoute && forAtlas && cityList && cityList.length > 1)
       ? `<div class="hub-city-drawer">
           <div class="hub-city-drawer-hd">
-            <b>📍 ${esc(cityTitle || '이 도시의 이야기 목록')} (${cityList.length}장)</b>
-            <small>눌러서 카드 전환</small>
+            <b>${esc(cityTitle || '이 지역의 이야기')} (${cityList.length}장)</b>
+            <small>눌러서 전환</small>
           </div>
-          <ul class="hub-city-list">
+          <ul class="hub-city-list hub-thin-scroll">
             ${cityList.map(cn => `
               <li>
                 <div class="hub-city-row${cn.id === focusNode.id ? ' on' : ''}" data-city-pick="${esc(cn.id)}" role="button" tabindex="0">
                   <span style="min-width:0">
                     <span class="hub-city-row-t">${esc(cn.t)}</span>
-                    <span class="hub-city-row-m">
-                      <span>${cn.chNo}장${cn.yearLabel ? ' · ' + esc(cn.yearLabel) : ''}</span>
-                      ${cn.culture_sphere ? `<span class="hub-city-row-sph">${esc(cn.culture_sphere)}</span>` : ''}
-                    </span>
+                    <span class="hub-city-row-m">${cn.chNo}장${cn.yearLabel ? ' · ' + esc(cleanShortYear(cn) || cn.yearLabel) : ''}</span>
                   </span>
                   ${(cn.deep || cn.inSite) ? `<a class="hub-city-open" href="${esc(cardHref(cn))}">열기</a>` : ''}
                 </div>
@@ -1461,50 +1544,48 @@
         </div>`
       : '';
 
-    const histCnt = focusNbs.filter(nb => nb.isHist).length;
-    const goCalmCnt = focusNbs.length - histCnt;
-    const egoHeading = histCnt > 0
-      ? `연결된 이야기 (${focusNbs.length}장 · 📜 역사 계승 ${histCnt} · 주제 공명 ${goCalmCnt})`
-      : `주제 공명 · 함께 읽는 이웃 카드 (${focusNbs.length}장)`;
+    const egoHeading = `함께 이어지는 이야기 (${focusNbs.length}편)`;
+    const fullLocText = `${focusNode.place_label || focusNode.place || '보편 전통'}${focusNode.culture_sphere ? ' · ' + focusNode.culture_sphere : ''}`;
 
     return `
       <aside class="hub-inspector" aria-live="polite">
         ${routeDrawerHTML}
         ${cityDrawerHTML}
-        <p class="hub-insp-k">${focusCh.no}장 ${esc(focusCh.t)} · ${esc(focusNode.yearLabel || '')}</p>
+        <p class="hub-insp-k">${focusCh.no}장 ${esc(focusCh.t)}${focusNode.yearLabel ? ' · ' + esc(focusNode.yearLabel) : ''}</p>
         <h2>${esc(focusNode.t)}</h2>
-        <div style="margin:6px 0 8px">${renderGeoBadgeBtn(focusNode, false)}</div>
+        <button type="button" class="hub-insp-loc" data-geo-jump="${esc(focusNode.id)}" title="지도에서 이 장소로 이동">${esc(fullLocText)}</button>
         <p class="hub-insp-meta">${esc(focusNode.setName)}${focusNode.sub ? ' · ' + esc(focusNode.sub) : ''}</p>
-        ${focusNode.geo_context ? `<div class="hub-geo-note"><b>🗺 지역·역사 맥락 해설</b>${esc(focusNode.geo_context)}</div>` : ''}
+        ${focusNode.geo_context ? `<div class="hub-geo-note">${esc(focusNode.geo_context)}</div>` : ''}
         ${focusNode.q ? `<p class="hub-insp-q">“${esc(focusNode.q)}”</p>` : ''}
         <div class="hub-insp-acts">
-          ${focusNode.beyond ? `<a class="hub-btn gold" href="${focusNode.inSite && focusNode.deep ? esc(focusNode.deep) : 'beyond.html#' + esc(focusNode.id)}">✦ ${esc(focusNode.beyond.badge)} 열기</a>` : ''}
+          ${focusNode.beyond ? `<a class="hub-btn gold" href="${focusNode.inSite && focusNode.deep ? esc(focusNode.deep) : 'beyond.html#' + esc(focusNode.id)}">손끝 체험 열기</a>` : ''}
           ${focusNode.deep && focusNode.inSite ? `<a class="hub-btn pri" href="${esc(focusNode.deep)}">깊이 읽기 열기</a>` : ''}
-          ${focusNode.inSite ? `<a class="hub-btn" href="#c-${esc(focusNode.id)}">앞면 카드 요약</a>` : `<span class="hub-b new4" style="padding:6px 10px">4판 신규 검증 완료 카드</span>`}
+          ${focusNode.inSite ? `<a class="hub-btn" href="#c-${esc(focusNode.id)}">앞면 카드 요약</a>` : `<span class="hub-b-calm">수록 예정 이야기</span>`}
         </div>
-        <b style="font-size:13.2px">${egoHeading}</b>
-        ${focusNbs.length ? `<ul class="hub-ego-list">${focusNbs.map(nb => `
+        <b class="hub-ego-hd">${egoHeading}</b>
+        ${focusNbs.length ? `<ul class="hub-ego-list hub-thin-scroll">${focusNbs.map(nb => `
           <li><button type="button" class="${nb.isHist ? 'is-hist' : ''}" data-focus-jump="${esc(nb.id)}">
             <span class="go-dir-tag${nb.isHist ? ' hist' : ' calm'}">${esc(nb.dir)}</span>
             <span style="min-width:0">
-              <b style="display:block;font:700 13.6px var(--serif)">${esc(nb.node.t)} <small style="font-weight:500;font-family:var(--sans);font-size:11px;color:var(--ink2)">(${esc(nb.node.yearLabel || '')})</small></b>
-              <small style="display:block;color:var(--verm);font-weight:600;font-size:11.5px">📍 ${esc(nb.node.place_label || nb.node.place || '보편 전통')}</small>
-              ${nb.isHist && nb.histWhy ? `<span class="go-hist-why">${esc(nb.histWhy)}</span>` : `<small style="color:var(--ink2);font-size:11.5px">${nb.node.chNo}장 · ${esc(nb.label)}</small>`}
+              <b style="display:block;font:700 13.4px var(--serif)">${esc(nb.node.t)} <small style="font-weight:500;font-family:var(--sans);font-size:11px;color:var(--ink2)">${nb.node.yearLabel ? '(' + esc(cleanShortYear(nb.node) || nb.node.yearLabel) + ')' : ''}</small></b>
+              <small style="display:block;color:var(--ink3);font-weight:500;font-size:11.3px">${esc(cleanPlaceLine(nb.node))}</small>
+              ${nb.isHist && nb.histWhy ? `<span class="go-hist-why">${esc(nb.histWhy)}</span>` : `<small style="color:var(--ink2);font-size:11.3px">${nb.node.chNo}장 · ${esc(nb.label)}</small>`}
             </span>
-          </button></li>`).join('')}</ul>` : `<p style="margin:6px 0 0;font-size:12.5px;color:var(--ink2)">아직 연결된 이웃 카드가 없어요.</p>`}
+          </button></li>`).join('')}</ul>` : `<p style="margin:4px 0 0;font-size:12.3px;color:var(--ink2)">연결된 이웃 이야기가 아직 없습니다.</p>`}
       </aside>`;
   }
 
   async function drawHubDOM(viewEl) {
-    if (STATE.view === 'map' && !ATLAS) {
+    if ((STATE.view === 'map' || STATE.view === 'routes') && !ATLAS) {
       try { await ensureAtlas(); } catch (e) {}
     }
-    const filtered = filterNodes();
-    const C = G.counts || {};
-    const linkedDeepCount = C.linkedDeep ?? C.builtDeep ?? 0;
-    const builtDeepCount = C.builtDeep ?? C.linkedDeep ?? 0;
-    const mappedCount = C.mappedCards ?? G.nodes.filter(n => n.lat != null).length;
+    if (STATE.view === 'routes') {
+      ensureDefaultRouteSelection();
+    } else {
+      STATE.routeId = '';
+    }
 
+    const filtered = filterNodes();
     const focusNode = byId[STATE.focus] || filtered[0] || G.nodes[0];
     const focusCh = chById[focusNode.ch] || { no: 1, t: '', color: '#233A7C' };
     const focusNbs = adj[focusNode.id] || [];
@@ -1526,14 +1607,37 @@
       return true;
     });
 
+    // 활성 드롭다운 필터 집계
+    const activeFilterList = [];
+    if (STATE.ch && chById[STATE.ch]) activeFilterList.push({ k: 'ch', label: `${chById[STATE.ch].no}장 ${chById[STATE.ch].t}` });
+    if (STATE.era) {
+      const eo = (G.eras || []).find(x => x.id === STATE.era);
+      if (eo) activeFilterList.push({ k: 'era', label: eo.t });
+    }
+    if (STATE.region) {
+      const ro = (G.regions || []).find(x => x.id === STATE.region);
+      if (ro) activeFilterList.push({ k: 'region', label: ro.t });
+    }
+    if (STATE.sphere) {
+      const so = (G.cultureSpheres || []).find(x => x.id === STATE.sphere);
+      if (so) activeFilterList.push({ k: 'sphere', label: so.t });
+    }
+    if (STATE.scope !== 'all') {
+      const scLabels = { site: '바로 읽는 이야기', deep: '깊이 읽기 수록', beyond: '손끝 체험 수록', new4v: '새로 엮은 이야기' };
+      activeFilterList.push({ k: 'scope', label: scLabels[STATE.scope] || STATE.scope });
+    }
+
+    const hasSearchOrFilter = Boolean(STATE.q.trim() || activeFilterList.length > 0);
+    const hasClusterSelection = Boolean(STATE.view === 'map' && STATE.clusterCards && STATE.clusterCards.length > 1);
+
     let stageHTML = '';
     if (STATE.view === 'net') {
       stageHTML = `
         <div class="hub-net-grid">
           <div class="hub-canvas-wrap" id="hubCanvasBox">
-            <canvas class="hub-canvas" aria-label="전권 양방향 연결 그물망 캔버스"></canvas>
+            <canvas class="hub-canvas" aria-label="이야기 연결망 캔버스"></canvas>
             <div class="hub-net-hud">
-              <div class="hub-net-legend">● 장별 고유색 · 금테=깊은 카드(${builtDeepCount}장) · 붉은 실선=사료 검증 역사 계승 · 점선=주제 공명 함께 읽기</div>
+              <div class="hub-net-legend">● 장별 고유색 · 금빛 테두리=깊이 읽기 · 붉은 실선=역사 계승 · 점선=주제 공명</div>
               <div class="hub-net-zoom">
                 <button type="button" data-z-in aria-label="확대">＋</button>
                 <button type="button" data-z-out aria-label="축소">－</button>
@@ -1541,296 +1645,305 @@
               </div>
             </div>
           </div>
-          ${renderInspectorHTML(focusNode, focusCh, focusNbs, false, filtered)}
+          <div class="hub-inspector-host" id="hubInspectorHost">
+            ${renderInspectorHTML(focusNode, focusCh, focusNbs, false, filtered)}
+          </div>
         </div>`;
     } else if (STATE.view === 'era') {
       stageHTML = `
         <section class="hub-era-box">
-          <b style="font:700 17px var(--serif)">이천 년 시간 막대 · 시대를 눌러 걸러 보세요</b>
+          <b style="font:700 17px var(--serif)">이천 년 시간 흐름 · 시대를 골라 이야기를 펼쳐 보세요</b>
           <div class="hub-era-bars">
-            ${G.eras.map(e => `<button type="button" class="hub-era-card" data-era-pick="${e.id}" aria-pressed="${STATE.era === e.id}"><b>${esc(e.t)}</b><small>${esc(e.range)}</small><span class="cnt">카드 ${eraCounts[e.id] || 0}장</span></button>`).join('')}
+            ${G.eras.map(e => `<button type="button" class="hub-era-card" data-era-pick="${e.id}" aria-pressed="${STATE.era === e.id}"><b>${esc(e.t)}</b><small>${esc(e.range)}</small><span class="cnt">${eraCounts[e.id] || 0}편</span></button>`).join('')}
           </div>
         </section>`;
-    } else if (STATE.view === 'map') {
+    } else if (STATE.view === 'map' || STATE.view === 'routes') {
+      const isRoutes = STATE.view === 'routes';
       const routesList = G.historicalRoutes || [];
+      const activeRt = isRoutes ? ensureDefaultRouteSelection() : null;
+
       stageHTML = `
         <section class="hub-atlas-section" id="hubAtlasSection">
-          <div class="hub-route-bar" role="region" aria-label="1차 사료 기반 검증된 역사 전파 길">
-            <div class="hub-route-bar-hd">
-              <b>📜 검증된 역사 전파 길 <small>(1차 사료 · 선후 연도 검증 ${routesList.length}선)</small></b>
-              <span>단순 독서 추천(점선)과 구분해 실제 전래·번역·계승만 화살표(→)로 표시해요</span>
+          ${isRoutes && activeRt ? `
+          <div class="hub-tour-deck" role="region" aria-label="열 갈래 전파 길 정거장 투어">
+            <div class="hub-tour-left">
+              <select id="hubRouteSelect" class="hub-route-select" aria-label="전파 여정 선택">
+                ${routesList.map(rt => `<option value="${esc(rt.id)}"${rt.id === activeRt.id ? ' selected' : ''}>${esc(SHORT_ROUTE_LABELS[rt.id] || rt.title)} (${esc(rt.eraSpan)})</option>`).join('')}
+              </select>
+              <button type="button" class="hub-tour-overview" data-tour-overview>전체 경로 한눈에</button>
             </div>
-            <div class="hub-route-pills">
-              <button type="button" class="hub-route-pill" data-route-id="" aria-pressed="${!STATE.routeId}">🗺 전체 아틀라스 (일반)</button>
-              ${routesList.map(rt => `<button type="button" class="hub-route-pill" data-route-id="${esc(rt.id)}" aria-pressed="${STATE.routeId === rt.id}" title="${esc(rt.title)} (${esc(rt.eraSpan)})">${esc(SHORT_ROUTE_LABELS[rt.id] || rt.title)}</button>`).join('')}
+            <div class="hub-tour-stepper" id="hubTourStepper">
+              ${renderTourStepperInnerHTML(activeRt)}
             </div>
-          </div>
-          <div class="hub-atlas-top">
-            <div class="hub-lens-tabs" role="group" aria-label="5대 역사 권역 확대 렌즈">
-              ${LENS_PRESETS.map(l => `<button type="button" class="hub-lens-btn" data-lens-id="${esc(l.id)}" aria-pressed="${!STATE.routeId && STATE.lens === l.id}">${esc(l.t)}</button>`).join('')}
-            </div>
-            <div class="hub-atlas-ctrls" role="group" aria-label="지도 배율 조절">
-              <button type="button" data-az-in aria-label="지도 확대">＋ 확대</button>
-              <button type="button" data-az-out aria-label="지도 축소">－ 축소</button>
-              <button type="button" data-az-world>${STATE.routeId ? '여정 맞춤' : '초기화'}</button>
-            </div>
-          </div>
+          </div>` : ''}
+
           <div class="hub-atlas-grid">
             <div class="hub-atlas-col">
               <div class="hub-atlas-wrap" id="hubAtlasBox">
-                <canvas class="hub-atlas-canvas" aria-label="양피지 세계 기독교 문화 역사 아틀라스"></canvas>
+                ${!isRoutes ? `
+                <div class="hub-float-lenses" role="group" aria-label="권역 바로가기">
+                  ${LENS_PRESETS.map(l => `<button type="button" class="hub-lens-btn" data-lens-id="${esc(l.id)}" aria-pressed="${STATE.lens === l.id}">${esc(l.t)}</button>`).join('')}
+                </div>` : ''}
+                <canvas class="hub-atlas-canvas" aria-label="양피지 세계 기독교 문화 역사 지도"></canvas>
+                <div class="hub-float-zoom" role="group" aria-label="지도 배율 조절">
+                  <button type="button" data-az-in aria-label="지도 확대">＋</button>
+                  <button type="button" data-az-out aria-label="지도 축소">－</button>
+                  <button type="button" data-az-world>${isRoutes ? '여정 맞춤' : '초기화'}</button>
+                </div>
                 <div class="hub-atlas-tip" id="hubAtlasTip" hidden></div>
               </div>
               <div class="hub-atlas-foot">
-                ${STATE.routeId
-                  ? `<span>📜 검증된 역사 전파 여정 · 번호 인장(1→2→3)=시대순 거점 · 붉은 실선 화살표(→)=사료 검증 직접 전래(출발 연도 &lt; 도착 연도)</span>
-                     <span>거점 인장을 누르면 우측에서 전래 근거와 카드를 바로 열어요</span>`
-                  : `<span>● 문화권 원형 핀 · 붉은 실선 화살표(→)=사료 검증 역사 계승(선후 연도 검증) · 차분한 점선(--)=주제 공명·함께 읽기(화살표 없음)</span>
-                     <span>마우스를 올리면 요약 툴팁, 클릭하면 우측 상세 서랍(${mappedFiltered.length}장)</span>`}
+                ${isRoutes
+                  ? `<span>번호 인장(1→2→3) = 시대순 정거장 · 붉은 실선 화살표(→) = 사료로 확인된 전래 경로</span>
+                     <span>이전·다음 정거장 버튼이나 인장을 눌러 여정을 따라가 보세요</span>`
+                  : `<span>● 문화권 거점 · 붉은 실선 화살표(→) = 역사 계승 · 점선(--) = 함께 읽는 이야기</span>
+                     <span>거점을 누르면 우측 패널에 이야기를 펼쳐요</span>`}
               </div>
             </div>
-            ${renderInspectorHTML(focusNode, focusCh, focusNbs, true, filtered)}
-          </div>
-          <div class="hub-global-shelf" id="hubGlobalShelf" aria-label="보편 절기 및 상징 카드 선반">
-            <div class="hub-global-hd">
-              <h3>🌐 특정 지역을 넘어 세계가 함께 나누는 보편 절기·상징 카드 (${globalUniversal.length}장)</h3>
-              <small>단일 도시에 묶이지 않는 세계 교회 공통 전례·언어·생활 전통이에요</small>
+            <div class="hub-inspector-host" id="hubInspectorHost">
+              ${renderInspectorHTML(focusNode, focusCh, focusNbs, true, filtered)}
             </div>
-            <div class="hub-global-track">
+          </div>
+
+          ${!isRoutes && globalUniversal.length ? `
+          <div class="hub-global-shelf" id="hubGlobalShelf" aria-label="보편 절기 및 상징 이야기 선반">
+            <div class="hub-global-hd">
+              <div class="hub-global-hd-copy">
+                <h3>특정 도시를 넘어 세계가 함께 나누는 절기·상징 (${globalUniversal.length}편)</h3>
+                <small>한 도시에 묶이지 않는 공통 전례와 일상 언어 이야기</small>
+              </div>
+              <div class="hub-shelf-arrows">
+                <button type="button" class="hub-shelf-arrow" data-gl-prev aria-label="이전 카드로 스크롤">‹</button>
+                <button type="button" class="hub-shelf-arrow" data-gl-next aria-label="다음 카드로 스크롤">›</button>
+              </div>
+            </div>
+            <div class="hub-global-track" id="hubGlobalTrack">
               ${globalUniversal.map(gn => `<button type="button" class="hub-global-card${gn.id === focusNode.id ? ' on' : ''}" data-global-pick="${esc(gn.id)}">
-                <span class="hub-badge-row">
-                  <span class="hub-b">${gn.chNo}장</span>
-                  ${gn.deep && gn.inSite ? '<span class="hub-b deep">깊이 읽기</span>' : ''}
-                  <span class="hub-b" style="color:var(--verm)">${esc(gn.culture_sphere || '보편 전통')}</span>
-                </span>
                 <b>${esc(gn.t)}</b>
-                <span>${esc(gn.geo_context || gn.sub)}</span>
+                <span>${esc(gn.sub || gn.geo_context || gn.setName)}</span>
               </button>`).join('')}
             </div>
-          </div>
+          </div>` : ''}
         </section>`;
     } else if (STATE.view === 'beyond') {
       stageHTML = `
         <section class="hub-era-box">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
             <div>
-              <b style="font:700 19px var(--serif)">[기준 너머 더 좋은 제안] 1·2차 명품 인터랙션 체험실</b>
-              <p style="margin:4px 0 0;font-size:14px;color:var(--ink2)">테네브레 15촛불, 파피루스 P52 코덱스, 귀도의 손 & 40성부 공간음향, 루오 검은 납선, 성당 자오선, 6점 점자, 시점 회전을 바로 체험해 보세요.</p>
+              <b style="font:700 18.5px var(--serif)">손끝으로 직접 만져 보는 여덟 가지 체험</b>
+              <p style="margin:4px 0 0;font-size:13.8px;color:var(--ink2)">오늘 날짜 성당 자오선 햇빛 계산, 테네브레 촛불 소등, 파피루스 실물 크기 대조, 귀도의 손 계이름과 6점 점자를 직접 움직여 보세요.</p>
             </div>
-            <a class="hub-btn gold" href="beyond.html#lent-tenebrae">9종 전체 화면 체험관(beyond.html) 열기 →</a>
+            <a class="hub-btn gold" href="beyond.html#lent-tenebrae">전체 화면 체험실 열기 →</a>
           </div>
           <div class="byd-pills" style="margin-top:12px;margin-bottom:0">
-            <button type="button" class="byd-pill" data-byd-demo="tenebrae" aria-pressed="true">🕯 테네브레 15촛불 소등</button>
-            <button type="button" class="byd-pill" data-byd-demo="p52" aria-pressed="false">📜 파피루스 P52 신용카드 1:1</button>
-            <button type="button" class="byd-pill" data-byd-demo="guido" aria-pressed="false">✋ 귀도의 손 계이름</button>
-            <button type="button" class="byd-pill" data-byd-demo="tallis" aria-pressed="false">🏛 40성부 8합창단 공간음향</button>
-            <button type="button" class="byd-pill" data-byd-demo="rouault" aria-pressed="false">🎨 루오 검은 납선 실험</button>
-            <button type="button" class="byd-pill" data-byd-demo="meridian" aria-pressed="false">☀ 볼로냐 성당 자오선</button>
-            <button type="button" class="byd-pill" data-byd-demo="braille" aria-pressed="false">⠿ 브라이 6점 점자</button>
-            <button type="button" class="byd-pill" data-byd-demo="rotate" aria-pressed="false">↻ 슈비보겐 180° 회전</button>
+            <button type="button" class="byd-pill" data-byd-demo="tenebrae" aria-pressed="true">테네브레 15촛불 소등</button>
+            <button type="button" class="byd-pill" data-byd-demo="p52" aria-pressed="false">파피루스 P52 실물 대조</button>
+            <button type="button" class="byd-pill" data-byd-demo="guido" aria-pressed="false">귀도의 손 계이름</button>
+            <button type="button" class="byd-pill" data-byd-demo="tallis" aria-pressed="false">40성부 공간음향</button>
+            <button type="button" class="byd-pill" data-byd-demo="rouault" aria-pressed="false">루오 검은 납선 실험</button>
+            <button type="button" class="byd-pill" data-byd-demo="meridian" aria-pressed="false">볼로냐 성당 자오선</button>
+            <button type="button" class="byd-pill" data-byd-demo="braille" aria-pressed="false">브라이 6점 점자</button>
+            <button type="button" class="byd-pill" data-byd-demo="rotate" aria-pressed="false">슈비보겐 시점 회전</button>
           </div>
           <div id="hubBeyondStage"></div>
         </section>`;
     }
 
+    // 하단 영역: 기본 상태에서는 3줄 엄선 큐레이션 선반 + '전체 카드 목록 펼쳐보기 (24장씩 보기)' 버튼만 표시!
+    let bottomHTML = '';
+    if (!hasSearchOrFilter && !hasClusterSelection && !STATE.showAllCards) {
+      bottomHTML = `
+        <section class="hub-curated-zone" aria-label="테마별 엄선 이야기 선반">
+          <div class="hub-curated-head">
+            <h2>지도 아래에서 먼저 펼쳐 보는 열여덟 편</h2>
+            <small>장소 이름을 누르면 위 지도에서 그 도시로 바로 날아갑니다</small>
+          </div>
+          ${CURATED_HUB_SHELVES.map(sh => {
+            const cards = sh.ids.map(id => byId[id]).filter(Boolean);
+            return `<div class="hub-shelf-block">
+              <div class="hub-shelf-title">
+                <h3>${esc(sh.title)}</h3>
+                <span>${esc(sh.desc)}</span>
+              </div>
+              <div class="hub-shelf-grid">
+                ${cards.map(renderDietCardHTML).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+          <div class="hub-more-bar">
+            <button type="button" class="hub-more-btn" id="hubOpenAllBtn">전체 카드 목록 펼쳐보기 (24장씩 보기)</button>
+          </div>
+        </section>`;
+    } else {
+      const listPool = (hasClusterSelection && !hasSearchOrFilter) ? STATE.clusterCards : filtered;
+      const listHeading = (hasClusterSelection && !hasSearchOrFilter)
+        ? `${STATE.clusterLabel || '선택한 지역'}의 이야기`
+        : (hasSearchOrFilter ? '고른 조건에 맞는 이야기' : '전체 수록 이야기');
+      const visibleCards = listPool.slice(0, STATE.pageLimit);
+      const remain = Math.max(0, listPool.length - visibleCards.length);
+
+      bottomHTML = `
+        <section aria-label="카드 목록">
+          <div class="hub-list-hd">
+            <h2>${esc(listHeading)} <span>(${listPool.length}장)</span></h2>
+            <div style="display:flex;gap:8px;align-items:center">
+              ${hasClusterSelection && !hasSearchOrFilter ? `<button type="button" class="hub-btn" id="hubClearClusterBtn">지역 선택 해제</button>` : ''}
+              ${STATE.showAllCards && !hasSearchOrFilter && !hasClusterSelection ? `<button type="button" class="hub-btn" id="hubCloseAllBtn">추천 선반으로 돌아가기</button>` : ''}
+            </div>
+          </div>
+          ${visibleCards.length ? `<div class="hub-grid" id="hubGrid">
+            ${visibleCards.map(renderDietCardHTML).join('')}
+          </div>` : `<div class="hub-loading" style="text-align:center">고른 조건에 맞는 이야기가 없습니다. 검색어나 조건을 조금 넓혀 보세요.</div>`}
+          ${remain > 0 ? `<div class="hub-more-bar">
+            <button type="button" class="hub-more-btn" id="hubMoreBtn">더 보기 (+${Math.min(PAGE_STEP, remain)}장 · 남은 ${remain}장)</button>
+          </div>` : ''}
+        </section>`;
+    }
+
     viewEl.innerHTML = `
       <div class="wrap hub-page">
-        <header class="hub-hero">
-          <div class="hub-hero-top">
-            <div>
-              <h1>전권 탐색 허브 · 양피지 역사 아틀라스</h1>
-              <p>열두 장의 경계를 넘어 시대 · 실제 지리 아틀라스 · 세부 문화권 · 양방향 연결 고리(<code>go</code>)로 이어진 기독교 문화 카드들을 한눈에 건너다보세요.</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="hub-btn gold" href="beyond.html#lent-tenebrae">✦ 기준 너머 9대 카드 체험관</a>
-              <a class="hub-btn" href="#home">← 오늘 펼친 쪽</a>
-            </div>
+        <div class="hub-top-bar">
+          <div class="hub-stage-tabs" role="tablist" aria-label="탐색 무대 전환">
+            <button type="button" class="hub-vtab" role="tab" data-v="map" aria-selected="${STATE.view === 'map'}">세계 지도</button>
+            <button type="button" class="hub-vtab" role="tab" data-v="routes" aria-selected="${STATE.view === 'routes'}">열 갈래 전파 길</button>
+            <button type="button" class="hub-vtab" role="tab" data-v="era" aria-selected="${STATE.view === 'era'}">시대 흐름 (1~21세기)</button>
+            <button type="button" class="hub-vtab" role="tab" data-v="net" aria-selected="${STATE.view === 'net'}">이야기 연결망</button>
+            <button type="button" class="hub-vtab" role="tab" data-v="beyond" aria-selected="${STATE.view === 'beyond'}">손끝 체험 카드</button>
           </div>
-          <div class="hub-kpis">
-            <span class="hub-kpi">사이트 앞면 <b>${C.siteCards ?? 477}장</b></span>
-            <span class="hub-kpi">깊은 카드 정식 개통 <b>${linkedDeepCount}장</b></span>
-            <span class="hub-kpi">4판 신규 확장 연결 <b>+${C.new4v ?? 0}장</b></span>
-            <span class="hub-kpi">정밀 역사 좌표 수록 <b>${mappedCount}장</b></span>
-            <span class="hub-kpi">사료 검증 역사 전파 <b>${C.histRoutes ?? 10}대 여정 · ${C.histEdges ?? 68}쌍</b></span>
-            <span class="hub-kpi">주제 공명 연결망 <b>${C.totalEdges ?? 0}개</b></span>
-          </div>
-        </header>
-
-        <div class="hub-toolbar">
-          <div class="hub-vtabs" role="tablist">
-            <button type="button" class="hub-vtab" role="tab" data-v="net" aria-selected="${STATE.view === 'net'}">🕸 연결 그물망 (go)</button>
-            <button type="button" class="hub-vtab" role="tab" data-v="map" aria-selected="${STATE.view === 'map'}">🗺 지역 · 양피지 아틀라스</button>
-            <button type="button" class="hub-vtab" role="tab" data-v="era" aria-selected="${STATE.view === 'era'}">⏳ 시대 흐름 (1~21세기)</button>
-            <button type="button" class="hub-vtab" role="tab" data-v="beyond" aria-selected="${STATE.view === 'beyond'}">✦ 기준 너머 명품 모듈</button>
-          </div>
-          <div class="hub-filters">
-            <input type="search" class="hub-search" id="hubQ" placeholder="카드 제목, 국가·도시(시나이·볼로냐·김제·쿠스코), 문화권 검색…" value="${esc(STATE.q)}">
-            <select class="hub-select" id="hubScope" aria-label="수록 범위">
-              <option value="all"${STATE.scope === 'all' ? ' selected' : ''}>전권 연결망 (${C.totalNodes ?? G.nodes.length}장)</option>
-              <option value="site"${STATE.scope === 'site' ? ' selected' : ''}>현재 사이트 (${C.siteCards ?? 477}장)</option>
-              <option value="deep"${STATE.scope === 'deep' ? ' selected' : ''}>깊은 카드 개통 (${builtDeepCount}장)</option>
-              <option value="beyond"${STATE.scope === 'beyond' ? ' selected' : ''}>기준 너머 인터랙션 (${C.beyondCards ?? 17}장)</option>
-              <option value="new4v"${STATE.scope === 'new4v' ? ' selected' : ''}>4판 순수 신규 (+${C.new4v ?? 0}장)</option>
-            </select>
-            <select class="hub-select" id="hubCh" aria-label="장 선택">
-              <option value="">열두 장 전체</option>
-              ${G.chapters.map(c => `<option value="${c.id}"${STATE.ch === c.id ? ' selected' : ''}>${c.no}장 ${esc(c.t)}</option>`).join('')}
-            </select>
-            <select class="hub-select" id="hubEra" aria-label="시대 선택">
-              <option value="">모든 시대</option>
-              ${G.eras.map(e => `<option value="${e.id}"${STATE.era === e.id ? ' selected' : ''}>${esc(e.t)}</option>`).join('')}
-            </select>
-            <select class="hub-select" id="hubReg" aria-label="지리 권역 선택">
-              <option value="">모든 지리 권역</option>
-              ${G.regions.map(r => `<option value="${r.id}"${STATE.region === r.id ? ' selected' : ''}>${esc(r.t)}</option>`).join('')}
-            </select>
-            <select class="hub-select" id="hubSph" aria-label="세부 문화권 선택">
-              <option value="">모든 세부 문화권</option>
-              ${(G.cultureSpheres || []).map(s => `<option value="${s.id}"${STATE.sphere === s.id ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}
-            </select>
-            ${(STATE.ch || STATE.era || STATE.region || STATE.sphere || STATE.q || STATE.scope !== 'all') ? `<button type="button" class="hub-btn" id="hubReset">필터 초기화</button>` : ''}
+          <div class="hub-top-right">
+            <input type="search" class="hub-search" id="hubQ" placeholder="제목, 도시, 인물 검색…" aria-label="카드 검색" value="${esc(STATE.q)}">
+            <button type="button" class="hub-filter-toggle${activeFilterList.length ? ' has-active' : ''}" id="hubFilterToggle" aria-expanded="${STATE.filtersOpen}">
+              <span>조건 걸러보기</span>
+              ${activeFilterList.length ? `<span class="hub-filter-cnt">${activeFilterList.length}</span>` : ''}
+              <span aria-hidden="true">${STATE.filtersOpen ? '▴' : '▾'}</span>
+            </button>
           </div>
         </div>
+
+        <div class="hub-filter-drawer" id="hubFilterDrawer"${STATE.filtersOpen ? '' : ' hidden'}>
+          <select class="hub-select" id="hubCh" aria-label="장 선택">
+            <option value="">열두 장 전체</option>
+            ${G.chapters.map(c => `<option value="${c.id}"${STATE.ch === c.id ? ' selected' : ''}>${c.no}장 ${esc(c.t)}</option>`).join('')}
+          </select>
+          <select class="hub-select" id="hubEra" aria-label="시대 선택">
+            <option value="">모든 시대</option>
+            ${G.eras.map(e => `<option value="${e.id}"${STATE.era === e.id ? ' selected' : ''}>${esc(e.t)}</option>`).join('')}
+          </select>
+          <select class="hub-select" id="hubReg" aria-label="지리 권역 선택">
+            <option value="">모든 지리 권역</option>
+            ${G.regions.map(r => `<option value="${r.id}"${STATE.region === r.id ? ' selected' : ''}>${esc(r.t)}</option>`).join('')}
+          </select>
+          <select class="hub-select" id="hubSph" aria-label="세부 문화권 선택">
+            <option value="">모든 세부 문화권</option>
+            ${(G.cultureSpheres || []).map(s => `<option value="${s.id}"${STATE.sphere === s.id ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}
+          </select>
+          <select class="hub-select" id="hubScope" aria-label="수록 범위">
+            <option value="all"${STATE.scope === 'all' ? ' selected' : ''}>전체 수록 이야기</option>
+            <option value="site"${STATE.scope === 'site' ? ' selected' : ''}>바로 읽는 이야기</option>
+            <option value="deep"${STATE.scope === 'deep' ? ' selected' : ''}>깊이 읽기 수록</option>
+            <option value="beyond"${STATE.scope === 'beyond' ? ' selected' : ''}>손끝 체험 수록</option>
+            <option value="new4v"${STATE.scope === 'new4v' ? ' selected' : ''}>새로 엮은 이야기</option>
+          </select>
+          ${(activeFilterList.length || STATE.q) ? `<button type="button" class="hub-btn" id="hubReset">조건 초기화</button>` : ''}
+        </div>
+
+        ${!STATE.filtersOpen && activeFilterList.length ? `
+        <div class="hub-active-chips" aria-label="적용된 조건">
+          ${activeFilterList.map(f => `<button type="button" class="hub-chip" data-clear-filter="${esc(f.k)}">${esc(f.label)} ×</button>`).join('')}
+          <button type="button" class="hub-chip-reset" id="hubChipResetAll">모두 해제</button>
+        </div>` : ''}
 
         ${stageHTML}
-
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin:18px 0 10px">
-          <h2 style="margin:0;font:700 20px var(--serif)">고른 조건에 맞는 카드 <span>(${filtered.length}장)</span></h2>
-          <small style="color:var(--ink2)">📍 지역 문화 배지를 누르면 양피지 아틀라스에서 해당 도시를 바로 확대해요</small>
-        </div>
-        <div class="hub-grid" id="hubGrid">
-          ${filtered.slice(0, 140).map(n => {
-            const ch = chById[n.ch] || { color: '#233A7C' };
-            return `<article class="hub-card-item" style="--pc:${ch.color}">
-              <a class="hub-card-th" href="${esc(cardHref(n))}" data-card-id="${esc(n.id)}" aria-label="${esc(n.t)} 열기">${n.img && !n.typ ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : esc([...n.t][0] || '✦')}</a>
-              <div class="hub-card-main">
-                <span class="hub-badge-row">
-                  <span class="hub-b">${n.chNo}장</span>
-                  ${n.deep && n.inSite ? '<span class="hub-b deep">깊이 읽기</span>' : ''}
-                  ${n.beyond ? '<span class="hub-b byd">✦ 기준 너머</span>' : ''}
-                  ${!n.inSite ? '<span class="hub-b new4">4판 신규</span>' : ''}
-                </span>
-                <a class="hub-card-link" href="${esc(cardHref(n))}" data-card-id="${esc(n.id)}">
-                  <b style="display:block;font:700 15.2px/1.34 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.t)}</b>
-                  <span style="display:block;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.yearLabel ? n.yearLabel + ' · ' : '')}${esc(n.sub || n.setName)}</span>
-                </a>
-                <div>${renderGeoBadgeBtn(n, true)}</div>
-              </div>
-            </article>`;
-          }).join('')}
-        </div>
+        ${bottomHTML}
       </div>`;
 
-    // 탭 전환: 지도 탭을 처음 누르면 항상 '세계 전체'가 한눈에 보이도록 초기화
+    let atlasCtrl = null;
+
+    // 무대 전환 탭 이벤트
     viewEl.querySelectorAll('.hub-vtab').forEach(b => b.onclick = () => {
       const nextV = b.dataset.v;
-      if (nextV === 'map' && STATE.view !== 'map' && STATE.lens === 'world') {
-        STATE.mapCam = { lon: 8.0, lat: 18.0, zoom: 1.0 };
-      }
+      if (nextV === STATE.view) return;
       STATE.view = nextV;
+      STATE.clusterCards = null;
+      STATE.clusterLabel = '';
+      if (nextV === 'map') {
+        STATE.routeId = '';
+        STATE.lens = 'world';
+        STATE.mapCam = { lon: 8.0, lat: 18.0, zoom: 1.0 };
+      } else if (nextV === 'routes') {
+        const rt = ensureDefaultRouteSelection();
+        if (rt) {
+          STATE.routeStepIdx = 0;
+          if (rt.stops && rt.stops[0]) STATE.focus = rt.stops[0].id;
+          STATE.mapCam = { lon: rt.cam.lon, lat: rt.cam.lat, zoom: rt.cam.zoom };
+        }
+      }
       drawHubDOM(viewEl);
     });
 
+    // 조건 걸러보기 서랍 토글
+    const ftBtn = viewEl.querySelector('#hubFilterToggle');
+    if (ftBtn) {
+      ftBtn.onclick = () => {
+        STATE.filtersOpen = !STATE.filtersOpen;
+        drawHubDOM(viewEl);
+      };
+    }
+
+    // 검색 입력
     const qIn = viewEl.querySelector('#hubQ');
     let qTimer = 0;
     qIn.addEventListener('input', () => {
       clearTimeout(qTimer);
       qTimer = setTimeout(() => {
-        STATE.q = qIn.value; const caret = qIn.selectionStart;
+        STATE.q = qIn.value;
+        STATE.pageLimit = PAGE_STEP;
+        const caret = qIn.selectionStart;
         drawHubDOM(viewEl).then(() => {
           const q2 = viewEl.querySelector('#hubQ');
           if (q2) { q2.focus(); try { q2.setSelectionRange(caret, caret); } catch (e) {} }
         });
       }, 180);
     });
-    viewEl.querySelector('#hubScope').onchange = ev => { STATE.scope = ev.target.value; STATE.clusterCards = null; drawHubDOM(viewEl); };
-    viewEl.querySelector('#hubCh').onchange = ev => { STATE.ch = ev.target.value; STATE.clusterCards = null; drawHubDOM(viewEl); };
-    viewEl.querySelector('#hubEra').onchange = ev => { STATE.era = ev.target.value; STATE.clusterCards = null; drawHubDOM(viewEl); };
-    viewEl.querySelector('#hubReg').onchange = ev => { STATE.region = ev.target.value; STATE.clusterCards = null; drawHubDOM(viewEl); };
-    viewEl.querySelector('#hubSph').onchange = ev => { STATE.sphere = ev.target.value; STATE.clusterCards = null; drawHubDOM(viewEl); };
-    const rst = viewEl.querySelector('#hubReset');
-    if (rst) rst.onclick = () => {
+
+    // 드롭다운 필터 이벤트
+    viewEl.querySelector('#hubScope').onchange = ev => { STATE.scope = ev.target.value; STATE.pageLimit = PAGE_STEP; STATE.clusterCards = null; drawHubDOM(viewEl); };
+    viewEl.querySelector('#hubCh').onchange = ev => { STATE.ch = ev.target.value; STATE.pageLimit = PAGE_STEP; STATE.clusterCards = null; drawHubDOM(viewEl); };
+    viewEl.querySelector('#hubEra').onchange = ev => { STATE.era = ev.target.value; STATE.pageLimit = PAGE_STEP; STATE.clusterCards = null; drawHubDOM(viewEl); };
+    viewEl.querySelector('#hubReg').onchange = ev => { STATE.region = ev.target.value; STATE.pageLimit = PAGE_STEP; STATE.clusterCards = null; drawHubDOM(viewEl); };
+    viewEl.querySelector('#hubSph').onchange = ev => { STATE.sphere = ev.target.value; STATE.pageLimit = PAGE_STEP; STATE.clusterCards = null; drawHubDOM(viewEl); };
+
+    const resetAllFilters = () => {
       STATE.scope = 'all'; STATE.ch = ''; STATE.era = ''; STATE.region = ''; STATE.sphere = ''; STATE.q = '';
-      STATE.clusterCards = null;
+      STATE.pageLimit = PAGE_STEP; STATE.clusterCards = null; STATE.clusterLabel = '';
       drawHubDOM(viewEl);
     };
+    const rst = viewEl.querySelector('#hubReset');
+    if (rst) rst.onclick = resetAllFilters;
+    const chipRst = viewEl.querySelector('#hubChipResetAll');
+    if (chipRst) chipRst.onclick = resetAllFilters;
+    viewEl.querySelectorAll('[data-clear-filter]').forEach(b => b.onclick = () => {
+      const k = b.dataset.clearFilter;
+      if (k === 'scope') STATE.scope = 'all';
+      else STATE[k] = '';
+      STATE.pageLimit = PAGE_STEP;
+      STATE.clusterCards = null;
+      drawHubDOM(viewEl);
+    });
 
+    // 시대 막대 클릭
     viewEl.querySelectorAll('[data-era-pick]').forEach(b => b.onclick = () => {
       STATE.era = STATE.era === b.dataset.eraPick ? '' : b.dataset.eraPick;
+      STATE.pageLimit = PAGE_STEP;
       drawHubDOM(viewEl);
     });
 
-    // 📍 지역 문화 배지 클릭 -> 양피지 아틀라스 해당 도시 확대 & 동일 도시 목록 펼침
-    viewEl.querySelectorAll('[data-geo-jump]').forEach(b => b.onclick = ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      focusCityOnAtlas(b.dataset.geoJump, viewEl);
-    });
-
-    // 우측 서랍 내 '검증된 역사 전파 여정' 거점 클릭 및 모드 해제
-    const routeClearBtn = viewEl.querySelector('[data-route-clear]');
-    if (routeClearBtn) {
-      routeClearBtn.onclick = () => {
-        STATE.routeId = '';
-        STATE.lens = 'world';
-        STATE.mapCam = { lon: 8.0, lat: 18.0, zoom: 1.0 };
-        drawHubDOM(viewEl);
-      };
-    }
-    viewEl.querySelectorAll('[data-route-stop]').forEach(row => {
-      row.addEventListener('click', ev => {
-        if (ev.target && ev.target.closest('a')) return;
-        const sid = row.dataset.routeStop;
-        STATE.focus = sid;
-        drawHubDOM(viewEl);
-      });
-      row.addEventListener('keydown', ev => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          if (ev.target && ev.target.closest('a')) return;
-          ev.preventDefault();
-          STATE.focus = row.dataset.routeStop;
-          drawHubDOM(viewEl);
-        }
-      });
-    });
-
-    // 우측 서랍 내 '이 도시의 이야기 목록' 행 클릭 시 목록을 유지한 채 선택 카드 전환
-    viewEl.querySelectorAll('[data-city-pick]').forEach(row => {
-      row.addEventListener('click', ev => {
-        if (ev.target && ev.target.closest('a')) return;
-        const pid = row.dataset.cityPick;
-        STATE.focus = pid;
-        drawHubDOM(viewEl);
-      });
-      row.addEventListener('keydown', ev => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          if (ev.target && ev.target.closest('a')) return;
-          ev.preventDefault();
-          STATE.focus = row.dataset.cityPick;
-          drawHubDOM(viewEl);
-        }
-      });
-    });
-
-    viewEl.querySelectorAll('[data-focus-jump]').forEach(b => b.onclick = () => {
-      const targetId = b.dataset.focusJump;
-      STATE.focus = targetId;
-      STATE.clusterCards = null;
-      STATE.clusterLabel = '';
-      if (STATE.routeId && routeById[STATE.routeId]) {
-        const inRoute = routeById[STATE.routeId].stops.some(s => s.id === targetId);
-        if (!inRoute) STATE.routeId = '';
-      }
-      if (STATE.view === 'map' && !STATE.routeId && byId[targetId] && byId[targetId].lat != null) {
-        STATE.lens = '';
-        STATE.mapCam = {
-          lon: byId[targetId].lon,
-          lat: byId[targetId].lat,
-          zoom: Math.max(STATE.mapCam.zoom, 3.4)
-        };
-      }
-      drawHubDOM(viewEl);
-    });
+    // 보편 절기 선반 좌우 화살표 & 카드 선택
+    const glTrack = viewEl.querySelector('#hubGlobalTrack');
+    const glPrev = viewEl.querySelector('[data-gl-prev]');
+    const glNext = viewEl.querySelector('[data-gl-next]');
+    if (glTrack && glPrev) glPrev.onclick = () => glTrack.scrollBy({ left: -500, behavior: 'smooth' });
+    if (glTrack && glNext) glNext.onclick = () => glTrack.scrollBy({ left: 500, behavior: 'smooth' });
 
     viewEl.querySelectorAll('[data-global-pick]').forEach(b => b.onclick = () => {
       STATE.focus = b.dataset.globalPick;
@@ -1839,7 +1952,157 @@
       drawHubDOM(viewEl);
     });
 
-    viewEl.querySelectorAll('#hubGrid a[data-card-id]').forEach(a => {
+    // 하단 전체 목록 펼치기 / 접기 / 24장 더 보기
+    const openAllBtn = viewEl.querySelector('#hubOpenAllBtn');
+    if (openAllBtn) {
+      openAllBtn.onclick = () => {
+        STATE.showAllCards = true;
+        STATE.pageLimit = PAGE_STEP;
+        drawHubDOM(viewEl);
+      };
+    }
+    const closeAllBtn = viewEl.querySelector('#hubCloseAllBtn');
+    if (closeAllBtn) {
+      closeAllBtn.onclick = () => {
+        STATE.showAllCards = false;
+        STATE.pageLimit = PAGE_STEP;
+        drawHubDOM(viewEl);
+      };
+    }
+    const clearClusterBtn = viewEl.querySelector('#hubClearClusterBtn');
+    if (clearClusterBtn) {
+      clearClusterBtn.onclick = () => {
+        STATE.clusterCards = null;
+        STATE.clusterLabel = '';
+        STATE.pageLimit = PAGE_STEP;
+        drawHubDOM(viewEl);
+      };
+    }
+    const moreBtn = viewEl.querySelector('#hubMoreBtn');
+    if (moreBtn) {
+      moreBtn.onclick = () => {
+        STATE.pageLimit += PAGE_STEP;
+        drawHubDOM(viewEl);
+      };
+    }
+
+    // 우측 인스펙터 내부 이벤트 바인딩 (정거장 투어 시 캔버스 재생성 없이 부분 갱신 가능하도록 분리)
+    function wireInspectorEvents(scopeRoot) {
+      if (!scopeRoot) return;
+      scopeRoot.querySelectorAll('[data-geo-jump]').forEach(b => b.onclick = ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        focusCityOnAtlas(b.dataset.geoJump, viewEl);
+      });
+
+      scopeRoot.querySelectorAll('[data-route-stop]').forEach(row => {
+        const onPick = ev => {
+          if (ev.target && ev.target.closest('a')) return;
+          const idx = Number(row.dataset.routeIdx || 0);
+          goToRouteStation(idx, true);
+        };
+        row.addEventListener('click', onPick);
+        row.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onPick(ev); }
+        });
+      });
+
+      scopeRoot.querySelectorAll('[data-city-pick]').forEach(row => {
+        const onPick = ev => {
+          if (ev.target && ev.target.closest('a')) return;
+          STATE.focus = row.dataset.cityPick;
+          refreshInspectorInPlace();
+          if (atlasCtrl && atlasCtrl.redraw) atlasCtrl.redraw();
+        };
+        row.addEventListener('click', onPick);
+        row.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onPick(ev); }
+        });
+      });
+
+      scopeRoot.querySelectorAll('[data-focus-jump]').forEach(b => b.onclick = () => {
+        const targetId = b.dataset.focusJump;
+        STATE.focus = targetId;
+        STATE.clusterCards = null;
+        STATE.clusterLabel = '';
+        if (STATE.view === 'routes' && STATE.routeId && routeById[STATE.routeId]) {
+          const rt = routeById[STATE.routeId];
+          const foundIdx = rt.stops.findIndex(s => s.id === targetId);
+          if (foundIdx >= 0) {
+            goToRouteStation(foundIdx, true);
+            return;
+          }
+          STATE.view = 'map';
+          STATE.routeId = '';
+        }
+        if (STATE.view === 'map' && byId[targetId] && byId[targetId].lat != null) {
+          STATE.lens = '';
+          const z = Math.max(STATE.mapCam.zoom, 3.4);
+          if (atlasCtrl && atlasCtrl.flyTo) {
+            atlasCtrl.flyTo(byId[targetId].lon, byId[targetId].lat, z);
+            refreshInspectorInPlace();
+            return;
+          }
+          STATE.mapCam = { lon: byId[targetId].lon, lat: byId[targetId].lat, zoom: z };
+        }
+        drawHubDOM(viewEl);
+      });
+    }
+
+    function refreshInspectorInPlace() {
+      const host = viewEl.querySelector('#hubInspectorHost');
+      if (!host) return;
+      const fn = byId[STATE.focus] || filtered[0] || G.nodes[0];
+      const fch = chById[fn.ch] || { no: 1, t: '', color: '#233A7C' };
+      const fnbs = adj[fn.id] || [];
+      host.innerHTML = renderInspectorHTML(fn, fch, fnbs, STATE.view === 'map' || STATE.view === 'routes', filtered);
+      wireInspectorEvents(host);
+    }
+
+    // 열 갈래 전파 길 — 정거장 투어 이동 함수 (부드러운 카메라 비행 + 인스펙터 부분 갱신)
+    function wireTourStepperEvents() {
+      const stepper = viewEl.querySelector('#hubTourStepper');
+      const rt = STATE.routeId ? routeById[STATE.routeId] : null;
+      if (!stepper || !rt) return;
+      const prevBtn = stepper.querySelector('[data-tour-prev]');
+      const nextBtn = stepper.querySelector('[data-tour-next]');
+      if (prevBtn) prevBtn.onclick = () => goToRouteStation((STATE.routeStepIdx - 1 + rt.stops.length) % rt.stops.length, true);
+      if (nextBtn) nextBtn.onclick = () => goToRouteStation((STATE.routeStepIdx + 1) % rt.stops.length, true);
+      stepper.querySelectorAll('[data-tour-idx]').forEach(b => {
+        b.onclick = () => goToRouteStation(Number(b.dataset.tourIdx || 0), true);
+      });
+    }
+
+    function goToRouteStation(stepIdx, animateCam) {
+      const rt = STATE.routeId ? routeById[STATE.routeId] : null;
+      if (!rt || !rt.stops || !rt.stops.length) return;
+      const idx = Math.max(0, Math.min(rt.stops.length - 1, stepIdx));
+      STATE.routeStepIdx = idx;
+      const st = rt.stops[idx];
+      const sn = byId[st.id];
+      if (sn) STATE.focus = sn.id;
+
+      const stepper = viewEl.querySelector('#hubTourStepper');
+      if (stepper) {
+        stepper.innerHTML = renderTourStepperInnerHTML(rt);
+        wireTourStepperEvents();
+      }
+      refreshInspectorInPlace();
+      if (sn && sn.lat != null && sn.lon != null && atlasCtrl && atlasCtrl.flyTo && animateCam) {
+        atlasCtrl.flyTo(sn.lon, sn.lat, routeStopZoomFor(rt, sn));
+      } else if (atlasCtrl && atlasCtrl.redraw) {
+        atlasCtrl.redraw();
+      }
+    }
+
+    // 하단 카드 장소 버튼 & 미개통 카드 클릭 처리
+    viewEl.querySelectorAll('.hub-card-loc[data-geo-jump]').forEach(b => b.onclick = ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      focusCityOnAtlas(b.dataset.geoJump, viewEl);
+    });
+
+    viewEl.querySelectorAll('a[data-card-id]').forEach(a => {
       const cid = a.dataset.cardId, n = byId[cid];
       if (n && !n.inSite && !n.deep) {
         a.onclick = ev => {
@@ -1850,64 +2113,68 @@
       }
     });
 
+    wireInspectorEvents(viewEl.querySelector('#hubInspectorHost'));
+
     if (STATE.view === 'net') {
       mountNetworkCanvas(viewEl.querySelector('#hubCanvasBox'), filtered, nid => { STATE.focus = nid; drawHubDOM(viewEl); });
-    } else if (STATE.view === 'map') {
+    } else if (STATE.view === 'map' || STATE.view === 'routes') {
       const secEl = viewEl.querySelector('#hubAtlasSection');
-      const ctrl = mountAtlasCanvas(
+      atlasCtrl = mountAtlasCanvas(
         secEl,
         mappedFiltered,
-        nid => {
+        (nid, routeStepIdx) => {
+          if (STATE.view === 'routes' && routeStepIdx != null) {
+            goToRouteStation(routeStepIdx, true);
+            return;
+          }
           STATE.focus = nid;
           const sibs = sameSiteNodesFor(byId[nid], filtered);
           STATE.clusterCards = sibs.length > 1 ? sibs : null;
-          STATE.clusterLabel = sibs.length > 1 ? (byId[nid].place_label || '') : '';
+          STATE.clusterLabel = sibs.length > 1 ? cleanPlaceLine(byId[nid]) : '';
+          STATE.pageLimit = PAGE_STEP;
           drawHubDOM(viewEl);
         },
         (cNodes, cLabel) => {
           STATE.clusterCards = cNodes;
           STATE.clusterLabel = cLabel || '';
           STATE.focus = cNodes[0].id;
-          drawHubDOM(viewEl);
+          STATE.pageLimit = PAGE_STEP;
+          refreshInspectorInPlace();
         }
       );
-      secEl.querySelectorAll('[data-route-id]').forEach(b => b.onclick = () => {
-        const rid = b.dataset.routeId || '';
-        if (!rid || STATE.routeId === rid) {
-          STATE.routeId = '';
-          STATE.lens = 'world';
-          STATE.clusterCards = null;
-          STATE.clusterLabel = '';
-          STATE.mapCam = { lon: 8.0, lat: 18.0, zoom: 1.0 };
+
+      // 전파 여정 드롭다운 전환 및 전체 경로 보기
+      const rtSelect = secEl.querySelector('#hubRouteSelect');
+      if (rtSelect) {
+        rtSelect.onchange = ev => {
+          const rt = routeById[ev.target.value];
+          if (!rt) return;
+          STATE.routeId = rt.id;
+          STATE.routeStepIdx = 0;
+          if (rt.stops && rt.stops[0]) STATE.focus = rt.stops[0].id;
+          STATE.mapCam = { lon: rt.cam.lon, lat: rt.cam.lat, zoom: rt.cam.zoom };
           drawHubDOM(viewEl);
-          return;
-        }
-        const rt = routeById[rid];
-        if (!rt) return;
-        STATE.routeId = rt.id;
-        STATE.lens = '';
-        STATE.clusterCards = null;
-        STATE.clusterLabel = '';
-        if (rt.stops && rt.stops[0]) STATE.focus = rt.stops[0].id;
-        STATE.mapCam = { lon: rt.cam.lon, lat: rt.cam.lat, zoom: rt.cam.zoom };
-        drawHubDOM(viewEl);
-      });
+        };
+      }
+      const ovBtn = secEl.querySelector('[data-tour-overview]');
+      if (ovBtn) {
+        ovBtn.onclick = () => {
+          const rt = STATE.routeId ? routeById[STATE.routeId] : null;
+          if (rt && atlasCtrl && atlasCtrl.flyTo) atlasCtrl.flyTo(rt.cam.lon, rt.cam.lat, rt.cam.zoom);
+        };
+      }
+      wireTourStepperEvents();
+
+      // 세계 지도 좌상단 플로팅 권역 렌즈 클릭
       secEl.querySelectorAll('[data-lens-id]').forEach(b => b.onclick = () => {
         const lid = b.dataset.lensId;
         const lObj = LENS_PRESETS.find(x => x.id === lid);
         if (!lObj) return;
-        const hadRoute = !!STATE.routeId;
-        STATE.routeId = '';
         STATE.lens = lid;
         STATE.clusterCards = null;
         STATE.clusterLabel = '';
-        if (hadRoute) {
-          STATE.mapCam = { lon: lObj.lon, lat: lObj.lat, zoom: lObj.zoom };
-          drawHubDOM(viewEl);
-          return;
-        }
         secEl.querySelectorAll('[data-lens-id]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        if (ctrl && ctrl.flyTo) ctrl.flyTo(lObj.lon, lObj.lat, lObj.zoom);
+        if (atlasCtrl && atlasCtrl.flyTo) atlasCtrl.flyTo(lObj.lon, lObj.lat, lObj.zoom);
       });
     } else if (STATE.view === 'beyond' && window.BeyondMods) {
       const stg = viewEl.querySelector('#hubBeyondStage');
@@ -1947,14 +2214,14 @@
       sec.innerHTML = `
         <div class="hub-cta-card">
           <div>
-            <span class="hub-cta-k">✦ 양피지 역사 아틀라스(708장 정밀 좌표) & 사료 검증 10대 역사 전파 길</span>
-            <h2>실제 해안선 고지도와 검증된 역사 전파 여정으로 전권을 넘나들어 보세요</h2>
-            <p>예루살렘·시나이·로마·비잔티움·유럽 수도원·안데스·한반도까지 1차 사료 기반 역사 전파 길과 주제 공명 그물망(go)이 열렸어요.</p>
+            <span class="hub-cta-k">HISTORICAL ATLAS &amp; TEN ROUTES</span>
+            <h2>양피지 세계 지도와 열 갈래 전파 길로 열두 장을 넘나들어 보세요</h2>
+            <p>예루살렘과 시나이에서 로마·유럽 수도원·안데스·한반도까지, 시대를 건넌 열 갈래 여정과 이야기 연결망을 한 무대에 담았습니다.</p>
           </div>
           <div class="hub-cta-btns">
-            <a class="hub-cta-btn" href="#hub?view=map&route=route-nativity-creche">📜 검증된 역사 전파 길</a>
-            <a class="hub-cta-btn sec" href="#hub?view=map">🗺 양피지 역사 아틀라스</a>
-            <a class="hub-cta-btn sec" href="beyond.html#lent-tenebrae">✦ 기준 너머 9종 체험관</a>
+            <a class="hub-cta-btn" href="#hub?view=map">세계 지도 펼치기</a>
+            <a class="hub-cta-btn sec" href="#hub?view=routes&route=route-nativity-creche">열 갈래 전파 길</a>
+            <a class="hub-cta-btn sec" href="beyond.html#lent-tenebrae">손끝 체험 카드</a>
           </div>
         </div>`;
       front.insertAdjacentElement('afterend', sec);
@@ -1962,7 +2229,7 @@
   }
 
   /* =========================================================================
-   * 4. 메인 사이트 앞면 카드 열람 패널(#panel) 지역 문화 배지 & 연결망 연동
+   * 4. 메인 사이트 앞면 카드 열람 패널(#panel) 지역·연결망 연동
    * ========================================================================= */
   function resolveSheetCardId() {
     const h = decodeURIComponent(location.hash);
@@ -1996,7 +2263,7 @@
       geoBar.innerHTML = `
         <div>
           <a class="geo-cul-badge" href="${esc(jumpHref)}" data-sheet-jump="${esc(cid)}">
-            <span>📍 ${esc(node.place_label || node.place || '보편 전통')}</span>
+            <span>${esc(node.place_label || node.place || '보편 전통')}</span>
             ${node.culture_sphere ? `<span class="g-sep">·</span><span class="g-sph">${esc(node.culture_sphere)}</span>` : ''}
           </a>
         </div>
@@ -2022,12 +2289,12 @@
       wrap.style.margin = '22px 0 8px';
       wrap.innerHTML = `
         <div class="go-net-hd">
-          <h3>함께 읽는 이야기 그물망 (${nbs.length}장)</h3>
-          <a class="hub-jump" href="#hub?view=map&focus=${encodeURIComponent(cid)}&zoom=${node.lat != null ? 'city' : 'global'}">아틀라스에서 위치·맥락 보기 →</a>
+          <h3>함께 이어지는 이야기 (${nbs.length}편)</h3>
+          <a class="hub-jump" href="#hub?view=map&focus=${encodeURIComponent(cid)}&zoom=${node.lat != null ? 'city' : 'global'}">세계 지도에서 위치 보기 →</a>
         </div>
-        ${node.beyond ? `<p style="margin:0 0 10px"><a class="hub-btn gold" href="${node.deep ? esc(node.deep) : 'beyond.html#' + esc(cid)}">✦ ${esc(node.beyond.badge)} 체험하기</a></p>` : ''}
+        ${node.beyond ? `<p style="margin:0 0 10px"><a class="hub-btn gold" href="${node.deep ? esc(node.deep) : 'beyond.html#' + esc(cid)}">손끝 체험 카드 열기</a></p>` : ''}
         <div class="go-net-list">
-          ${nbs.slice(0, 6).map(nb => `<a class="go-net-item" href="${esc(cardHref(nb.node))}"><span class="go-net-th">${nb.node.img && !nb.node.typ ? `<img src="${esc(nb.node.img)}" alt="" loading="lazy">` : esc([...nb.node.t][0] || '✦')}</span><span class="go-net-tx"><span class="go-dir-tag${nb.isHist ? ' hist' : ' calm'}">${esc(nb.dir)}</span><b>${esc(nb.node.t)}</b><span>📍 ${esc(nb.node.place_label || nb.node.place || '보편 전통')} · ${esc(nb.node.yearLabel || nb.node.chNo + '장')}</span>${nb.isHist && nb.histWhy ? `<span class="go-hist-why">${esc(nb.histWhy)}</span>` : ''}</span></a>`).join('')}
+          ${nbs.slice(0, 6).map(nb => `<a class="go-net-item" href="${esc(cardHref(nb.node))}"><span class="go-net-th">${nb.node.img && !nb.node.typ ? `<img src="${esc(nb.node.img)}" alt="" loading="lazy">` : esc([...nb.node.t][0] || '글')}</span><span class="go-net-tx"><span class="go-dir-tag${nb.isHist ? ' hist' : ' calm'}">${esc(nb.dir)}</span><b>${esc(nb.node.t)}</b><span>${esc(cleanPlaceLine(nb.node))} · ${esc(cleanShortYear(nb.node) || nb.node.chNo + '장')}</span>${nb.isHist && nb.histWhy ? `<span class="go-hist-why">${esc(nb.histWhy)}</span>` : ''}</span></a>`).join('')}
         </div>`;
       shBody.appendChild(wrap);
     }

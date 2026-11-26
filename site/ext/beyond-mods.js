@@ -143,7 +143,7 @@
     container.innerHTML = `
       <section class="byd-wrap" aria-label="성당 자오선 실시간 햇빛 시뮬레이터">
         <div class="byd-head">
-          <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 실시간 천문·빛 계산</p>
+          <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 실시간 천문·빛 계산</p>
           <h3 class="byd-title" data-mr-title></h3>
           <p class="byd-sub" data-mr-desc></p>
         </div>
@@ -315,7 +315,7 @@
     container.innerHTML = `
       <section class="byd-wrap" aria-label="6점 점자 직접 타각 및 훈맹정음 체험기">
         <div class="byd-head">
-          <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 배리어프리 6점 점자 타각기</p>
+          <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 배리어프리 6점 점자 타각기</p>
           <h3 class="byd-title">손끝으로 찍어 보는 여섯 점 — 브라이 점자와 『훈맹정음』</h3>
           <p class="byd-sub">1~6번 점(또는 키보드 숫자 1~6, 점자 타자기 자판 F·D·S / J·K·L)을 눌러 세운 뒤 ‘양피지에 찍기’를 눌러 보세요.</p>
         </div>
@@ -480,7 +480,7 @@
       container.innerHTML = `
         <section class="byd-wrap" aria-label="창안과 창밖 180도 시점 반전 및 그림자 회전">
           <div class="byd-head">
-            <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 시점·그림자 회전(rotate)</p>
+            <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 시점·그림자 회전</p>
             <h3 class="byd-title">방 안의 촛대일까, 눈보라 밤길의 등불일까?</h3>
             <p class="byd-sub">에르츠산맥 광산 마을 창가의 촛불을 방 안 시점(0°)과 눈 내리는 바깥 골목길 시점(180°)에서 번갈아 바라보세요.</p>
           </div>
@@ -536,7 +536,7 @@
     container.innerHTML = `
       <section class="byd-wrap" aria-label="석조 부조 촛불 입사각 회전">
         <div class="byd-head">
-          <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 부조 촛불 회전(rotate)</p>
+          <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 부조 촛불 회전</p>
           <h3 class="byd-title">촛불 각도를 돌려 돌에 새긴 깊이와 글자 음영을 깨워 보세요</h3>
           <p class="byd-sub">부조 위를 좌우로 문지르거나 손잡이를 밀어 촛불 입사각(-80° ~ +80°)을 바꿔 보세요.</p>
         </div>
@@ -634,7 +634,7 @@
     container.innerHTML = `
       <section class="byd-wrap" aria-label="테네브레 15촛불 소등 및 조도 변화 체험">
         <div class="byd-head">
-          <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 성주간 테네브레 조도·성가 연출</p>
+          <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 성주간 테네브레 조도·성가 연출</p>
           <h3 class="byd-title">열다섯 초가 하나씩 꺼질 때, 마지막 한 줄기 빛은 어디로 갈까요?</h3>
           <p class="byd-sub">초를 직접 누르거나 ‘다음 시편 초 끄기’를 눌러 보세요. 15단계로 성당 조도가 낮아지고, 마지막 그리스도의 초에서 『미제레레』 화음이 울려요.</p>
         </div>
@@ -844,7 +844,7 @@
     container.innerHTML = `
       <section class="byd-wrap" aria-label="요한복음 파피루스 P52 신용카드 1:1 실물 대조 및 코덱스 체험">
         <div class="byd-head">
-          <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 1:1 고고학 스케일 & 코덱스 증명</p>
+          <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 1:1 고고학 스케일 & 코덱스 증명</p>
           <h3 class="byd-title">신용카드만 한 파피루스 앞뒷면이 어떻게 ‘책(코덱스)’의 증거가 되었을까요?</h3>
           <p class="byd-sub">표준 신용카드(85.6×53.98mm) 실루엣과 크기를 대조해 보고, 유리판을 뒤집거나 투과광을 비춰 앞면(18:31-33)과 뒷면(18:37-38)의 맞물림을 확인해 보세요.</p>
         </div>
@@ -967,7 +967,7 @@
       container.innerHTML = `
         <section class="byd-wrap" aria-label="귀도의 손 계이름 및 40성부 원형 공간음향">
           <div class="byd-head">
-            <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 중세 계이름 & 40성부 입체 공간음향</p>
+            <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 중세 계이름 & 40성부 입체 공간음향</p>
             <h3 class="byd-title">${tab === 'guido' ? '왼손 마디를 짚어 부르는 천 년 전 ‘도레미파솔라’' : '나를 둥글게 에워싼 여덟 합창단 · 마흔 목소리의 파도'}</h3>
             <p class="byd-sub">${tab === 'guido' ? '손바닥 마디나 성 요한 찬미가 구절을 눌러 6음계(Ut~La)와 4선 악보(붉은 F줄·노란 C줄)를 울려 보세요.' : '합창단(1~8)을 눌러 켜고 끄거나, ‘파도 카논 & 40성부 총주’를 눌러 왼쪽 귀에서 오른쪽 귀로 휘감아 도는 입체 음향을 들어 보세요.'}</p>
           </div>
@@ -1188,7 +1188,7 @@
     container.innerHTML = `
       <section class="byd-wrap" aria-label="조르주 루오 스테인드글라스 검은 납선 광학 실험">
         <div class="byd-head">
-          <p class="byd-kicker"><span class="dot"></span>기준 너머 더 좋은 제안 · 색유리 검은 납선(Plomb) 광학 실험</p>
+          <p class="byd-kicker"><span class="dot"></span>손끝 체험 카드 · 색유리 검은 납선(Plomb) 광학 실험</p>
           <h3 class="byd-title">검은 테두리를 지우면 색유리 보석빛은 어떻게 바뀔까요?</h3>
           <p class="byd-sub">손잡이를 왼쪽(0%)으로 밀어 검은 납선을 완전히 꺼 보세요. 유리 색값은 똑같은데도 빛이 서로 번져 흐릿해지고, 납선을 다시 켜면 색채가 타오르듯 살아나요.</p>
         </div>
