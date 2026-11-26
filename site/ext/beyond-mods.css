@@ -279,16 +279,32 @@
 .ru-swatch-card { padding: 10px; border-radius: 10px; border: 1px solid var(--byd-line); background: var(--byd-ground); display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
 .ru-chip { width: 42px; height: 42px; border-radius: 6px; flex: none; }
 
-/* === 양방향 연결망(go) 띠 === */
+/* === 양방향 연결망(go) 띠 & 지역 문화 배지([📍 국가·도시 · 세부 문화권]) === */
 .go-net-box { max-width: 680px; width: 100%; margin: 26px auto; padding: 16px 18px; border-radius: 14px; background: var(--leaf, var(--paper, #fbf8f1)); border: 1px solid var(--rule, var(--line, #ded4c3)); box-sizing: border-box; }
 .go-net-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .go-net-hd h3 { margin: 0; font: 700 18px/1.35 var(--serif, serif); }
 .go-net-hd a.hub-jump { font: 600 13px/1.2 var(--sans, sans-serif); color: var(--verm, #ae3328); text-decoration: none; }
-.go-net-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
-.go-net-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--rule, var(--line, #ded4c3)); background: var(--ground, var(--bg, #f3eee4)); text-decoration: none; color: inherit; transition: border-color 0.16s, transform 0.16s; }
+.deep-geo-box { margin: 0 0 13px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--gold, #b38b3d) 10%, var(--ground, var(--bg, #f3eee4))); border: 1px solid var(--rule, var(--line, #ded4c3)); display: grid; gap: 6px; }
+.deep-geo-box p { margin: 0; font: 13px/1.6 var(--sans, sans-serif); color: var(--ink2, var(--muted, #62584b)); }
+.geo-cul-badge {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-width: 0;
+  padding: 5px 10px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--gold, #b38b3d) 55%, var(--rule, #d8cfc0));
+  background: color-mix(in srgb, var(--gold, #b38b3d) 12%, var(--ground, var(--bg, #f3eee4)));
+  color: var(--ink, var(--text, #2a231c));
+  font: 600 12px/1.35 var(--sans, sans-serif);
+  text-decoration: none; cursor: pointer;
+  word-break: keep-all; overflow-wrap: anywhere; box-sizing: border-box;
+}
+.geo-cul-badge:hover { border-color: var(--verm, #ae3328); }
+.geo-cul-badge .g-sep { opacity: 0.55; margin: 0 1px; }
+.geo-cul-badge .g-sph { color: var(--verm, #ae3328); font-weight: 700; }
+.go-net-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.go-net-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--rule, var(--line, #ded4c3)); background: var(--ground, var(--bg, #f3eee4)); text-decoration: none; color: inherit; transition: border-color 0.16s, transform 0.16s; min-width: 0; }
 .go-net-item:hover { border-color: var(--gold, #b38b3d); transform: translateY(-1px); }
 .go-net-th { width: 44px; height: 56px; border-radius: 6px; overflow: hidden; background: #2b241d; display: grid; place-items: center; color: #f3e6cc; font: 700 15px var(--serif, serif); }
 .go-net-th img { width: 100%; height: 100%; object-fit: cover; }
+.go-net-tx { min-width: 0; }
 .go-net-tx b { display: block; font: 700 14.5px/1.35 var(--serif, serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .go-net-tx span { display: block; font: 12px/1.45 var(--sans, sans-serif); color: var(--ink2, var(--muted, #685e4f)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .go-dir-tag { display: inline-block; font: 600 10.5px/1 var(--sans, sans-serif); padding: 2px 6px; border-radius: 999px; margin-bottom: 3px; background: color-mix(in srgb, var(--gold, #b38b3d) 20%, transparent); color: var(--ink, #2b251d); }
