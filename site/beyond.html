@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="ext/beyond-mods.css">
 <link rel="stylesheet" href="ext/explore-hub.css">
+<link rel="stylesheet" href="ext/curated-passport.css">
 <style>
 :root {
   --ground:#EAE5DB; --leaf:#F7F4EE; --ink:#2A231C; --ink2:#62584B; --ink3:#8D8374; --rule:#D8CFC0;
@@ -107,11 +108,17 @@ a { color: inherit; }
     modEl.innerHTML = '';
     window.BeyondMods.mount(modEl, C.mod, { preset: C.preset });
 
+    const nodeMeta = byId[C.id];
+    const mapJumpHref = `index.html#hub?view=map&focus=${encodeURIComponent(C.id)}&zoom=city`;
     document.getElementById('cardStage').innerHTML = `
       <div class="showcase-card">
         <p class="where-line">제${C.chNo}장 ${esc(C.chTitle)} · ${esc(C.batch)} · ${esc(C.where)}</p>
         <h1>${esc(C.title)}</h1>
         <p class="subtitle">${esc(C.subtitle)}</p>
+        ${nodeMeta ? `<div class="deep-geo-box" style="margin-bottom:14px">
+          <div><a class="geo-cul-badge" href="${esc(mapJumpHref)}"><span>📍 ${esc(nodeMeta.place_label || C.where)}</span>${nodeMeta.culture_sphere ? `<span class="g-sep">·</span><span class="g-sph">${esc(nodeMeta.culture_sphere)}</span>` : ''}</a></div>
+          ${nodeMeta.geo_context ? `<p>${esc(nodeMeta.geo_context)}</p>` : ''}
+        </div>` : ''}
         <p class="lead-p">${esc(kid ? C.leadKid : C.lead)}</p>
         <dl class="fact-dl">
           ${(C.facts || []).map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}
@@ -156,5 +163,6 @@ a { color: inherit; }
   render();
 })();
 </script>
+<script defer src="ext/curated-passport.js"></script>
 </body>
 </html>

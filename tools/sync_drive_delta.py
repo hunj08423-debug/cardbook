@@ -69,40 +69,31 @@ CHAP_KO_TO_ID = {
 }
 
 ERAS = [
-    {"id": "ancient",  "t": "고대 · 초대교회",      "range": "1~4세기 (~400)",       "min": -1000, "max": 400},
+    {"id": "ancient",  "t": "고대 · 초대교회",      "range": "기원전~4세기 (~400)",  "min": -1000, "max": 400},
     {"id": "medieval", "t": "비잔틴 · 중세",        "range": "5~14세기 (401~1399)",  "min": 401,   "max": 1399},
     {"id": "earlymod", "t": "르네상스 · 종교개혁",  "range": "15~17세기 (1400~1699)","min": 1400,  "max": 1699},
     {"id": "modern",   "t": "근대 · 세계 선교",     "range": "18~19세기 (1700~1899)","min": 1700,  "max": 1899},
     {"id": "contemp",  "t": "근현대 · 오늘",        "range": "20~21세기 (1900~)",    "min": 1900,  "max": 2100},
 ]
 
-REGIONS = [
-    {"id": "west_eu",    "t": "서유럽 · 알프스",         "sub": "독일·프랑스·영국·네덜란드·스위스·북유럽",      "x": 44, "y": 28},
-    {"id": "med_rome",   "t": "이탈리아 · 이베리아",     "sub": "로마·볼로냐·피렌체·스페인·포르투갈",          "x": 42, "y": 42},
-    {"id": "east_ortho", "t": "동유럽 · 발칸 · 코카서스", "sub": "그리스·콘스탄티노폴리스·러시아·조지아·아르메니아","x": 56, "y": 34},
-    {"id": "mena_af",    "t": "성지 · 이집트 · 아프리카", "sub": "예루살렘·시나이·이집트·시리아·에티오피아",     "x": 55, "y": 54},
-    {"id": "americas",   "t": "아메리카 · 대서양",       "sub": "미국·멕시코·과테말라·콜롬비아·페루",          "x": 21, "y": 45},
-    {"id": "korea_asia", "t": "한반도 · 동아시아",       "sub": "서울·평양·강화·김제·만주·중국·일본",          "x": 80, "y": 40},
-    {"id": "global",     "t": "보편 전통 · 여러 지역",   "sub": "전 세계 교회가 함께 나누는 절기·말·이야기",    "x": 68, "y": 68},
-]
-
 BEYOND_MAP = {
-    "sci-meridian":     {"mod": "meridian", "preset": "bologna",     "badge": "실시간 자오선 햇빛 계산"},
-    "lit-pantheon":     {"mod": "meridian", "preset": "pantheon",    "badge": "판테온 오큘러스 햇빛 계산"},
-    "house-chapelle":   {"mod": "meridian", "preset": "chapelle",    "badge": "생트샤펠 태양 고도 시뮬레이터"},
-    "house-sophia":     {"mod": "meridian", "preset": "sophia",      "badge": "하기아 소피아 40창 햇빛 계산"},
-    "sf-sagrada":       {"mod": "meridian", "preset": "sagrada",     "badge": "사그라다 파밀리아 빛 고도"},
-    "poly-braille":     {"mod": "braille",  "preset": "lux",         "badge": "6점 점자 직접 타각기"},
-    "kor2-parkduseong": {"mod": "braille",  "preset": "hangul",      "badge": "훈맹정음 6점 점자 타각기"},
-    "ob-argenteus":     {"mod": "braille",  "preset": "lux",         "badge": "손끝의 성경 · 6점 점자 체험"},
-    "book-sinaiticus":  {"mod": "braille",  "preset": "lux",         "badge": "손끝의 성경 · 6점 점자 체험"},
-    "wd-xmas":          {"mod": "braille",  "preset": "lux",         "badge": "기호에서 점자까지 · 타각 체험"},
-    "epi2-schwibbogen": {"mod": "rotate",   "preset": "schwibbogen", "badge": "창안↔창밖 180° 빛·그림자 회전"},
-    "craft-pyramid":    {"mod": "rotate",   "preset": "schwibbogen", "badge": "촛불 그림자·시점 회전"},
-    "art2-conques":     {"mod": "rotate",   "preset": "conques",     "badge": "팀파눔 부조 촛불 각도 회전"},
-    "ch-wieliczka":     {"mod": "rotate",   "preset": "wieliczka",   "badge": "암염 성당 빛·그림자 회전"},
-    "cat-notredame":    {"mod": "rotate",   "preset": "notredame",   "badge": "석조 부조 촛불 입사각 회전"},
-    "bet-door":         {"mod": "rotate",   "preset": "betdoor",     "badge": "돌문 결 촛불 각도 비추기"},
+    "sci-meridian":     {"mod": "meridian",  "preset": "bologna",     "badge": "실시간 자오선 햇빛 계산"},
+    "lit-pantheon":     {"mod": "meridian",  "preset": "pantheon",    "badge": "판테온 오큘러스 햇빛 계산"},
+    "house-chapelle":   {"mod": "meridian",  "preset": "chapelle",    "badge": "생트샤펠 색유리 태양 고도"},
+    "house-sophia":     {"mod": "meridian",  "preset": "sophia",      "badge": "하기아 소피아 40창 햇빛 계산"},
+    "sf-sagrada":       {"mod": "meridian",  "preset": "sagrada",     "badge": "사그라다 파밀리아 빛 고도"},
+    "poly-braille":     {"mod": "braille",   "preset": "lux",         "badge": "6점 점자 직접 타각기"},
+    "kor2-parkduseong": {"mod": "braille",   "preset": "hangul",      "badge": "훈맹정음 6점 점자 타각기"},
+    "epi2-schwibbogen": {"mod": "rotate",    "preset": "schwibbogen", "badge": "창안↔창밖 180° 빛·그림자 회전"},
+    "craft-pyramid":    {"mod": "rotate",    "preset": "pyramid",     "badge": "에르츠산맥 창가 촛불·그림자 회전"},
+    "art2-conques":     {"mod": "rotate",    "preset": "conques",     "badge": "팀파눔 부조 촛불 각도 회전"},
+    "ch-wieliczka":     {"mod": "rotate",    "preset": "wieliczka",   "badge": "암염 성당 빛·그림자 회전"},
+    "cat-notredame":    {"mod": "rotate",    "preset": "notredame",   "badge": "노트르담 부조 촛불 입사각 회전"},
+    "lent-tenebrae":    {"mod": "tenebrae",  "preset": "tenebrae",    "badge": "테네브레 15촛불 소등 & 조도 변화"},
+    "arch-p52":         {"mod": "p52",       "preset": "p52",         "badge": "P52 신용카드 1:1 대조 & 양면 코덱스"},
+    "mus-guido":        {"mod": "polyphony", "preset": "guido",       "badge": "귀도의 손 6음계 손바닥 마디 연주"},
+    "mus2-tallis":      {"mod": "polyphony", "preset": "tallis",      "badge": "40성부 8합창단 360° 원형 공간음향"},
+    "art-rouault":      {"mod": "rouault",   "preset": "rouault",     "badge": "루오 스테인드글라스 검은 납선 실험"},
 }
 
 STATIC_ALIAS_MAP = {
@@ -836,37 +827,11 @@ def run_incremental_image_download(
 # ---------------------------------------------------------------------------
 # Stage ③: hub-graph.json 및 양방향 go 마스터 매핑표 즉시 최신화
 # ---------------------------------------------------------------------------
-def parse_year(texts: list[str], ch_id: str = "") -> tuple[int, str]:
-    blob = " · ".join(t for t in texts if t)
-    if not blob:
-        return (1890 if ch_id == "korea" else 1500), ""
-    m_bc = re.search(r"기원전\s*(\d{1,4})\s*년", blob)
-    if m_bc:
-        y = -int(m_bc.group(1))
-        return y, f"기원전 {abs(y)}년"
-    m_bcc = re.search(r"기원전\s*(\d{1,2})\s*세기", blob)
-    if m_bcc:
-        c = int(m_bcc.group(1))
-        return -(c * 100 - 50), f"기원전 {c}세기"
-    years = [int(m.group(1)) for m in re.finditer(r"(?<!\d)([1-9]\d{2}|1\d{3}|20[0-2]\d)\s*년?", blob)]
-    valid_y = [y for y in years if 60 <= y <= 2026]
-    if valid_y:
-        non_cite = [y for y in valid_y if y < 2024] or valid_y
-        y0 = non_cite[0]
-        return y0, f"{y0}년"
-    m_c = re.search(r"(?<!\d)([1-9]|1\d|20|21)\s*세기", blob)
-    if m_c:
-        c = int(m_c.group(1))
-        return (c - 1) * 100 + 50, f"{c}세기"
-    defaults = {
-        "christmas": (1600, "전통 절기"), "easter": (1200, "전통 전례"),
-        "art": (1450, "중세·르네상스"), "word": (450, "고대·중세 사본"),
-        "abbey": (1250, "중세 성당·수도원"), "east": (1050, "동방 교회 전통"),
-        "reform": (1550, "16~17세기"), "song": (1740, "18세기 성악·찬송"),
-        "story": (1880, "근현대 문학"), "screen": (1995, "현대 영화·놀이"),
-        "care": (1890, "근현대 증언"), "korea": (1905, "개화기·근현대 한국"),
-    }
-    return defaults.get(ch_id, (1500, ""))
+from hub_geo_engine import CULTURE_SPHERES, REGIONS, enrich_nodes_with_geo, fix_parse_year, infer_chapter_no
+
+
+def parse_year(texts: list[str], ch_id: str = "", cid: str = "") -> tuple[int, str]:
+    return fix_parse_year(texts, ch_id, cid)
 
 
 def era_of(year: int) -> str:
@@ -914,13 +879,13 @@ def discover_extra_prep_cards(existing_ids: set[str], alias_map: dict[str, str])
         # 요약 블록 또는 카드 대제목에서 카드 메타 추출
         for m in re.finditer(r"^#{1,3}\s+(?:\[?\d+(?:/\d+)?\]?\.?\s*|카드\s*\d+\.?\s*|\d+-\d+\.\s*)([^\n]+)$", txt, re.M):
             hdr = m.group(1)
-            if any(skip in hdr for skip in ("위키미디어", "요약 블록", "데이터 블록", "검증표", "출처")):
+            if any(skip in hdr for skip in ("위키미디어", "요약 블록", "데이터 블록", "검증표", "출처", "commons_get", "need_")):
                 continue
             mc = cid_pat.search(hdr)
             if not mc:
                 continue
             raw_id = mc.group(1)
-            if raw_id.startswith(("need-", "img-", "step-", "qx-", "qs-")):
+            if raw_id.startswith(("need-", "img-", "step-", "qx-", "qs-", "plan-", "commons-", "utf-", "cc-")) or raw_id == "plan-file":
                 continue
             tid = alias_map.get(raw_id, alias_map.get(raw_id.lower(), raw_id))
             if tid in existing_ids or tid in extra:
@@ -1264,19 +1229,28 @@ def rebuild_hub_and_go_master(dry_run: bool = False) -> dict:
     for cid, n in nodes.items():
         n["deg"] = deg.get(cid, 0)
 
-    # Write site/data/hub-graph.json
+    # 720+ 전 카드 정밀 좌표([lat, lon]) · 세부 문화권(culture_sphere) · 지역 해설(geo_context) 부여
+    enrich_nodes_with_geo(nodes)
+
+    built_deep_cnt = sum(1 for n in nodes.values() if n["tier"] == "built_deep")
+    linked_deep_cnt = len(ix.get("deep", {})) or built_deep_cnt
+
+    # Write site/data/hub-graph.json (build_hub_data.py와 통계 요약 키 100% 통일)
     hub_payload = {
-        "v": "hub-1",
+        "v": "hub-3",
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "counts": {
             "siteCards": sum(1 for n in nodes.values() if n["inSite"]),
-            "builtDeep": sum(1 for n in nodes.values() if n["tier"] == "built_deep"),
+            "linkedDeep": linked_deep_cnt,
+            "builtDeep": built_deep_cnt,
             "new4v": sum(1 for n in nodes.values() if not n["inSite"]),
             "totalNodes": len(nodes),
             "totalEdges": len(edges),
             "goEdges": sum(1 for e in edges if e["kind"] == "go"),
             "biGoEdges": sum(1 for e in edges if e["kind"] == "go" and e["bi"]),
             "beyondCards": len(BEYOND_MAP),
+            "mappedCards": sum(1 for n in nodes.values() if n.get("lat") is not None),
+            "globalCards": sum(1 for n in nodes.values() if n.get("lat") is None),
         },
         "chapters": [
             {"id": c["id"], "no": c["no"], "t": c["t"], "color": c["color"]}
@@ -1284,6 +1258,7 @@ def rebuild_hub_and_go_master(dry_run: bool = False) -> dict:
         ],
         "eras": ERAS,
         "regions": REGIONS,
+        "cultureSpheres": CULTURE_SPHERES,
         "nodes": list(nodes.values()),
         "edges": edges,
     }
@@ -1294,11 +1269,12 @@ def rebuild_hub_and_go_master(dry_run: bool = False) -> dict:
         dry_run=dry_run,
     )
 
-    # 만약 feature-ui 브랜치 등에 build_hub_data.py가 함께 있으면 showcase 이미지/beyond-demos.json도 유지
+    # build_hub_data.py가 존재하면 정식 고증 빌더(v4 · historicalRoutes 포함)로 hub-graph.json 확정 갱신
     build_hub_py = TOOLS_DIR / "build_hub_data.py"
     if build_hub_py.exists() and not dry_run:
-        # build_hub_data.py는 hub-graph.json을 덮어쓰므로, beyond-demos.json이 없을 때만 참고
-        pass
+        import build_hub_data
+        build_hub_data.main()
+        hub_status = "updated-v4"
 
     # Build 양방향 go 마스터 매핑표 (prep/go_master_map.json & prep/go_master_map.md)
     go_edges = [e for e in edges if e["kind"] == "go"]

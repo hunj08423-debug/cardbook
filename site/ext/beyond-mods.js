@@ -1381,36 +1381,56 @@
     }
 
     try {
-      const res = await fetch('../data/hub-graph.json');
+      const res = await fetch('../data/hub-graph.json?v=4');
       if (!res.ok) return;
       const G = await res.json();
       const byId = {}; G.nodes.forEach(n => { byId[n.id] = n; });
+      const me = byId[cid];
       const neighbors = [];
       G.edges.forEach(e => {
-        if (e.a === cid && byId[e.b]) neighbors.push({ n: byId[e.b], dir: e.bi ? '↔ 양방향 연결' : (e.dir === 'ab' ? '→ 이어지는 이야기' : '← 이 카드를 부른 이야기') });
-        else if (e.b === cid && byId[e.a]) neighbors.push({ n: byId[e.a], dir: e.bi ? '↔ 양방향 연결' : (e.dir === 'ba' ? '→ 이어지는 이야기' : '← 이 카드를 부른 이야기') });
+        const h = e.hist || null;
+        if (e.a === cid && byId[e.b]) {
+          const isHist = !!h;
+          const dir = isHist ? (h.from === cid ? '📜 역사 계승 →' : '📜 전래 뿌리 ←') : '◦ 주제 공명 · 함께 읽기';
+          neighbors.push({ n: byId[e.b], isHist, dir, why: isHist ? h.why : '' });
+        } else if (e.b === cid && byId[e.a]) {
+          const isHist = !!h;
+          const dir = isHist ? (h.from === cid ? '📜 역사 계승 →' : '📜 전래 뿌리 ←') : '◦ 주제 공명 · 함께 읽기';
+          neighbors.push({ n: byId[e.a], isHist, dir, why: isHist ? h.why : '' });
+        }
       });
-      if (!neighbors.length || document.getElementById('goNetAuto')) return;
+      neighbors.sort((a, b) => Number(b.isHist) - Number(a.isHist));
+      if ((!neighbors.length && !me) || document.getElementById('goNetAuto')) return;
       const deepSec = document.getElementById('deep') || anchor;
       const box = document.createElement('section');
       box.id = 'goNetAuto';
       box.className = 'go-net-box';
-      box.setAttribute('aria-label', '양방향으로 이어진 이웃 카드');
+      box.setAttribute('aria-label', '지역 문화 맥락 및 함께 읽는 이웃 카드');
+      const mapHref = `../#hub?view=map&focus=${encodeURIComponent(cid)}&zoom=${me && me.lat != null ? 'city' : 'global'}`;
       box.innerHTML = `
         <div class="go-net-hd">
-          <h3>이야기 그물망 · 함께 이어진 카드 (${neighbors.length}장)</h3>
-          <a class="hub-jump" href="../#hub?focus=${encodeURIComponent(cid)}">전권 탐색 허브에서 그물망 보기 →</a>
+          <h3>지역 문화 맥락 · 이야기 그물망${neighbors.length ? ` (${neighbors.length}장)` : ''}</h3>
+          <a class="hub-jump" href="${esc(mapHref)}">양피지 아틀라스에서 위치·맥락 보기 →</a>
         </div>
-        <div class="go-net-list">
-          ${neighbors.slice(0, 8).map(({ n, dir }) => {
-            const href = n.deep ? (n.deep.startsWith('deep/') ? n.deep.slice(5) : `../${n.deep}`) : (n.inSite ? `../#c-${n.id}` : `../#hub?focus=${n.id}`);
+        ${me ? `<div class="deep-geo-box">
+          <div>
+            <a class="geo-cul-badge" href="${esc(mapHref)}">
+              <span>📍 ${esc(me.place_label || me.place || '보편 전통')}</span>
+              ${me.culture_sphere ? `<span class="g-sep">·</span><span class="g-sph">${esc(me.culture_sphere)}</span>` : ''}
+            </a>
+          </div>
+          ${me.geo_context ? `<p>${esc(me.geo_context)}</p>` : ''}
+        </div>` : ''}
+        ${neighbors.length ? `<div class="go-net-list">
+          ${neighbors.slice(0, 8).map(({ n, isHist, dir, why }) => {
+            const href = n.deep ? (n.deep.startsWith('deep/') ? n.deep.slice(5) : `../${n.deep}`) : (n.inSite ? `../#c-${n.id}` : `../#hub?view=map&focus=${n.id}&zoom=city`);
             const imgUrl = n.img ? `../${n.img}` : '';
             return `<a class="go-net-item" href="${esc(href)}">
               <span class="go-net-th">${imgUrl && !n.typ ? `<img src="${esc(imgUrl)}" alt="" loading="lazy">` : esc([...n.t][0] || '✦')}</span>
-              <span class="go-net-tx"><span class="go-dir-tag">${esc(dir)}</span><b>${esc(n.t)}</b><span>${n.chNo}장 · ${esc(n.sub || n.setName)}</span></span>
+              <span class="go-net-tx"><span class="go-dir-tag">${esc(dir)}</span><b>${esc(n.t)}</b><span>📍 ${esc(n.place_label || n.node_place || n.place || '보편 전통')} · ${esc(n.yearLabel || n.chNo + '장')}</span>${isHist && why ? `<span style="display:block;font-size:11.5px;line-height:1.45;color:var(--ink);margin-top:2px">${esc(why)}</span>` : ''}</span>
             </a>`;
           }).join('')}
-        </div>`;
+        </div>` : ''}`;
       deepSec.parentNode.insertBefore(box, deepSec.nextSibling);
     } catch (e) {}
   }

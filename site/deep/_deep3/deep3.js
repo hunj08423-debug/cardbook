@@ -1706,8 +1706,12 @@ initMods();
 bigInit();
 drawStage(false); drawStamp(false); check(); hold($('#lcHold'));
 
-/* 비침투 확장 로더: 양방향 연결망(go) 및 고증 일치 카드 전용 [기준 너머] 모듈 */
+/* 비침투 확장 로더: 양방향 연결망(go) · [기준 너머] 모듈 · 추천 순례 코스 & 순례 여권 */
 (function(){ try {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../ext/beyond-mods.css'; document.head.appendChild(l);
-  var s = document.createElement('script'); s.defer = true; s.src = '../ext/beyond-mods.js'; document.body.appendChild(s);
+  ['../ext/beyond-mods.css', '../ext/curated-passport.css'].forEach(function(h){
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
+  });
+  ['../ext/beyond-mods.js', '../ext/curated-passport.js'].forEach(function(u){
+    var s = document.createElement('script'); s.defer = true; s.src = u; document.body.appendChild(s);
+  });
 } catch (e) {} })();

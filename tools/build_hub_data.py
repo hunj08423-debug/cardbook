@@ -4,14 +4,32 @@
 원칙:
 - 기존 cards/*.py, kit/build.py, kit/check.py, site/data/index.json, site/data/ch-*.json을 일절 수정하지 않아요.
 - deep_src/ 폴더는 일절 읽거나 건드리지 않아요(다른 에이전트의 도판 다운로드 작업 완벽 보호).
-- site/data/hub-graph.json 과 site/data/beyond-demos.json 만 생성해요.
+- sync_drive_delta.py 와 통계 키(linkedDeep·builtDeep 등) 및 지리·문화 분류 스키마를 100% 통일해요.
 """
-import json, re
+from __future__ import annotations
+import json, re, sys, time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from hub_geo_engine import (
+    CULTURE_SPHERES,
+    HISTORICAL_ROUTES,
+    REGIONS,
+    VERIFIED_TRANSMISSIONS,
+    enrich_nodes_with_geo,
+    fix_parse_year,
+    infer_chapter_no,
+)
+
+REPO = TOOLS_DIR.parent
 SITE = REPO / "site"
 PREP = REPO / "tools" / "deep" / "prep"
+CARDS_ORIG = REPO / "tools" / "deep" / "cards"
+CARDS_STAGED = REPO / "tools" / "deep" / "cards_staged"
+REPORTS_DIR = REPO / "tools" / "deep" / "reports"
 
 CHAP_KO_TO_ID = {
     1: "christmas", 2: "easter", 3: "art", 4: "word",
@@ -20,26 +38,14 @@ CHAP_KO_TO_ID = {
 }
 
 ERAS = [
-    {"id": "ancient",  "t": "고대 · 초대교회",      "range": "1~4세기 (~400)",      "min": -1000, "max": 400},
-    {"id": "medieval", "t": "비잔틴 · 중세",        "range": "5~14세기 (401~1399)", "min": 401,   "max": 1399},
-    {"id": "earlymod", "t": "르네상스 · 종교개혁",  "range": "15~17세기 (1400~1699)", "min": 1400, "max": 1699},
-    {"id": "modern",   "t": "근대 · 세계 선교",     "range": "18~19세기 (1700~1899)", "min": 1700, "max": 1899},
-    {"id": "contemp",  "t": "근현대 · 오늘",        "range": "20~21세기 (1900~)",   "min": 1900,  "max": 2100},
+    {"id": "ancient",  "t": "고대 · 초대교회",      "range": "기원전~4세기 (~400)",  "min": -1000, "max": 400},
+    {"id": "medieval", "t": "비잔틴 · 중세",        "range": "5~14세기 (401~1399)",  "min": 401,   "max": 1399},
+    {"id": "earlymod", "t": "르네상스 · 종교개혁",  "range": "15~17세기 (1400~1699)","min": 1400,  "max": 1699},
+    {"id": "modern",   "t": "근대 · 세계 선교",     "range": "18~19세기 (1700~1899)","min": 1700,  "max": 1899},
+    {"id": "contemp",  "t": "근현대 · 오늘",        "range": "20~21세기 (1900~)",    "min": 1900,  "max": 2100},
 ]
 
-REGIONS = [
-    {"id": "west_eu",    "t": "서유럽 · 알프스",         "sub": "독일·프랑스·영국·네덜란드·스위스·북유럽", "x": 44, "y": 28},
-    {"id": "med_rome",   "t": "이탈리아 · 이베리아",     "sub": "로마·볼로냐·피렌체·스페인·포르투갈",     "x": 42, "y": 42},
-    {"id": "east_ortho", "t": "동유럽 · 발칸 · 코카서스", "sub": "그리스·콘스탄티노폴리스·러시아·조지아·아르메니아", "x": 56, "y": 34},
-    {"id": "mena_af",    "t": "성지 · 이집트 · 아프리카", "sub": "예루살렘·시나이·이집트·시리아·에티오피아", "x": 55, "y": 54},
-    {"id": "americas",   "t": "아메리카 · 대서양",       "sub": "미국·멕시코·과테말라·콜롬비아·페루",     "x": 21, "y": 45},
-    {"id": "korea_asia", "t": "한반도 · 동아시아",       "sub": "서울·평양·강화·김제·만주·중국·일본",     "x": 80, "y": 40},
-    {"id": "global",     "t": "보편 전통 · 여러 지역",   "sub": "전 세계 교회가 함께 나누는 절기·말·이야기", "x": 68, "y": 68},
-]
-
-# 고증 매핑 정밀화: 시대·주제가 직접 일치하는 본래 타깃 카드 및 실물 건축·공예 카드에만 한정!
 BEYOND_MAP = {
-    # 1차 모듈 (자오선·태양고도 / 6점 점자 / 빛·그림자·시점 회전)
     "sci-meridian":     {"mod": "meridian",  "preset": "bologna",     "badge": "실시간 자오선 햇빛 계산"},
     "lit-pantheon":     {"mod": "meridian",  "preset": "pantheon",    "badge": "판테온 오큘러스 햇빛 계산"},
     "house-chapelle":   {"mod": "meridian",  "preset": "chapelle",    "badge": "생트샤펠 색유리 태양 고도"},
@@ -52,7 +58,6 @@ BEYOND_MAP = {
     "art2-conques":     {"mod": "rotate",    "preset": "conques",     "badge": "팀파눔 부조 촛불 각도 회전"},
     "ch-wieliczka":     {"mod": "rotate",    "preset": "wieliczka",   "badge": "암염 성당 빛·그림자 회전"},
     "cat-notredame":    {"mod": "rotate",    "preset": "notredame",   "badge": "노트르담 부조 촛불 입사각 회전"},
-    # 2차 명품 모듈 4종 (테네브레 / P52 코덱스 / 귀도의 손 & 40성부 공간음향 / 루오 검은 납선)
     "lent-tenebrae":    {"mod": "tenebrae",  "preset": "tenebrae",    "badge": "테네브레 15촛불 소등 & 조도 변화"},
     "arch-p52":         {"mod": "p52",       "preset": "p52",         "badge": "P52 신용카드 1:1 대조 & 양면 코덱스"},
     "mus-guido":        {"mod": "polyphony", "preset": "guido",       "badge": "귀도의 손 6음계 손바닥 마디 연주"},
@@ -61,92 +66,96 @@ BEYOND_MAP = {
 }
 
 SHOWCASE_IDS = {
-    "sci-meridian", "poly-braille", "epi2-schwibbogen", "art2-conques", "ch-wieliczka",
+    "sci-meridian", "poly-braille", "epi2-schwibbogen", "art2-conques",
     "lent-tenebrae", "arch-p52", "mus-guido", "mus2-tallis", "art-rouault",
 }
 
+STATIC_ALIAS_MAP = {
+    "ch-sainte": "house-chapelle", "arch2-wieliczka": "ch-wieliczka",
+    "east-rila": "bal-rila", "east-gergeti": "geo-gergeti",
+    "east-stantony": "egy-anthony", "east-sinai": "egy-sinai",
+    "mon-Subiaco": "mon4-subiacospeco", "mon-subiaco": "mon4-subiacospeco",
+    "mon3-stgall": "mon-stgall", "mon5-melklibrary": "mon-melk",
+    "mon5-escolania": "mar-montserrat", "bk5-argenteus": "ob-argenteus",
+    "mus4-foundling": "or-messiah", "mus3-mendelssohn": "or-matthew",
+    "mus3-pieta": "or-gloria", "kor9-ross": "kb-ross",
+    "kor8-bibleship": "kb-lee", "kor8-jodeoksam": "kch-geumsan",
+    "kor8-cheongna": "kch-cheongna", "east3-gelati": "geo-gelati",
+    "east3-studenica": "bal-studenica", "east4-khachkar": "arm-khachkar",
+    "art3-brancacci": "ren-brancacci", "mus3-lutherhymn": "lu-burg",
+    "mus3-wesleyhymn": "wes-charles", "ref3-bethlehemchapel": "abb-bethlehem",
+    "kor12-christianmuseum": "km-soongsil", "pil2-labyrinth": "mon-labyrinth",
+}
 
-def parse_year(texts, ch_id=""):
-    blob = " · ".join(t for t in texts if t)
-    if not blob:
-        return (1890 if ch_id == "korea" else 1500), ""
-    m_bc = re.search(r"기원전\s*(\d{1,4})\s*년", blob)
-    if m_bc:
-        y = -int(m_bc.group(1))
-        return y, f"기원전 {abs(y)}년"
-    m_bcc = re.search(r"기원전\s*(\d{1,2})\s*세기", blob)
-    if m_bcc:
-        c = int(m_bcc.group(1))
-        return -(c * 100 - 50), f"기원전 {c}세기"
-    years = [int(m.group(1)) for m in re.finditer(r"(?<!\d)([1-9]\d{2}|1\d{3}|20[0-2]\d)\s*년?", blob)]
-    valid_y = [y for y in years if 60 <= y <= 2026]
-    if valid_y:
-        non_cite = [y for y in valid_y if y < 2024] or valid_y
-        y0 = non_cite[0]
-        return y0, f"{y0}년"
-    m_c = re.search(r"(?<!\d)([1-9]|1\d|20|21)\s*세기", blob)
-    if m_c:
-        c = int(m_c.group(1))
-        y0 = (c - 1) * 100 + 50
-        return y0, f"{c}세기"
-    defaults = {
-        "christmas": (1600, "전통 절기"),
-        "easter": (1200, "전통 전례"),
-        "art": (1450, "중세·르네상스"),
-        "word": (450, "고대·중세 사본"),
-        "abbey": (1250, "중세 성당·수도원"),
-        "east": (1050, "동방 교회 전통"),
-        "reform": (1550, "16~17세기"),
-        "song": (1740, "18세기 성악·찬송"),
-        "story": (1880, "근현대 문학"),
-        "screen": (1995, "현대 영화·놀이"),
-        "care": (1890, "근현대 증언"),
-        "korea": (1905, "개화기·근현대 한국"),
-    }
-    return defaults.get(ch_id, (1500, ""))
+BAD_ID_PREFIXES = ("need-", "img-", "step-", "qx-", "qs-", "plan-", "commons-", "utf-", "cc-")
 
 
-def era_of(year):
+def era_of(year: int) -> str:
     for e in ERAS:
         if e["min"] <= year <= e["max"]:
             return e["id"]
     return "contemp" if year > 1900 else "ancient"
 
 
-def parse_region(texts, ch_id=""):
-    blob = " ".join(t for t in texts if t)
-    if ch_id == "korea" or any(k in blob for k in ("한국", "대한민국", "조선", "서울", "평양", "강화", "김제", "익산", "대구", "연세대", "전주", "광주", "부산", "원산", "의주", "만주", "서간도", "북간도", "제중원", "숭실", "배재", "이화", "양화진", "안동", "거창", "태백", "신안", "정주", "오산", "박두성", "훈맹정음", "이수정", "언더우드", "윤동주", "김기창", "이남규", "김준근", "옥한흠", "밀양")):
-        return "korea_asia"
-    if any(k in blob for k in ("일본", "나가사키", "도쿄", "홋카이도", "중국", "베이징", "시안", "둔황", "대만", "아시아", "와타나베", "엔도", "미우라", "푸런")):
-        return "korea_asia"
-    if any(k in blob for k in ("미국", "멕시코", "과테말라", "안티구아", "콜롬비아", "페루", "쿠스코", "브라질", "아메리카", "캐나다", "하와이", "몰로카이", "보스턴", "매사추세츠", "위스콘신", "샌프란시스코", "뉴욕", "시카고", "오자크", "과달루페", "포사다스")):
-        return "americas"
-    if any(k in blob for k in ("예루살렘", "베들레헴", "나사렛", "사해", "쿰란", "시나이", "이집트", "알렉산드리아", "카이로", "콥트", "와디", "옥시링쿠스", "에티오피아", "랄리벨라", "악숨", "곤다르", "타나", "시리아", "마알룰라", "안티오키아", "레바논", "카디샤", "마론", "요르단", "마다바", "알레포", "유프라테스", "두라", "아프리카", "탄자니아", "마콘데", "콩고", "리빙스턴")):
-        return "mena_af"
-    if any(k in blob for k in ("그리스", "아토스", "메테오라", "파트모스", "콘스탄티노폴리스", "이스탄불", "비잔틴", "소피아", "러시아", "모스크바", "상트페테르부르크", "우크라이나", "폴란드", "크라쿠프", "비엘리치카", "야스나", "불가리아", "릴라", "보야나", "세르비아", "스투데니차", "데차니", "오흐리드", "루마니아", "보로네츠", "마라무레슈", "조지아", "므츠헤타", "겔라티", "게르게티", "바르지아", "아르메니아", "게가르드", "하흐파트", "타테브", "키프로스", "발칸", "슬라브", "정교회")):
-        return "east_ortho"
-    if any(k in blob for k in ("이탈리아", "로마", "바티칸", "볼로냐", "피렌체", "라벤나", "밀라노", "나폴리", "베네치아", "아시시", "그레초", "몬테카시노", "수비아코", "오르비에토", "아레초", "시칠리아", "몬레알레", "스페인", "세비야", "톨레도", "바르셀로나", "사그라다", "몬세라트", "산티아고", "아빌라", "만레사", "포르투갈", "파티마")):
-        return "med_rome"
-    if any(k in blob for k in ("독일", "드레스덴", "뉘른베르크", "라우샤", "에르츠", "아우크스부르크", "마인츠", "비텐베르크", "라이프치히", "보름스", "아헨", "쾰른", "오토보이렌", "비스", "오버아머가우", "프랑스", "파리", "샤르트르", "생트샤펠", "노트르담", "랭스", "아미앵", "클뤼니", "롱샹", "루르드", "콩크", "앙제", "프로방스", "영국", "런던", "캔터베리", "솔즈베리", "케임브리지", "옥스퍼드", "린디스판", "윈체스터", "맨체스터", "탤리스", "아일랜드", "켈스", "더블린", "네덜란드", "암스테르담", "벨기에", "안트베르펜", "플랑드르", "스위스", "제네바", "장크트갈렌", "아인지델른", "오스트리아", "빈", "잘츠부르크", "멜크", "오버른도르프", "체코", "프라하", "보헤미아", "스웨덴", "웁살라", "노르웨이", "보르군", "덴마크", "핀란드")):
-        return "west_eu"
-    if ch_id == "east":
-        return "east_ortho"
-    return "global"
+def discover_extra_prep_cards(existing_ids: set[str], alias_map: dict[str, str]) -> dict[str, dict]:
+    extra: dict[str, dict] = {}
+    cid_pat = re.compile(r"\b([a-z][a-z0-9]{1,8}-[a-zA-Z0-9]{2,22})\b")
+    for md_path in sorted(PREP.glob("묶음_*자료집*.md")):
+        m_bn = re.search(r"묶음_(\d+)", md_path.name)
+        bnum = int(m_bn.group(1)) if m_bn else 0
+        if bnum < 99 and "4판" not in md_path.name:
+            continue
+        txt = md_path.read_text(encoding="utf-8", errors="replace")
+        m_ch = re.search(r"제?\s*(\d{1,2})\s*장", txt[:1200])
+        doc_ch = int(m_ch.group(1)) if m_ch else 4
+
+        for m in re.finditer(r"^#{1,3}\s+(?:\[?\d+(?:/\d+)?\]?\.?\s*|카드\s*\d+\.?\s*|\d+-\d+\.\s*)([^\n]+)$", txt, re.M):
+            hdr = m.group(1)
+            if any(skip in hdr for skip in ("위키미디어", "요약 블록", "데이터 블록", "검증표", "출처", "commons_get", "need_")):
+                continue
+            mc = cid_pat.search(hdr)
+            if not mc:
+                continue
+            raw_id = mc.group(1)
+            if raw_id.startswith(BAD_ID_PREFIXES) or raw_id == "plan-file":
+                continue
+            tid = alias_map.get(raw_id, alias_map.get(raw_id.lower(), raw_id))
+            if tid in existing_ids or tid in extra:
+                continue
+            mt = re.search(r"「([^」]+)」", hdr)
+            title = mt.group(1).strip() if mt else raw_id
+            pos = m.end()
+            snippet = txt[pos : pos + 3500]
+            m_mode = re.search(r"(?:mode|중심\s*방식)[^a-zA-Z]{0,20}\b(reveal|slider|route|voices|place|wreath|look|unroll|timeline|steps|doors|gather|trace)\b", snippet)
+            m_q = re.search(r"(?:짧은\s*물음|앞면\s*(?:어른\s*)?물음|\bq\b)[^\n:]*[:|]\s*[\"“']?([^\"”'\n|]{6,60})", snippet)
+            m_kq = re.search(r"(?:아이\s*물음|\bkq\b)[^\n:]*[:|]\s*[\"“']?([^\"”'\n|]{6,90})", snippet)
+            m_local_ch = re.search(r"제?\s*(\d{1,2})\s*장", snippet[:600])
+            ch_no = int(m_local_ch.group(1)) if m_local_ch else doc_ch
+            if not (1 <= ch_no <= 12):
+                ch_no = doc_ch
+            extra[tid] = {
+                "id": raw_id, "target_id": tid, "title": title, "sub": "",
+                "chap": f"제{ch_no}장", "batch_key": str(bnum), "batch_label": f"묶음 {bnum}",
+                "mode": m_mode.group(1) if m_mode else "",
+                "q": re.sub(r"\s*\(\d+자[^)]*\)$", "", m_q.group(1).strip()) if m_q else "",
+                "kq": m_kq.group(1).strip() if m_kq else "",
+                "general_plot": snippet[:350],
+            }
+    return extra
 
 
-def main():
+def main() -> None:
     ix = json.loads((SITE / "data" / "index.json").read_text(encoding="utf-8"))
     chapters = ix["chapters"]
     ch_by_id = {c["id"]: c for c in chapters}
     sets = ix["sets"]
     linked_deep = ix.get("deep", {})
 
-    full_cards, full_items, full_stories = {}, {}, {}
+    full_cards, full_items = {}, {}
     for ch in chapters:
         d = json.loads((SITE / "data" / f"ch-{ch['id']}.json").read_text(encoding="utf-8"))
         full_cards.update(d.get("cards", {}))
         full_items.update(d.get("items", {}))
-        full_stories.update(d.get("stories", {}))
 
     built_deep = {}
     for hp in sorted((SITE / "deep").glob("*.html")):
@@ -162,7 +171,7 @@ def main():
         if hp.stem in ("index", "sinai"):
             continue
         cid = hp.stem
-        txt = hp.read_text(encoding="utf-8")
+        txt = hp.read_text(encoding="utf-8", errors="replace")
         if "const DATA = " not in txt:
             continue
         try:
@@ -178,41 +187,58 @@ def main():
         except Exception:
             pass
 
-    for cp in sorted((REPO / "tools" / "deep" / "cards").glob("*.py")):
-        cid = cp.stem
-        txt = cp.read_text(encoding="utf-8")
-        m_w = re.search(r"'where'\s*:\s*\(\s*'([^']+)'\s*,\s*'([^']+)'\s*\)", txt)
-        if m_w:
-            deep_meta.setdefault(cid, {})["where_y"] = m_w.group(1)
-            deep_meta.setdefault(cid, {})["where_p"] = m_w.group(2)
-        for m_go in re.finditer(r"'go'\s*:\s*\{([^{}]+)\}", txt):
-            inner = m_go.group(1)
-            mc = re.search(r"'cid'\s*:\s*'([a-z0-9-]+)'", inner)
-            mt = re.search(r"'t'\s*:\s*'([^']+)'", inner)
-            if mc:
-                raw_edges.append((cid, mc.group(1), mt.group(1) if mt else "", "", "go"))
+    def _extract_where_from_py(py_txt: str) -> tuple[str, str]:
+        m_tup = re.search(r"'where'\s*:\s*[\(\[]\s*'([^']+)'\s*,\s*'([^']+)'\s*[\)\]]", py_txt)
+        if m_tup:
+            return m_tup.group(1).strip(), m_tup.group(2).strip()
+        m_html = re.search(r"'where'\s*:\s*['\"]<b>([^<]+)</b>", py_txt)
+        if m_html:
+            parts = [p.strip() for p in m_html.group(1).split("·") if p.strip()]
+            if len(parts) >= 2:
+                return parts[0], " · ".join(parts[1:])
+            if parts:
+                return parts[0], ""
+        return "", ""
+
+    if CARDS_ORIG.is_dir():
+        for cp in sorted(CARDS_ORIG.glob("*.py")):
+            cid = cp.stem
+            txt = cp.read_text(encoding="utf-8", errors="replace")
+            wy, wp = _extract_where_from_py(txt)
+            if wy:
+                deep_meta.setdefault(cid, {})["where_y"] = wy
+            if wp:
+                deep_meta.setdefault(cid, {})["where_p"] = wp
+            for m_go in re.finditer(r"'go'\s*:\s*\{([^{}]+)\}", txt):
+                inner = m_go.group(1)
+                mc = re.search(r"'cid'\s*:\s*'([a-zA-Z0-9-]+)'", inner)
+                mt = re.search(r"'t'\s*:\s*'([^']+)'", inner)
+                if mc:
+                    raw_edges.append((cid, mc.group(1), mt.group(1) if mt else "", "", "go"))
+
+    if CARDS_STAGED.is_dir():
+        for sp in sorted(CARDS_STAGED.glob("*.py")):
+            cid = sp.stem
+            txt = sp.read_text(encoding="utf-8", errors="replace")
+            wy, wp = _extract_where_from_py(txt)
+            if wy and "where_y" not in deep_meta.get(cid, {}):
+                deep_meta.setdefault(cid, {})["where_y"] = wy
+            if wp and "where_p" not in deep_meta.get(cid, {}):
+                deep_meta.setdefault(cid, {})["where_p"] = wp
 
     mf_path = PREP / "cards_sync_manifest.json"
     mf = json.loads(mf_path.read_text(encoding="utf-8")) if mf_path.exists() else {}
     comp_cards = mf.get("completed_cards", [])
 
-    alias_map = {
-        "ch-sainte": "house-chapelle",
-        "arch2-wieliczka": "ch-wieliczka",
-        "east-rila": "bal-rila",
-        "east-gergeti": "geo-gergeti",
-        "east-stantony": "egy-anthony",
-        "east-sinai": "egy-sinai",
-        "mon-Subiaco": "mon4-subiacospeco",
-        "mon-subiaco": "mon4-subiacospeco",
-    }
+    alias_map = dict(STATIC_ALIAS_MAP)
     comp_by_target = {}
     for cc in comp_cards:
         raw_id = cc["id"].strip()
         tid = cc["target_id"].strip()
         alias_map[raw_id] = tid
         alias_map[raw_id.lower()] = tid
-        comp_by_target[tid] = cc
+        if tid not in comp_by_target or "4판확충" in cc.get("batch_label", ""):
+            comp_by_target[tid] = cc
 
     nodes = {}
     for cid, c in ix["cards"].items():
@@ -224,37 +250,21 @@ def main():
         ch_id = c["ch"]
         ch_obj = ch_by_id[ch_id]
 
-        y_num, y_lbl = parse_year([dm.get("where_y", ""), it.get("y", ""), c.get("by", ""), c.get("t", "")], ch_id)
-        reg = parse_region([dm.get("where_p", ""), it.get("p", ""), c.get("by", ""), c.get("t", ""), c.get("tag", "")], ch_id)
+        y_num, y_lbl = fix_parse_year([it.get("y", ""), dm.get("where_y", ""), c.get("by", ""), c.get("t", "")], ch_id, cid)
         place_str = dm.get("where_p") or it.get("p") or c.get("by", "")
-        mod = dm.get("mod") or (cc4.get("mode", "").split()[0] if cc4 else "")
+        mod_raw = dm.get("mod") or ((cc4.get("mode") or "").split()[0] if (cc4 and (cc4.get("mode") or "").split()) else "")
+        mod = mod_raw.strip("()")
         if mod in ("-", "미상"):
             mod = ""
 
         tier = "built_deep" if cid in built_deep else ("front_4v" if cc4 else "front_only")
         nodes[cid] = {
-            "id": cid,
-            "t": c["t"],
-            "sub": c["tag"],
-            "ch": ch_id,
-            "chNo": ch_obj["no"],
-            "set": c["set"],
-            "setName": sets[c["set"]]["k"],
-            "inSite": True,
-            "tier": tier,
-            "deep": built_deep.get(cid, ""),
-            "has4v": bool(cc4),
-            "mod": mod,
-            "year": y_num,
-            "yearLabel": y_lbl or it.get("y", ""),
-            "era": era_of(y_num),
-            "region": reg,
-            "place": place_str[:48],
-            "q": c["q"],
-            "kq": c["kq"],
-            "img": f"img/c/{cid}.webp",
-            "cv": c.get("cv", [50, 50]),
-            "typ": bool(c.get("typ")),
+            "id": cid, "t": c["t"], "sub": c["tag"], "ch": ch_id, "chNo": ch_obj["no"],
+            "set": c["set"], "setName": sets[c["set"]]["k"], "inSite": True, "tier": tier,
+            "deep": built_deep.get(cid, ""), "has4v": bool(cc4), "mod": mod,
+            "year": y_num, "yearLabel": y_lbl or it.get("y", ""), "era": era_of(y_num),
+            "region": "west_eu", "place": place_str[:48], "q": c["q"], "kq": c["kq"],
+            "img": f"img/c/{cid}.webp", "cv": c.get("cv", [50, 50]), "typ": bool(c.get("typ")),
             "beyond": BEYOND_MAP.get(cid),
         }
 
@@ -264,50 +274,50 @@ def main():
                 if other_cid and other_cid != cid:
                     raw_edges.append((cid, other_cid, f"함께 보기 · {full_items[also_ref]['t']}", "", "also"))
 
-    for tid, cc in comp_by_target.items():
+    extra_cards = discover_extra_prep_cards(set(nodes.keys()) | set(comp_by_target.keys()), alias_map)
+    all_4v_new = dict(comp_by_target)
+    all_4v_new.update(extra_cards)
+
+    for tid, cc in all_4v_new.items():
+        if tid in ("plan-file",) or tid.startswith(BAD_ID_PREFIXES):
+            continue
         if tid in nodes:
+            nodes[tid]["has4v"] = True
+            if not nodes[tid]["mod"] and cc.get("mode"):
+                m0 = cc["mode"].split()[0].strip("()")
+                if m0 not in ("-", "미상"):
+                    nodes[tid]["mod"] = m0
             continue
         m_ch = re.search(r"제?(\d+)장", cc.get("chap", ""))
-        ch_no = int(m_ch.group(1)) if m_ch else 4
+        parsed_ch_no = int(m_ch.group(1)) if m_ch else 4
+        ch_no = infer_chapter_no(tid, parsed_ch_no)
         ch_id = CHAP_KO_TO_ID.get(ch_no, "word")
         t_clean = cc["title"].strip("「」 ")
         sub_clean = cc.get("sub", "").strip()
-        plot_txt = cc.get("general_plot", "")
-        y_num, y_lbl = parse_year([t_clean, sub_clean, plot_txt[:220]], ch_id)
-        reg = parse_region([t_clean, sub_clean, cc.get("batch_label", ""), plot_txt[:240]], ch_id)
-        mod = (cc.get("mode") or "").split()[0].strip("()")
+        dm = deep_meta.get(tid, {})
+        y_num, y_lbl = fix_parse_year([dm.get("where_y", ""), t_clean, sub_clean], ch_id, tid)
+        mod_tokens = (cc.get("mode") or "").split()
+        mod = mod_tokens[0].strip("()") if mod_tokens else ""
         if mod in ("-", "미상"):
             mod = ""
 
         nodes[tid] = {
-            "id": tid,
-            "t": t_clean,
-            "sub": sub_clean[:50],
-            "ch": ch_id,
-            "chNo": ch_no,
-            "set": f"b-{cc.get('batch_key', '4v')}",
-            "setName": cc.get("batch_label", "4판 신규 묶음"),
-            "inSite": False,
-            "tier": "new_4v",
+            "id": tid, "t": t_clean, "sub": sub_clean[:50], "ch": ch_id, "chNo": ch_no,
+            "set": f"b-{cc.get('batch_key', '4v')}", "setName": cc.get("batch_label", "4판 신규 묶음"),
+            "inSite": False, "tier": "new_4v",
             "deep": f"beyond.html#{tid}" if tid in SHOWCASE_IDS else "",
-            "has4v": True,
-            "mod": mod,
-            "year": y_num,
-            "yearLabel": y_lbl,
-            "era": era_of(y_num),
-            "region": reg,
-            "place": cc.get("batch_label", "")[:42],
-            "q": cc.get("q", "").strip("“”\" "),
-            "kq": cc.get("kq", "").strip("“”\" "),
-            "img": "",
-            "cv": [50, 45],
-            "typ": True,
-            "beyond": BEYOND_MAP.get(tid),
+            "has4v": True, "mod": mod, "year": y_num, "yearLabel": y_lbl, "era": era_of(y_num),
+            "region": "west_eu", "place": dm.get("where_p", "")[:48],
+            "q": cc.get("q", "").strip("“”\" "), "kq": cc.get("kq", "").strip("“”\" "),
+            "img": "", "cv": [50, 45], "typ": True, "beyond": BEYOND_MAP.get(tid),
         }
+
+    # Enrich all nodes with exact [lat, lon], place_label, culture_sphere, and geo_context!
+    enrich_nodes_with_geo(nodes)
 
     id_pat = re.compile(r"\b([a-z][a-z0-9]{1,8}-[a-zA-Z0-9]{2,22})\b")
 
-    def resolve_id(raw):
+    def resolve_id(raw: str) -> str | None:
         if raw in nodes:
             return raw
         if raw in alias_map and alias_map[raw] in nodes:
@@ -319,22 +329,34 @@ def main():
             return alias_map[rl]
         return None
 
-    for md_path in sorted(PREP.glob("묶음_*_자료집*.md")):
-        txt = md_path.read_text(encoding="utf-8")
+    for md_path in sorted(PREP.glob("묶음_*자료집*.md")):
+        txt = md_path.read_text(encoding="utf-8", errors="replace")
         cur_cid = None
         for line in txt.splitlines():
-            if line.startswith("#") or "카드 ID" in line or "'id':" in line or '"id":' in line:
+            if line.startswith("#") or "카드 ID" in line or "'id':" in line or '"id":' in line or line.startswith("id:"):
                 for cand in id_pat.findall(line):
                     rc = resolve_id(cand)
-                    if rc and ("qx" not in line.lower()) and ("go" not in line.lower()):
+                    if rc and ("qx" not in line.lower()) and ("go" not in line.lower()) and ("연결" not in line):
                         cur_cid = rc
                         break
-            if cur_cid and ("go" in line or "↔" in line or "cid" in line):
-                for m_c in re.finditer(r"['\"]?cid['\"]?\s*:\s*['\"]([A-Za-z0-9-]+)['\"]", line):
+            if cur_cid and line.startswith("|") and ("꾸러미" in line or "qx" in line.lower()):
+                cols = [c.strip() for c in line.strip("|").split("|")]
+                if cols:
+                    for cand in id_pat.findall(cols[-1]):
+                        dst = resolve_id(cand)
+                        if dst and dst != cur_cid:
+                            raw_edges.append((cur_cid, dst, f"「{nodes[dst]['t']}」 카드로 가기", "", "go"))
+            if cur_cid and ("go" in line or "↔" in line or "cid" in line or "연결 카드" in line):
+                for m_c in re.finditer(r"['\"]?cid['\"]?\s*:\s*['\"]([A-Za-z0-9_-]+)['\"]", line):
                     dst = resolve_id(m_c.group(1))
                     if dst and dst != cur_cid:
                         mt = re.search(r"['\"]?t['\"]?\s*:\s*['\"]([^'\"]+)['\"]", line)
                         raw_edges.append((cur_cid, dst, mt.group(1) if mt else f"「{nodes[dst]['t']}」 카드로 가기", "", "go"))
+                if re.search(r"(?:양방향\s*카드\s*연결|연결\s*카드)\s*\(?go\)?", line):
+                    for cand in id_pat.findall(line):
+                        dst = resolve_id(cand)
+                        if dst and dst != cur_cid:
+                            raw_edges.append((cur_cid, dst, f"「{nodes[dst]['t']}」 카드로 가기", "", "go"))
                 if "↔" in line:
                     found_in_line = []
                     for cand in id_pat.findall(line):
@@ -346,16 +368,34 @@ def main():
                             raw_edges.append((a, b, f"「{nodes[b]['t']}」 이야기와 맞닿은 길", "", "go"))
                             raw_edges.append((b, a, f"「{nodes[a]['t']}」 이야기와 맞닿은 길", "", "go"))
 
-    rev_report = REPO / "tools" / "deep" / "reports" / "거꾸로_후보.md"
+    if CARDS_STAGED.is_dir():
+        for sp in sorted(CARDS_STAGED.glob("*.py")):
+            cid = sp.stem
+            if cid not in nodes:
+                continue
+            txt = sp.read_text(encoding="utf-8", errors="replace")
+            for m_go in re.finditer(r"'go'\s*:\s*\{([^{}]+)\}", txt):
+                inner = m_go.group(1)
+                mc = re.search(r"'cid'\s*:\s*'([a-zA-Z0-9-]+)'", inner)
+                mt = re.search(r"'t'\s*:\s*'([^']+)'", inner)
+                if mc:
+                    dst = resolve_id(mc.group(1))
+                    if dst and dst != cid:
+                        raw_edges.append((cid, dst, mt.group(1) if mt else f"「{nodes[dst]['t']}」 카드로 가기", "", "go"))
+
+    rev_report = REPORTS_DIR / "거꾸로_후보.md"
     if rev_report.exists():
-        for line in rev_report.read_text(encoding="utf-8").splitlines():
-            found = []
-            for cand in id_pat.findall(line):
-                rc = resolve_id(cand)
-                if rc and rc not in found:
-                    found.append(rc)
-            if len(found) >= 2:
-                raw_edges.append((found[0], found[1], f"「{nodes[found[1]]['t']}」 카드로 가기", "", "go"))
+        cur_recv = None
+        for line in rev_report.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith("### "):
+                mc = id_pat.search(line)
+                cur_recv = resolve_id(mc.group(1)) if mc else None
+            elif cur_recv and "←" in line:
+                for cand in id_pat.findall(line):
+                    snd = resolve_id(cand)
+                    if snd and snd != cur_recv:
+                        raw_edges.append((cur_recv, snd, f"「{nodes[snd]['t']}」 카드로 가기", "", "go"))
+                        break
 
     curated_anchors = [
         ("poly-braille", "kor2-parkduseong", "1926년 송암 박두성의 한글 점자 『훈맹정음』으로 가기"),
@@ -402,48 +442,129 @@ def main():
         if why and not rec["why"]:
             rec["why"] = why[:60]
 
+    # Overlay primary-source-verified historical transmissions (strictly origin year < destination year!)
+    verified_pair_why: dict[tuple[str, str], str] = {}
+    for src_raw, dst_raw, basis in VERIFIED_TRANSMISSIONS:
+        src = resolve_id(src_raw)
+        dst = resolve_id(dst_raw)
+        if not src or not dst:
+            raise ValueError(f"Unresolved VERIFIED_TRANSMISSIONS pair: {src_raw} -> {dst_raw}")
+        if nodes[src]["year"] >= nodes[dst]["year"]:
+            raise ValueError(
+                f"Chronology violation in VERIFIED_TRANSMISSIONS: {src} ({nodes[src]['year']}) -> {dst} ({nodes[dst]['year']})"
+            )
+        verified_pair_why[(src, dst)] = basis
+        key = (src, dst) if src < dst else (dst, src)
+        if key not in pair_map:
+            pair_map[key] = {
+                "a": key[0], "b": key[1],
+                "ab": (src == key[0]), "ba": (src != key[0]),
+                "la": "", "lb": "", "why": "", "kind": "hist",
+            }
+        pair_map[key]["hist"] = {"from": src, "to": dst, "why": basis}
+
+    # Compile and strictly validate the 10 curated historical routes
+    compiled_routes = []
+    for rt in HISTORICAL_ROUTES:
+        stops_out = []
+        stop_ids = set()
+        for idx_s, st in enumerate(rt["stops"], start=1):
+            sid = resolve_id(st["id"])
+            if not sid:
+                raise ValueError(f"Route {rt['id']} stop {st['id']} not found in nodes")
+            sn = nodes[sid]
+            if sn.get("lat") is None or sn.get("lon") is None:
+                raise ValueError(f"Route {rt['id']} stop {sid} has no geographic coordinates")
+            stop_ids.add(sid)
+            stops_out.append({
+                "step": idx_s,
+                "id": sid,
+                "role": st["role"],
+                "note": st["note"],
+            })
+        links_out = []
+        raw_links = rt.get("links") or [
+            (rt["stops"][i]["id"], rt["stops"][i + 1]["id"])
+            for i in range(len(rt["stops"]) - 1)
+        ]
+        for u_raw, v_raw in raw_links:
+            u = resolve_id(u_raw)
+            v = resolve_id(v_raw)
+            if not u or not v or u not in stop_ids or v not in stop_ids:
+                raise ValueError(f"Invalid route link {u_raw} -> {v_raw} in {rt['id']}")
+            if nodes[u]["year"] >= nodes[v]["year"]:
+                raise ValueError(
+                    f"Route chronology violation in {rt['id']}: {u} ({nodes[u]['year']}) -> {v} ({nodes[v]['year']})"
+                )
+            why_txt = verified_pair_why.get((u, v), "")
+            if not why_txt:
+                raise ValueError(f"Route link {u} -> {v} in {rt['id']} missing from VERIFIED_TRANSMISSIONS")
+            links_out.append({"from": u, "to": v, "why": why_txt})
+        compiled_routes.append({
+            "id": rt["id"],
+            "no": rt["no"],
+            "title": rt["title"],
+            "eraSpan": rt["eraSpan"],
+            "summary": rt["summary"],
+            "cam": rt["cam"],
+            "stops": stops_out,
+            "links": links_out,
+        })
+
     edges = []
     deg = {cid: 0 for cid in nodes}
-    for rec in pair_map.values():
+    for rec in sorted(pair_map.values(), key=lambda x: (x["a"], x["b"])):
         a, b = rec["a"], rec["b"]
         deg[a] += 1
         deg[b] += 1
-        edges.append({
-            "a": a,
-            "b": b,
+        edge_obj = {
+            "a": a, "b": b,
             "bi": bool(rec["ab"] and rec["ba"]),
             "dir": "bi" if (rec["ab"] and rec["ba"]) else ("ab" if rec["ab"] else "ba"),
-            "la": rec["la"] or f"「{nodes[b]['t']}」 카드로 이어 보기",
-            "lb": rec["lb"] or f"「{nodes[a]['t']}」 카드에서 이어진 이야기",
-            "why": rec["why"],
-            "kind": rec["kind"],
-        })
+            "la": rec["la"] or f"「{nodes[b]['t']}」 이야기와 함께 읽기",
+            "lb": rec["lb"] or f"「{nodes[a]['t']}」 이야기와 함께 읽기",
+            "why": rec["why"], "kind": rec["kind"],
+        }
+        if "hist" in rec:
+            edge_obj["hist"] = rec["hist"]
+        edges.append(edge_obj)
 
     for cid, n in nodes.items():
         n["deg"] = deg.get(cid, 0)
 
+    built_deep_cnt = sum(1 for n in nodes.values() if n["tier"] == "built_deep")
+    linked_deep_cnt = len(linked_deep) or built_deep_cnt
+    hist_edge_cnt = sum(1 for e in edges if "hist" in e)
+
     hub_payload = {
-        "v": "hub-2",
+        "v": "hub-4",
+        "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "counts": {
             "siteCards": sum(1 for n in nodes.values() if n["inSite"]),
-            "linkedDeep": len(linked_deep),
-            "builtDeep": sum(1 for n in nodes.values() if n["tier"] == "built_deep"),
+            "linkedDeep": linked_deep_cnt,
+            "builtDeep": built_deep_cnt,
             "new4v": sum(1 for n in nodes.values() if not n["inSite"]),
             "totalNodes": len(nodes),
             "totalEdges": len(edges),
             "goEdges": sum(1 for e in edges if e["kind"] == "go"),
+            "biGoEdges": sum(1 for e in edges if e["kind"] == "go" and e["bi"]),
+            "histEdges": hist_edge_cnt,
+            "histRoutes": len(compiled_routes),
             "beyondCards": len(BEYOND_MAP),
+            "mappedCards": sum(1 for n in nodes.values() if n.get("lat") is not None),
+            "globalCards": sum(1 for n in nodes.values() if n.get("lat") is None),
         },
         "chapters": [{"id": c["id"], "no": c["no"], "t": c["t"], "color": c["color"]} for c in chapters],
         "eras": ERAS,
         "regions": REGIONS,
+        "cultureSpheres": CULTURE_SPHERES,
+        "historicalRoutes": compiled_routes,
         "nodes": list(nodes.values()),
         "edges": edges,
     }
     out_hub = SITE / "data" / "hub-graph.json"
     out_hub.write_text(json.dumps(hub_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # 1차 + 2차 전체 9개 대표 카드 체험관 데이터 (deep_src 무접근 · 자체 정밀 도해 및 사이트 내 검증 자산 사용)
     beyond_demos = {
         "cards": [
             {
