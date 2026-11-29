@@ -1,0 +1,554 @@
+/* ==========================================================================
+   amb_sinai_night_sky (v2) — 4K WebGL 3D Celestial Sphere + Guided Matte CSS
+   Pure CSS3 | Mobile-first (390px+) | Zero SVG text nodes | GPU Accelerated
+   ========================================================================== */
+
+:root {
+  --sinai-bg-night: #080b10;
+  --sinai-ink-night: #e8ecf2;
+  --sinai-muted-night: #9aa5b5;
+  --sinai-accent-gold: #c9b07a;
+
+  /* Archival Hanji palette for Bible Exhibition Catalog Simulation */
+  --sinai-hanji-bg: #f5f0e6;
+  --sinai-hanji-surface: #fbf8f2;
+  --sinai-hanji-ink: #1f1d1a;
+  --sinai-hanji-sub: #575148;
+  --sinai-hanji-rule: rgba(45, 38, 28, 0.14);
+
+  --sinai-rotate-duration: 300s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Pretendard", "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.mode-artwork {
+  background-color: var(--sinai-bg-night);
+  color: var(--sinai-ink-night);
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+body.mode-catalog {
+  background-color: var(--sinai-hanji-bg);
+  color: var(--sinai-hanji-ink);
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+/* ---------- Page Layout Shell ---------- */
+.sinai-page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.sinai-main-column {
+  width: 100%;
+  max-width: 1376px;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+}
+
+body.mode-artwork .sinai-main-column {
+  padding-top: clamp(12px, 2.5vw, 28px);
+  padding-bottom: 36px;
+}
+
+/* ---------- Reusable Ambient Component (`amb_sinai_night_sky`) ---------- */
+.amb-sinai-widget {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0b1018;
+  transition: opacity 0.5s ease, border-radius 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.mode-artwork .amb-sinai-widget {
+  border-radius: clamp(0px, 1.2vw, 10px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Catalog Header Simulation: opacity 0.28 + bottom Hanji fade */
+body.mode-catalog .amb-sinai-widget {
+  border-radius: 0;
+  box-shadow: none;
+  background-color: var(--sinai-hanji-bg);
+}
+
+.amb-sinai-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1376 / 768;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.5s ease;
+}
+
+body.mode-catalog .amb-sinai-stage {
+  opacity: 0.28;
+}
+
+/* Layer L0: Fixed low-frequency Sinai atmospheric airglow base */
+.amb-sinai-layer-l0 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+/* Layer L1 (v2 Primary): Full-DPR 4K WebGL 3D Celestial Sphere Canvas
+   Renders physical spherical projection + airmass extinction + airglow fusion directly */
+.amb-sinai-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.amb-sinai-widget.webgl-ready .amb-sinai-webgl-canvas {
+  opacity: 1;
+}
+
+/* Layer L1-Fallback: Activated ONLY when WebGL is unavailable */
+.amb-sinai-layer-l1-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 63.5%,
+    rgba(0, 0, 0, 0.55) 67.5%,
+    rgba(0, 0, 0, 0) 70.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 63.5%,
+    rgba(0, 0, 0, 0.55) 67.5%,
+    rgba(0, 0, 0, 0) 70.5%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.amb-sinai-widget.webgl-fallback .amb-sinai-layer-l1-fallback {
+  display: block;
+}
+
+.amb-sinai-widget.webgl-fallback .amb-sinai-webgl-canvas {
+  display: none;
+}
+
+.amb-sinai-sky-wheel {
+  position: absolute;
+  left: 62%;
+  top: 45%;
+  width: 166%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  max-width: none;
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: sinaiCelestialRotate var(--sinai-rotate-duration, 300s) linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.amb-sinai-widget.is-paused .amb-sinai-sky-wheel {
+  animation-play-state: paused !important;
+}
+
+@keyframes sinaiCelestialRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Layer L2: Guided Filter Foreground Matte (Granite peaks + Blueish-grey distant ridge + Acacia twigs) */
+.amb-sinai-layer-l2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 3;
+  pointer-events: none;
+  display: block;
+}
+
+/* Bottom Hanji Fade Layer (Catalog Header Simulation mode) */
+.amb-sinai-hanji-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 240, 230, 0.04) 0%,
+    rgba(245, 240, 230, 0.16) 46%,
+    rgba(245, 240, 230, 0.72) 78%,
+    var(--sinai-hanji-bg) 98%,
+    var(--sinai-hanji-bg) 100%
+  );
+}
+
+body.mode-catalog .amb-sinai-hanji-fade {
+  opacity: 1;
+}
+
+/* ---------- Collapsible Top-Right Control Bar (48x48px One-Tap Targets) ---------- */
+.sinai-control-dock {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+}
+
+.sinai-dock-toggle {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(13, 18, 26, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f0f4fa;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.mode-catalog .sinai-dock-toggle {
+  background: rgba(34, 30, 25, 0.88);
+  border-color: rgba(255, 250, 240, 0.22);
+}
+
+.sinai-dock-toggle:hover {
+  border-color: rgba(201, 176, 122, 0.65);
+}
+
+.sinai-dock-toggle:active {
+  transform: scale(0.96);
+}
+
+.sinai-dock-panel {
+  background: rgba(13, 18, 26, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform-origin: top right;
+}
+
+body.mode-catalog .sinai-dock-panel {
+  background: rgba(31, 28, 24, 0.92);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.sinai-control-dock.is-collapsed .sinai-dock-panel {
+  display: none;
+}
+
+.sinai-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.sinai-group-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #a9b4c4;
+  padding: 0 4px 2px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sinai-status-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--sinai-accent-gold);
+}
+
+.sinai-ctrl-btn {
+  min-width: 48px;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4eaf3;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.sinai-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.sinai-ctrl-btn[aria-pressed="true"],
+.sinai-ctrl-btn.is-active {
+  background: rgba(201, 176, 122, 0.22);
+  border-color: var(--sinai-accent-gold);
+  color: #fff6e0;
+}
+
+.sinai-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 2px 0;
+}
+
+/* ---------- Independent Bottom Exhibition Caption Slot (2 Sentences) ---------- */
+.sinai-caption-slot {
+  width: 100%;
+  max-width: 1376px;
+  padding: 16px clamp(16px, 3vw, 32px) 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  margin-top: 0;
+}
+
+body.mode-catalog .sinai-caption-slot {
+  max-width: 840px;
+  margin: 0 auto;
+  border-top: 1px solid var(--sinai-hanji-rule);
+  padding-top: 18px;
+  padding-bottom: 48px;
+}
+
+.sinai-caption-meta {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sinai-accent-gold);
+  margin: 0 0 6px 0;
+  font-family: "Pretendard", sans-serif;
+}
+
+body.mode-catalog .sinai-caption-meta {
+  color: #7c6234;
+}
+
+.sinai-caption-text {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.05vw, 0.97rem);
+  line-height: 1.78;
+  color: var(--sinai-muted-night);
+  word-keep: keep-all;
+  overflow-wrap: break-word;
+}
+
+body.mode-catalog .sinai-caption-text {
+  color: var(--sinai-hanji-sub);
+}
+
+/* ---------- Bible Exhibition Catalog Overlay (Exodus & Job Sample Prose) ---------- */
+.sinai-catalog-article {
+  display: none;
+  position: relative;
+  z-index: 10;
+  max-width: 840px;
+  margin: clamp(-140px, -16vw, -56px) auto 0;
+  padding: 0 clamp(18px, 4.5vw, 40px) 32px;
+}
+
+body.mode-catalog .sinai-catalog-article {
+  display: block;
+}
+
+.sinai-catalog-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #7a5c2e;
+  border-bottom: 1px solid rgba(122, 92, 46, 0.35);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.sinai-catalog-title {
+  margin: 0 0 14px 0;
+  font-family: "Noto Serif KR", "Batang", Georgia, serif;
+  font-size: clamp(1.42rem, 3.2vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--sinai-hanji-ink);
+  word-keep: keep-all;
+}
+
+.sinai-catalog-lead {
+  margin: 0 0 26px 0;
+  font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+  line-height: 1.82;
+  color: #3d3830;
+  word-keep: keep-all;
+}
+
+.sinai-scripture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.sinai-scripture-card {
+  background: var(--sinai-hanji-surface);
+  border: 1px solid var(--sinai-hanji-rule);
+  border-radius: 8px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(35, 28, 18, 0.04);
+}
+
+.sinai-scripture-ref {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #7a5c2e;
+  margin: 0 0 8px 0;
+}
+
+.sinai-scripture-quote {
+  margin: 0 0 12px 0;
+  padding-left: 12px;
+  border-left: 2px solid rgba(122, 92, 46, 0.45);
+  font-family: "Noto Serif KR", "Batang", Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.76;
+  color: #231f1a;
+  word-keep: keep-all;
+}
+
+.sinai-scripture-note {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.72;
+  color: var(--sinai-hanji-sub);
+  word-keep: keep-all;
+}
+
+.sinai-docent-body {
+  font-size: 0.95rem;
+  line-height: 1.86;
+  color: #2f2b25;
+  word-keep: keep-all;
+}
+
+.sinai-docent-body p {
+  margin: 0 0 14px 0;
+}
+
+/* ---------- Mobile 390px Responsive Adaptations ---------- */
+@media (max-width: 640px) {
+  body.mode-artwork .sinai-main-column {
+    padding-top: 68px;
+  }
+
+  .sinai-control-dock {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+  }
+
+  .sinai-dock-panel {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .sinai-control-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .sinai-group-label {
+    grid-column: 1 / -1;
+  }
+
+  .sinai-ctrl-btn {
+    width: 100%;
+    font-size: 0.76rem;
+    padding: 0 8px;
+  }
+
+  .sinai-catalog-article {
+    margin-top: -32px;
+    padding: 0 16px 24px;
+  }
+
+  .sinai-scripture-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amb-sinai-sky-wheel {
+    animation-play-state: paused !important;
+  }
+}

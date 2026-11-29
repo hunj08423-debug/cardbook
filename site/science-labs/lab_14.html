@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 14 — 산 페트로니오 대성당 67m 바닥 자오선과 27m 천장 바늘구멍 태양 상 측정기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E8E3DA;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_13.html">‹ 이전 도판 (13)</a>
+      <a href="lab_15.html">다음 도판 (15) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 14 · Cathedral Meridian Astronomy &amp; Calendar Reform · Basilica di San Petronio, Bologna, 1576–1655</p>
+    <h1 class="plate-title">산 페트로니오 대성당 67m 바닥 자오선(Meridian Line)과 27m 천장 채광공 바늘구멍 태양 상 계절·춘분 세차 측정기</h1>
+    <p class="plate-subtitle">카시니(G. D. Cassini)의 27.07m 천장 바늘구멍 투영 기하, 태양 시직경 변화 및 그레고리력 개력(춘분 편차) 시뮬레이터</p>
+  </header>
+
+  <section class="plate-card" aria-label="산 페트로니오 대성당 자오선 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 대성당 27.07m 아치 천장 채광공과 66.8m 황동 자오선 정오 광선 단면도, 우측 대리석 바닥 투영 태양 타원상 확대도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#C2922E"></span>27.07m 천장 채광공(직경 27mm) 통과 정오 태양 광추(Light Cone)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>대성당 바닥 66.8m 황동 자오선(지구 둘레의 60만분의 1)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>하지(10.4m)·춘추분(26.6m)·동지(66.8m) 기준 대리석 표지석</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>바닥에 맺힌 정오 태양 타원상(장축·단축 실측 비율)</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDay">춘분(3월 20일) 이후 경과일</label>
+          <span class="control-val" id="valDay">+92 일</span>
+        </div>
+        <input type="range" id="slDay" min="0" max="365" step="1" value="92">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slVault">성당 천장 채광공 높이 (H)</label>
+          <span class="control-val" id="valVault">27.07 m</span>
+        </div>
+        <input type="range" id="slVault" min="18.00" max="30.00" step="0.01" value="27.07">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDrift">율리우스력 누적 연수 (개력 전)</label>
+          <span class="control-val" id="valDrift">0 년</span>
+        </div>
+        <input type="range" id="slDrift" min="0" max="1500" step="25" value="0">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="summer">하지 정오 (춘분+92일 · 거리 10.39m · 원형 소형 태양상)</button>
+      <button type="button" class="preset-btn" data-preset="winter">동지 정오 (춘분+274일 · 황동선 끝 66.9m · 장축 187cm 타원상)</button>
+      <button type="button" class="preset-btn" data-preset="gregorian">1582년 그레고리력 개력 검증 (니케아 공의회 후 1,257년 누적 오차)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">태양 적위 / 볼로냐 천정각</div>
+          <div class="metric-num"><span id="mDecl">+23.49</span><span class="metric-unit">° (<span id="mZen">21.0</span>°)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">황동 자오선 도달 위치</div>
+          <div class="metric-num"><span id="mDist">10.39</span><span class="metric-unit">m (총 66.8m)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">지구-태양 거리 (r)</div>
+          <div class="metric-num"><span id="mAu">1.0163</span><span class="metric-unit">AU</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">태양 겉보기 시직경</div>
+          <div class="metric-num"><span id="mArc">31.47</span><span class="metric-unit">′ (각분)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">바닥 태양 타원 (장×단축)</div>
+          <div class="metric-num"><span id="mMaj">31.3</span><span class="metric-unit">× <span id="mMin">29.3</span> cm</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">율리우스력 춘분 밀림</div>
+          <div class="metric-num"><span id="mDrift">0.00</span><span class="metric-unit">일</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(dayFromEquinox, vaultHeightM, julianDriftYears) {
+    const LAT_BOLOGNA = 44.493;
+    const OBLIQ_1655 = 23.495;
+    const ECC_EARTH = 0.01671;
+    const HOLE_DIAM_M = 0.027;
+
+    const effDay = dayFromEquinox - 0.00780 * julianDriftYears;
+    const MRad = (2.0 * Math.PI * (effDay - 288.0)) / 365.2422;
+    const nuRad = MRad + 2.0 * ECC_EARTH * Math.sin(MRad) + 1.25 * (ECC_EARTH * ECC_EARTH) * Math.sin(2.0 * MRad);
+
+    const M0Rad = (2.0 * Math.PI * (0.0 - 288.0)) / 365.2422;
+    const nu0Rad = M0Rad + 2.0 * ECC_EARTH * Math.sin(M0Rad) + 1.25 * (ECC_EARTH * ECC_EARTH) * Math.sin(2.0 * M0Rad);
+    const lamSunRad = nuRad - nu0Rad;
+
+    const declDeg = (Math.asin(Math.sin((OBLIQ_1655 * Math.PI) / 180.0) * Math.sin(lamSunRad)) * 180.0) / Math.PI;
+    const rAu = (1.0 - ECC_EARTH * ECC_EARTH) / (1.0 + ECC_EARTH * Math.cos(nuRad));
+    const sunAngDeg = 0.5331 / rAu;
+
+    const zenithDeg = LAT_BOLOGNA - declDeg;
+    const zenRad = (zenithDeg * Math.PI) / 180.0;
+    const floorPosM = vaultHeightM * Math.tan(zenRad);
+
+    const halfSunRad = ((sunAngDeg * 0.5) * Math.PI) / 180.0;
+    const majorAxisCm = (
+      vaultHeightM * (Math.tan(zenRad + halfSunRad) - Math.tan(zenRad - halfSunRad)) +
+      (HOLE_DIAM_M / Math.cos(zenRad))
+    ) * 100.0;
+    const minorAxisCm = ((vaultHeightM / Math.cos(zenRad)) * 2.0 * Math.tan(halfSunRad) + HOLE_DIAM_M) * 100.0;
+
+    return {
+      solarDeclDeg: Number(declDeg.toFixed(3)),
+      zenithDeg: Number(zenithDeg.toFixed(3)),
+      floorDistM: Number(floorPosM.toFixed(3)),
+      earthSunAu: Number(rAu.toFixed(5)),
+      sunAngularArcmin: Number((sunAngDeg * 60.0).toFixed(2)),
+      ellipseMajorCm: Number(majorAxisCm.toFixed(2)),
+      ellipseMinorCm: Number(minorAxisCm.toFixed(2)),
+      equinoxDriftDays: Number((0.00780 * julianDriftYears).toFixed(2))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slDay = document.getElementById('slDay');
+  const slVault = document.getElementById('slVault');
+  const slDrift = document.getElementById('slDrift');
+
+  const dom = {
+    valDay: document.getElementById('valDay'),
+    valVault: document.getElementById('valVault'),
+    valDrift: document.getElementById('valDrift'),
+    mDecl: document.getElementById('mDecl'),
+    mZen: document.getElementById('mZen'),
+    mDist: document.getElementById('mDist'),
+    mAu: document.getElementById('mAu'),
+    mArc: document.getElementById('mArc'),
+    mMaj: document.getElementById('mMaj'),
+    mMin: document.getElementById('mMin'),
+    mDrift: document.getElementById('mDrift'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { day: 92, vault: 27.07, drift: 0, metrics: null };
+  let frameCount = 0;
+
+  function drawScene() {
+    frameCount++;
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.64);
+
+    // --- LEFT PANEL: Basilica di San Petronio Nave Cross-Section & Pinhole Sunbeam ---
+    ctx.fillStyle = '#2B2622';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const floorY = H - 64;
+    const southWallX = 68;
+    const maxMeter = 72.0;
+    const mScale = (splitX - southWallX - 38) / maxMeter; // ~7.05 px/m
+    const holeY = floorY - state.vault * mScale;
+
+    // Gothic cathedral nave arches in background (subtle low-contrast architectural colonnade)
+    ctx.strokeStyle = 'rgba(185, 173, 154, 0.22)';
+    ctx.lineWidth = 2;
+    for (let bay = 0; bay < 5; bay++) {
+      const bx0 = southWallX + bay * 102;
+      const bx1 = bx0 + 102;
+      ctx.beginPath();
+      ctx.moveTo(bx0, floorY);
+      ctx.lineTo(bx0, holeY + 38);
+      ctx.quadraticCurveTo((bx0 + bx1) * 0.5, holeY - 12, bx1, holeY + 38);
+      ctx.lineTo(bx1, floorY);
+      ctx.stroke();
+    }
+
+    // Vault roof ceiling line with 27mm Pinhole (Foro Gnomonico) directly above plumb origin southWallX
+    ctx.strokeStyle = '#9E9280';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(20, holeY);
+    ctx.lineTo(southWallX - 6, holeY);
+    ctx.moveTo(southWallX + 6, holeY);
+    ctx.lineTo(splitX - 18, holeY);
+    ctx.stroke();
+
+    // Vertical plumb reference line under pinhole
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(214, 206, 190, 0.35)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(southWallX, holeY); ctx.lineTo(southWallX, floorY); ctx.stroke();
+    ctx.restore();
+
+    // Floor marble plinth & 66.8m Brass Meridian Rod
+    ctx.fillStyle = '#D8D0C1';
+    ctx.fillRect(0, floorY, splitX, H - floorY);
+
+    const lineEnd668X = southWallX + 66.8 * mScale;
+    ctx.strokeStyle = '#B88B3B';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(southWallX, floorY + 2); ctx.lineTo(lineEnd668X, floorY + 2); ctx.stroke();
+
+    // Marble plaques for Summer Solstice (10.39m), Equinox (26.59m), Winter Solstice (66.8m)
+    [10.39, 26.59, 66.80].forEach((dMark) => {
+      const mx = southWallX + dMark * mScale;
+      ctx.fillStyle = '#386961';
+      ctx.beginPath(); ctx.arc(mx, floorY + 12, 4, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Golden Pinhole Sunbeam Cone hitting floor at m.floorDistM!
+    const spotCenterX = southWallX + m.floorDistM * mScale;
+    const spotHalfPx = Math.max(3, (m.ellipseMajorCm / 100.0) * mScale * 2.5);
+
+    const beamGrad = ctx.createLinearGradient(southWallX, holeY, spotCenterX, floorY);
+    beamGrad.addColorStop(0, 'rgba(232, 196, 108, 0.78)');
+    beamGrad.addColorStop(1, 'rgba(232, 196, 108, 0.32)');
+    ctx.fillStyle = beamGrad;
+    ctx.beginPath();
+    ctx.moveTo(southWallX - 3, holeY);
+    ctx.lineTo(southWallX + 3, holeY);
+    ctx.lineTo(Math.min(splitX - 4, spotCenterX + spotHalfPx), floorY);
+    ctx.lineTo(Math.min(splitX - 8, spotCenterX - spotHalfPx), floorY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Glowing solar spot on the brass line
+    if (spotCenterX < splitX - 6) {
+      ctx.fillStyle = '#E8BE5B';
+      ctx.strokeStyle = '#944A35';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(spotCenterX, floorY + 2, Math.max(4, spotHalfPx), 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL: Magnified Marble Meridian Plaque & Projected Solar Disc Ellipse ---
+    const rx0 = splitX + 1, rw = W - rx0;
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(rx0, 0, rw, H);
+
+    const pCx = rx0 + rw * 0.50;
+    const pCy = H * 0.50;
+
+    // Inlaid white Carrara marble slab & central golden brass meridian strip running vertically (N-S)
+    const slabW = rw - 56, slabH = H - 88;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 2;
+    ctx.fillRect(pCx - slabW * 0.5, pCy - slabH * 0.5, slabW, slabH);
+    ctx.strokeRect(pCx - slabW * 0.5, pCy - slabH * 0.5, slabW, slabH);
+
+    // Brass rod embedded down center of marble trench
+    ctx.fillStyle = '#BA9246';
+    ctx.fillRect(pCx - 6, pCy - slabH * 0.5, 12, slabH);
+
+    // Graduated decimeter / centimeter chisel ticks along marble edge (pure geometry, zero text!)
+    ctx.strokeStyle = '#7C7263';
+    ctx.lineWidth = 1.2;
+    for (let y = pCy - slabH * 0.44; y <= pCy + slabH * 0.44; y += 22) {
+      ctx.beginPath(); ctx.moveTo(pCx - 18, y); ctx.lineTo(pCx + 18, y); ctx.stroke();
+    }
+
+    // Reference Summer Solstice small circle (dashed green) for scale comparison!
+    const pxPerCm = 1.02;
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(pCx, pCy, (29.25 * 0.5) * pxPerCm, (31.33 * 0.5) * pxPerCm, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Live Pinhole Solar Disc Ellipse (Major axis vertical along N-S meridian, Minor axis horizontal E-W)
+    const radMajor = Math.min(slabH * 0.46, (m.ellipseMajorCm * 0.5) * pxPerCm);
+    const radMinor = Math.min(slabW * 0.44, (m.ellipseMinorCm * 0.5) * pxPerCm);
+
+    ctx.fillStyle = 'rgba(222, 174, 72, 0.55)';
+    ctx.strokeStyle = '#944A35';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(pCx, pCy, radMinor, radMajor, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  function updateUI() {
+    state.day = parseFloat(slDay.value);
+    state.vault = parseFloat(slVault.value);
+    state.drift = parseFloat(slDrift.value);
+
+    const m = computePhysics(state.day, state.vault, state.drift);
+    state.metrics = m;
+
+    dom.valDay.textContent = '+' + state.day.toFixed(0) + ' 일';
+    dom.valVault.textContent = state.vault.toFixed(2) + ' m';
+    dom.valDrift.textContent = state.drift.toFixed(0) + ' 년';
+
+    dom.mDecl.textContent = (m.solarDeclDeg >= 0 ? '+' : '') + m.solarDeclDeg.toFixed(2);
+    dom.mZen.textContent = m.zenithDeg.toFixed(1);
+    dom.mDist.textContent = m.floorDistM.toFixed(2);
+    dom.mAu.textContent = m.earthSunAu.toFixed(4);
+    dom.mArc.textContent = m.sunAngularArcmin.toFixed(2);
+    dom.mMaj.textContent = m.ellipseMajorCm.toFixed(1);
+    dom.mMin.textContent = m.ellipseMinorCm.toFixed(1);
+    dom.mDrift.textContent = m.equinoxDriftDays.toFixed(2);
+
+    let s1, s2;
+    if (state.drift >= 500) {
+      s1 = `율리우스력(365.25일)이 실제 회귀년(365.2422일)보다 매년 11분 14초 길기 때문에 ${state.drift.toFixed(0)}년이 누적되면 실제 천문학적 춘분점이 달력보다 ${m.equinoxDriftDays.toFixed(1)}일 앞으로 밀려 부활절 계산 기준이 흔들린다.`;
+      s2 = `이그나치오 단티(1576)와 카시니(1655)가 산 페트로니오 대성당 전체를 거대한 바늘구멍 암상자 천문대로 설계한 덕분에 교황청은 회귀년 주기를 정밀 실측하여 현행 그레고리력 개력을 완수할 수 있었다.`;
+    } else if (m.floorDistM > 55.0) {
+      s1 = `겨울 동지 무렵 정오에는 태양 천정각이 ${m.zenithDeg.toFixed(1)}°까지 커져 높이 ${state.vault.toFixed(2)}m 채광공을 통과한 햇빛이 성당 북단 ${m.floorDistM.toFixed(2)}m 지점(66.8m 황동선 종단부)까지 길게 뻗어 나간다.`;
+      s2 = `동시에 지구가 근일점(${m.earthSunAu.toFixed(4)}AU)에 가까워져 태양 시직경이 ${m.sunAngularArcmin.toFixed(2)}각분으로 커지고 비스듬한 입사각 때문에 장축 ${m.ellipseMajorCm.toFixed(1)}cm의 거대한 타원상이 맺히며, 카시니는 이 변화로 케플러의 지구 타원 공전 법칙을 성당 바닥에서 입증했다.`;
+    } else {
+      s1 = `높이 ${state.vault.toFixed(2)}m 아치 천장의 27mm 채광공을 통과한 정오 태양광은 천정각 ${m.zenithDeg.toFixed(1)}°를 따라 대성당 바닥 황동 자오선 ${m.floorDistM.toFixed(2)}m 지점에 장축 ${m.ellipseMajorCm.toFixed(1)}cm·단축 ${m.ellipseMinorCm.toFixed(1)}cm의 태양 원반 상을 투영한다.`;
+      s2 = `카시니는 성당 기둥 사이를 스치듯 지나는 지구 둘레 60만분의 1(66.8m) 황동선을 수조(水槽) 수평면으로 보정하여, 망원경 이전 맨눈 기하학이 도달할 수 있는 최고 수준의 태양 궤도 정밀도를 달성했다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+    drawScene();
+  }
+
+  [slDay, slVault, slDrift].forEach((el) => el.addEventListener('input', updateUI));
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'summer') {
+        slDay.value = '92'; slVault.value = '27.07'; slDrift.value = '0';
+      } else if (p === 'winter') {
+        slDay.value = '274'; slVault.value = '27.07'; slDrift.value = '0';
+      } else if (p === 'gregorian') {
+        slDay.value = '0'; slVault.value = '27.07'; slDrift.value = '1257';
+      }
+      updateUI();
+    });
+  });
+
+  let inViewport = true;
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) drawScene();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  updateUI();
+
+  window.__labTelemetry = {
+    labId: 'lab_14',
+    computePhysics: computePhysics,
+    get isRunning() { return false; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: function () {},
+    ensureRunning: function () { if (inViewport) drawScene(); }
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

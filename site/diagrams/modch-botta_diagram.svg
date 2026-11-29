@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="modch_botta_v2_t modch_botta_v2_d">
+<title id="modch_botta_v2_t">스위스 모뇨 성당 45도 사선 원통 천창과 눈사태 버팀 원리</title>
+<desc id="modch_botta_v2_d">이 안내서가 그린 모뇨 성당 사선 원통 단면 모형 · 모뇨 성당 재단 공식 건축 제원을 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="modch_botta_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="modch_botta_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="modch_botta_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="modch_botta_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="modch_botta_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="modch_botta_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="modch_botta_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="modch_botta_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="modch_botta_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+  <pattern id="modch_botta_v2_stripes" width="40" height="36" patternUnits="userSpaceOnUse">
+    <rect width="40" height="18" fill="#524c46"/>
+    <rect y="18" width="40" height="18" fill="#f2ece0"/>
+    <line x1="0" y1="18" x2="40" y2="18" stroke="#241911" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="40" y2="36" stroke="#241911" stroke-width="1.5"/>
+  </pattern>
+    
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#modch_botta_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="44" y="42" width="1112" height="730" rx="14" fill="#e5f1ff" opacity="0.65"/>
+<polygon points="44,175 420,580 420,772 44,772" fill="#d7ceb8" stroke="#8c7b62" stroke-width="2.5"/>
+<polygon points="44,175 245,392 175,412 44,275" fill="#ffffff" opacity="0.88"/>
+<rect x="44" y="772" width="1112" height="52" rx="8" fill="#c7b28e" stroke="#241911" stroke-width="3.5"/>
+<polygon points="495,106 885,496 885,772 495,772" fill="url(#modch_botta_v2_stripes)" opacity="0.42"/>
+<polygon points="495,106 885,496 885,772 495,772" fill="rgba(255,250,238,0.45)"/>
+<rect x="405" y="96" width="90" height="676" fill="url(#modch_botta_v2_stripes)" stroke="#241911" stroke-width="4" filter="url(#modch_botta_v2_sh)"/>
+<rect x="885" y="496" width="70" height="276" fill="url(#modch_botta_v2_stripes)" stroke="#241911" stroke-width="4"/>
+<line x1="485" y1="96" x2="950" y2="561" stroke="#4a90d9" stroke-width="16" stroke-linecap="round"/><line x1="485" y1="96" x2="950" y2="561" stroke="#ffffff" stroke-width="5" stroke-dasharray="18 10" stroke-linecap="round"/>
+<g class="s-layer" data-s="3"><circle cx="965" cy="142" r="44" fill="url(#modch_botta_v2_gold)" stroke="#8f5c0d" stroke-width="3"/><polygon points="535,148 872,485 835,770 498,770" fill="url(#modch_botta_v2_beam_down)"/></g>
+<g transform="translate(610.0,772.0) scale(0.98,0.98)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g transform="translate(715.0,772.0) scale(0.98,0.98)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g class="s-layer" data-s="2" data-off="3"><path d="M 72 248 Q 210 385, 365 495 Q 398 515, 396 445 Q 394 385, 352 365" fill="none" stroke="#2563ab" stroke-width="9" stroke-linecap="round" marker-end="url(#modch_botta_v2_arr_blue)"/><circle cx="368" cy="482" r="34" fill="#ffffff" stroke="#2563ab" stroke-width="3"/><circle cx="332" cy="456" r="24" fill="#ffffff" stroke="#2563ab" stroke-width="2.5"/><g class="lbl"><rect x="58.6" y="537.0" width="318.7" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="58.6" y="534.0" width="318.7" height="52" rx="28" fill="#b32e1f" stroke="#70180d" stroke-width="2.6"/><text x="218.0" y="571.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">눈사태 충격 방어!</text></g></g>
+<g class="lbl"><rect x="52.6" y="201.0" width="330.9" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="52.6" y="198.0" width="330.9" height="52" rx="28" fill="#fffaf0" stroke="#241911" stroke-width="2.6"/><text x="218.0" y="235.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">두꺼운 줄무늬 돌벽</text></g>
+<line x1="405.0" y1="265.0" x2="365.0" y2="238.0" stroke="#241911" stroke-width="3.5" stroke-linecap="round"/><circle cx="405.0" cy="265.0" r="6.5" fill="#fae295" stroke="#241911" stroke-width="2.2"/>
+<g class="lbl"><rect x="781.7" y="303.0" width="306.6" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="781.7" y="300.0" width="306.6" height="52" rx="28" fill="#1f5694" stroke="#241911" stroke-width="2.6"/><text x="935.0" y="337.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">45도 하늘 유리창</text></g>
+<line x1="755.0" y1="366.0" x2="804.0" y2="338.0" stroke="#1f4788" stroke-width="3.5" stroke-linecap="round"/><circle cx="755.0" cy="366.0" r="6.5" fill="#ffffff" stroke="#1f4788" stroke-width="2.2"/>
+<g class="s-layer" data-s="3"><g class="lbl"><rect x="499.9" y="542.0" width="380.2" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="499.9" y="539.0" width="380.2" height="52" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="690.0" y="576.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">돌벽을 타고 내리는 빛</text></g></g>
+</svg>

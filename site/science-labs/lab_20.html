@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 20 — 성당 건축 잔향 시간(Sabine 방정식)에 따른 그레고리오 성가 공명 vs 다성음악·설교 명료도 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E8E3DA;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; align-items: center; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .audio-btn {
+    background: var(--bg-slot); color: var(--ink); border: 1px solid var(--ochre);
+    border-radius: 3px; padding: 6px 13px; font-size: 0.81rem; font-weight: 700; cursor: pointer;
+  }
+  .audio-btn.unmuted { background: var(--verdigris); color: #FAF7F0; border-color: var(--verdigris); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_19.html">‹ 이전 도판 (19)</a>
+      <a href="lab_01.html">다음 도판 (01) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 20 · Sacred Architectural Acoustics · Cluny, Chartres &amp; Leipzig Thomaskirche, 11th–18th c.</p>
+    <h1 class="plate-title">성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기</h1>
+    <p class="plate-subtitle">체적·목재 갤러리 흡음률·회중 수에 따른 60dB 감쇠 잔향시간과 음악 명료도(C₈₀)·음성 요해도(D₅₀) 정량 계산기</p>
+  </header>
+
+  <section class="plate-card" aria-label="성당 잔향 및 명료도 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="상단 좌측 석조 성당 반사 음선도, 상단 우측 초기 80ms 대 후기 잔향 에너지 감쇠 곡선, 하단 연속 성가·음절 잔향 중첩 파형도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>제단·강단 직접음(Direct Sound) 및 초기 80ms 명료 에너지 구간</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>석조 궁륭 다중 반사 후기 잔향(Late Reverberation) 꼬리</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>연속 발음된 성가 음표·설교 음절의 공간 잔향 포락선 중첩</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>임계 거리(r_c) 기준선 및 목재 갤러리·회중 흡음재</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slVol">성당 내부 체적 (V)</label>
+          <span class="control-val" id="valVol">42000 m³</span>
+        </div>
+        <input type="range" id="slVol" min="2500" max="75000" step="500" value="42000">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slWood">목재 층칸·휘장 흡음 마감 비율</label>
+          <span class="control-val" id="valWood">6 %</span>
+        </div>
+        <input type="range" id="slWood" min="0" max="80" step="2" value="6">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slPop">실내 회중 인원 (1인 0.48 Sabin)</label>
+          <span class="control-val" id="valPop">120 명</span>
+        </div>
+        <input type="range" id="slPop" min="10" max="1200" step="10" value="120">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDist">음원~청취자 거리 (r)</label>
+          <span class="control-val" id="valDist">22 m</span>
+        </div>
+        <input type="range" id="slDist" min="4" max="45" step="1" value="22">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="audio-btn" id="btnAudio" aria-pressed="false">음소거 상태 (클릭하여 성가 잔향 청음 켜기)</button>
+      <button type="button" class="preset-btn" data-preset="gothic">중세 석조 대성당·수도원 (42,000m³ · RT₆₀ 7.6초 · 그레고리오 성가)</button>
+      <button type="button" class="preset-btn" data-preset="bach">라이프치히 성 토마스 교회 — 바흐 대위법·루터교 설교 (18,000m³ · 목재 48%)</button>
+      <button type="button" class="preset-btn" data-preset="chapel">프라하 베들레헴형 소규모 목조 설교당 (4,500m³ · 목재 68% · 회중 500명)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">새빈 잔향 시간 (RT₆₀)</div>
+          <div class="metric-num"><span id="mRt">7.63</span><span class="metric-unit">s</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">등가 흡음 면적 (A)</div>
+          <div class="metric-num"><span id="mSab">886</span><span class="metric-unit">m² Sabin</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">음향 임계 거리 (r_c)</div>
+          <div class="metric-num"><span id="mRc">5.98</span><span class="metric-unit">m</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">음악 명료도 (C₈₀)</div>
+          <div class="metric-num"><span id="mC80">-6.19</span><span class="metric-unit">dB</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">설교 음성 요해도 (D₅₀)</div>
+          <div class="metric-num"><span id="mD50">14.9</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">최적 전례 음향 양식</div>
+          <div class="metric-num"><span id="mStyle">단선 성가 공명</span><span class="metric-unit"></span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(naveVolM3, woodTapestryPct, congregationCount, listenerDistM) {
+    const SSurf = 6.35 * Math.pow(naveVolM3, 2.0 / 3.0);
+    const fAbs = woodTapestryPct / 100.0;
+    const alphaWall = 0.058 * (1.0 - fAbs) + 0.38 * fAbs;
+    const AAir = 4.0 * 0.0014 * naveVolM3;
+    const APeople = 0.48 * congregationCount;
+    const ATot = SSurf * alphaWall + APeople + AAir;
+
+    const rt60S = (0.161 * naveVolM3) / ATot;
+    const QDir = 2.0;
+    const rCritM = 0.057 * Math.sqrt((QDir * naveVolM3) / Math.max(rt60S, 0.1));
+
+    const deltaRate = 13.8155 / Math.max(rt60S, 0.1);
+    const EDir = QDir / (4.0 * Math.PI * (listenerDistM * listenerDistM));
+    const ERevTot = (4.0 / ATot) * Math.exp(-(0.04 * listenerDistM * deltaRate) / 343.0);
+
+    const EEarly80 = EDir + ERevTot * (1.0 - Math.exp(-deltaRate * 0.080));
+    const ELate80 = Math.max(1e-12, ERevTot * Math.exp(-deltaRate * 0.080));
+    const c80Db = 10.0 * Math.log10(EEarly80 / ELate80);
+
+    const EEarly50 = EDir + ERevTot * (1.0 - Math.exp(-deltaRate * 0.050));
+    const d50Pct = (EEarly50 / (EDir + ERevTot)) * 100.0;
+
+    return {
+      surfaceAreaM2: Number(SSurf.toFixed(1)),
+      sabinsM2: Number(ATot.toFixed(2)),
+      rt60S: Number(rt60S.toFixed(3)),
+      criticalDistM: Number(rCritM.toFixed(2)),
+      c80Db: Number(c80Db.toFixed(2)),
+      d50Pct: Number(d50Pct.toFixed(2))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slVol = document.getElementById('slVol');
+  const slWood = document.getElementById('slWood');
+  const slPop = document.getElementById('slPop');
+  const slDist = document.getElementById('slDist');
+  const btnAudio = document.getElementById('btnAudio');
+
+  const dom = {
+    valVol: document.getElementById('valVol'),
+    valWood: document.getElementById('valWood'),
+    valPop: document.getElementById('valPop'),
+    valDist: document.getElementById('valDist'),
+    mRt: document.getElementById('mRt'),
+    mSab: document.getElementById('mSab'),
+    mRc: document.getElementById('mRc'),
+    mC80: document.getElementById('mC80'),
+    mD50: document.getElementById('mD50'),
+    mStyle: document.getElementById('mStyle'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { vol: 42000, wood: 6, pop: 120, dist: 22, metrics: null };
+
+  // Web Audio API (STRICTLY DEFAULT MUTED — no AudioContext created until explicit user click!)
+  let audioCtx = null;
+  let chantTimer = 0;
+  let isMuted = true;
+  const DORIAN_HZ = [293.66, 329.63, 349.23, 440.00, 392.00, 349.23, 329.63, 293.66];
+  let noteIdx = 0;
+
+  function triggerChantNote() {
+    if (isMuted || !audioCtx || document.hidden || !inViewport) return;
+    const m = state.metrics;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const env = audioCtx.createGain();
+
+    const freq = DORIAN_HZ[noteIdx % DORIAN_HZ.length];
+    noteIdx++;
+    osc.type = 'sine';
+    osc2.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    osc2.frequency.setValueAtTime(freq * 2.0, now);
+
+    // Envelope release directly shaped by Sabine RT60 decay!
+    const decayTau = Math.max(0.18, Math.min(4.2, m.rt60S * 0.45));
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(0.075, now + 0.06);
+    env.gain.exponentialRampToValueAtTime(0.0005, now + 0.12 + decayTau);
+
+    const gHarm = audioCtx.createGain();
+    gHarm.gain.value = 0.22;
+    osc.connect(env);
+    osc2.connect(gHarm);
+    gHarm.connect(env);
+    env.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(now + 0.2 + decayTau);
+    osc2.stop(now + 0.2 + decayTau);
+  }
+
+  function setMuteState(mute) {
+    isMuted = mute;
+    if (isMuted) {
+      btnAudio.textContent = '음소거 상태 (클릭하여 성가 잔향 청음 켜기)';
+      btnAudio.classList.remove('unmuted');
+      btnAudio.setAttribute('aria-pressed', 'false');
+      if (chantTimer) { clearInterval(chantTimer); chantTimer = 0; }
+      if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+    } else {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      btnAudio.textContent = '도리아 선법 잔향 청음 중 (클릭하여 음소거)';
+      btnAudio.classList.add('unmuted');
+      btnAudio.setAttribute('aria-pressed', 'true');
+      triggerChantNote();
+      if (!chantTimer) chantTimer = setInterval(triggerChantNote, 1150);
+    }
+  }
+
+  btnAudio.addEventListener('click', () => setMuteState(!isMuted));
+
+  function updateUI() {
+    state.vol = parseFloat(slVol.value);
+    state.wood = parseFloat(slWood.value);
+    state.pop = parseInt(slPop.value, 10);
+    state.dist = parseFloat(slDist.value);
+
+    const m = computePhysics(state.vol, state.wood, state.pop, state.dist);
+    state.metrics = m;
+
+    dom.valVol.textContent = state.vol.toFixed(0) + ' m³';
+    dom.valWood.textContent = state.wood.toFixed(0) + ' %';
+    dom.valPop.textContent = state.pop + ' 명';
+    dom.valDist.textContent = state.dist.toFixed(0) + ' m';
+
+    dom.mRt.textContent = m.rt60S.toFixed(2);
+    dom.mSab.textContent = m.sabinsM2.toFixed(0);
+    dom.mRc.textContent = m.criticalDistM.toFixed(2);
+    dom.mC80.textContent = (m.c80Db >= 0 ? '+' : '') + m.c80Db.toFixed(2);
+    dom.mD50.textContent = m.d50Pct.toFixed(1);
+
+    if (m.rt60S >= 4.2) dom.mStyle.textContent = '단선 성가 공명';
+    else if (m.rt60S >= 1.6) dom.mStyle.textContent = '다성 대위법·합창';
+    else dom.mStyle.textContent = '모국어 설교 명료';
+
+    let s1, s2;
+    if (m.rt60S >= 4.2) {
+      s1 = `체적 ${state.vol.toFixed(0)}m³의 매끄러운 석조 성당에서는 잔향 시간(RT₆₀)이 ${m.rt60S.toFixed(2)}초에 달하여 빠른 자음 설교의 요해도(D₅₀=${m.d50Pct.toFixed(1)}%)가 급락하고 앞뒤 음절이 공중에서 길게 겹친다.`;
+      s2 = `반면 느린 호흡으로 단선율을 부르는 그레고리오 성가는 몇 초 전 부른 5도·옥타브 음이 허공에 남아 자연스러운 배음 화음을 빚어내므로, 성당 건축 자체가 하나의 거대한 공명 악기로 작동한다.`;
+    } else if (m.rt60S >= 1.6) {
+      s1 = `목재 갤러리(${state.wood.toFixed(0)}%)와 ${state.pop}명의 회중 흡음이 더해지면 등가 흡음 면적이 ${m.sabinsM2.toFixed(0)}Sabin으로 증가하여 잔향 시간이 ${m.rt60S.toFixed(2)}초, 음악 명료도(C₈₀)가 ${m.c80Db >= 0 ? '+' : ''}${m.c80Db.toFixed(2)}dB의 균형점에 진입한다.`;
+      s2 = `요한 제바스티안 바흐가 봉직한 라이프치히 성 토마스 교회(RT₆₀ 약 1.8~2.2초)가 바로 이 음향 조건 덕분에 정교한 푸가 대위법 성부 분리와 루터교 독일어 설교 전달을 동시에 성취할 수 있었다.`;
+    } else {
+      s1 = `작은 공간 체적과 높은 목재·회중 흡음으로 잔향 시간이 ${m.rt60S.toFixed(2)}초까지 짧아지면 초기 50ms 에너지 비율(D₅₀)이 ${m.d50Pct.toFixed(1)}%로 상승하여 자음 윤곽이 또렷하게 전달된다.`;
+      s2 = `종교개혁기 예배당들이 돌벽 위에 나무 층칸 회랑과 천막을 두르고 강단 천개(Sounding Board)를 설치한 건축적 변화가 곧 모국어 말씀 선포를 위한 음향공학적 재설계였음을 보여준다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+
+    const splitY = Math.round(H * 0.56);
+    const splitX = Math.round(W * 0.54);
+
+    // --- TOP-LEFT: Nave Architectural Section, Timber Galleries, Congregation & Acoustic Rays ---
+    ctx.fillStyle = '#E6E1D6';
+    ctx.fillRect(0, 0, splitX, splitY);
+
+    const volScale = 0.55 + 0.45 * Math.pow(state.vol / 75000.0, 0.33);
+    const naveW = (splitX - 72) * (0.68 + 0.32 * volScale);
+    const naveH = (splitY - 64) * volScale;
+    const nx0 = 38;
+    const nyBot = splitY - 28;
+    const nyTop = nyBot - naveH;
+
+    // Stone vault interior
+    ctx.fillStyle = '#F3EFE6';
+    ctx.strokeStyle = '#6E6454';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(nx0, nyBot);
+    ctx.lineTo(nx0, nyTop + 26);
+    ctx.quadraticCurveTo(nx0 + naveW * 0.5, nyTop - 16, nx0 + naveW, nyTop + 26);
+    ctx.lineTo(nx0 + naveW, nyBot);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Wooden balcony / tapestry acoustic lining along walls proportional to state.wood
+    if (state.wood > 2) {
+      const wCover = (state.wood / 80.0) * (naveH - 34);
+      ctx.fillStyle = '#8C6230';
+      ctx.fillRect(nx0 + 2, nyBot - wCover, 8, wCover);
+      ctx.fillRect(nx0 + naveW - 10, nyBot - wCover, 8, wCover);
+      // Timber gallery deck
+      ctx.fillRect(nx0 + naveW * 0.35, nyBot - wCover * 0.65, naveW * 0.63, 5);
+    }
+
+    // Congregation absorption dots along nave floor
+    const nDots = Math.min(28, Math.max(2, Math.round(state.pop / 42)));
+    ctx.fillStyle = '#5C5449';
+    for (let i = 0; i < nDots; i++) {
+      const px = nx0 + 54 + (i / Math.max(1, nDots - 1)) * (naveW - 76);
+      ctx.beginPath(); ctx.arc(px, nyBot - 6, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Sound Source (Chancel/Pulpit on Left) & Listener at state.dist (4..45m) + Critical Distance rc!
+    const srcX = nx0 + 26, srcY = nyBot - 22;
+    const listX = nx0 + 26 + ((state.dist - 4) / 41.0) * (naveW - 52);
+    const rcX = Math.min(nx0 + naveW - 8, nx0 + 26 + ((m.criticalDistM - 4) / 41.0) * (naveW - 52));
+
+    // Critical distance marker (dashed terracotta)
+    if (rcX > nx0 + 28) {
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#944A35';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(rcX, nyTop + 16); ctx.lineTo(rcX, nyBot); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Multi-bounce reverberant rays off vault ceiling (opacity scales with RT60!)
+    const revAlpha = Math.min(0.65, 0.12 + (m.rt60S / 9.0) * 0.55);
+    ctx.strokeStyle = `rgba(60, 86, 110, ${revAlpha.toFixed(3)})`;
+    ctx.lineWidth = 1.4;
+    for (let r = 1; r <= 3; r++) {
+      const bounceX = srcX + (listX - srcX) * (0.28 + r * 0.16);
+      const bounceY = nyTop + 6 + r * 6;
+      ctx.beginPath();
+      ctx.moveTo(srcX, srcY);
+      ctx.lineTo(bounceX, bounceY);
+      ctx.lineTo(listX, nyBot - 16);
+      ctx.stroke();
+    }
+
+    // Direct Sound Ray (Ochre)
+    ctx.strokeStyle = '#8C6230';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(srcX, srcY); ctx.lineTo(listX, nyBot - 16); ctx.stroke();
+
+    ctx.fillStyle = '#8C6230';
+    ctx.beginPath(); ctx.arc(srcX, srcY, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#386961';
+    ctx.beginPath(); ctx.arc(listX, nyBot - 16, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    // --- TOP-RIGHT: Sabine Energy Decay Echogram (Early 80ms vs Late Reverberant Tail) ---
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(splitX + 1, 0, W - splitX - 1, splitY);
+
+    const ex0 = splitX + 34, ex1 = W - 26, ey0 = 32, ey1 = splitY - 28;
+    const ew = ex1 - ex0, eh = ey1 - ey0;
+
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(ex0, ey0, ew, eh);
+    ctx.strokeRect(ex0, ey0, ew, eh);
+
+    // Time axis spans 0 .. 8.0 seconds: shade Early 0..0.35s clarity zone vs Late tail!
+    const tMaxPlot = 8.5;
+    const earlySplitX = ex0 + (0.35 / tMaxPlot) * ew;
+    ctx.fillStyle = 'rgba(140, 98, 48, 0.16)';
+    ctx.fillRect(ex0, ey0, earlySplitX - ex0, eh);
+
+    // Sabine linear dB decay slope (-60 dB at t = rt60S!)
+    const endDecayX = Math.min(ex1, ex0 + (m.rt60S / tMaxPlot) * ew);
+    const endDecayY = m.rt60S <= tMaxPlot ? ey1 : ey0 + (tMaxPlot / m.rt60S) * eh;
+
+    ctx.fillStyle = 'rgba(60, 86, 110, 0.18)';
+    ctx.beginPath();
+    ctx.moveTo(ex0, ey0 + 14);
+    ctx.lineTo(endDecayX, endDecayY);
+    ctx.lineTo(endDecayX, ey1);
+    ctx.lineTo(ex0, ey1);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(ex0, ey0 + 14);
+    ctx.lineTo(endDecayX, endDecayY);
+    ctx.stroke();
+
+    // Direct impulse spike at t = 0
+    ctx.strokeStyle = '#8C6230';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(ex0 + 4, ey1); ctx.lineTo(ex0 + 4, ey0 + 8); ctx.stroke();
+
+    // Dividers
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(splitX, 0); ctx.lineTo(splitX, splitY);
+    ctx.moveTo(0, splitY); ctx.lineTo(W, splitY);
+    ctx.stroke();
+
+    // --- BOTTOM PANEL: Sequential Syllable / Chant Note Envelope Overlap Train ---
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(0, splitY + 1, W, H - splitY - 1);
+
+    const bx0 = 42, bx1 = W - 42;
+    const by0 = splitY + 28, by1 = H - 28;
+    const bw = bx1 - bx0, bh = by1 - by0;
+
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(bx0, by0, bw, bh);
+    ctx.strokeRect(bx0, by0, bw, bh);
+
+    // 6 sequential vocal articulations spaced every 0.45 s across a 4.5-second window;
+    // when RT60 is 7.6s, tails pile on top of each other (masking consonants, blending chant modes!);
+    // when RT60 is 1.6s, each syllable decays cleanly before the next peaks!
+    const tWin = 4.5;
+    const tauAmp = m.rt60S / 6.91; // amplitude e-folding constant
+    const noteTimes = [0.25, 0.85, 1.45, 2.05, 2.65, 3.25];
+    const cols = ['#8C6230', '#386961', '#3C566E', '#944A35', '#6C5345', '#386961'];
+
+    // Individual decaying syllable envelopes
+    noteTimes.forEach((t0, idx) => {
+      ctx.fillStyle = 'rgba(56, 105, 97, 0.10)';
+      ctx.strokeStyle = cols[idx];
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 160; i++) {
+        const t = (i / 160) * tWin;
+        if (t < t0) continue;
+        const dtN = t - t0;
+        const env = (1.0 - Math.exp(-dtN / 0.035)) * Math.exp(-dtN / tauAmp);
+        const px = bx0 + (t / tWin) * bw;
+        const py = by1 - 8 - env * (bh * 0.62);
+        if (!started) { ctx.moveTo(px, by1 - 8); ctx.lineTo(px, py); started = true; }
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    });
+
+    // Animated playhead scanning across the phrase
+    const scanX = bx0 + ((animTime * 0.75) % 1.0) * bw;
+    ctx.strokeStyle = 'rgba(148, 74, 53, 0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(scanX, by0); ctx.lineTo(scanX, by1); ctx.stroke();
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (chantTimer) { clearInterval(chantTimer); chantTimer = 0; }
+    if (!isMuted && audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) {
+      ensureRunning();
+      if (!isMuted && audioCtx) {
+        audioCtx.resume();
+        if (!chantTimer) chantTimer = setInterval(triggerChantNote, 1150);
+      }
+    } else {
+      pauseLoop();
+    }
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) {
+      ensureRunning();
+      if (!isMuted && audioCtx) {
+        audioCtx.resume();
+        if (!chantTimer) chantTimer = setInterval(triggerChantNote, 1150);
+      }
+    } else {
+      pauseLoop();
+    }
+  });
+
+  [slVol, slWood, slPop, slDist].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'gothic') {
+        slVol.value = '42000'; slWood.value = '6'; slPop.value = '120'; slDist.value = '22';
+      } else if (p === 'bach') {
+        slVol.value = '18000'; slWood.value = '48'; slPop.value = '750'; slDist.value = '14';
+      } else if (p === 'chapel') {
+        slVol.value = '4500'; slWood.value = '68'; slPop.value = '500'; slDist.value = '10';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_20',
+    computePhysics: computePhysics,
+    get isAudioMuted() { return isMuted; },
+    get hasAudioContext() { return audioCtx !== null; },
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

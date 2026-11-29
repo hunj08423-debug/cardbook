@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="east3_haghpat_v2_t east3_haghpat_v2_d">
+<title id="east3_haghpat_v2_t">아르메니아 하그파트 수도원 내진 교차 아치와 바닥 항아리 서고 단면도</title>
+<desc id="east3_haghpat_v2_d">이 안내서가 그린 하그파트 수도원 내진 아치·항아리 서고 모형 · 유네스코 세계유산(#777bis) 평가서 제원을 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="east3_haghpat_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="east3_haghpat_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="east3_haghpat_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="east3_haghpat_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="east3_haghpat_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="east3_haghpat_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="east3_haghpat_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="east3_haghpat_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="east3_haghpat_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#east3_haghpat_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="64" y="588" width="1072" height="236" rx="12" fill="#bca37b" stroke="#241911" stroke-width="3.5"/>
+<rect x="232" y="218" width="736" height="370" fill="#2c251f"/>
+<rect x="136" y="198" width="96" height="390" fill="#9c8a74" stroke="#241911" stroke-width="4"/>
+<rect x="968" y="198" width="96" height="390" fill="#9c8a74" stroke="#241911" stroke-width="4"/>
+<path d="M 136 206 L 548 92 H 652 L 1064 206 L 968 232 Q 600 138, 232 232 Z" fill="#b8a58c" stroke="#241911" stroke-width="4"/><path d="M 232 325 Q 430 155, 600 148 Q 770 155, 968 325 L 968 282 Q 760 126, 600 118 Q 440 126, 232 282 Z" fill="#d9c7ab" stroke="#241911" stroke-width="3.8" filter="url(#east3_haghpat_v2_sh)"/>
+<polygon points="556,112 644,112 725,588 475,588" fill="url(#east3_haghpat_v2_beam_down)"/><g transform="translate(345.0,588.0) scale(1.02,1.02)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#d8c3a0"/></g>
+<rect x="136" y="572" width="928" height="20" fill="#dfd1b8" stroke="#241911" stroke-width="3"/>
+<g class="s-layer" data-s="2" data-off="3"><polyline points="190,775 240,735 280,780 340,730 390,775" fill="none" stroke="#b32e1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="810,775 860,730 910,780 960,735 1010,775" fill="none" stroke="#b32e1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g class="lbl"><rect x="406.0" y="685.0" width="388.0" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="406.0" y="682.0" width="388.0" height="56" rx="28" fill="#b32e1f" stroke="#70180d" stroke-width="2.6"/><text x="600.0" y="722.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">땅을 흔드는 큰 지진!</text></g></g>
+<g class="s-layer" data-s="3">
+<path d="M 520 165 Q 350 185, 184 315" fill="none" stroke="#1f4788" stroke-width="8" stroke-linecap="round" marker-end="url(#east3_haghpat_v2_arr_blue)"/><path d="M 680 165 Q 850 185, 1016 315" fill="none" stroke="#1f4788" stroke-width="8" stroke-linecap="round" marker-end="url(#east3_haghpat_v2_arr_blue)"/>
+<rect x="302" y="566" width="76" height="12" rx="4" fill="#f5ead4" stroke="#241911" stroke-width="2.5"/><path d="M 314 592 C 274 625, 278 748, 340 766 C 402 748, 406 625, 366 592 Z" fill="#b85d38" stroke="#241911" stroke-width="3.5" filter="url(#east3_haghpat_v2_sh)"/><ellipse cx="340" cy="680" rx="34" ry="48" fill="#2a1d14"/><rect x="322" y="652" width="36" height="50" rx="4" fill="url(#east3_haghpat_v2_gold)" stroke="#fff8dc" stroke-width="2"/><path d="M 340 662 V 692 M 330 674 H 350" stroke="#b32e1f" stroke-width="3" stroke-linecap="round"/>
+<rect x="562" y="566" width="76" height="12" rx="4" fill="#f5ead4" stroke="#241911" stroke-width="2.5"/><path d="M 574 592 C 534 625, 538 748, 600 766 C 662 748, 666 625, 626 592 Z" fill="#b85d38" stroke="#241911" stroke-width="3.5" filter="url(#east3_haghpat_v2_sh)"/><ellipse cx="600" cy="680" rx="34" ry="48" fill="#2a1d14"/><rect x="582" y="652" width="36" height="50" rx="4" fill="url(#east3_haghpat_v2_gold)" stroke="#fff8dc" stroke-width="2"/><path d="M 600 662 V 692 M 590 674 H 610" stroke="#b32e1f" stroke-width="3" stroke-linecap="round"/>
+<rect x="822" y="566" width="76" height="12" rx="4" fill="#f5ead4" stroke="#241911" stroke-width="2.5"/><path d="M 834 592 C 794 625, 798 748, 860 766 C 922 748, 926 625, 886 592 Z" fill="#b85d38" stroke="#241911" stroke-width="3.5" filter="url(#east3_haghpat_v2_sh)"/><ellipse cx="860" cy="680" rx="34" ry="48" fill="#2a1d14"/><rect x="842" y="652" width="36" height="50" rx="4" fill="url(#east3_haghpat_v2_gold)" stroke="#fff8dc" stroke-width="2"/><path d="M 860 662 V 692 M 850 674 H 870" stroke="#b32e1f" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g class="lbl"><rect x="443.4" y="40.5" width="313.2" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="443.4" y="37.5" width="313.2" height="49" rx="28" fill="#fff8cc" stroke="#8f5c0d" stroke-width="2.6"/><text x="600.0" y="72.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#241911">꼭대기 팔각 하늘창</text></g>
+<g class="lbl"><rect x="425.3" y="242.0" width="349.4" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="425.3" y="239.0" width="349.4" height="52" rx="28" fill="#fffaf0" stroke="#241911" stroke-width="2.6"/><text x="600.0" y="276.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">기둥 없는 교차 아치</text></g>
+<g class="s-layer" data-s="3"><g class="lbl"><rect x="409.9" y="389.0" width="380.2" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="409.9" y="386.0" width="380.2" height="52" rx="28" fill="#1f4788" stroke="#241911" stroke-width="2.6"/><text x="600.0" y="423.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">네 벽으로 흔들림 분산</text></g><g class="lbl"><rect x="415.9" y="775.0" width="368.3" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="415.9" y="772.0" width="368.3" height="56" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="600.0" y="812.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#241911">바닥 밑 항아리 서고</text></g></g>
+</svg>

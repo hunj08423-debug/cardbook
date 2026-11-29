@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "featuredNote": "처음 찾아오신 분이 스마트폰을 잠시 내려놓고 고대의 바람·식탁·별밤 속으로 편안히 걸어 들어갈 수 있도록 다섯 갈래의 첫 여정을 열었습니다. 대림절을 사흘 앞둔 지금(11월 말)에는 4번 누가복음 여정을 특히 권해요.",
+  "journeys": [
+    {
+      "id": "gen-18",
+      "order": 1,
+      "file": "data/journeys/gen-18.json",
+      "passage": "창세기 18장",
+      "books": ["GEN"],
+      "chapters": ["GEN.18"],
+      "title": "마므레 상수리나무 그늘과 나그네 환대 식탁",
+      "hook": "해발 930m 한낮의 열기 속에서 발 씻을 물 한 동이와 화덕 빵을 내어놓던 유목민의 천막 문턱으로",
+      "seasonTag": "한낮의 그늘 · 식탁",
+      "theme": "parchment",
+      "elevation": "+930m",
+      "readMinutes": 6,
+      "widgetLabel": "그늘 온도계 · 환대 식탁 차리기"
+    },
+    {
+      "id": "ruth-1-2",
+      "order": 2,
+      "file": "data/journeys/ruth-1-2.json",
+      "passage": "룻기 1~2장",
+      "books": ["RUT"],
+      "chapters": ["RUT.1", "RUT.2"],
+      "title": "베들레헴 보리 추수 들판, 이삭줍기와 저녁 타작마당",
+      "hook": "보리 이삭이 금빛으로 여무는 봄날, 밭모퉁이의 여백과 해 질 녘 서풍 부는 타작마당을 걷는 시간",
+      "seasonTag": "봄 보리 추수 · 들판",
+      "theme": "parchment",
+      "elevation": "+775m",
+      "readMinutes": 7,
+      "widgetLabel": "게셀 농사 달력 · 저녁 바람 키질"
+    },
+    {
+      "id": "night-sky",
+      "order": 3,
+      "file": "data/journeys/night-sky.json",
+      "passage": "시편 8·19편 & 욥기 38장",
+      "books": ["PSA", "JOB"],
+      "chapters": ["PSA.8", "PSA.19", "JOB.38"],
+      "title": "인공 불빛 없는 고대 광야의 별밤과 수금 소리",
+      "hook": "가로등 하나 없던 기원전 광야의 은하수 아래서 플레이아데스와 오리온을 올려다보며 수금 줄을 튕기는 밤",
+      "seasonTag": "깊은 밤 · 광야 성좌",
+      "theme": "night",
+      "elevation": "+720m",
+      "readMinutes": 7,
+      "widgetLabel": "광해 성좌 슬라이더 · 고대 수금 연주"
+    },
+    {
+      "id": "luke-1-2",
+      "order": 4,
+      "file": "data/journeys/luke-1-2.json",
+      "passage": "누가복음 1~2장",
+      "books": ["LUK"],
+      "chapters": ["LUK.1", "LUK.2"],
+      "title": "겨울 밤 양치기들의 들판 여정",
+      "hook": "나사렛 물터에서 베들레헴 동굴 안채 구유와 밤번 서던 양치기들의 작은 모닥불까지 · 대림절 4주 코스 직결",
+      "seasonTag": "대림절 D-3 · 겨울 들판",
+      "theme": "hearth",
+      "elevation": "+350m → +775m",
+      "readMinutes": 8,
+      "widgetLabel": "도보 고도계 · 1세기 가옥 단면 · 대림절 4주"
+    },
+    {
+      "id": "john-21",
+      "order": 5,
+      "file": "data/journeys/john-21.json",
+      "passage": "요한복음 21장",
+      "books": ["JHN"],
+      "chapters": ["JHN.21"],
+      "title": "새벽 갈릴리 호숫가의 숯불 냄새와 구운 생선 식탁",
+      "hook": "해수면 아래 210m 물안개 걷히는 자갈 해변에서 빈 그물로 지친 새벽을 데워 주는 참숯 연기와 따뜻한 아침밥",
+      "seasonTag": "새벽 물안개 · 호숫가",
+      "theme": "hearth",
+      "elevation": "-210m",
+      "readMinutes": 6,
+      "widgetLabel": "새벽 여명 슬라이더 · 두 번의 숯불 기억"
+    }
+  ]
+}

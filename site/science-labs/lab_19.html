@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 19 — 로버트 보일의 J자 유리관 수은주 압력-부피 반비례(PV = k) 및 토리첼리 기압 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E8E3DA;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_18.html">‹ 이전 도판 (18)</a>
+      <a href="lab_20.html">다음 도판 (20) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 19 · Pneumatics &amp; Experimental Corpuscular Philosophy · Oxford &amp; Puy-de-Dôme, 1648–1662</p>
+    <h1 class="plate-title">로버트 보일의 J자 유리관 수은주 압력-부피 반비례(PV = k) 등온 압축 및 토리첼리 진공 기압 실험기</h1>
+    <p class="plate-subtitle">1662년 옥스퍼드 J자 수은주 마노미터의 공기 탄성력(Spring of the Air) 실증과 고도별 토리첼리 기압계 수은주 비교</p>
+  </header>
+
+  <section class="plate-card" aria-label="보일의 법칙 및 토리첼리 진공 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 토리첼리 진공 수은 기압계, 중앙 보일의 J자 유리관 수은주 및 포획 기체 분자 운동, 우측 등온 쌍곡선 PV=k 그래프"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#7B8288"></span>액체 수은(Hg) 기둥 및 양 관 수두차(Δh_Hg)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>밀폐 단관 포획 공기(기준 48눈금) 및 탄성 입자 충돌 밀도</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>토리첼리 진공(Torricellian Vacuum) 및 해발고도별 대기압 수두</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>보일 등온 압축 쌍곡선(PV = 일정) 위 현재 평형 상태점</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slHg">개방 장관 수은주 높이차 (Δh)</label>
+          <span class="control-val" id="valHg">+760 mmHg</span>
+        </div>
+        <input type="range" id="slHg" min="-450" max="1520" step="10" value="760">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slAlt">실험실 해발고도 (기압 변화)</label>
+          <span class="control-val" id="valAlt">0 m</span>
+        </div>
+        <input type="range" id="slAlt" min="0" max="3000" step="25" value="0">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slTemp">기체 등온 수조 온도 (T)</label>
+          <span class="control-val" id="valTemp">20 °C</span>
+        </div>
+        <input type="range" id="slTemp" min="0" max="50" step="1" value="20">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="boyle2x">1662년 보일 2기압 반감 실험 (+760mmHg → 부피 48→24눈금)</button>
+      <button type="button" class="preset-btn" data-preset="boyle3x">3기압 고압 수은주 압축 (+1520mmHg → 부피 16.0눈금)</button>
+      <button type="button" class="preset-btn" data-preset="puydedome">1648년 파스칼 퓌드돔 산 정상 기압 검증 (고도 1,465m · Δh=0)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">외부 대기압 (토리첼리)</div>
+          <div class="metric-num"><span id="mPatm">760.0</span><span class="metric-unit">mmHg (<span id="mInhg">29.9</span>in)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">포획 공기 총절대압력</div>
+          <div class="metric-num"><span id="mPtot">1520.0</span><span class="metric-unit">mmHg (<span id="mKpa">202.7</span>kPa)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">단관 공기 부피 눈금 (V)</div>
+          <div class="metric-num"><span id="mVol">24.00</span><span class="metric-unit">칸 (기준 48)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">압력×부피 곱 (P·V)</div>
+          <div class="metric-num"><span id="mPv">36480</span><span class="metric-unit">mmHg·칸</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">기체 상대 입자 밀도</div>
+          <div class="metric-num"><span id="mRho">2.00</span><span class="metric-unit">배</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">수은주 추가 수두 (Δh)</div>
+          <div class="metric-num"><span id="mDhg">+760</span><span class="metric-unit">mm</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(addedHgMm, altitudeM, tempC) {
+    const pAtmMmHg = 760.0 * Math.pow(1.0 - (0.0065 * altitudeM) / 288.15, 5.25588);
+    const pTotMmHg = Math.max(80.0, pAtmMmHg + addedHgMm);
+    const pTotKpa = pTotMmHg * (101.325 / 760.0);
+    const pAtmInHg = pAtmMmHg / 25.4;
+
+    const vUnits = 48.0 * (760.0 / pTotMmHg) * ((tempC + 273.15) / 293.15);
+    const pvProduct = pTotMmHg * vUnits;
+    const gasDensityRel = (pTotMmHg / 760.0) * (293.15 / (tempC + 273.15));
+
+    return {
+      pAtmMmHg: Number(pAtmMmHg.toFixed(2)),
+      pAtmInHg: Number(pAtmInHg.toFixed(2)),
+      pTotalMmHg: Number(pTotMmHg.toFixed(2)),
+      pTotalKpa: Number(pTotKpa.toFixed(2)),
+      volumeUnits: Number(vUnits.toFixed(3)),
+      pvProduct: Number(pvProduct.toFixed(1)),
+      relativeDensity: Number(gasDensityRel.toFixed(4))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slHg = document.getElementById('slHg');
+  const slAlt = document.getElementById('slAlt');
+  const slTemp = document.getElementById('slTemp');
+
+  const dom = {
+    valHg: document.getElementById('valHg'),
+    valAlt: document.getElementById('valAlt'),
+    valTemp: document.getElementById('valTemp'),
+    mPatm: document.getElementById('mPatm'),
+    mInhg: document.getElementById('mInhg'),
+    mPtot: document.getElementById('mPtot'),
+    mKpa: document.getElementById('mKpa'),
+    mVol: document.getElementById('mVol'),
+    mPv: document.getElementById('mPv'),
+    mRho: document.getElementById('mRho'),
+    mDhg: document.getElementById('mDhg'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { hg: 760, alt: 0, temp: 20, metrics: null };
+  // Kinetic corpuscles inside trapped air pocket
+  const N_PARTICLES = 28;
+  const mols = [];
+  for (let i = 0; i < N_PARTICLES; i++) {
+    mols.push({
+      nx: 0.15 + ((i * 0.27) % 0.7),
+      ny: 0.12 + ((i * 0.37) % 0.76),
+      vx: (i % 2 === 0 ? 1 : -1) * (0.45 + (i % 5) * 0.12),
+      vy: (i % 3 === 0 ? 1 : -1) * (0.40 + (i % 4) * 0.14)
+    });
+  }
+
+  let lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function updateUI() {
+    state.hg = parseFloat(slHg.value);
+    state.alt = parseFloat(slAlt.value);
+    state.temp = parseFloat(slTemp.value);
+
+    const m = computePhysics(state.hg, state.alt, state.temp);
+    state.metrics = m;
+
+    dom.valHg.textContent = (state.hg >= 0 ? '+' : '') + state.hg.toFixed(0) + ' mmHg';
+    dom.valAlt.textContent = state.alt.toFixed(0) + ' m';
+    dom.valTemp.textContent = state.temp.toFixed(0) + ' °C';
+
+    dom.mPatm.textContent = m.pAtmMmHg.toFixed(1);
+    dom.mInhg.textContent = m.pAtmInHg.toFixed(1);
+    dom.mPtot.textContent = m.pTotalMmHg.toFixed(1);
+    dom.mKpa.textContent = m.pTotalKpa.toFixed(1);
+    dom.mVol.textContent = m.volumeUnits.toFixed(2);
+    dom.mPv.textContent = m.pvProduct.toFixed(0);
+    dom.mRho.textContent = m.relativeDensity.toFixed(2);
+    dom.mDhg.textContent = (state.hg >= 0 ? '+' : '') + state.hg.toFixed(0);
+
+    let s1, s2;
+    if (state.alt >= 800) {
+      s1 = `해발고도가 ${state.alt.toFixed(0)}m로 높아지면 머리 위 대기 기둥의 무게가 줄어들어 토리첼리 수은 기압계가 ${m.pAtmMmHg.toFixed(1)}mmHg로 하강하며, 아리스토텔레스 자연철학의 ‘진공 혐오설(Horror Vacui)’이 실험으로 반박된다.`;
+      s2 = `외부 대기압 감소에 따라 J자 단관에 갇힌 공기는 자체 탄성력(Spring of the Air)으로 ${m.volumeUnits.toFixed(2)}눈금까지 팽창하면서도 등온 곱(P·V=${m.pvProduct.toFixed(0)})을 정확히 보존한다.`;
+    } else {
+      s1 = `로버트 보일과 조수 로버트 훅이 1662년 옥스퍼드에서 제작한 J자 유리관에 ${state.hg >= 0 ? '+' : ''}${state.hg.toFixed(0)}mm의 수은 수두차를 가하면 총압력이 ${m.pTotalMmHg.toFixed(1)}mmHg(${m.pTotalKpa.toFixed(1)}kPa)가 되어 포획 공기 부피가 ${m.volumeUnits.toFixed(2)}눈금으로 반비례 수축한다.`;
+      s2 = `압력이 두 배가 될 때 부피가 정확히 절반(48→24눈금)으로 줄어드는 이 정량 법칙은 공기를 미세 탄성 입자들의 역학적 충돌로 설명한 근대 화학·열역학의 출발점이 되었다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+
+    const col1X = Math.round(W * 0.25);
+    const col2X = Math.round(W * 0.58);
+
+    // --- PANEL 1 (Left): Torricelli Barometer Dish & Vacuum Mercury Column ---
+    ctx.fillStyle = '#E6E1D6';
+    ctx.fillRect(0, 0, col1X, H);
+
+    const bx = col1X * 0.50;
+    const dishY = H - 72;
+    const tubeTopY = 58;
+    const tubeHMax = dishY - tubeTopY - 24;
+
+    // Mercury cistern basin
+    ctx.fillStyle = '#CFC7B8';
+    ctx.strokeStyle = '#5C5449';
+    ctx.lineWidth = 2;
+    ctx.fillRect(bx - 54, dishY - 14, 108, 38);
+    ctx.strokeRect(bx - 54, dishY - 14, 108, 38);
+    ctx.fillStyle = '#7E858C';
+    ctx.fillRect(bx - 50, dishY - 4, 100, 24);
+
+    // Glass barometer tube (sealed rounded top)
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#4E5861';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(bx - 12, dishY + 12);
+    ctx.lineTo(bx - 12, tubeTopY + 12);
+    ctx.arc(bx, tubeTopY + 12, 12, Math.PI, 0);
+    ctx.lineTo(bx + 12, dishY + 12);
+    ctx.fill();
+    ctx.stroke();
+
+    // Torricellian vacuum space at top (tinted slate-blue) & Mercury column proportional to pAtmMmHg
+    const hgBaroH = (m.pAtmMmHg / 820.0) * tubeHMax;
+    const hgBaroTop = dishY - hgBaroH;
+    ctx.fillStyle = 'rgba(60, 86, 110, 0.16)';
+    ctx.fillRect(bx - 10, tubeTopY + 12, 20, hgBaroTop - (tubeTopY + 12));
+
+    ctx.fillStyle = '#7B8288';
+    ctx.fillRect(bx - 10, hgBaroTop, 20, dishY + 14 - hgBaroTop);
+
+    // Downward atmospheric pressure arrows onto open mercury dish
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2;
+    [-34, 34].forEach((dx) => {
+      ctx.beginPath();
+      ctx.moveTo(bx + dx, dishY - 42);
+      ctx.lineTo(bx + dx, dishY - 8);
+      ctx.stroke();
+    });
+
+    // --- PANEL 2 (Center): Robert Boyle's 1662 J-Tube Manometer & Kinetic Air Pocket ---
+    ctx.fillStyle = '#ECE7DC';
+    ctx.fillRect(col1X + 1, 0, col2X - col1X - 1, H);
+
+    const jMidX = (col1X + col2X) * 0.5;
+    const shortX = jMidX - 58; // Closed short limb (left)
+    const longX = jMidX + 58;  // Open long limb (right)
+    const bendY = H - 78;
+    const shortSealY = 186;
+    const longTopY = 38;
+    const tubeR = 15;
+
+    // Graduated wooden backing scale behind short closed leg
+    ctx.fillStyle = '#D6C8AF';
+    ctx.strokeStyle = '#7E694D';
+    ctx.lineWidth = 1.6;
+    ctx.fillRect(shortX - 38, shortSealY - 12, 76, bendY - shortSealY + 18);
+    ctx.strokeRect(shortX - 38, shortSealY - 12, 76, bendY - shortSealY + 18);
+    for (let g = 0; g <= 12; g++) {
+      const gy = shortSealY + (g / 12) * (bendY - shortSealY - 26);
+      ctx.beginPath(); ctx.moveTo(shortX - 34, gy); ctx.lineTo(shortX - 20, gy); ctx.stroke();
+    }
+
+    // J-tube outer glass contour
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#525C65';
+    ctx.lineWidth = tubeR * 2 + 4;
+    ctx.beginPath();
+    ctx.moveTo(shortX, shortSealY);
+    ctx.lineTo(shortX, bendY - 34);
+    ctx.arc(jMidX, bendY - 34, 58, Math.PI, 0, true);
+    ctx.lineTo(longX, longTopY);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#F7F5F0';
+    ctx.lineWidth = tubeR * 2;
+    ctx.beginPath();
+    ctx.moveTo(shortX, shortSealY);
+    ctx.lineTo(shortX, bendY - 34);
+    ctx.arc(jMidX, bendY - 34, 58, Math.PI, 0, true);
+    ctx.lineTo(longX, longTopY);
+    ctx.stroke();
+
+    // Compute mercury levels in Short & Long limbs
+    const maxShortAirPx = (bendY - 42) - shortSealY; // ~236 px corresponds to ~110 volume units max
+    const airColPx = Math.min(maxShortAirPx - 8, Math.max(22, (m.volumeUnits / 96.0) * maxShortAirPx));
+    const hgShortY = shortSealY + airColPx;
+    const deltaPx = (state.hg / 1520.0) * 195;
+    const hgLongY = Math.max(longTopY + 14, Math.min(bendY - 38, hgShortY - deltaPx));
+
+    // Draw liquid Mercury inside J-bend from hgShortY around bottom to hgLongY!
+    ctx.strokeStyle = '#7B8288';
+    ctx.lineWidth = tubeR * 2 - 2;
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.moveTo(shortX, hgShortY);
+    ctx.lineTo(shortX, bendY - 34);
+    ctx.arc(jMidX, bendY - 34, 58, Math.PI, 0, true);
+    ctx.lineTo(longX, hgLongY);
+    ctx.stroke();
+
+    // Trapped air tint & bouncing elastic air corpuscles inside [shortSealY .. hgShortY]
+    ctx.fillStyle = 'rgba(56, 105, 97, 0.16)';
+    ctx.fillRect(shortX - tubeR + 1, shortSealY, (tubeR - 1) * 2, airColPx);
+
+    const speedMult = 1.1 * Math.sqrt((state.temp + 273.15) / 293.15);
+    ctx.fillStyle = '#386961';
+    for (let i = 0; i < N_PARTICLES; i++) {
+      const p = mols[i];
+      p.nx += p.vx * dt * speedMult * 1.4;
+      p.ny += p.vy * dt * speedMult * (85.0 / Math.max(22, airColPx));
+      if (p.nx < 0.12) { p.nx = 0.12; p.vx = Math.abs(p.vx); }
+      if (p.nx > 0.88) { p.nx = 0.88; p.vx = -Math.abs(p.vx); }
+      if (p.ny < 0.08) { p.ny = 0.08; p.vy = Math.abs(p.vy); }
+      if (p.ny > 0.92) { p.ny = 0.92; p.vy = -Math.abs(p.vy); }
+      const px = (shortX - tubeR + 3) + p.nx * ((tubeR - 3) * 2);
+      const py = shortSealY + 3 + p.ny * Math.max(10, airColPx - 6);
+      ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Horizontal dashed head-comparison lines across hgShortY & hgLongY
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#944A35';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(shortX, hgShortY); ctx.lineTo(longX, hgShortY);
+    ctx.moveTo(shortX, hgLongY); ctx.lineTo(longX, hgLongY);
+    ctx.stroke();
+    ctx.restore();
+
+    // Dividers
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(col1X, 0); ctx.lineTo(col1X, H);
+    ctx.moveTo(col2X, 0); ctx.lineTo(col2X, H);
+    ctx.stroke();
+
+    // --- PANEL 3 (Right): Rectangular Hyperbola Isotherm Plot P vs V (PV = k) ---
+    const rx0 = col2X + 1, rw = W - rx0;
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(rx0, 0, rw, H);
+
+    const gx0 = rx0 + 38, gx1 = W - 26, gy0 = 48, gy1 = H - 54;
+    const gw = gx1 - gx0, gh = gy1 - gy0;
+
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(gx0, gy0, gw, gh);
+    ctx.strokeRect(gx0, gy0, gw, gh);
+
+    // Grid lines
+    ctx.strokeStyle = '#DED7C8';
+    for (let k = 1; k <= 3; k++) {
+      const gx = gx0 + (k / 4) * gw;
+      const gy = gy0 + (k / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(gx, gy0); ctx.lineTo(gx, gy1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx0, gy); ctx.lineTo(gx1, gy); ctx.stroke();
+    }
+
+    const vMin = 10.0, vMax = 125.0;
+    const pMin = 200.0, pMax = 2400.0;
+    const mapV = (v) => gx0 + ((v - vMin) / (vMax - vMin)) * gw;
+    const mapP = (p) => gy1 - ((p - pMin) / (pMax - pMin)) * gh;
+
+    // Reference 20C isotherm (dashed)
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = '#9E9484';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    let startedRef = false;
+    for (let s = 0; s <= 80; s++) {
+      const vVal = 15.2 + (s / 80) * 105.0;
+      const pVal = 36480.0 / vVal;
+      if (pVal <= pMax && pVal >= pMin) {
+        const px = mapV(vVal), py = mapP(pVal);
+        if (!startedRef) { ctx.moveTo(px, py); startedRef = true; } else ctx.lineTo(px, py);
+      }
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Active temperature isotherm P * V = m.pvProduct
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    let startedCur = false;
+    for (let s = 0; s <= 80; s++) {
+      const vVal = 14.5 + (s / 80) * 108.0;
+      const pVal = m.pvProduct / vVal;
+      if (pVal <= pMax && pVal >= pMin) {
+        const px = mapV(vVal), py = mapP(pVal);
+        if (!startedCur) { ctx.moveTo(px, py); startedCur = true; } else ctx.lineTo(px, py);
+      }
+    }
+    ctx.stroke();
+
+    // Shaded rectangle under (V_cur, P_cur) illustrating constant area P * V!
+    const cxPt = Math.max(gx0, Math.min(gx1, mapV(m.volumeUnits)));
+    const cyPt = Math.max(gy0, Math.min(gy1, mapP(m.pTotalMmHg)));
+    ctx.fillStyle = 'rgba(148, 74, 53, 0.11)';
+    ctx.fillRect(gx0, cyPt, cxPt - gx0, gy1 - cyPt);
+
+    ctx.fillStyle = '#944A35';
+    ctx.beginPath(); ctx.arc(cxPt, cyPt, 6, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slHg, slAlt, slTemp].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'boyle2x') {
+        slHg.value = '760'; slAlt.value = '0'; slTemp.value = '20';
+      } else if (p === 'boyle3x') {
+        slHg.value = '1520'; slAlt.value = '0'; slTemp.value = '20';
+      } else if (p === 'puydedome') {
+        slHg.value = '0'; slAlt.value = '1465'; slTemp.value = '20';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_19',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

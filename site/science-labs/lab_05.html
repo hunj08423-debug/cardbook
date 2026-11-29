@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 05 — 1세기 로마·유대 올리브 착유기 지렛대 하중 토크 및 추출 압력 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #EBE4D3;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --olive: #6D7136;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_04.html">‹ 이전 도판 (04)</a>
+      <a href="lab_06.html">다음 도판 (06) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 05 · Agricultural Mechanical Engineering · Gamla &amp; Maresha, 1st c. CE</p>
+    <h1 class="plate-title">1세기 로마·유대 올리브 착유기 지렛대(레버리지) 하중 토크 및 추출 압력 실험기</h1>
+    <p class="plate-subtitle">7.2m 참나무 압착보(Prelum)와 매단 석회암 추(Mishqalot)의 제2종 지레 정역학 및 착유 수율·씨앗 파쇄 임계 계산기</p>
+  </header>
+
+  <section class="plate-card" aria-label="올리브 착유기 역학 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="암벽 감실 지렛대 착유보, 삼베 소쿠리 압착탑, 윈치 매단 석회암 추 및 지하 집유조 단면도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#6E4E32"></span>7.2m 참나무 지렛대 압착보(420kg) 및 윈치 권양기</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>압착 하중 벡터(F_press) 및 암벽 감실 상향 반력</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>올리브 과육 소쿠리(Aqalim) 적층 및 추출 올리브유</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8D8576"></span>역T자 천공 석회암 매단 추(d₂ = 6.6m)</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slFulcrum">받침점~소쿠리 거리 (d₁)</label>
+          <span class="control-val" id="valFulcrum">1.40 m</span>
+        </div>
+        <input type="range" id="slFulcrum" min="0.95" max="2.50" step="0.05" value="1.40">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slWeight">매단 석회암 추 총질량</label>
+          <span class="control-val" id="valWeight">1350 kg</span>
+        </div>
+        <input type="range" id="slWeight" min="300" max="2000" step="50" value="1350">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDiam">소쿠리(아칼림) 직경 (D)</label>
+          <span class="control-val" id="valDiam">60 cm</span>
+        </div>
+        <input type="range" id="slDiam" min="45" max="80" step="1" value="60">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="first">1차 초벌 정결유(카티트) 저압 착유 (450kg 추 · d₁=2.0m)</button>
+      <button type="button" class="preset-btn" data-preset="gamla">감라(Gamla) 유적 표준 2차 착유 (석추 3개 1,350kg · d₁=1.4m)</button>
+      <button type="button" class="preset-btn" data-preset="heavy">3차 공업·등잔유 과압 착유 (1,850kg · 씨앗 내과피 파쇄 구간)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">지레 기계적 이득 / 토크</div>
+          <div class="metric-num"><span id="mMa">4.71</span><span class="metric-unit">배 (<span id="mTorque">102.2</span>kN·m)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">수직 압착력 (F_press)</div>
+          <div class="metric-num"><span id="mForce">73.0</span><span class="metric-unit">kN</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">과육 단위 면적 압력</div>
+          <div class="metric-num"><span id="mPress">258.2</span><span class="metric-unit">kPa (<span id="mBar">2.58</span>bar)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">암벽 감실 상향 반력</div>
+          <div class="metric-num"><span id="mWall">55.6</span><span class="metric-unit">kN</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">올리브유 추출 수율</div>
+          <div class="metric-num"><span id="mYield">78.7</span><span class="metric-unit">% (<span id="mOilL">18.6</span>L)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">씨앗 파쇄(쓴맛) 위험도</div>
+          <div class="metric-num"><span id="mRisk">13.6</span><span class="metric-unit">%</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const G_STD = 9.80665;
+
+  function computePhysics(fulcrumDistM, weightMassKg, basketDiamCm) {
+    const LBeam = 7.20;
+    const mBeam = 420.0;
+    const d2Weight = 6.60;
+    const d1 = fulcrumDistM;
+    const diamM = basketDiamCm / 100.0;
+    const areaM2 = Math.PI * Math.pow(diamM / 2.0, 2);
+
+    const torqueNm = G_STD * (weightMassKg * d2Weight + mBeam * (LBeam / 2.0));
+    const fPressN = torqueNm / d1;
+    const rWallUpN = fPressN - G_STD * (weightMassKg + mBeam);
+    const pressureKpa = (fPressN / areaM2) / 1000.0;
+    const pressureBar = pressureKpa / 100.0;
+
+    const availOilL = 23.6;
+    const yieldFrac = 0.88 * (1.0 - Math.exp(-pressureKpa / 115.0));
+    const oilExtractedL = availOilL * yieldFrac;
+    const cakeStrain = 0.42 * (1.0 - Math.exp(-pressureKpa / 140.0));
+    const pitCrushRiskPct = 100.0 / (1.0 + Math.exp(-(pressureKpa - 310.0) / 28.0));
+
+    return {
+      mechanicalAdvantage: Number((d2Weight / d1).toFixed(4)),
+      torqueKnM: Number((torqueNm / 1000.0).toFixed(4)),
+      pressForceKn: Number((fPressN / 1000.0).toFixed(4)),
+      wallAnchorUpKn: Number((rWallUpN / 1000.0).toFixed(4)),
+      pressureKpa: Number(pressureKpa.toFixed(3)),
+      pressureBar: Number(pressureBar.toFixed(4)),
+      oilYieldPct: Number((yieldFrac * 100.0).toFixed(3)),
+      oilLiters: Number(oilExtractedL.toFixed(3)),
+      cakeStrainPct: Number((cakeStrain * 100.0).toFixed(3)),
+      pitCrushRiskPct: Number(pitCrushRiskPct.toFixed(2))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slFulcrum = document.getElementById('slFulcrum');
+  const slWeight = document.getElementById('slWeight');
+  const slDiam = document.getElementById('slDiam');
+
+  const dom = {
+    valFulcrum: document.getElementById('valFulcrum'),
+    valWeight: document.getElementById('valWeight'),
+    valDiam: document.getElementById('valDiam'),
+    mMa: document.getElementById('mMa'),
+    mTorque: document.getElementById('mTorque'),
+    mForce: document.getElementById('mForce'),
+    mPress: document.getElementById('mPress'),
+    mBar: document.getElementById('mBar'),
+    mWall: document.getElementById('mWall'),
+    mYield: document.getElementById('mYield'),
+    mOilL: document.getElementById('mOilL'),
+    mRisk: document.getElementById('mRisk'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { d1: 1.40, weight: 1350, diam: 60, metrics: null };
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function updateUI() {
+    state.d1 = parseFloat(slFulcrum.value);
+    state.weight = parseFloat(slWeight.value);
+    state.diam = parseFloat(slDiam.value);
+
+    const m = computePhysics(state.d1, state.weight, state.diam);
+    state.metrics = m;
+
+    dom.valFulcrum.textContent = state.d1.toFixed(2) + ' m';
+    dom.valWeight.textContent = state.weight.toFixed(0) + ' kg';
+    dom.valDiam.textContent = state.diam.toFixed(0) + ' cm';
+
+    dom.mMa.textContent = m.mechanicalAdvantage.toFixed(2);
+    dom.mTorque.textContent = m.torqueKnM.toFixed(1);
+    dom.mForce.textContent = m.pressForceKn.toFixed(1);
+    dom.mPress.textContent = m.pressureKpa.toFixed(1);
+    dom.mBar.textContent = m.pressureBar.toFixed(2);
+    dom.mWall.textContent = m.wallAnchorUpKn.toFixed(1);
+    dom.mYield.textContent = m.oilYieldPct.toFixed(1);
+    dom.mOilL.textContent = m.oilLiters.toFixed(1);
+    dom.mRisk.textContent = m.pitCrushRiskPct.toFixed(1);
+
+    let s1, s2;
+    if (m.pressureKpa >= 310) {
+      s1 = `받침점 거리 ${state.d1.toFixed(2)}m와 석추 ${state.weight.toFixed(0)}kg의 조합으로 추출 압력이 ${m.pressureKpa.toFixed(1)}kPa(${m.pressureBar.toFixed(2)}bar)에 도달하여 총 수율은 ${m.oilYieldPct.toFixed(1)}%까지 치솟지만, 올리브 씨앗 내과피 파쇄 위험도가 ${m.pitCrushRiskPct.toFixed(1)}%로 급증한다.`;
+      s2 = `이처럼 310kPa를 초과하는 고압 3차 착유유는 쓴맛 폴리페놀과 박(粕) 침전물이 섞여 식용·성전 등잔용 최상품(‘셰멘 카티트’)에서 제외되었으며, 주로 일상 등화나 비누·연고 제조용으로 등급이 구분되었다.`;
+    } else if (m.pressureKpa < 135) {
+      s1 = `기계적 이득 ${m.mechanicalAdvantage.toFixed(2)}배의 완만한 저압 조건(${m.pressureKpa.toFixed(1)}kPa)에서는 씨앗 파쇄 위험이 ${m.pitCrushRiskPct.toFixed(1)}%에 불과하여 과육 세포액에서 가장 맑은 초벌 버진 올리브유 ${m.oilLiters.toFixed(1)}L가 추출된다.`;
+      s2 = `동시에 압착보 끝단 암벽 감실 천장에는 ${m.wallAnchorUpKn.toFixed(1)}kN의 상향 들림 반력이 작용하므로, 갈릴리 감라와 유대 마레샤의 착유장들은 지렛대 받침점을 자연 암반 동굴 벽이나 거대 석재 인방 아래에 깊숙이 결구했다.`;
+    } else {
+      s1 = `감라와 마레샤의 1세기 착유기(베이트 바드) 표준 조건처럼 6.6m 지점에 ${state.weight.toFixed(0)}kg의 석회암 추를 매달면 ${m.torqueKnM.toFixed(1)}kN·m의 회전 토크가 발생해 소쿠리 더미를 ${m.pressForceKn.toFixed(1)}kN(${m.pressureKpa.toFixed(1)}kPa)으로 압축한다.`;
+      s2 = `씨앗 내과피 파쇄 임계치 아래에서 압착 케이크가 ${m.cakeStrainPct.toFixed(1)}% 수축하며 가용 유분의 ${m.oilYieldPct.toFixed(1)}%(${m.oilLiters.toFixed(1)}L)를 회수하고, 벽체 감실 상단 암반이 ${m.wallAnchorUpKn.toFixed(1)}kN의 상향 반력을 견고히 지지한다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  function drawArrow(x1, y1, x2, y2, color, width) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 4) return;
+    const ang = Math.atan2(dy, dx);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const head = Math.min(11, len * 0.35);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#EBE4D3';
+    ctx.fillRect(0, 0, W, H);
+
+    const m = state.metrics;
+    const floorY = H - 108;
+    const wallRightX = 108;
+    const meterToPx = 105; // 7.2m * 105 = 756 px
+
+    // Subterranean bedrock floor & weight pit + oil collecting vat
+    ctx.fillStyle = '#CFC4AF';
+    ctx.fillRect(0, floorY, W, H - floorY);
+    ctx.strokeStyle = '#8F826C';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(W, floorY); ctx.stroke();
+
+    // Left Ashlar / Bedrock Fulcrum Wall with deep rectangular press niche
+    const nicheTopY = 186;
+    const nicheBotY = 252;
+    ctx.fillStyle = '#BFB29B';
+    ctx.fillRect(0, 0, wallRightX, floorY);
+    ctx.strokeRect(0, 0, wallRightX, floorY);
+
+    // Cutout niche inside wall
+    ctx.fillStyle = '#594E42';
+    ctx.fillRect(34, nicheTopY, wallRightX - 34, nicheBotY - nicheTopY);
+
+    // Stone masonry courses on wall
+    ctx.strokeStyle = 'rgba(92, 84, 73, 0.35)';
+    ctx.lineWidth = 1.2;
+    for (let y = 48; y < floorY; y += 44) {
+      if (y < nicheTopY || y > nicheBotY) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(wallRightX, y); ctx.stroke();
+      }
+    }
+
+    const fulcrumX = wallRightX - 18;
+    const fulcrumY = nicheTopY + 14;
+    const pressX = fulcrumX + state.d1 * meterToPx;
+    const weightX = fulcrumX + 6.60 * meterToPx;
+    const beamEndX = fulcrumX + 7.20 * meterToPx;
+
+    // Stone press-bed (bodeda) + subterranean lateral collecting vat
+    const bedW = (state.diam / 100.0) * meterToPx * 1.45;
+    const bedH = 26;
+    ctx.fillStyle = '#ABA08C';
+    ctx.strokeStyle = '#5C5449';
+    ctx.lineWidth = 2;
+    ctx.fillRect(pressX - bedW * 0.5, floorY - bedH, bedW, bedH);
+    ctx.strokeRect(pressX - bedW * 0.5, floorY - bedH, bedW, bedH);
+
+    // Collecting vat cut into bedrock next to press bed
+    const vatX = pressX + bedW * 0.5 + 18;
+    const vatW = 76, vatH = 66;
+    ctx.fillStyle = '#4A433A';
+    ctx.fillRect(vatX, floorY + 2, vatW, vatH);
+    const oilFillH = Math.max(6, (m.oilYieldPct / 90.0) * (vatH - 10));
+    ctx.fillStyle = m.pressureKpa >= 310 ? '#786226' : '#B58E2B';
+    ctx.fillRect(vatX + 3, floorY + 2 + vatH - oilFillH, vatW - 6, oilFillH);
+
+    // Dripping golden oil stream from press bed spout into vat
+    ctx.strokeStyle = m.pressureKpa >= 310 ? '#786226' : '#C49A32';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(pressX + bedW * 0.5, floorY - 10);
+    ctx.lineTo(vatX + 18, floorY - 6);
+    ctx.stroke();
+
+    for (let d = 0; d < 3; d++) {
+      const dropProg = (animTime * (0.9 + m.oilYieldPct * 0.018) + d / 3) % 1.0;
+      const dy = (floorY - 4) + dropProg * (vatH - oilFillH);
+      ctx.fillStyle = m.pressureKpa >= 310 ? '#786226' : '#C49A32';
+      ctx.beginPath(); ctx.arc(vatX + 18, dy, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Stacked woven frail baskets (aqalim) compressed by cakeStrainPct
+    const uncompressedH = 165;
+    const stackH = uncompressedH * (1.0 - m.cakeStrainPct / 100.0);
+    const basketW = (state.diam / 100.0) * meterToPx * 1.15;
+    const stackTopY = floorY - bedH - stackH;
+    const nBaskets = 7;
+    const bh = stackH / nBaskets;
+
+    for (let i = 0; i < nBaskets; i++) {
+      const by = stackTopY + i * bh;
+      const bulge = 5 + (m.cakeStrainPct / 42.0) * 8;
+      ctx.fillStyle = i % 2 === 0 ? '#8E7549' : '#7D663E';
+      ctx.strokeStyle = '#4A3B22';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(pressX - basketW * 0.5, by);
+      ctx.quadraticCurveTo(pressX - basketW * 0.5 - bulge, by + bh * 0.5, pressX - basketW * 0.5, by + bh);
+      ctx.lineTo(pressX + basketW * 0.5, by + bh);
+      ctx.quadraticCurveTo(pressX + basketW * 0.5 + bulge, by + bh * 0.5, pressX + basketW * 0.5, by);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Wooden pressing lid board (orbis) on top of baskets
+    const lidH = 14;
+    const lidTopY = stackTopY - lidH;
+    ctx.fillStyle = '#5C4228';
+    ctx.fillRect(pressX - basketW * 0.55, lidTopY, basketW * 1.1, lidH);
+
+    // Beam inclination angle from fulcrum (fulcrumX, fulcrumY) resting on lid center (pressX, lidTopY - 8)
+    const beamSlopeAng = Math.atan2((lidTopY - 8) - fulcrumY, pressX - fulcrumX);
+
+    // Heavy Timber Lever Beam (Prelum, 7.20m)
+    ctx.save();
+    ctx.translate(fulcrumX, fulcrumY);
+    ctx.rotate(beamSlopeAng);
+    const beamLenPx = beamEndX - fulcrumX + 36;
+    ctx.fillStyle = '#6E4E32';
+    ctx.strokeStyle = '#3B2817';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.rect(-36, -15, beamLenPx, 30);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Hanging Limestone Counterweights (Mishqalot) in sunken weight pit at d2 = 6.60 m
+    const pitW = 196, pitDepth = 74;
+    ctx.fillStyle = '#DFD6C5';
+    ctx.fillRect(weightX - pitW * 0.5, floorY, pitW, pitDepth);
+    ctx.strokeStyle = '#8F826C';
+    ctx.strokeRect(weightX - pitW * 0.5, floorY, pitW, pitDepth);
+
+    const beamAtWeightY = fulcrumY + Math.tan(beamSlopeAng) * (weightX - fulcrumX);
+    const nWeights = Math.max(1, Math.min(4, Math.round(state.weight / 480)));
+    const wSpacing = 44;
+    const startWX = weightX - ((nWeights - 1) * wSpacing) * 0.5;
+    const stoneW = 36;
+    const stoneH = 42 + (state.weight / 2000) * 26;
+    const stoneTopY = floorY + pitDepth - stoneH - 14; // Suspended clear of pit floor!
+
+    for (let i = 0; i < nWeights; i++) {
+      const sx = startWX + i * wSpacing;
+      // Hemp winch rope & wooden drum collar
+      ctx.strokeStyle = '#7C684B';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(sx, beamAtWeightY);
+      ctx.lineTo(sx, stoneTopY);
+      ctx.stroke();
+
+      // Limestone block with reversed-T bore indication
+      ctx.fillStyle = '#9C9484';
+      ctx.strokeStyle = '#4F493F';
+      ctx.lineWidth = 1.8;
+      ctx.fillRect(sx - stoneW * 0.5, stoneTopY, stoneW, stoneH);
+      ctx.strokeRect(sx - stoneW * 0.5, stoneTopY, stoneW, stoneH);
+
+      ctx.strokeStyle = 'rgba(55, 50, 44, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sx, stoneTopY); ctx.lineTo(sx, stoneTopY + 18);
+      ctx.moveTo(sx - 9, stoneTopY + 18); ctx.lineTo(sx + 9, stoneTopY + 18);
+      ctx.stroke();
+    }
+
+    // Force vectors: Downward Pressing Force at d1, Upward Wall Anchor Reaction at Fulcrum, Downward Weight Pull at d2
+    const fScale = Math.min(90, 22 + m.pressForceKn * 0.52);
+    drawArrow(pressX, lidTopY - 72, pressX, lidTopY - 16, '#944A35', 3.4);
+    const wallScale = Math.min(72, 16 + m.wallAnchorUpKn * 0.48);
+    drawArrow(fulcrumX, fulcrumY - 12, fulcrumX, fulcrumY - 12 - wallScale, '#944A35', 2.8);
+    const wPullScale = Math.min(68, 18 + (state.weight / 2000) * 48);
+    drawArrow(weightX, beamAtWeightY + 18, weightX, beamAtWeightY + 18 + wPullScale, '#386961', 2.6);
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slFulcrum, slWeight, slDiam].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'first') {
+        slFulcrum.value = '2.00'; slWeight.value = '450'; slDiam.value = '65';
+      } else if (p === 'gamla') {
+        slFulcrum.value = '1.40'; slWeight.value = '1350'; slDiam.value = '60';
+      } else if (p === 'heavy') {
+        slFulcrum.value = '1.05'; slWeight.value = '1850'; slDiam.value = '52';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_05',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

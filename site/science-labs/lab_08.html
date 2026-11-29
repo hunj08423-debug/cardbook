@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 08 — 카이사리아 고대 해안 방파제 포졸란 수경성 콘크리트 파랑 에너지 감쇠 시뮬레이터</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E6DFCE;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_07.html">‹ 이전 도판 (07)</a>
+      <a href="lab_09.html">다음 도판 (09) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 08 · Roman Maritime Engineering &amp; Coastal Wave Mechanics · Caesarea Maritima, 22–15 BCE</p>
+    <h1 class="plate-title">카이사리아 고대 해안 방파제 포졸란 화산재 수경성 콘크리트 파랑 에너지 감쇠 시뮬레이터</h1>
+    <p class="plate-subtitle">천해·중간수심 분산 방정식(ω² = gk tanh kd)과 나폴리만 포졸란 수중 콘크리트 케이슨(Arcae)의 파랑 투과·충격압 해석</p>
+  </header>
+
+  <section class="plate-card" aria-label="카이사리아 방파제 파랑 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="외해 입사 폭풍파와 목재 거푸집 포졸란 콘크리트 방파제 케이슨 및 내항 세바스토스 정온 수역 단면도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>지중해 외해 입사파·반사파 합성 수면 및 물입자 타원 궤도</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8D7A68"></span>캄파니아 화산재(포졸란) 수경성 콘크리트 케이슨 및 사석 마운드</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>세바스토스 내항 감쇠 전달파(H_t) 및 정박 선박</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>방파제 전면 최대 파압 분포 및 비수경성 회반죽 유실 균열</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slHeight">외해 입사 유의파고 (H_i)</label>
+          <span class="control-val" id="valHeight">3.2 m</span>
+        </div>
+        <input type="range" id="slHeight" min="0.5" max="5.5" step="0.1" value="3.2">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slPeriod">파랑 주기 (T)</label>
+          <span class="control-val" id="valPeriod">8.0 s</span>
+        </div>
+        <input type="range" id="slPeriod" min="4.0" max="12.0" step="0.5" value="8.0">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slFree">방파제 마루 여유고 (R_c)</label>
+          <span class="control-val" id="valFree">+1.8 m</span>
+        </div>
+        <input type="range" id="slFree" min="-5.0" max="3.5" step="0.1" value="1.8">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slPozz">포졸란 화산재 배합비</label>
+          <span class="control-val" id="valPozz">65 %</span>
+        </div>
+        <input type="range" id="slPozz" min="0" max="75" step="5" value="65">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="herod">기원전 15년 헤롯 완공 당시 (여유고 +1.8m · 포졸란 65%)</button>
+      <button type="button" class="preset-btn" data-preset="subsided">현대 해저 단층 침강 유적 상태 (수면 아래 -4.2m 수중 암초화)</button>
+      <button type="button" class="preset-btn" data-preset="lime">일반 공기경화 석회 모르타르 실험 (포졸란 0% · 수중 강도 붕괴)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">수심 8.5m 파장 / 군속도</div>
+          <div class="metric-num"><span id="mWaveL">66.5</span><span class="metric-unit">m (<span id="mCg">6.95</span>m/s)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">단위 폭당 입사 파력</div>
+          <div class="metric-num"><span id="mPow">89.4</span><span class="metric-unit">kW/m</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">내항 전달파고 (투과율)</div>
+          <div class="metric-num"><span id="mHt">0.64</span><span class="metric-unit">m (K_t <span id="mKt">0.20</span>)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">파랑 에너지 감쇠율</div>
+          <div class="metric-num"><span id="mAtten">96.0</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">전면 충격 파압</div>
+          <div class="metric-num"><span id="mImpact">29.3</span><span class="metric-unit">kPa</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">수중 콘크리트 강도 / 안전율</div>
+          <div class="metric-num"><span id="mStr">8.20</span><span class="metric-unit">MPa (<span id="mSf">37.8</span>배)</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const G_STD = 9.80665;
+
+  function computePhysics(waveHeightM, wavePeriodS, freeboardM, pozzolanPct) {
+    const rhoSw = 1025.0;
+    const depthM = 8.5;
+    const crestWidthM = 18.0;
+    const omega = (2.0 * Math.PI) / wavePeriodS;
+
+    const x0 = (omega * omega * depthM) / G_STD;
+    let k = ((omega * omega) / G_STD) * Math.pow(Math.tanh(Math.pow(x0, 0.75)), -2.0 / 3.0);
+    for (let i = 0; i < 12; i++) {
+      const th = Math.tanh(k * depthM);
+      const sech2 = 1.0 - th * th;
+      const fVal = G_STD * k * th - omega * omega;
+      const dfVal = G_STD * (th + k * depthM * sech2);
+      k -= fVal / dfVal;
+    }
+
+    const wavelengthM = (2.0 * Math.PI) / k;
+    const cPhase = omega / k;
+    const kd = k * depthM;
+    const nGroup = 0.5 * (1.0 + (2.0 * kd) / Math.sinh(2.0 * kd));
+    const cGroup = nGroup * cPhase;
+
+    const EInc = (1.0 / 8.0) * rhoSw * G_STD * (waveHeightM * waveHeightM);
+    const PIncKwm = (EInc * cGroup) / 1000.0;
+
+    const rcOverH = freeboardM / waveHeightM;
+    const bFactor = 0.14 * Math.pow(crestWidthM / waveHeightM, 0.35);
+    const kt = 0.06 + 0.86 / (1.0 + Math.exp(2.35 * (rcOverH + bFactor - 0.12)));
+
+    let kr = 0.15 + 0.42 / (1.0 + Math.exp(-1.8 * (rcOverH + 0.25)));
+    if (kt * kt + kr * kr > 0.96) {
+      kr = Math.sqrt(Math.max(0.01, 0.96 - kt * kt));
+    }
+    const kdDiss = Math.sqrt(Math.max(0.0, 1.0 - kt * kt - kr * kr));
+
+    const hTrans = kt * waveHeightM;
+    const energyAttenPct = (1.0 - kt * kt) * 100.0;
+
+    const submergenceFactor = 1.0 / (1.0 + Math.exp(-1.2 * (freeboardM + 2.5)));
+    const pWaveKpa = (
+      0.5 * (1.0 + kr) * rhoSw * G_STD * waveHeightM *
+      (1.0 + (Math.PI * waveHeightM) / (wavelengthM * Math.tanh(kd))) *
+      submergenceFactor / 1000.0
+    );
+
+    let sigmaCompMpa;
+    if (pozzolanPct <= 0.0) {
+      sigmaCompMpa = 0.35;
+    } else {
+      sigmaCompMpa = 0.35 + 7.85 * Math.pow(pozzolanPct / 65.0, 1.25) * Math.exp(-0.45 * Math.pow((pozzolanPct - 65.0) / 34.0, 2));
+    }
+    const sigmaTensileKpa = sigmaCompMpa * 135.0;
+    const safetyFactor = sigmaTensileKpa / Math.max(pWaveKpa, 1.0);
+
+    return {
+      wavelengthM: Number(wavelengthM.toFixed(3)),
+      groupVelocityMps: Number(cGroup.toFixed(4)),
+      incidentPowerKwPerM: Number(PIncKwm.toFixed(3)),
+      transmissionKt: Number(kt.toFixed(4)),
+      reflectionKr: Number(kr.toFixed(4)),
+      dissipationKd: Number(kdDiss.toFixed(4)),
+      transmittedHeightM: Number(hTrans.toFixed(3)),
+      energyAttenPct: Number(energyAttenPct.toFixed(2)),
+      waveImpactKpa: Number(pWaveKpa.toFixed(2)),
+      binderCompMpa: Number(sigmaCompMpa.toFixed(3)),
+      safetyFactor: Number(safetyFactor.toFixed(2))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slHeight = document.getElementById('slHeight');
+  const slPeriod = document.getElementById('slPeriod');
+  const slFree = document.getElementById('slFree');
+  const slPozz = document.getElementById('slPozz');
+
+  const dom = {
+    valHeight: document.getElementById('valHeight'),
+    valPeriod: document.getElementById('valPeriod'),
+    valFree: document.getElementById('valFree'),
+    valPozz: document.getElementById('valPozz'),
+    mWaveL: document.getElementById('mWaveL'),
+    mCg: document.getElementById('mCg'),
+    mPow: document.getElementById('mPow'),
+    mHt: document.getElementById('mHt'),
+    mKt: document.getElementById('mKt'),
+    mAtten: document.getElementById('mAtten'),
+    mImpact: document.getElementById('mImpact'),
+    mStr: document.getElementById('mStr'),
+    mSf: document.getElementById('mSf'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { h: 3.2, t: 8.0, rc: 1.8, pozz: 65, metrics: null };
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function updateUI() {
+    state.h = parseFloat(slHeight.value);
+    state.t = parseFloat(slPeriod.value);
+    state.rc = parseFloat(slFree.value);
+    state.pozz = parseFloat(slPozz.value);
+
+    const m = computePhysics(state.h, state.t, state.rc, state.pozz);
+    state.metrics = m;
+
+    dom.valHeight.textContent = state.h.toFixed(1) + ' m';
+    dom.valPeriod.textContent = state.t.toFixed(1) + ' s';
+    dom.valFree.textContent = (state.rc >= 0 ? '+' : '') + state.rc.toFixed(1) + ' m';
+    dom.valPozz.textContent = state.pozz.toFixed(0) + ' %';
+
+    dom.mWaveL.textContent = m.wavelengthM.toFixed(1);
+    dom.mCg.textContent = m.groupVelocityMps.toFixed(2);
+    dom.mPow.textContent = m.incidentPowerKwPerM.toFixed(1);
+    dom.mHt.textContent = m.transmittedHeightM.toFixed(2);
+    dom.mKt.textContent = m.transmissionKt.toFixed(2);
+    dom.mAtten.textContent = m.energyAttenPct.toFixed(1);
+    dom.mImpact.textContent = m.waveImpactKpa.toFixed(1);
+    dom.mStr.textContent = m.binderCompMpa.toFixed(2);
+    dom.mSf.textContent = m.safetyFactor.toFixed(1);
+
+    let s1, s2;
+    if (state.pozz < 15) {
+      s1 = `포졸란 화산재 배합비가 ${state.pozz.toFixed(0)}%에 불과한 일반 공기경화 석회 모르타르는 해수 속에서 수산화칼슘이 용출되어 수중 압축강도가 ${m.binderCompMpa.toFixed(2)}MPa에 그치며, ${m.waveImpactKpa.toFixed(1)}kPa의 반복 폭풍 파압에 세굴·붕괴된다.`;
+      s2 = `비트루비우스(『건축십서』 2.6)가 기록했듯 헤롯 대왕이 나폴리만 푸테올리에서 화산재 2만 4천 톤 이상을 해상 수입한 이유는 해수 침투 시 알루미늄-토버모라이트 결정을 성장시켜 영구적 수중 응결력을 얻기 위함이었다.`;
+    } else if (state.rc < -0.5) {
+      s1 = `지진 단층 운동으로 방파제 상단이 해수면 아래 ${state.rc.toFixed(1)}m로 침강하면 파랑 투과 계수가 ${m.transmissionKt.toFixed(2)}로 급증하여, 에너지 감쇠율이 ${m.energyAttenPct.toFixed(1)}%로 추락하고 내항에 ${m.transmittedHeightM.toFixed(2)}m의 높은 너울이 직입한다.`;
+      s2 = `오늘날 카이사리아 해저 고고학 공원에서 관찰되는 침수 케이슨 유적의 상태와 일치하며, 고대 외항 방파제의 마루 여유고 확보가 항만 정온도 유지의 핵심 변수였음을 실증한다.`;
+    } else {
+      s1 = `수심 8.5m 해역으로 밀려오는 파고 ${state.h.toFixed(1)}m·파장 ${m.wavelengthM.toFixed(1)}m의 외해 폭풍파(${m.incidentPowerKwPerM.toFixed(1)}kW/m)는 여유고 +${state.rc.toFixed(1)}m의 방파제 케이슨에 부딪혀 에너지의 ${m.energyAttenPct.toFixed(1)}%를 소산시킨다.`;
+      s2 = `그 결과 세바스토스 내항 전달파고는 ${m.transmittedHeightM.toFixed(2)}m 이하의 잔잔한 수면으로 억제되며, 캄파니아 화산재 ${state.pozz.toFixed(0)}% 배합 수경성 콘크리트(${m.binderCompMpa.toFixed(2)}MPa)는 전면 파압 대비 ${m.safetyFactor.toFixed(1)}배의 구조 안전율을 유지한다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#EAE3D2';
+    ctx.fillRect(0, 0, W, H);
+
+    const m = state.metrics;
+    const seaY = 232;
+    const bedY = H - 56;
+    const mToPx = (bedY - seaY) / 8.5; // ~29.6 px per meter!
+
+    const bwCenter = W * 0.48;
+    const bwWidthPx = 148;
+    const bwLeft = bwCenter - bwWidthPx * 0.5;
+    const bwRight = bwCenter + bwWidthPx * 0.5;
+    const crestY = seaY - state.rc * mToPx;
+
+    // Mean Sea Level datum line
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = 'rgba(92, 84, 73, 0.45)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(0, seaY); ctx.lineTo(W, seaY); ctx.stroke();
+    ctx.restore();
+
+    const omega = (2.0 * Math.PI) / state.t;
+    const kPx = (2.0 * Math.PI) / Math.max(95, m.wavelengthM * 3.1);
+    const ampIncPx = (state.h * 0.5) * mToPx;
+    const ampTransPx = (m.transmittedHeightM * 0.5) * mToPx;
+
+    // --- 1) SEA WATER BODY (Incident + Partial Standing Wave Left; Attenuated Harbor Wave Right) ---
+    ctx.fillStyle = 'rgba(60, 86, 110, 0.36)';
+    ctx.beginPath();
+    ctx.moveTo(0, bedY);
+    for (let x = 0; x <= bwLeft + 10; x += 6) {
+      const inc = ampIncPx * Math.cos(kPx * x - omega * animTime * 2.2);
+      const refl = ampIncPx * m.reflectionKr * Math.cos(-kPx * (x - bwLeft) - omega * animTime * 2.2);
+      ctx.lineTo(x, seaY - (inc + refl));
+    }
+    ctx.lineTo(bwLeft + 10, bedY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Water overtopping / submerged water layer across crest + Calm Sebastos Harbor on Right
+    ctx.fillStyle = 'rgba(56, 105, 97, 0.36)';
+    ctx.beginPath();
+    ctx.moveTo(bwLeft, bedY);
+    for (let x = bwLeft; x <= W; x += 6) {
+      let wy;
+      if (x < bwRight) {
+        const u = (x - bwLeft) / bwWidthPx;
+        const localAmp = ampIncPx * (1.0 - u) + ampTransPx * u;
+        wy = seaY - localAmp * Math.cos(kPx * x - omega * animTime * 2.2);
+        if (crestY < wy && state.rc > 0.2) wy = Math.max(crestY, wy);
+      } else {
+        wy = seaY - ampTransPx * Math.cos(kPx * x - omega * animTime * 2.2);
+      }
+      ctx.lineTo(x, wy);
+    }
+    ctx.lineTo(W, bedY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Sea surface wave stroke (Left = Lapis storm wave, Right = Verdigris calm harbor)
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let x = 0; x <= bwLeft; x += 5) {
+      const inc = ampIncPx * Math.cos(kPx * x - omega * animTime * 2.2);
+      const refl = ampIncPx * m.reflectionKr * Math.cos(-kPx * (x - bwLeft) - omega * animTime * 2.2);
+      const py = seaY - (inc + refl);
+      if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let x = bwRight; x <= W; x += 5) {
+      const py = seaY - ampTransPx * Math.cos(kPx * x - omega * animTime * 2.2);
+      if (x === bwRight) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+    }
+    ctx.stroke();
+
+    // Orbital Airy water particle ellipses in outer sea
+    for (let col = 0; col < 3; col++) {
+      const ox = 72 + col * 110;
+      for (let dep = 0; dep < 2; dep++) {
+        const oy = seaY + 46 + dep * 76;
+        const decay = Math.exp(-0.012 * (oy - seaY));
+        const rx = Math.max(5, ampIncPx * 0.55 * decay);
+        const ry = Math.max(4, ampIncPx * 0.38 * decay);
+        ctx.strokeStyle = 'rgba(60, 86, 110, 0.32)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+        const ph = kPx * ox - omega * animTime * 2.2;
+        ctx.fillStyle = '#3C566E';
+        ctx.beginPath();
+        ctx.arc(ox + rx * Math.cos(ph), oy - ry * Math.sin(ph), 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // --- 2) RUBBLE BERM FOUNDATION & SUNKEN TIMBER-CAISSON POZZOLANIC CONCRETE BLOCK (ARCA) ---
+    const bermH = 54;
+    ctx.fillStyle = '#B5A892';
+    ctx.strokeStyle = '#6E6454';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(bwLeft - 68, bedY);
+    ctx.lineTo(bwLeft - 18, bedY - bermH);
+    ctx.lineTo(bwRight + 18, bedY - bermH);
+    ctx.lineTo(bwRight + 62, bedY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Concrete block resting on berm up to crestY (clamped above berm top)
+    const caissonBotY = bedY - bermH;
+    const caissonTopY = Math.min(caissonBotY - 18, crestY);
+    const caissonH = caissonBotY - caissonTopY;
+
+    // Color shifts from dense warm volcanic tuff-gray (65% pozzolan) to chalky pale crumbly lime (0% pozzolan)
+    const ashFrac = state.pozz / 75.0;
+    const cr = Math.round(212 - ashFrac * 68);
+    const cg = Math.round(206 - ashFrac * 74);
+    const cb = Math.round(194 - ashFrac * 76);
+    ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+    ctx.strokeStyle = '#4A3F35';
+    ctx.lineWidth = 2.2;
+    ctx.fillRect(bwLeft, caissonTopY, bwWidthPx, caissonH);
+    ctx.strokeRect(bwLeft, caissonTopY, bwWidthPx, caissonH);
+
+    // Roman timber formwork (arca) vertical & horizontal tie-beam posts
+    ctx.fillStyle = '#6B4B2E';
+    for (let p = 0; p <= 3; p++) {
+      const px = bwLeft + (p / 3) * (bwWidthPx - 8);
+      ctx.fillRect(px, caissonTopY, 8, caissonH);
+    }
+
+    // Tuff / kurkar aggregate clasts inside concrete OR red erosion cracks when pozzolan < 20%
+    if (state.pozz >= 20) {
+      ctx.fillStyle = 'rgba(92, 72, 58, 0.38)';
+      for (let a = 0; a < 18; a++) {
+        const ax = bwLeft + 16 + ((a * 31) % (bwWidthPx - 32));
+        const ay = caissonTopY + 12 + ((a * 29) % Math.max(12, caissonH - 24));
+        ctx.beginPath(); ctx.arc(ax, ay, 3.5 + (a % 3), 0, Math.PI * 2); ctx.fill();
+      }
+    } else {
+      ctx.strokeStyle = '#944A35';
+      ctx.lineWidth = 2.2;
+      for (let c = 0; c < 5; c++) {
+        const cy = caissonTopY + ((c + 0.5) / 5) * caissonH;
+        ctx.beginPath();
+        ctx.moveTo(bwLeft, cy);
+        ctx.lineTo(bwLeft + 22, cy + 7);
+        ctx.lineTo(bwLeft + 42, cy - 5);
+        ctx.stroke();
+      }
+    }
+
+    // Dynamic wave impact pressure distribution arrows against seaward caisson face
+    const pLenMax = Math.min(64, 10 + m.waveImpactKpa * 1.15);
+    ctx.strokeStyle = '#944A35';
+    ctx.fillStyle = '#944A35';
+    ctx.lineWidth = 2.2;
+    for (let j = 0; j < 4; j++) {
+      const py = Math.max(seaY - 12, caissonTopY + 10) + j * ((caissonBotY - Math.max(seaY, caissonTopY)) / 4.2);
+      if (py < caissonBotY - 6 && py > caissonTopY + 4) {
+        const pLen = pLenMax * (1.0 - j * 0.16);
+        ctx.beginPath(); ctx.moveTo(bwLeft - pLen, py); ctx.lineTo(bwLeft - 4, py); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(bwLeft - 3, py);
+        ctx.lineTo(bwLeft - 10, py - 3.5);
+        ctx.lineTo(bwLeft - 10, py + 3.5);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
+    // --- 3) MOORED ROMAN MERCHANT VESSEL IN SEBASTOS INNER HARBOR (Right) ---
+    const shipX = W * 0.78;
+    const shipHeave = ampTransPx * Math.cos(kPx * shipX - omega * animTime * 2.2);
+    const shipPitch = ampTransPx * kPx * Math.sin(kPx * shipX - omega * animTime * 2.2) * 1.4;
+
+    ctx.save();
+    ctx.translate(shipX, seaY - shipHeave);
+    ctx.rotate(shipPitch);
+    ctx.fillStyle = '#8F6339';
+    ctx.strokeStyle = '#3F2A16';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-46, -8);
+    ctx.quadraticCurveTo(-36, 16, 0, 16);
+    ctx.quadraticCurveTo(36, 16, 48, -10);
+    ctx.lineTo(34, -10);
+    ctx.lineTo(-34, -8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Mast & furled harbor yard
+    ctx.strokeStyle = '#4A331C';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(0, -64); ctx.stroke();
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(-26, -48); ctx.lineTo(26, -48); ctx.stroke();
+    ctx.restore();
+
+    // Kurkar sandy seabed
+    ctx.fillStyle = '#CBBFA8';
+    ctx.fillRect(0, bedY, W, H - bedY);
+    ctx.strokeStyle = '#8F826C';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, bedY); ctx.lineTo(W, bedY); ctx.stroke();
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slHeight, slPeriod, slFree, slPozz].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'herod') {
+        slHeight.value = '3.2'; slPeriod.value = '8.0'; slFree.value = '1.8'; slPozz.value = '65';
+      } else if (p === 'subsided') {
+        slHeight.value = '3.2'; slPeriod.value = '8.0'; slFree.value = '-4.2'; slPozz.value = '65';
+      } else if (p === 'lime') {
+        slHeight.value = '4.5'; slPeriod.value = '10.0'; slFree.value = '1.2'; slPozz.value = '0';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_08',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

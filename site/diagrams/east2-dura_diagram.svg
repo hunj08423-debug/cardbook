@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="east2_dura_v2_t east2_dura_v2_d">
+<title id="east2_dura_v2_t">두라 에우로포스 가정교회 구조와 성벽 모래 언덕 보존 단면도</title>
+<desc id="east2_dura_v2_d">이 안내서가 그린 두라 에우로포스 가정교회 단면 모형 · 예일대학교 미술관 공식 발굴 도면을 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="east2_dura_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="east2_dura_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="east2_dura_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="east2_dura_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="east2_dura_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="east2_dura_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="east2_dura_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="east2_dura_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="east2_dura_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#east2_dura_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="48" y="736" width="1104" height="84" rx="10" fill="#cbb48b" stroke="#241911" stroke-width="3.5"/>
+<rect x="196" y="132" width="100" height="604" fill="#a88b67" stroke="#241911" stroke-width="4" filter="url(#east2_dura_v2_sh)"/><rect x="196" y="104" width="28" height="30" fill="#a88b67" stroke="#241911" stroke-width="3"/><rect x="268" y="104" width="28" height="30" fill="#a88b67" stroke="#241911" stroke-width="3"/>
+<rect x="348" y="386" width="224" height="350" fill="#f7eed8" stroke="#241911" stroke-width="3.8"/><path d="M 374 736 V 548 Q 456 485, 538 548 V 736" fill="#1e3f78" stroke="#241911" stroke-width="3"/><circle cx="422" cy="548" r="5" fill="#ffe885"/><circle cx="456" cy="532" r="6" fill="#ffe885"/><circle cx="492" cy="550" r="5" fill="#ffe885"/><rect x="404" y="676" width="104" height="60" rx="4" fill="#dfd0b4" stroke="#241911" stroke-width="2.6"/><rect x="572" y="698" width="120" height="38" fill="#e5d2ad" stroke="#241911" stroke-width="2.5"/><rect x="692" y="386" width="296" height="350" fill="#fbf3e2" stroke="#241911" stroke-width="3.8"/><rect x="828" y="386" width="18" height="44" fill="#b89b72" stroke="#241911" stroke-width="2" stroke-dasharray="6 4"/><rect x="916" y="692" width="68" height="44" fill="#c79556" stroke="#241911" stroke-width="2.5"/><g transform="translate(760.0,736.0) scale(0.88,0.88)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g><g transform="translate(838.0,736.0) scale(0.88,0.88)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g><rect x="338" y="366" width="244" height="22" rx="4" fill="#9c7e58" stroke="#241911" stroke-width="3"/><rect x="682" y="366" width="316" height="22" rx="4" fill="#9c7e58" stroke="#241911" stroke-width="3"/>
+<g class="s-layer" data-s="2" data-off="3"><path d="M 74 340 L 180 300" stroke="#b32e1f" stroke-width="7" stroke-linecap="round" marker-end="url(#east2_dura_v2_arr_verm)"/><path d="M 74 430 L 180 390" stroke="#b32e1f" stroke-width="7" stroke-linecap="round" marker-end="url(#east2_dura_v2_arr_verm)"/><g class="lbl"><rect x="58.8" y="498.5" width="272.4" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="58.8" y="495.5" width="272.4" height="49" rx="28" fill="#b32e1f" stroke="#70180d" stroke-width="2.6"/><text x="195.0" y="530.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">밖에서 적군 공격</text></g></g>
+<g class="s-layer" data-s="3"><polygon points="296,150 1068,736 296,736" fill="rgba(218,182,114,0.46)" stroke="#8f5c0d" stroke-width="5" stroke-dasharray="16 8"/><circle cx="456" cy="595" r="88" fill="none" stroke="#fae295" stroke-width="5"/></g>
+<g class="lbl"><rect x="319.5" y="290.5" width="273.0" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="319.5" y="287.5" width="273.0" height="49" rx="28" fill="#1e3f78" stroke="#241911" stroke-width="2.6"/><text x="456.0" y="322.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">별 그림 세례 방</text></g>
+<g class="lbl"><rect x="711.5" y="290.5" width="273.0" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="711.5" y="287.5" width="273.0" height="49" rx="28" fill="#fffaf0" stroke="#241911" stroke-width="2.6"/><text x="848.0" y="322.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#241911">벽을 튼 예배 방</text></g>
+<g class="lbl"><rect x="118.2" y="760.5" width="255.6" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="118.2" y="757.5" width="255.6" height="49" rx="28" fill="#5c4630" stroke="#241911" stroke-width="2.6"/><text x="246.0" y="792.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">서쪽 높은 성벽</text></g>
+<g class="s-layer" data-s="3"><line x1="642.0" y1="412.0" x2="712.0" y2="232.0" stroke="#8f5c0d" stroke-width="3.5" stroke-linecap="round"/><circle cx="642.0" cy="412.0" r="6.5" fill="#fae295" stroke="#8f5c0d" stroke-width="2.2"/><g class="lbl"><rect x="541.5" y="171.0" width="400.9" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="541.5" y="168.0" width="400.9" height="56" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="742.0" y="208.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#241911">성벽을 받친 모래 언덕</text></g></g>
+</svg>

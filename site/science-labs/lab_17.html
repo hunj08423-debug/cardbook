@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 17 — 중세 스테인드글라스 코발트·루비 금 나노입자 투과율과 검은 H자 납선 시각 대비 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #24211E;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule-strong); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: #E8E3DA; }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_16.html">‹ 이전 도판 (16)</a>
+      <a href="lab_18.html">다음 도판 (18) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 17 · Medieval Nanophotonics &amp; Visual Contrast · Chartres &amp; Paris (Georges Rouault), 12th–20th c.</p>
+    <h1 class="plate-title">중세 스테인드글라스 코발트·루비 금 나노입자 분광 투과율과 검은 H자 납선(Came)이 역광 번짐을 잡아주는 시각 대비 실험기</h1>
+    <p class="plate-subtitle">비어-람베르트 투과식·금 나노입자 표면 플라스몬 공명(528nm 흡수) 및 납선 차폐에 의한 빛 번짐(Halation) 억제 모델</p>
+  </header>
+
+  <section class="plate-card" aria-label="스테인드글라스 분광 및 납선 대비 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 아치형 스테인드글라스 메달리온의 납선 유무에 따른 빛 번짐 비교와 우측 코발트 청색·루비 적색 분광 투과 곡선"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#3C5C88"></span>샤르트르 코발트 블루(Co²⁺ 이온) 분광 투과율 곡선</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#9A463B"></span>골드 루비 레드(20nm 금 나노입자 플라스몬 공명) 투과율 곡선</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#1E1C1A"></span>H자 단면 검은 납선(Came) 테두리 및 동시 대비 경계</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>528nm 녹색광 플라스몬 소광 골짜기 및 경계면 광 산란 프로파일</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slThick">색유리 판 두께 (t)</label>
+          <span class="control-val" id="valThick">3.2 mm</span>
+        </div>
+        <input type="range" id="slThick" min="1.5" max="6.5" step="0.1" value="3.2">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slCame">검은 H자 납선 폭 (w_c)</label>
+          <span class="control-val" id="valCame">6.0 mm</span>
+        </div>
+        <input type="range" id="slCame" min="0.0" max="14.0" step="0.5" value="6.0">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slSun">외부 직사 일사 조도</label>
+          <span class="control-val" id="valSun">45 klux</span>
+        </div>
+        <input type="range" id="slSun" min="5" max="100" step="5" value="45">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="chartres">12세기 샤르트르 장미창 표준 (두께 3.2mm · 납선 6mm)</button>
+      <button type="button" class="preset-btn" data-preset="nolead">검은 납선 제거 실험 (w_c = 0mm → 청·적 역광 혼색 번짐 발생)</button>
+      <button type="button" class="preset-btn" data-preset="rouault">조르주 루오 굵은 흑색 윤곽선 양식 (유리 5.2mm · 납선 12mm)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">코발트 청색 450nm 투과율</div>
+          <div class="metric-num"><span id="mBlue">70.2</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">금 나노입자 530nm 소광</div>
+          <div class="metric-num"><span id="mLspr">2.3</span><span class="metric-unit">% 투과</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">루비 적색 650nm 투과율</div>
+          <div class="metric-num"><span id="mRed">74.9</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">인접 경계 빛 번짐(Halation)</div>
+          <div class="metric-num"><span id="mBleed">17.4</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">지각 색순도 보존율</div>
+          <div class="metric-num"><span id="mPure">77.1</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">윤곽 동시 대비 지수</div>
+          <div class="metric-num"><span id="mEdge">1.08</span><span class="metric-unit"></span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(glassThickMm, cameWidthMm, sunKlux) {
+    const fresnel = 0.9216;
+    const tMm = glassThickMm;
+
+    const TBlue450 = fresnel * Math.exp(-0.085 * tMm);
+    const TBlue530 = fresnel * Math.exp(-0.58 * tMm);
+
+    const TRed530 = fresnel * Math.exp(-1.15 * tMm);
+    const TRed650 = fresnel * Math.exp(-0.065 * tMm);
+
+    const sigmaGlareMm = 3.2 + 1.8 * Math.log10(Math.max(1.0, sunKlux));
+    const bleedFrac = 0.46 * Math.exp(-cameWidthMm / sigmaGlareMm);
+
+    const rawPurity = 0.5 * (
+      (TBlue450 - TBlue530) / Math.max(TBlue450, 1e-4) +
+      (TRed650 - TRed530) / Math.max(TRed650, 1e-4)
+    );
+    const perceivedPurityPct = rawPurity * (1.0 - 0.72 * bleedFrac) * 100.0;
+    const machBoost = 1.0 + 0.38 * (1.0 - Math.exp(-cameWidthMm / 3.5));
+    const edgeContrastIdx = (1.0 - bleedFrac) * machBoost;
+
+    return {
+      cobaltTrans450Pct: Number((TBlue450 * 100.0).toFixed(2)),
+      rubyTrans530Pct: Number((TRed530 * 100.0).toFixed(2)),
+      rubyTrans650Pct: Number((TRed650 * 100.0).toFixed(2)),
+      halationBleedPct: Number((bleedFrac * 100.0).toFixed(2)),
+      chromaticPurityPct: Number(perceivedPurityPct.toFixed(2)),
+      edgeContrastIndex: Number(edgeContrastIdx.toFixed(3))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slThick = document.getElementById('slThick');
+  const slCame = document.getElementById('slCame');
+  const slSun = document.getElementById('slSun');
+
+  const dom = {
+    valThick: document.getElementById('valThick'),
+    valCame: document.getElementById('valCame'),
+    valSun: document.getElementById('valSun'),
+    mBlue: document.getElementById('mBlue'),
+    mLspr: document.getElementById('mLspr'),
+    mRed: document.getElementById('mRed'),
+    mBleed: document.getElementById('mBleed'),
+    mPure: document.getElementById('mPure'),
+    mEdge: document.getElementById('mEdge'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { thick: 3.2, came: 6.0, sun: 45, metrics: null };
+  let frameCount = 0;
+
+  function specBlue(lam, tMm) {
+    const dip = 0.62 * Math.exp(-Math.pow((lam - 590) / 68, 2));
+    return 0.9216 * Math.exp(-(0.06 + dip) * tMm);
+  }
+
+  function specRuby(lam, tMm) {
+    // Colloidal gold ~20nm LSPR resonance peak at 528nm + shortwave interband absorption <480nm
+    const lspr = 1.15 * Math.exp(-Math.pow((lam - 528) / 38, 2));
+    const interband = lam < 510 ? 0.85 * Math.pow((510 - lam) / 130, 1.4) : 0.0;
+    return 0.9216 * Math.exp(-(0.055 + lspr + interband) * tMm);
+  }
+
+  function drawScene() {
+    frameCount++;
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.48);
+
+    // --- LEFT PANEL: Gothic Lancet Medallion in Dark Stone Wall + Lead Came & Halation ---
+    ctx.fillStyle = '#221F1D';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const wCx = splitX * 0.50;
+    const wTop = 44, wBot = H - 96;
+    const wHalf = 132;
+
+    // Lancet window path
+    function lancetPath() {
+      ctx.beginPath();
+      ctx.moveTo(wCx - wHalf, wBot);
+      ctx.lineTo(wCx - wHalf, wTop + 128);
+      ctx.quadraticCurveTo(wCx - wHalf, wTop + 26, wCx, wTop);
+      ctx.quadraticCurveTo(wCx + wHalf, wTop + 26, wCx + wHalf, wTop + 128);
+      ctx.lineTo(wCx + wHalf, wBot);
+      ctx.closePath();
+    }
+
+    // Muted mineral glass tones modulated by thickness & sun luminance (kept museum-harmonious, zero neon!)
+    const lumScale = 0.72 + 0.28 * (Math.log10(state.sun) / 2.0);
+    const blueLum = Math.pow(m.cobaltTrans450Pct / 100.0, 0.55) * lumScale;
+    const redLum = Math.pow(m.rubyTrans650Pct / 100.0, 0.55) * lumScale;
+
+    const colCobalt = `rgb(${Math.round(52 * blueLum)}, ${Math.round(92 * blueLum)}, ${Math.round(148 * blueLum)})`;
+    const colRuby = `rgb(${Math.round(162 * redLum)}, ${Math.round(64 * redLum)}, ${Math.round(54 * redLum)})`;
+    const colOchre = `rgb(${Math.round(168 * lumScale)}, ${Math.round(136 * lumScale)}, ${Math.round(68 * lumScale)})`;
+
+    ctx.save();
+    lancetPath();
+    ctx.fillStyle = colCobalt;
+    ctx.fill();
+    ctx.clip();
+
+    // Geometric quatrefoil & central Ruby mandorla + Ochre halo inside lancet
+    const mCy = (wTop + wBot) * 0.52;
+    ctx.fillStyle = colRuby;
+    ctx.beginPath();
+    ctx.arc(wCx, mCy, 86, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = colOchre;
+    ctx.beginPath();
+    ctx.arc(wCx, mCy - 24, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = colCobalt;
+    ctx.beginPath();
+    ctx.moveTo(wCx - 44, mCy + 76);
+    ctx.quadraticCurveTo(wCx, mCy - 4, wCx + 44, mCy + 76);
+    ctx.closePath();
+    ctx.fill();
+
+    // Optical Halation Blur Halo across color boundaries when cameWidthMm is thin/zero!
+    if (m.halationBleedPct > 6.0) {
+      const blurAlpha = Math.min(0.68, m.halationBleedPct / 52.0);
+      const blurW = 8 + (m.halationBleedPct / 46.0) * 30;
+      ctx.strokeStyle = `rgba(146, 98, 128, ${blurAlpha.toFixed(3)})`;
+      ctx.lineWidth = blurW;
+      ctx.beginPath(); ctx.arc(wCx, mCy, 86, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(wCx, mCy - 24, 28, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Black H-Section Lead Cames (Plomb) physically arresting glare bleed & boosting simultaneous contrast!
+    if (state.came > 0.1) {
+      const leadPx = Math.max(1.2, state.came * 1.18);
+      ctx.strokeStyle = '#181614';
+      ctx.lineWidth = leadPx;
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath(); ctx.arc(wCx, mCy, 86, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(wCx, mCy - 24, 28, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(wCx - 44, mCy + 76);
+      ctx.quadraticCurveTo(wCx, mCy - 4, wCx + 44, mCy + 76);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Radial structural iron/lead armatures
+      ctx.beginPath();
+      ctx.moveTo(wCx - wHalf, mCy); ctx.lineTo(wCx - 86, mCy);
+      ctx.moveTo(wCx + 86, mCy); ctx.lineTo(wCx + wHalf, mCy);
+      ctx.moveTo(wCx, wTop); ctx.lineTo(wCx, mCy - 86);
+      ctx.moveTo(wCx, mCy + 86); ctx.lineTo(wCx, wBot);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Stone tracery frame around lancet
+    ctx.strokeStyle = '#6E6454';
+    ctx.lineWidth = 6;
+    lancetPath();
+    ctx.stroke();
+
+    // Bottom-Left Cross-Section Diagram of H-profile Lead Came gripping Cobalt & Ruby panes!
+    const secY = H - 48;
+    const cameHalfPx = Math.max(0, state.came * 2.2);
+    ctx.fillStyle = colCobalt;
+    ctx.fillRect(wCx - 118, secY - 10, 118 - cameHalfPx, 20);
+    ctx.fillStyle = colRuby;
+    ctx.fillRect(wCx + cameHalfPx, secY - 10, 118 - cameHalfPx, 20);
+    if (state.came > 0.2) {
+      ctx.fillStyle = '#8F8A82';
+      ctx.fillRect(wCx - cameHalfPx - 6, secY - 15, (cameHalfPx + 6) * 2, 5);
+      ctx.fillRect(wCx - cameHalfPx - 6, secY + 10, (cameHalfPx + 6) * 2, 5);
+      ctx.fillRect(wCx - Math.max(2, cameHalfPx * 0.45), secY - 10, Math.max(4, cameHalfPx * 0.9), 20);
+    }
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL: Top = Spectral Transmittance T(lambda), Bottom = Boundary Contrast Profile ---
+    const rx0 = splitX + 1, rw = W - rx0;
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(rx0, 0, rw, H);
+
+    const gx0 = rx0 + 36, gx1 = W - 26, gw = gx1 - gx0;
+
+    // 1) Top Chart: Spectral Transmittance 380..720 nm
+    const ty0 = 42, ty1 = 252, th = ty1 - ty0;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(gx0, ty0, gw, th);
+    ctx.strokeRect(gx0, ty0, gw, th);
+
+    // 528nm Au nanoparticle LSPR absorption marker line
+    const x528 = gx0 + ((528 - 380) / 340) * gw;
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#8C6230';
+    ctx.beginPath(); ctx.moveTo(x528, ty0); ctx.lineTo(x528, ty1); ctx.stroke();
+    ctx.restore();
+
+    // Cobalt Blue curve
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 68; s++) {
+      const lam = 380 + s * 5;
+      const tr = specBlue(lam, state.thick);
+      const px = gx0 + (s / 68) * gw;
+      const py = ty1 - tr * (th - 12) - 4;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Gold-Ruby Red curve
+    ctx.strokeStyle = '#944A35';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 68; s++) {
+      const lam = 380 + s * 5;
+      const tr = specRuby(lam, state.thick);
+      const px = gx0 + (s / 68) * gw;
+      const py = ty1 - tr * (th - 12) - 4;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 2) Bottom Chart: Spatial Retinal Contrast Profile Across Pane Junction [-25mm .. +25mm]
+    const by0 = 296, by1 = H - 46, bh = by1 - by0;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(gx0, by0, gw, bh);
+    ctx.strokeRect(gx0, by0, gw, bh);
+
+    const midX = gx0 + gw * 0.5;
+    const halfCameGraph = (state.came / 50.0) * gw;
+    if (state.came > 0.2) {
+      ctx.fillStyle = 'rgba(35, 31, 27, 0.85)';
+      ctx.fillRect(midX - halfCameGraph, by0 + 18, halfCameGraph * 2, bh - 28);
+    }
+
+    // Spatial spread profile of Blue (left) bleeding right vs Red (right) bleeding left
+    const sigMm = 3.2 + 1.8 * Math.log10(Math.max(1.0, state.sun));
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const xMm = -25.0 + (i / 100) * 50.0;
+      let resp;
+      if (Math.abs(xMm) <= state.came * 0.5) resp = 0.02;
+      else if (xMm < 0) resp = 0.82 + 0.08 * Math.exp((xMm + state.came * 0.5) / 2.2);
+      else resp = 0.42 * Math.exp(-(xMm + state.came * 0.5) / sigMm);
+      const px = gx0 + (i / 100) * gw;
+      const py = by1 - 10 - resp * (bh - 30);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#944A35';
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const xMm = -25.0 + (i / 100) * 50.0;
+      let resp;
+      if (Math.abs(xMm) <= state.came * 0.5) resp = 0.02;
+      else if (xMm > 0) resp = 0.82 + 0.08 * Math.exp(-(xMm - state.came * 0.5) / 2.2);
+      else resp = 0.42 * Math.exp((xMm - state.came * 0.5) / sigMm);
+      const px = gx0 + (i / 100) * gw;
+      const py = by1 - 10 - resp * (bh - 30);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+
+  function updateUI() {
+    state.thick = parseFloat(slThick.value);
+    state.came = parseFloat(slCame.value);
+    state.sun = parseFloat(slSun.value);
+
+    const m = computePhysics(state.thick, state.came, state.sun);
+    state.metrics = m;
+
+    dom.valThick.textContent = state.thick.toFixed(1) + ' mm';
+    dom.valCame.textContent = state.came.toFixed(1) + ' mm';
+    dom.valSun.textContent = state.sun.toFixed(0) + ' klux';
+
+    dom.mBlue.textContent = m.cobaltTrans450Pct.toFixed(1);
+    dom.mLspr.textContent = m.rubyTrans530Pct.toFixed(1);
+    dom.mRed.textContent = m.rubyTrans650Pct.toFixed(1);
+    dom.mBleed.textContent = m.halationBleedPct.toFixed(1);
+    dom.mPure.textContent = m.chromaticPurityPct.toFixed(1);
+    dom.mEdge.textContent = m.edgeContrastIndex.toFixed(2);
+
+    let s1, s2;
+    if (state.came < 1.5) {
+      s1 = `검은 H자 납선 폭이 ${state.came.toFixed(1)}mm로 사라지면 강한 역광(${state.sun.toFixed(0)}klux)의 안구 내 전방 산란으로 청색광과 적색광이 경계면에서 ${m.halationBleedPct.toFixed(1)}% 뒤섞여 탁한 보랏빛 번짐(Halation)을 일으킨다.`;
+      s2 = `그 결과 중세 유리가 지닌 고유 색순도가 ${m.chromaticPurityPct.toFixed(1)}%까지 손실되며, 납선이 단순한 유리 고정 틀을 넘어 광학 간섭 차폐벽 역할을 수행했음을 명확히 보여준다.`;
+    } else {
+      s1 = `중세 장인들이 규산염 유리에 녹여 넣은 20nm 크기의 콜로이드 금 나노입자는 국소 표면 플라스몬 공명으로 528nm 녹색 파장을 소광(${m.rubyTrans530Pct.toFixed(1)}% 투과)시키고 순수한 650nm 루비 적색광(${m.rubyTrans650Pct.toFixed(1)}%)만 투과시킨다.`;
+      s2 = `여기에 폭 ${state.came.toFixed(1)}mm의 불투명 검은 납선이 인접 광 산란을 차단하고 망막 측방억제 동시 대비(${m.edgeContrastIndex.toFixed(2)})를 극대화하는데, 스테인드글라스 수리공 출신 화가 조르주 루오의 검은 윤곽선 회화가 바로 이 원리에서 탄생했다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+    drawScene();
+  }
+
+  [slThick, slCame, slSun].forEach((el) => el.addEventListener('input', updateUI));
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'chartres') {
+        slThick.value = '3.2'; slCame.value = '6.0'; slSun.value = '45';
+      } else if (p === 'nolead') {
+        slThick.value = '3.2'; slCame.value = '0.0'; slSun.value = '85';
+      } else if (p === 'rouault') {
+        slThick.value = '5.2'; slCame.value = '12.0'; slSun.value = '45';
+      }
+      updateUI();
+    });
+  });
+
+  let inViewport = true;
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) drawScene();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  updateUI();
+
+  window.__labTelemetry = {
+    labId: 'lab_17',
+    computePhysics: computePhysics,
+    get isRunning() { return false; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: function () {},
+    ensureRunning: function () { if (inViewport) drawScene(); }
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

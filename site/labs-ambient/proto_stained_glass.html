@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스테인드글라스 광학 실험실 — 납선 테두리와 시간대 색온도</title>
+<style>
+  :root {
+    --bg: #f3ebda;
+    --panel: #fffaf0;
+    --ink: #231810;
+    --muted: #64513f;
+    --border: #cbb590;
+    --accent: #244b8a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    word-break: keep-all;
+    line-height: 1.55;
+    padding: 16px 12px 36px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  header {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  header h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 0.88rem; color: var(--muted); }
+  .loupe-btn {
+    background: var(--ink); color: #fffaf0; border: none; border-radius: 999px;
+    padding: 8px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .loupe-btn[aria-pressed="true"] { background: var(--accent); }
+  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tab-btn {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 8px; font-size: 0.9rem; font-weight: 800; color: var(--muted); cursor: pointer;
+  }
+  .tab-btn.active { background: var(--ink); color: #fffaf0; border-color: var(--ink); }
+
+  /* Stage: ZERO internal text labels inside canvas */
+  .stage-card {
+    background: var(--panel); border: 2px solid var(--border); border-radius: 18px;
+    padding: 10px; box-shadow: 0 8px 24px rgba(35, 24, 16, 0.08);
+  }
+  canvas {
+    width: 100%; height: auto; aspect-ratio: 1200 / 740; display: block;
+    border-radius: 12px; touch-action: none; cursor: crosshair; background: #161210;
+  }
+
+  .controls {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  }
+  .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+  .ctrl-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; }
+  .ctrl-val { color: var(--accent); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 26px; cursor: pointer; }
+
+  .caption-dock {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; font-weight: 700; }
+  .swatch { display: inline-flex; align-items: center; gap: 6px; background: #f6efe0; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .cap-title { font-size: 1.04rem; font-weight: 800; }
+  .cap-body { font-size: 0.93rem; color: #3a2b1e; }
+  .cap-meta { font-size: 0.8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="proto_stained_glass.html">스테인드글라스 광학</a><a class="cb-pill" href="proto_arch_light.html">건축과 빛 (롱샹·빛의교회·금산)</a><a class="cb-pill" href="proto_astronomy_meridian.html">성당 자오선·탈진기</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a></div></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>스테인드글라스 납선·색온도 광학 실험실</h1>
+      <p>유리창 위를 손끝으로 움직여 돋보기(Loupe)로 유리기포·납선을 관찰하고 슬라이더로 빛을 조절해 보세요</p>
+    </div>
+    <button id="loupeToggle" class="loupe-btn" type="button" aria-pressed="true">유물 돋보기 켜짐</button>
+  </header>
+
+  <nav class="tabs" aria-label="광학 모형 선택">
+    <button class="tab-btn active" data-mode="lead" type="button">샤르트르·루오 H자 납선과 빛 번짐</button>
+    <button class="tab-btn" data-mode="sagrada" type="button">사그라다 파밀리아 동→서 해 흐름</button>
+  </nav>
+
+  <div class="stage-card">
+    <canvas id="stage" width="1200" height="740" aria-label="스테인드글라스 광학 시뮬레이션 캔버스"></canvas>
+  </div>
+
+  <section class="controls" aria-label="광학 조절 슬라이더">
+    <div class="ctrl-group">
+      <div class="ctrl-head"><span id="lblA">검은 납선(Lead Came) 두께</span><span id="valA" class="ctrl-val">9.0 mm</span></div>
+      <input id="sliderA" type="range" min="0" max="14" value="9" step="0.5">
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-head"><span id="lblB">바깥 햇빛 세기(방사 번짐)</span><span id="valB" class="ctrl-val">80%</span></div>
+      <input id="sliderB" type="range" min="20" max="100" value="80" step="1">
+    </div>
+  </section>
+
+  <section class="caption-dock" aria-live="polite">
+    <div class="legend-row" id="legendRow"></div>
+    <h2 class="cap-title" id="capTitle"></h2>
+    <p class="cap-body" id="capBody"></p>
+    <p class="cap-meta" id="capMeta"></p>
+  </section>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const off = document.createElement('canvas');
+  off.width = 1200; off.height = 740;
+  const octx = off.getContext('2d');
+
+  const sliderA = document.getElementById('sliderA');
+  const sliderB = document.getElementById('sliderB');
+  const lblA = document.getElementById('lblA');
+  const lblB = document.getElementById('lblB');
+  const valA = document.getElementById('valA');
+  const valB = document.getElementById('valB');
+  const capTitle = document.getElementById('capTitle');
+  const capBody = document.getElementById('capBody');
+  const capMeta = document.getElementById('capMeta');
+  const legendRow = document.getElementById('legendRow');
+  const loupeBtn = document.getElementById('loupeToggle');
+
+  let mode = 'lead';
+  let loupeOn = true;
+  let pointer = { x: 620, y: 340 };
+  let dragging = false;
+
+  // Deterministic seed bubbles inside medieval pot-metal glass
+  const bubbles = Array.from({ length: 130 }, (_, i) => ({
+    x: 180 + ((i * 173) % 840),
+    y: 70 + ((i * 97) % 600),
+    r: 1.5 + (i % 4) * 1.1
+  }));
+
+  loupeBtn.addEventListener('click', () => {
+    loupeOn = !loupeOn;
+    loupeBtn.setAttribute('aria-pressed', String(loupeOn));
+    loupeBtn.textContent = loupeOn ? '유물 돋보기 켜짐' : '유물 돋보기 꺼짐';
+    render();
+  });
+
+  const MODES = {
+    lead: {
+      a: { label: 'H자 검은 납선 두께', min: 0, max: 14, step: 0.5, val: 9.5, fmt: v => `${Number(v).toFixed(1)} mm` },
+      b: { label: '역광 햇빛 세기(망막 번짐)', min: 20, max: 100, step: 1, val: 82, fmt: v => `${v}%` },
+      legends: [
+        ['#1e5ce6', '코발트 산화물 청색 유리 (샤르트르 블루)'],
+        ['#e02424', '구리·금 나노 루비 적색 유리'],
+        ['#14110f', '빛 번짐(Halation)을 잡아 주는 H단면 납선']
+      ],
+      meta: '관련 카드: gl-chartres, mad-chartres, art-rouault, house-chapelle · 원리: 인접한 고휘도 파랑·빨강 색유리의 망막 방사 번짐 제어'
+    },
+    sagrada: {
+      a: { label: '하루 해의 위치 (동쪽 아침 → 서쪽 노을)', min: 7, max: 19, step: 0.25, val: 9.0, fmt: v => {
+        const h = Math.floor(v), m = Math.round((v - h) * 60);
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }},
+      b: { label: '위쪽 투명 유리 채광 비율', min: 20, max: 100, step: 1, val: 92, fmt: v => `${v}%` },
+      legends: [
+        ['#2a85e8', '동쪽 창: 차가운 푸른·초록 아침 탄생의 빛'],
+        ['#e64825', '서쪽 창: 뜨거운 주황·진홍 저녁 수난의 빛'],
+        ['#fffbe0', '맨 위쪽 투명 유리: 돌기둥 나뭇가지를 비추는 백색광']
+      ],
+      meta: '관련 카드: sf-sagrada, gm2-sagrada · 원리: 가우디와 유리 예술가 주안 빌라그라우의 방위별 색온도 및 수직 명도 역전 설계'
+    }
+  };
+
+  function syncModeUI() {
+    const cfg = MODES[mode];
+    lblA.textContent = cfg.a.label;
+    sliderA.min = cfg.a.min; sliderA.max = cfg.a.max; sliderA.step = cfg.a.step; sliderA.value = cfg.a.val;
+    lblB.textContent = cfg.b.label;
+    sliderB.min = cfg.b.min; sliderB.max = cfg.b.max; sliderB.step = cfg.b.step; sliderB.value = cfg.b.val;
+    legendRow.innerHTML = cfg.legends
+      .map(([c, t]) => `<span class="swatch"><span class="dot" style="background:${c};border:1px solid #231810"></span>${t}</span>`)
+      .join('');
+    capMeta.textContent = cfg.meta;
+    render();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.mode;
+      syncModeUI();
+    });
+  });
+
+  function drawLeadWindow(targetCtx, leadMm, sunPct, isMagnifiedPass = false) {
+    targetCtx.fillStyle = '#15110e';
+    targetCtx.fillRect(0, 0, 1200, 740);
+
+    const cx = 600, archY = 330, botY = 675, radW = 250;
+    const bleedBlur = Math.max(0, (14 - leadMm) * 2.3 * (sunPct / 85));
+    const lum = 0.55 + (sunPct / 100) * 0.45;
+
+    targetCtx.save();
+    // Clip to Gothic Lancet Window Arch
+    targetCtx.beginPath();
+    targetCtx.moveTo(cx - radW, botY);
+    targetCtx.lineTo(cx - radW, archY);
+    targetCtx.quadraticCurveTo(cx - radW, 74, cx, 52);
+    targetCtx.quadraticCurveTo(cx + radW, 74, cx + radW, archY);
+    targetCtx.lineTo(cx + radW, botY);
+    targetCtx.closePath();
+    targetCtx.clip();
+
+    if (!isMagnifiedPass && bleedBlur > 0.6) {
+      targetCtx.filter = `blur(${bleedBlur.toFixed(1)}px)`;
+    }
+
+    // Cobalt Blue Background Glass
+    targetCtx.fillStyle = `rgba(24, 92, 238, ${lum.toFixed(2)})`;
+    targetCtx.fillRect(cx - radW, 48, radW * 2, botY - 40);
+
+    // Ruby Red Outer Robe & Inner Diamond Medallion
+    targetCtx.fillStyle = `rgba(226, 36, 38, ${lum.toFixed(2)})`;
+    targetCtx.beginPath();
+    targetCtx.moveTo(cx - 165, botY);
+    targetCtx.quadraticCurveTo(cx - 150, 355, cx, 338);
+    targetCtx.quadraticCurveTo(cx + 150, 355, cx + 165, botY);
+    targetCtx.closePath();
+    targetCtx.fill();
+
+    // Emerald Green Border & Golden Halo + Face
+    targetCtx.fillStyle = `rgba(32, 158, 86, ${lum.toFixed(2)})`;
+    targetCtx.fillRect(cx - radW, 48, 42, botY - 40);
+    targetCtx.fillRect(cx + radW - 42, 48, 42, botY - 40);
+
+    targetCtx.fillStyle = `rgba(255, 208, 46, ${Math.min(1, lum + 0.1).toFixed(2)})`;
+    targetCtx.beginPath(); targetCtx.arc(cx, 258, 92, 0, Math.PI * 2); targetCtx.fill();
+
+    targetCtx.fillStyle = `rgba(246, 212, 178, ${lum.toFixed(2)})`;
+    targetCtx.beginPath(); targetCtx.ellipse(cx, 268, 48, 60, 0, 0, Math.PI * 2); targetCtx.fill();
+
+    targetCtx.filter = 'none';
+
+    // Pot-metal glass micro-bubbles & brushwork grisaille shading visible especially under Loupe!
+    targetCtx.fillStyle = 'rgba(255,255,255,0.24)';
+    bubbles.forEach(b => {
+      targetCtx.beginPath(); targetCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); targetCtx.fill();
+    });
+
+    // Black H-profile Lead Came Network + Iron Armature Bars
+    if (leadMm > 0.2) {
+      const lw = leadMm * 2.1;
+      targetCtx.strokeStyle = '#120f0d';
+      targetCtx.lineWidth = lw;
+      targetCtx.lineCap = 'round';
+      targetCtx.lineJoin = 'round';
+
+      // Halo, Head, Robe & Quarries
+      targetCtx.beginPath(); targetCtx.arc(cx, 258, 92, 0, Math.PI * 2); targetCtx.stroke();
+      targetCtx.beginPath(); targetCtx.ellipse(cx, 268, 48, 60, 0, 0, Math.PI * 2); targetCtx.stroke();
+      targetCtx.beginPath();
+      targetCtx.moveTo(cx - 165, botY);
+      targetCtx.quadraticCurveTo(cx - 150, 355, cx, 338);
+      targetCtx.quadraticCurveTo(cx + 150, 355, cx + 165, botY);
+      targetCtx.stroke();
+
+      // Radial & horizontal iron saddle bars + borders
+      [168, 348, 495, 610].forEach(y => {
+        targetCtx.beginPath(); targetCtx.moveTo(cx - radW, y); targetCtx.lineTo(cx + radW, y); targetCtx.stroke();
+      });
+      targetCtx.beginPath();
+      targetCtx.moveTo(cx - radW + 42, 60); targetCtx.lineTo(cx - radW + 42, botY);
+      targetCtx.moveTo(cx + radW - 42, 60); targetCtx.lineTo(cx + radW - 42, botY);
+      targetCtx.moveTo(cx, 52); targetCtx.lineTo(cx, 166);
+      targetCtx.stroke();
+
+      // Solder bead joints visible clearly in Loupe!
+      if (isMagnifiedPass) {
+        targetCtx.fillStyle = '#3b3530';
+        [[cx, 166], [cx - 92, 258], [cx + 92, 258], [cx, 338], [cx - 142, 495], [cx + 142, 495]].forEach(([jx, jy]) => {
+          targetCtx.beginPath(); targetCtx.arc(jx, jy, lw * 0.62, 0, Math.PI * 2); targetCtx.fill();
+        });
+      }
+    }
+    targetCtx.restore();
+
+    // Stone Lancet Surround
+    targetCtx.strokeStyle = '#3c3229'; targetCtx.lineWidth = 14;
+    targetCtx.beginPath();
+    targetCtx.moveTo(cx - radW, botY);
+    targetCtx.lineTo(cx - radW, archY);
+    targetCtx.quadraticCurveTo(cx - radW, 74, cx, 52);
+    targetCtx.quadraticCurveTo(cx + radW, 74, cx + radW, archY);
+    targetCtx.lineTo(cx + radW, botY);
+    targetCtx.closePath();
+    targetCtx.stroke();
+  }
+
+  function drawSagradaNave(targetCtx, hourVal, clearTopPct) {
+    targetCtx.fillStyle = '#1d1916';
+    targetCtx.fillRect(0, 0, 1200, 740);
+
+    // Sun normalized: 7.0 (East Left) -> 13.0 (Noon Top) -> 19.0 (West Right)
+    const t = (hourVal - 7) / 12; // 0..1
+    const eastStrength = Math.max(0.12, 1 - t * 1.15);
+    const westStrength = Math.max(0.12, (t - 0.1) * 1.15);
+
+    // Vault Canopy illuminated by upper clear glass (`clearTopPct`)
+    const vaultLum = (clearTopPct / 100) * 0.88;
+    const vg = targetCtx.createLinearGradient(0, 40, 0, 340);
+    vg.addColorStop(0, `rgba(255, 248, 224, ${vaultLum.toFixed(2)})`);
+    vg.addColorStop(1, 'rgba(60, 50, 40, 0.15)');
+    targetCtx.fillStyle = vg;
+    targetCtx.fillRect(140, 40, 920, 300);
+
+    // East Lancet Wall (Left x=90..155): Cool Blue/Emerald Morning Palette, Darker at Bottom -> Clearer at Top!
+    const eastColors = ['#fffdf2', '#a8e6cf', '#38b2ac', '#2b6cb0', '#1e40af'];
+    const westColors = ['#fffdf2', '#fed7aa', '#f97316', '#dc2626', '#991b1b'];
+    for (let row = 0; row < 5; row++) {
+      const y0 = 90 + row * 112, h = 104;
+      const topMix = row === 0 ? clearTopPct / 100 : (row === 1 ? (clearTopPct / 100) * 0.5 : 0);
+      targetCtx.fillStyle = topMix > 0.6 ? '#fffef5' : eastColors[row];
+      targetCtx.globalAlpha = 0.35 + eastStrength * 0.65;
+      targetCtx.fillRect(96, y0, 48, h);
+
+      targetCtx.fillStyle = topMix > 0.6 ? '#fffef5' : westColors[row];
+      targetCtx.globalAlpha = 0.35 + westStrength * 0.65;
+      targetCtx.fillRect(1056, y0, 48, h);
+    }
+    targetCtx.globalAlpha = 1;
+
+    // Slanted 45° Mediterranean Colored Light Beams crossing the Stone Forest!
+    if (t < 0.62) {
+      const eg = targetCtx.createLinearGradient(144, 240, 920, 660);
+      eg.addColorStop(0, `rgba(66, 165, 245, ${(eastStrength * 0.58).toFixed(2)})`);
+      eg.addColorStop(0.5, `rgba(56, 189, 148, ${(eastStrength * 0.32).toFixed(2)})`);
+      eg.addColorStop(1, 'rgba(56, 189, 148, 0)');
+      targetCtx.fillStyle = eg;
+      targetCtx.beginPath();
+      targetCtx.moveTo(144, 110); targetCtx.lineTo(960, 520);
+      targetCtx.lineTo(960, 680); targetCtx.lineTo(144, 640);
+      targetCtx.closePath(); targetCtx.fill();
+    }
+    if (t > 0.38) {
+      const wg = targetCtx.createLinearGradient(1056, 240, 280, 660);
+      wg.addColorStop(0, `rgba(239, 68, 68, ${(westStrength * 0.62).toFixed(2)})`);
+      wg.addColorStop(0.5, `rgba(245, 158, 11, ${(westStrength * 0.35).toFixed(2)})`);
+      wg.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      targetCtx.fillStyle = wg;
+      targetCtx.beginPath();
+      targetCtx.moveTo(1056, 110); targetCtx.lineTo(240, 520);
+      targetCtx.lineTo(240, 680); targetCtx.lineTo(1056, 640);
+      targetCtx.closePath(); targetCtx.fill();
+    }
+
+    // Branching Arboreal Stone Columns (Gaudi's tilted tree-trunk columns!)
+    [350, 600, 850].forEach(cx => {
+      targetCtx.strokeStyle = '#d8cbb4'; targetCtx.lineWidth = 26;
+      targetCtx.beginPath(); targetCtx.moveTo(cx, 680); targetCtx.lineTo(cx, 250); targetCtx.stroke();
+      targetCtx.lineWidth = 14;
+      [-78, -28, 28, 78].forEach(dx => {
+        targetCtx.beginPath(); targetCtx.moveTo(cx, 255); targetCtx.lineTo(cx + dx, 86); targetCtx.stroke();
+      });
+    });
+
+    // Floor Slab
+    targetCtx.fillStyle = '#c5b291';
+    targetCtx.fillRect(70, 680, 1060, 36);
+  }
+
+  function render() {
+    const a = Number(sliderA.value);
+    const b = Number(sliderB.value);
+    valA.textContent = MODES[mode].a.fmt(a);
+    valB.textContent = MODES[mode].b.fmt(b);
+
+    octx.clearRect(0, 0, 1200, 740);
+    if (mode === 'lead') {
+      drawLeadWindow(octx, a, b, false);
+      capTitle.textContent = a < 2.5
+        ? `납선을 없앴을 때 (${a.toFixed(1)}mm): 밝은 파란 빛이 빨간 유리 쪽으로 번져(Halation) 경계가 뿌옇게 뭉개져요`
+        : `H자 검은 납선 테두리 (${a.toFixed(1)}mm · 광량 ${b}%): 빛 번짐을 딱 잡아 주어 먼 성당 바닥에서도 보석처럼 또렷해요`;
+      capBody.textContent =
+        '강한 햇빛이 뒤에서 비치는 색유리는 밝은 파란색 빛이 이웃한 빨간색 영역으로 퍼져 보이는 망막 번짐 현상이 일어나요. 중세 유리 장인들은 단면이 H자 모양인 굵은 납선으로 색유리 조각을 물려 빛 번짐을 차단했고, 훗날 샤르트르 수습생 출신 화가 조르주 루오는 이 검은 납선을 유화 물감의 굵은 윤곽선으로 되살렸어요.';
+    } else {
+      drawSagradaNave(octx, a, b);
+      const phase = a < 11 ? '동쪽 아침 해 (푸른·초록 탄생의 빛)' : (a > 15 ? '서쪽 저녁 해 (주황·진홍 수난의 빛)' : '한낮 정오 (위쪽 투명 창 백색광이 돌숲 천장을 환히 비춤)');
+      capTitle.textContent = `${MODES.sagrada.a.fmt(a)} — ${phase}`;
+      capBody.textContent =
+        '사그라다 파밀리아의 색유리창은 두 가지 규칙을 동시에 지켜요. 첫째, 동쪽 창은 푸른 아침빛으로 깨어나고 서쪽 창은 붉은 석양빛으로 타올라요. 둘째, 사람 눈높이 아래쪽에만 진한 색유리를 끼우고 꼭대기로 갈수록 맑은 투명 유리를 끼워, 높은 나뭇가지 돌기둥 천장이 어두워지지 않게 했답니다.';
+    }
+
+    ctx.clearRect(0, 0, 1200, 740);
+    ctx.drawImage(off, 0, 0);
+
+    // Non-invasive Interactive Artifact Loupe (2.6x zoom lens with brass rim — ZERO text inside!)
+    if (loupeOn) {
+      const r = 96, zoom = 2.6;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (mode === 'lead') {
+        ctx.save();
+        ctx.translate(pointer.x, pointer.y);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-pointer.x, -pointer.y);
+        drawLeadWindow(ctx, a, b, true);
+        ctx.restore();
+      } else {
+        ctx.drawImage(
+          off,
+          pointer.x - r / zoom, pointer.y - r / zoom, (r * 2) / zoom, (r * 2) / zoom,
+          pointer.x - r, pointer.y - r, r * 2, r * 2
+        );
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#d4a23a'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#231810'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, r + 3.5, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  function moveLoupe(e) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = Math.max(110, Math.min(1090, ((e.clientX - rect.left) / rect.width) * 1200));
+    pointer.y = Math.max(110, Math.min(630, ((e.clientY - rect.top) / rect.height) * 740));
+    render();
+  }
+
+  canvas.addEventListener('pointerdown', e => { dragging = true; canvas.setPointerCapture(e.pointerId); moveLoupe(e); });
+  canvas.addEventListener('pointermove', e => { if (dragging || e.pointerType === 'mouse') moveLoupe(e); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  sliderA.addEventListener('input', render);
+  sliderB.addEventListener('input', render);
+
+  syncModeUI();
+})();
+</script>
+</body>
+</html>

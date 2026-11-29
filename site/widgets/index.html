@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>그리스도교 문화유산 손끝 도록 쇼케이스 — 독립 위젯 4종</title>
+  <link rel="stylesheet" href="./styles.css">
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill" href="../beyond.html">기준 너머 9대 체험관</a><a class="cb-pill" href="../science-labs/index.html">자연과학 물리 실험실 20선</a></div></nav>
+  <a class="skip-link" href="#main-content">본문 위젯으로 바로 이동</a>
+
+  <header class="catalog-header">
+    <div class="catalog-header-inner">
+      <div class="catalog-brand">
+        <span class="catalog-kicker">Christ.culture Interactive Exhibit · Staging</span>
+        <h1 class="catalog-title">박물관 손끝 도록 — 독립 위젯 모듈 4종</h1>
+      </div>
+      <div class="global-controls" role="toolbar" aria-label="전체 도록 보기 및 접근성 설정">
+        <button type="button" class="ctrl-btn" id="global-mode-docent" aria-pressed="true">도록 기본</button>
+        <button type="button" class="ctrl-btn" id="global-mode-kid" aria-pressed="false">아이와 함께</button>
+        <button type="button" class="ctrl-btn" id="global-mute-btn" aria-pressed="false">무음 기본 (소리 켜기)</button>
+        <button type="button" class="ctrl-btn" id="global-theme-btn" aria-pressed="false">다크 서재 톤</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="catalog-main">
+    <section class="catalog-intro" aria-label="전시 안내">
+      <p>
+        외부 프레임워크 없이 순수 Vanilla ES Module과 무문자 SVG로 설계된 4종의 손끝 전시 모듈이에요.
+        상단 토글 하나로 모든 위젯을 <strong>도록 기본</strong>(절제된 도슨트 해요체)과 <strong>아이와 함께</strong>(눈높이 해설 + 관찰 질문)로 즉시 전환할 수 있어요.
+      </p>
+      <nav class="catalog-nav" aria-label="전시 위젯 바로가기">
+        <a class="nav-pill" href="#sec-meridian">1. 볼로냐 자오선 천문대</a>
+        <a class="nav-pill" href="#sec-braille">2. 1926 훈맹정음 점자 타각기</a>
+        <a class="nav-pill" href="#sec-guido">3. 귀도의 손 계이름 체험기</a>
+        <a class="nav-pill" href="#sec-tenebrae">4. 테네브레 15초 감광 연출기</a>
+      </nav>
+    </section>
+
+    <div class="exhibit-list">
+      <article class="exhibit-card" id="sec-meridian">
+        <div class="exhibit-meta">
+          <span class="exhibit-badge">Exhibit 01 · 천문·광학</span>
+          <span class="exhibit-badge">연동 카드: sci-meridian</span>
+        </div>
+        <h2 class="exhibit-heading">볼로냐 산 페트로니오 대성당 자오선 실시간 천문 계산기</h2>
+        <p class="exhibit-lead">1655년 카시니가 설계한 천장 27.07 m 채광 구멍과 바닥 66.811 m 황동 자오선 위의 정오 태양 타원을 날짜별로 계산해요.</p>
+        <div id="mount-meridian"></div>
+      </article>
+
+      <article class="exhibit-card" id="sec-braille">
+        <div class="exhibit-meta">
+          <span class="exhibit-badge">Exhibit 02 · 한글·촉각 유산</span>
+          <span class="exhibit-badge">연동 카드: kor2-parkduseong · kor12-braillebible1957</span>
+        </div>
+        <h2 class="exhibit-heading">송암 박두성 1926년 『훈맹정음』 6점 한글 점자 타각기</h2>
+        <p class="exhibit-lead">표준 6점 한글 점자 원리와 1957년 점자 성경 아연판 2,381장의 좌우 반전(1↔4, 2↔5, 3↔6) 타각 노고를 직접 찍으며 체험해요.</p>
+        <div id="mount-braille"></div>
+      </article>
+
+      <article class="exhibit-card" id="sec-guido">
+        <div class="exhibit-meta">
+          <span class="exhibit-badge">Exhibit 03 · 중세 음악·음향</span>
+          <span class="exhibit-badge">연동 카드: mus-guido</span>
+        </div>
+        <h2 class="exhibit-heading">귀도의 손(Manus Guidonis) 계이름 &amp; 반음 체험기</h2>
+        <p class="exhibit-lead">성 요한 찬미가 여섯 구절 첫 음절에서 태어난 Ut–Re–Mi–Fa–Sol–La와 유일한 반음 계단 Mi–Fa를 왼손 마디 위에서 확인해요.</p>
+        <div id="mount-guido"></div>
+      </article>
+
+      <article class="exhibit-card" id="sec-tenebrae">
+        <div class="exhibit-meta">
+          <span class="exhibit-badge">Exhibit 04 · 성주간 전례·빛</span>
+          <span class="exhibit-badge">연동 카드: lent-tenebrae</span>
+        </div>
+        <h2 class="exhibit-heading">테네브레(Tenebrae) 삼각 촛대 15자루 감광 연출기</h2>
+        <p class="exhibit-lead">양쪽 14자루의 소등 뒤에 불을 끄지 않고 제단 뒤로 숨겼다가 시편 51편 묵상 후 다시 환하게 걸어 나오는 15번째 그리스도의 초를 재현해요.</p>
+        <div id="mount-tenebrae"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="catalog-footer">
+    <div>무문자 SVG 철칙(내부 텍스트 노드 0개) · 최소 48×48px 원탭 조작 · Safe-Unmute 기본 무음 가드 · 390px 및 200% 확대 가로 스크롤 0건 준수.</div>
+  </footer>
+
+  <script type="module">
+    import { mountMeridianSundial } from './widgets/meridian-sundial.js';
+    import { mountHunmaengBraille } from './widgets/hunmaeng-braille.js';
+    import { mountGuidoHand } from './widgets/guido-hand.js';
+    import { mountTenebraeHearse } from './widgets/tenebrae-hearse.js';
+
+    const widgets = [
+      mountMeridianSundial(document.getElementById('mount-meridian'), { mode: 'docent', showLocalModeToggle: false }),
+      mountHunmaengBraille(document.getElementById('mount-braille'), { mode: 'docent', showLocalModeToggle: false }),
+      mountGuidoHand(document.getElementById('mount-guido'), { mode: 'docent', showLocalModeToggle: false }),
+      mountTenebraeHearse(document.getElementById('mount-tenebrae'), { mode: 'docent', showLocalModeToggle: false })
+    ];
+
+    const btnDocent = document.getElementById('global-mode-docent');
+    const btnKid = document.getElementById('global-mode-kid');
+    const btnMute = document.getElementById('global-mute-btn');
+    const btnTheme = document.getElementById('global-theme-btn');
+
+    let currentMode = 'docent';
+    let isMuted = true;
+    let isDark = false;
+
+    function applyMode(mode) {
+      currentMode = mode;
+      btnDocent.setAttribute('aria-pressed', String(mode === 'docent'));
+      btnKid.setAttribute('aria-pressed', String(mode === 'kid'));
+      window.dispatchEvent(new CustomEvent('cc-widget-mode', { detail: { mode } }));
+    }
+
+    btnDocent.addEventListener('click', () => applyMode('docent'));
+    btnKid.addEventListener('click', () => applyMode('kid'));
+
+    btnMute.addEventListener('click', () => {
+      isMuted = !isMuted;
+      btnMute.setAttribute('aria-pressed', String(!isMuted));
+      btnMute.textContent = isMuted ? '무음 기본 (소리 켜기)' : '소리 켜짐 (눌러서 무음)';
+      window.dispatchEvent(new CustomEvent('cc-widget-mute', { detail: { muted: isMuted } }));
+    });
+
+    btnTheme.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      btnTheme.setAttribute('aria-pressed', String(isDark));
+      btnTheme.textContent = isDark ? '한지 도록 톤' : '다크 서재 톤';
+    });
+
+    // Keep global mute button synced if user clicks Guido widget's local sound button
+    document.getElementById('mount-guido').addEventListener('click', (e) => {
+      if (e.target.closest('[data-role="mute-btn"]')) {
+        const st = widgets[2].getState();
+        isMuted = st.muted;
+        btnMute.setAttribute('aria-pressed', String(!isMuted));
+        btnMute.textContent = isMuted ? '무음 기본 (소리 켜기)' : '소리 켜짐 (눌러서 무음)';
+      }
+    });
+  </script>
+</body>
+</html>

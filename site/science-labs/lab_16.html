@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 16 — 고딕 성당 석조 볼트 횡추력선과 플라잉 버트레스·웰스 대성당 가위 아치 구조역학 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E8E3DA;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn.active { background: var(--ochre); color: #FAF7F0; border-color: var(--ochre); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_15.html">‹ 이전 도판 (15)</a>
+      <a href="lab_17.html">다음 도판 (17) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 16 · Gothic Masonry Statics &amp; Limit Analysis · Wells &amp; Île-de-France, 12th–14th c. CE</p>
+    <h1 class="plate-title">고딕 성당 석조 볼트 횡추력선(Line of Thrust)과 플라잉 버트레스·웰스 대성당 X자 가위 아치 하중 분산 실험기</h1>
+    <p class="plate-subtitle">자크 헤이먼(Jacques Heyman) 석조 극한해석과 삼분점 핵심(Middle-Third Rule, |e| ≤ t/6) 기둥 전도 안정성 계산기</p>
+  </header>
+
+  <section class="plate-card" aria-label="고딕 석조 추력선 구조역학 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="고딕 첨두 리브 볼트 단면, 외부 플라잉 버트레스와 피나클, 웰스 대성당 X자 가위 아치 및 기둥 내부 추력선 궤적도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>석조 내부 압축 추력선(Line of Thrust) 궤적</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>기둥 단면 중앙 1/3 무인장 안전 핵심부(Kern, ±0.40m)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>1338년 웰스 대성당 윌리엄 조이의 X자 가위 아치(Scissor Arch) 보강재</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>외부 공중 부벽(Flying Buttress) 수평 역추력 및 피나클 수직 하중</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slSpan">신랑(Nave) 석조 볼트 경간</label>
+          <span class="control-val" id="valSpan">13.0 m</span>
+        </div>
+        <input type="range" id="slSpan" min="9.0" max="16.5" step="0.5" value="13.0">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slLoad">상부 볼트·첨탑 연직 하중</label>
+          <span class="control-val" id="valLoad">360 kN</span>
+        </div>
+        <input type="range" id="slLoad" min="180" max="650" step="10" value="360">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slButt">플라잉 버트레스 지지 추력</label>
+          <span class="control-val" id="valButt">150 kN</span>
+        </div>
+        <input type="range" id="slButt" min="0" max="320" step="10" value="150">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn active" id="btnScissor">웰스 대성당 X자 가위 아치: 장착됨</button>
+      <button type="button" class="preset-btn" data-preset="wells">1338년 웰스 대성당 보강 완료 표준 (안전율 10.8배)</button>
+      <button type="button" class="preset-btn" data-preset="collapse">공중 부벽·가위 아치 제거 실험 (추력선 기둥 외부 이탈 붕괴)</button>
+      <button type="button" class="preset-btn" data-preset="beauvais">초고층 광경간 과하중 실험 (15m · 520kN · 줄눈 인장 균열 구간)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">볼트 외향 수평 추력</div>
+          <div class="metric-num"><span id="mHvault">145.2</span><span class="metric-unit">kN</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">가위 아치 분담 추력</div>
+          <div class="metric-num"><span id="mHscis">-2.3</span><span class="metric-unit">kN</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">기둥 저면 총수직력</div>
+          <div class="metric-num"><span id="mVert">1505</span><span class="metric-unit">kN</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">추력선 편심 거리 (e)</div>
+          <div class="metric-num"><span id="mEcc">+0.112</span><span class="metric-unit">m (핵심 ±0.40)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">기하 전도 안전율</div>
+          <div class="metric-num"><span id="mSf">10.75</span><span class="metric-unit">배</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">석조 단면 안정 판정</div>
+          <div class="metric-num"><span id="mState">무인장 안정</span><span class="metric-unit"></span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(vaultSpanM, vaultLoadKn, buttressForceKn, scissorArchOn) {
+    const hVault = 0.62 * vaultSpanM;
+    const hSpringM = 18.0;
+    const hFbM = 16.5;
+    const tPierM = 2.40;
+    const WPierKn = 920.0;
+    const WPinnacleKn = buttressForceKn > 5.0 ? 140.0 : 0.0;
+    const WScissorKn = scissorArchOn === 1 ? 85.0 : 0.0;
+
+    const HVaultKn = (vaultLoadKn * vaultSpanM) / (4.0 * hVault);
+    const rawResidualKn = HVaultKn - buttressForceKn;
+    const HScissorKn = scissorArchOn === 1 ? 0.48 * rawResidualKn : 0.0;
+    const HNetKn = rawResidualKn - HScissorKn;
+
+    const VTotalKn = vaultLoadKn + WPierKn + WPinnacleKn + WScissorKn;
+    const MBaseKnm = HVaultKn * hSpringM - buttressForceKn * hFbM - HScissorKn * (0.72 * hSpringM);
+    const eccM = MBaseKnm / VTotalKn;
+
+    const kernLimitM = tPierM / 6.0;
+    const collapseLimitM = tPierM / 2.0;
+    const safetyFactor = collapseLimitM / Math.max(Math.abs(eccM), 0.04);
+
+    let stateCode = 0;
+    if (Math.abs(eccM) >= collapseLimitM) stateCode = 2;
+    else if (Math.abs(eccM) > kernLimitM) stateCode = 1;
+
+    return {
+      vaultThrustKn: Number(HVaultKn.toFixed(2)),
+      scissorStrutKn: Number(HScissorKn.toFixed(2)),
+      netLateralKn: Number(HNetKn.toFixed(2)),
+      verticalLoadKn: Number(VTotalKn.toFixed(1)),
+      eccentricityM: Number(eccM.toFixed(4)),
+      kernLimitM: Number(kernLimitM.toFixed(3)),
+      safetyFactor: Number(safetyFactor.toFixed(2)),
+      stabilityState: stateCode
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slSpan = document.getElementById('slSpan');
+  const slLoad = document.getElementById('slLoad');
+  const slButt = document.getElementById('slButt');
+  const btnScissor = document.getElementById('btnScissor');
+
+  const dom = {
+    valSpan: document.getElementById('valSpan'),
+    valLoad: document.getElementById('valLoad'),
+    valButt: document.getElementById('valButt'),
+    mHvault: document.getElementById('mHvault'),
+    mHscis: document.getElementById('mHscis'),
+    mVert: document.getElementById('mVert'),
+    mEcc: document.getElementById('mEcc'),
+    mSf: document.getElementById('mSf'),
+    mState: document.getElementById('mState'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { span: 13.0, load: 360, butt: 150, scissor: 1, metrics: null };
+  let frameCount = 0;
+
+  function drawScene() {
+    frameCount++;
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#E8E3DA';
+    ctx.fillRect(0, 0, W, H);
+
+    const m = state.metrics;
+    const floorY = H - 46;
+    const cx = W * 0.5;
+    const mPx = 15.5; // pixels per meter
+
+    const halfSpanPx = (state.span * 0.5) * mPx;
+    const pierW = 2.40 * mPx * 1.45; // slightly emphasized masonry pier width (~54 px)
+    const springY = floorY - 18.0 * mPx;
+    const crownY = springY - (0.62 * state.span) * mPx * 0.72;
+
+    const leftPierCx = cx - halfSpanPx - pierW * 0.5;
+    const rightPierCx = cx + halfSpanPx + pierW * 0.5;
+
+    // Ground stone foundation
+    ctx.fillStyle = '#CFC7B8';
+    ctx.fillRect(0, floorY, W, H - floorY);
+    ctx.strokeStyle = '#7C7263';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(W, floorY); ctx.stroke();
+
+    // --- 1) EXTERIOR FLYING BUTTRESSES & PINNACLES (when buttressForceKn > 0) ---
+    if (state.butt > 0) {
+      const fbAlpha = Math.min(1.0, 0.25 + (state.butt / 320.0) * 0.75);
+      [-1, 1].forEach((side) => {
+        const innerFaceX = cx + side * (halfSpanPx + pierW);
+        const outerButtX = innerFaceX + side * 124;
+        const fbMeetY = floorY - 16.5 * mPx;
+
+        // Outer massive buttress pier + Gothic spire pinnacle
+        ctx.fillStyle = `rgba(182, 173, 156, ${fbAlpha.toFixed(2)})`;
+        ctx.strokeStyle = '#6E6454';
+        ctx.lineWidth = 1.8;
+        ctx.fillRect(outerButtX - 22, fbMeetY - 24, 44, floorY - (fbMeetY - 24));
+        ctx.strokeRect(outerButtX - 22, fbMeetY - 24, 44, floorY - (fbMeetY - 24));
+
+        // Pinnacle spire adding vertical dead weight W_pinnacle
+        ctx.beginPath();
+        ctx.moveTo(outerButtX - 18, fbMeetY - 24);
+        ctx.lineTo(outerButtX, fbMeetY - 82);
+        ctx.lineTo(outerButtX + 18, fbMeetY - 24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Inclined Flyer arch strutting against clerestory pier
+        ctx.strokeStyle = '#3C566E';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(outerButtX - side * 20, fbMeetY + 34);
+        ctx.quadraticCurveTo((outerButtX + innerFaceX) * 0.5, fbMeetY + 4, innerFaceX, fbMeetY);
+        ctx.stroke();
+      });
+    }
+
+    // --- 2) CLERESTORY NAVE PIERS + MIDDLE-THIRD KERN CORES ---
+    [leftPierCx, rightPierCx].forEach((pcx) => {
+      ctx.fillStyle = '#D7CFC0';
+      ctx.strokeStyle = '#5C5449';
+      ctx.lineWidth = 2;
+      ctx.fillRect(pcx - pierW * 0.5, springY - 18, pierW, floorY - (springY - 18));
+      ctx.strokeRect(pcx - pierW * 0.5, springY - 18, pierW, floorY - (springY - 18));
+
+      // Shaded Middle-Third zero-tension core (width = pierW / 3)
+      ctx.fillStyle = 'rgba(56, 105, 97, 0.22)';
+      ctx.fillRect(pcx - pierW / 6, springY, pierW / 3, floorY - springY);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#386961';
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(pcx - pierW / 6, springY, pierW / 3, floorY - springY);
+      ctx.restore();
+    });
+
+    // --- 3) POINTED GOTHIC RIB VAULT ARCH ---
+    ctx.strokeStyle = '#6E6454';
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - halfSpanPx, springY);
+    ctx.quadraticCurveTo(cx - halfSpanPx * 0.62, crownY + 18, cx, crownY);
+    ctx.quadraticCurveTo(cx + halfSpanPx * 0.62, crownY + 18, cx + halfSpanPx, springY);
+    ctx.stroke();
+
+    // Boss keystone
+    ctx.fillStyle = '#8C6230';
+    ctx.beginPath(); ctx.arc(cx, crownY, 8, 0, Math.PI * 2); ctx.fill();
+
+    // --- 4) WELLS CATHEDRAL X-SHAPED SCISSOR ARCH (1338 William Joy Strut) ---
+    if (state.scissor === 1) {
+      const scisMidY = floorY - 13.0 * mPx;
+      const scisH = 66;
+      const lx = cx - halfSpanPx;
+      const rx = cx + halfSpanPx;
+
+      ctx.strokeStyle = '#8C6230';
+      ctx.lineWidth = 7.5;
+      // Lower upright pointed arch meeting inverted upper arch at apex X-junction
+      ctx.beginPath();
+      ctx.moveTo(lx, scisMidY + scisH);
+      ctx.quadraticCurveTo(cx - halfSpanPx * 0.35, scisMidY + 8, cx, scisMidY);
+      ctx.quadraticCurveTo(cx + halfSpanPx * 0.35, scisMidY + 8, rx, scisMidY + scisH);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(lx, scisMidY - scisH);
+      ctx.quadraticCurveTo(cx - halfSpanPx * 0.35, scisMidY - 8, cx, scisMidY);
+      ctx.quadraticCurveTo(cx + halfSpanPx * 0.35, scisMidY - 8, rx, scisMidY - scisH);
+      ctx.stroke();
+
+      // Characteristic Wells circular oculi rings in lateral spandrels!
+      ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.arc(cx - halfSpanPx * 0.56, scisMidY, 17, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + halfSpanPx * 0.56, scisMidY, 17, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // --- 5) FUNICULAR LINE OF THRUST FROM VAULT CROWN DOWN BOTH PIERS ---
+    // Map physical eccentricity e_m (where +/-1.20 m corresponds to +/- pierW * 0.5)
+    const eccPx = (m.eccentricityM / 1.20) * (pierW * 0.5);
+    const thrustColor = m.stabilityState === 0 ? '#386961' : '#944A35';
+
+    [-1, 1].forEach((side) => {
+      const pcx = side < 0 ? leftPierCx : rightPierCx;
+      const springPtX = pcx - side * (pierW * 0.22);
+      const basePtX = pcx + side * eccPx;
+
+      ctx.save();
+      ctx.strokeStyle = thrustColor;
+      ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      ctx.moveTo(cx, crownY);
+      ctx.quadraticCurveTo(cx + side * halfSpanPx * 0.64, crownY + 16, springPtX, springY);
+      ctx.quadraticCurveTo(pcx + side * eccPx * 0.45, (springY + floorY) * 0.5, basePtX, floorY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Base thrust point & hinge/crack warning marker if outside middle third!
+      ctx.fillStyle = thrustColor;
+      ctx.beginPath();
+      ctx.arc(basePtX, floorY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (m.stabilityState >= 1) {
+        // Tensile joint opening / collapse hinge indicator on opposite inner pier face
+        const crackX = pcx - side * (pierW * 0.5);
+        ctx.strokeStyle = '#944A35';
+        ctx.lineWidth = 2.4;
+        for (let k = 0; k < 3; k++) {
+          const cy = floorY - 26 - k * 28;
+          ctx.beginPath();
+          ctx.moveTo(crackX, cy);
+          ctx.lineTo(crackX + side * 14, cy - 5);
+          ctx.stroke();
+        }
+      }
+    });
+  }
+
+  function updateUI() {
+    state.span = parseFloat(slSpan.value);
+    state.load = parseFloat(slLoad.value);
+    state.butt = parseFloat(slButt.value);
+
+    const m = computePhysics(state.span, state.load, state.butt, state.scissor);
+    state.metrics = m;
+
+    dom.valSpan.textContent = state.span.toFixed(1) + ' m';
+    dom.valLoad.textContent = state.load.toFixed(0) + ' kN';
+    dom.valButt.textContent = state.butt.toFixed(0) + ' kN';
+
+    dom.mHvault.textContent = m.vaultThrustKn.toFixed(1);
+    dom.mHscis.textContent = m.scissorStrutKn.toFixed(1);
+    dom.mVert.textContent = m.verticalLoadKn.toFixed(0);
+    dom.mEcc.textContent = (m.eccentricityM >= 0 ? '+' : '') + m.eccentricityM.toFixed(3);
+    dom.mSf.textContent = m.safetyFactor.toFixed(2);
+    dom.mState.textContent = m.stabilityState === 0 ? '무인장 안정' : (m.stabilityState === 1 ? '줄눈 균열' : '전도 붕괴');
+
+    let s1, s2;
+    if (m.stabilityState === 2) {
+      s1 = `상부 볼트가 밖으로 밀어내는 수평 추력(${m.vaultThrustKn.toFixed(1)}kN)을 제어하지 못해 추력선 편심(${m.eccentricityM.toFixed(2)}m)이 기둥 반폭(1.20m) 바깥으로 완전히 이탈하며 4절점 소성 힌지 전도 붕괴가 일어난다.`;
+      s2 = `로마네스크의 두꺼운 내력벽을 걷어내고 빛의 유리창을 열었던 고딕 성당들이 왜 외부 플라잉 버트레스와 상부 피나클 중량추 없이는 단 한 순간도 서 있을 수 없는지 극한해석 정역학이 증명한다.`;
+    } else if (m.stabilityState === 1) {
+      s1 = `추력선이 기둥 단면(±1.20m) 안에는 머물러 즉각 붕괴하지는 않으나, 무인장 삼분점 핵심(±0.40m)을 벗어난 편심 ${m.eccentricityM.toFixed(3)}m로 인해 반대편 석재 회반죽 줄눈이 벌어지는 인장 균열이 발생한다.`;
+      s2 = `1338년 영국 웰스 대성당 중앙 탑의 지반 침하로 교차부 기둥이 안쪽으로 휘어졌을 때 석공장 윌리엄 조이가 삽입한 X자 가위 아치를 켜면 수평 추력이 내부 상쇄되어 즉시 안정 핵심부로 복귀한다.`;
+    } else {
+      s1 = `플라잉 버트레스(${state.butt.toFixed(0)}kN)와 ${state.scissor ? '웰스식 X자 가위 아치가' : '수직 피나클 하중이'} 볼트 횡추력(${m.vaultThrustKn.toFixed(1)}kN)을 정밀 상쇄하여 추력선 편심을 ${m.eccentricityM.toFixed(3)}m 이내의 중앙 삼분점 핵심 안에 묶어 둔다.`;
+      s2 = `헤이먼의 석조 골격 이론에 따라 모든 돌 이음매가 순수 압축력만 받게 되어 인장 강도가 거의 없는 석회암 블록만으로도 ${m.safetyFactor.toFixed(1)}배의 기하 안전율을 확보하며 700년 이상 자립한다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+    drawScene();
+  }
+
+  btnScissor.addEventListener('click', () => {
+    state.scissor = state.scissor === 1 ? 0 : 1;
+    btnScissor.classList.toggle('active', state.scissor === 1);
+    btnScissor.textContent = state.scissor === 1 ? '웰스 대성당 X자 가위 아치: 장착됨' : '웰스 대성당 X자 가위 아치: 해제됨';
+    updateUI();
+  });
+
+  [slSpan, slLoad, slButt].forEach((el) => el.addEventListener('input', updateUI));
+
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'wells') {
+        slSpan.value = '13.0'; slLoad.value = '360'; slButt.value = '150'; state.scissor = 1;
+      } else if (p === 'collapse') {
+        slSpan.value = '13.0'; slLoad.value = '360'; slButt.value = '0'; state.scissor = 0;
+      } else if (p === 'beauvais') {
+        slSpan.value = '15.0'; slLoad.value = '520'; slButt.value = '130'; state.scissor = 0;
+      }
+      btnScissor.classList.toggle('active', state.scissor === 1);
+      btnScissor.textContent = state.scissor === 1 ? '웰스 대성당 X자 가위 아치: 장착됨' : '웰스 대성당 X자 가위 아치: 해제됨';
+      updateUI();
+    });
+  });
+
+  let inViewport = true;
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) drawScene();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  updateUI();
+
+  window.__labTelemetry = {
+    labId: 'lab_16',
+    computePhysics: computePhysics,
+    get isRunning() { return false; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: function () {},
+    ensureRunning: function () { if (inViewport) drawScene(); }
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

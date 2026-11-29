@@ -1541,9 +1541,9 @@
     },
     {
       "id": "bible-journey",
-      "title": "별밤 성경 여정",
-      "sub": "밤하늘 별자리처럼 이어진 성서 이야기 산책",
-      "href": "../bible-journey/",
+      "title": "별과 모닥불 사이 — 성경 여정",
+      "sub": "삼천 년 전 밤바람과 모닥불 아래 다섯 갈래 성서 여정과 66권 서가",
+      "href": "bible/index.html",
       "kidParam": true
     }
   ]

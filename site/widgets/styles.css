@@ -1,0 +1,253 @@
+/* Christ.culture Widgets Showcase — Hanji Museum Catalog & Dark Study Theme */
+:root {
+  --bg-page: #f5efe3;
+  --bg-surface: #fbf8f1;
+  --bg-elevated: #efe7d6;
+  --ink-primary: #211d18;
+  --ink-secondary: #5f5649;
+  --border-hair: #d7ccb8;
+  --accent-brass: #9f6d1a;
+  --accent-brass-ink: #ffffff;
+  --accent-vermilion: #9e432b;
+  --shadow-card: 0 10px 28px rgba(38, 30, 18, 0.07);
+}
+
+[data-theme="dark"] {
+  --bg-page: #12110e;
+  --bg-surface: #1b1915;
+  --bg-elevated: #25221c;
+  --ink-primary: #f2ece1;
+  --ink-secondary: #b7ac9a;
+  --border-hair: #3a342b;
+  --accent-brass: #dfa842;
+  --accent-brass-ink: #19140b;
+  --accent-vermilion: #df7255;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: "Pretendard", "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--accent-brass);
+  color: var(--accent-brass-ink);
+  font-weight: 700;
+  border-radius: 8px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.catalog-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hair);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.catalog-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.catalog-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.catalog-kicker {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  font-weight: 700;
+}
+
+.catalog-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.38rem);
+  font-weight: 800;
+}
+
+.global-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ctrl-btn,
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hair);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ctrl-btn[aria-pressed="true"] {
+  background: var(--accent-brass);
+  color: var(--accent-brass-ink);
+  border-color: var(--accent-brass);
+}
+
+.ctrl-btn:focus-visible,
+.nav-pill:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.catalog-main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px 56px;
+}
+
+.catalog-intro {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hair);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-intro p {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+}
+
+.catalog-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exhibit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.exhibit-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hair);
+  border-radius: 20px;
+  padding: 20px 16px;
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 96px;
+}
+
+.exhibit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.exhibit-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hair);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-brass);
+}
+
+.exhibit-heading {
+  margin: 0 0 6px;
+  font-size: clamp(1.15rem, 2.6vw, 1.42rem);
+}
+
+.exhibit-lead {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+}
+
+.catalog-footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  border-top: 1px solid var(--border-hair);
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 480px) {
+  .catalog-header-inner,
+  .catalog-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .exhibit-card {
+    padding: 16px 12px;
+  }
+}

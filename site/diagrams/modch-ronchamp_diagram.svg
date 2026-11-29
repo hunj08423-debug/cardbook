@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="ron2_t ron2_d">
+<title id="ron2_t">롱샹 성당 남쪽 빛의 벽 나팔형 창 광학 단면도</title>
+<desc id="ron2_d">이 안내서가 그린 롱샹 성당 남북 광학 단면 모형 · 유네스코 세계유산(#1321)과 롱샹 성당 공식 교육백과 제원을 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="ron2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="ron2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <filter id="ron2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="ron2_soft" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  
+  <linearGradient id="ron2_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#dfeeff"/>
+    <stop offset="100%" stop-color="#f9f1dc"/>
+  </linearGradient>
+  <linearGradient id="ron2_dark_room" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#1c1713"/>
+    <stop offset="75%" stop-color="#2c241d"/>
+    <stop offset="100%" stop-color="#3c3127"/>
+  </linearGradient>
+  <linearGradient id="ron2_roof" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#5b5349"/>
+    <stop offset="100%" stop-color="#332d27"/>
+  </linearGradient>
+  <linearGradient id="ron2_fan_gold" x1="100%" y1="45%" x2="0%" y2="55%">
+    <stop offset="0%" stop-color="#fff6b8" stop-opacity="0.92"/>
+    <stop offset="45%" stop-color="#ffd56b" stop-opacity="0.46"/>
+    <stop offset="100%" stop-color="#f4b740" stop-opacity="0.03"/>
+  </linearGradient>
+  <linearGradient id="ron2_fan_ruby" x1="100%" y1="45%" x2="0%" y2="55%">
+    <stop offset="0%" stop-color="#ff9a85" stop-opacity="0.85"/>
+    <stop offset="50%" stop-color="#f26b52" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#f26b52" stop-opacity="0.02"/>
+  </linearGradient>
+  <linearGradient id="ron2_fan_blue" x1="100%" y1="45%" x2="0%" y2="55%">
+    <stop offset="0%" stop-color="#94cbff" stop-opacity="0.88"/>
+    <stop offset="50%" stop-color="#4d94e6" stop-opacity="0.36"/>
+    <stop offset="100%" stop-color="#4d94e6" stop-opacity="0.02"/>
+  </linearGradient>
+  <linearGradient id="ron2_slit_glow" x1="100%" y1="50%" x2="0%" y2="50%">
+    <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.96"/>
+    <stop offset="40%" stop-color="#ffe285" stop-opacity="0.52"/>
+    <stop offset="100%" stop-color="#ffe285" stop-opacity="0.0"/>
+  </linearGradient>
+    
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#ron2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="660" y="36" width="508" height="734" rx="12" fill="url(#ron2_sky)"/>
+<polygon points="48,208 682,222 548,770 48,770" fill="url(#ron2_dark_room)"/>
+<g class="s-layer" data-s="3">
+<polygon points="746,204 746,226 160,256 160,204" fill="url(#ron2_slit_glow)"/>
+<polygon points="755.0,301.0 758.3,323.0 648.4,350 110,500 110,326 668.4,266" fill="url(#ron2_fan_blue)"/>
+<polygon points="772.5,420.0 776.1,444.0 617.8,478 90,640 90,426 641.7,378" fill="url(#ron2_fan_gold)"/>
+<polygon points="791.2,547.0 795.0,573.0 585.8,612 90,760 90,540 611.6,504" fill="url(#ron2_fan_ruby)"/>
+<polygon points="809.9,674.0 814.0,702.0 553.7,746 440,770 140,650 580.0,636" fill="url(#ron2_fan_gold)"/>
+</g>
+<g transform="translate(205.0,770.0) scale(1.12)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#e8d6b8"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g transform="translate(318.0,770.0) scale(1.12)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#e8d6b8"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g transform="translate(430.0,770.0) scale(1.08)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#e8d6b8"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<polygon points="668.4,266 755.0,301.0 758.3,323.0 648.4,350" fill="#fffcf2" stroke="#241911" stroke-width="2"/>
+<line x1="671.4" y1="268" x2="752.0" y2="302.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<line x1="651.4" y1="348" x2="755.3" y2="322.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<polygon points="740.0,301.0 750.0,301.0 753.3,323.0 743.3,323.0" fill="#2c7be5" stroke="#241911" stroke-width="2"/>
+<polygon points="641.7,378 772.5,420.0 776.1,444.0 617.8,478" fill="#fffcf2" stroke="#241911" stroke-width="2"/>
+<line x1="644.7" y1="380" x2="769.5" y2="421.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<line x1="620.8" y1="476" x2="773.1" y2="443.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<polygon points="757.5,420.0 767.5,420.0 771.1,444.0 761.1,444.0" fill="#f5b727" stroke="#241911" stroke-width="2"/>
+<polygon points="611.6,504 791.2,547.0 795.0,573.0 585.8,612" fill="#fffcf2" stroke="#241911" stroke-width="2"/>
+<line x1="614.6" y1="506" x2="788.2" y2="548.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<line x1="588.8" y1="610" x2="792.0" y2="572.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<polygon points="776.2,547.0 786.2,547.0 790.0,573.0 780.0,573.0" fill="#d93829" stroke="#241911" stroke-width="2"/>
+<polygon points="580.0,636 809.9,674.0 814.0,702.0 553.7,746" fill="#fffcf2" stroke="#241911" stroke-width="2"/>
+<line x1="583.0" y1="638" x2="806.9" y2="675.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<line x1="556.7" y1="744" x2="811.0" y2="701.0" stroke="#ffd25a" stroke-width="4" opacity="0.7"/>
+<polygon points="794.9,674.0 804.9,674.0 809.0,702.0 799.0,702.0" fill="#f5b727" stroke="#241911" stroke-width="2"/>
+<polygon points="678.0,226.0 744.0,226.0 755.0,301.0 668.4,266.0" fill="#e8dcc4" stroke="#241911" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="648.4,350.0 758.3,323.0 772.5,420.0 641.7,378.0" fill="#e8dcc4" stroke="#241911" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="617.8,478.0 776.1,444.0 791.2,547.0 611.6,504.0" fill="#e8dcc4" stroke="#241911" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="585.8,612.0 795.0,573.0 809.9,674.0 580.0,636.0" fill="#e8dcc4" stroke="#241911" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="553.7,746.0 814.0,702.0 824.0,770.0 548.0,770.0" fill="#e8dcc4" stroke="#241911" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M 48 168 Q 360 198, 706 188 Q 815 178, 868 112 Q 748 64, 480 82 Q 210 98, 48 132 Z" fill="url(#ron2_roof)" stroke="#241911" stroke-width="4" stroke-linejoin="round" filter="url(#ron2_sh)"/>
+<rect x="702" y="188" width="12" height="38" fill="#6e655c" stroke="#241911" stroke-width="1.6"/>
+<rect x="48" y="770" width="1120" height="54" rx="8" fill="#c9b48e" stroke="#241911" stroke-width="3.5"/>
+<line x1="548" y1="798" x2="824" y2="798" stroke="#241911" stroke-width="4"/><line x1="548" y1="784" x2="548" y2="812" stroke="#241911" stroke-width="4"/><line x1="824" y1="784" x2="824" y2="812" stroke="#241911" stroke-width="4"/>
+<g class="s-layer" data-s="2">
+<circle cx="1078" cy="240" r="54" fill="#ffe175" opacity="0.55" filter="url(#ron2_soft)"/>
+<circle cx="1078" cy="240" r="38" fill="url(#ron2_gold)" stroke="#8f5c0d" stroke-width="3"/>
+<line x1="1124.0" y1="240.0" x2="1138.0" y2="240.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1117.8" y1="263.0" x2="1130.0" y2="270.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1101.0" y1="279.8" x2="1108.0" y2="292.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1078.0" y1="286.0" x2="1078.0" y2="300.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1055.0" y1="279.8" x2="1048.0" y2="292.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1038.2" y1="263.0" x2="1026.0" y2="270.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1032.0" y1="240.0" x2="1018.0" y2="240.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1038.2" y1="217.0" x2="1026.0" y2="210.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1055.0" y1="200.2" x2="1048.0" y2="188.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1078.0" y1="194.0" x2="1078.0" y2="180.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1101.0" y1="200.2" x2="1108.0" y2="188.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1117.8" y1="217.0" x2="1130.0" y2="210.0" stroke="#cf9424" stroke-width="4" stroke-linecap="round"/>
+<line x1="1032" y1="258" x2="762.6" y2="312.0" stroke="#e68a15" stroke-width="6" stroke-linecap="round" opacity="0.84"/>
+<circle cx="762.6" cy="312.0" r="8" fill="#fff6b3" stroke="#d97706" stroke-width="2"/>
+<line x1="1032" y1="258" x2="780.3" y2="432.0" stroke="#e68a15" stroke-width="6" stroke-linecap="round" opacity="0.84"/>
+<circle cx="780.3" cy="432.0" r="8" fill="#fff6b3" stroke="#d97706" stroke-width="2"/>
+<line x1="1032" y1="258" x2="799.1" y2="560.0" stroke="#e68a15" stroke-width="6" stroke-linecap="round" opacity="0.84"/>
+<circle cx="799.1" cy="560.0" r="8" fill="#fff6b3" stroke="#d97706" stroke-width="2"/>
+<line x1="1032" y1="258" x2="817.9" y2="688.0" stroke="#e68a15" stroke-width="6" stroke-linecap="round" opacity="0.84"/>
+<circle cx="817.9" cy="688.0" r="8" fill="#fff6b3" stroke="#d97706" stroke-width="2"/>
+<line x1="1030" y1="236" x2="754" y2="214" stroke="#e68a15" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+<g class="lbl"><rect x="867.3" y="75.0" width="269.4" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="867.3" y="72.0" width="269.4" height="52" rx="28" fill="#fff3b8" stroke="#c97a10" stroke-width="2.8"/><text x="1002.0" y="109.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">강한 바깥 햇빛</text></g>
+</g>
+<g class="lbl"><rect x="205.3" y="103.0" width="269.4" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="205.3" y="100.0" width="269.4" height="52" rx="28" fill="#3d352e" stroke="#fae295" stroke-width="2.6"/><text x="340.0" y="137.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">게 껍데기 지붕</text></g>
+<g class="lbl"><rect x="59.9" y="359.0" width="300.2" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="59.9" y="356.0" width="300.2" height="52" rx="28" fill="#261f19" stroke="#a89274" stroke-width="2.6"/><text x="210.0" y="393.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">어두운 예배당 안</text></g>
+<line x1="812" y1="712" x2="848" y2="712" stroke="#241911" stroke-width="3.5" stroke-linecap="round"/><circle cx="812" cy="712" r="6.5" fill="#fae295" stroke="#241911" stroke-width="2"/>
+<g class="lbl"><rect x="829.4" y="689.0" width="325.1" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="829.4" y="686.0" width="325.1" height="52" rx="28" fill="#fffaf0" stroke="#241911" stroke-width="2.6"/><text x="992.0" y="723.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">3m 두꺼운 나팔 창</text></g>
+<g class="s-layer" data-s="3"><line x1="652" y1="215" x2="602" y2="252" stroke="#fae295" stroke-width="3.5" stroke-linecap="round"/><circle cx="652" cy="215" r="6.5" fill="#fffbe0" stroke="#8f5c0d" stroke-width="2"/><g class="lbl"><rect x="349.5" y="246.5" width="285.0" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="349.5" y="243.5" width="285.0" height="49" rx="28" fill="#fff8cc" stroke="#8f5c0d" stroke-width="2.6"/><text x="492.0" y="278.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#241911">10cm 지붕 빛 틈</text></g><g class="lbl"><rect x="110.7" y="523.0" width="348.6" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="110.7" y="520.0" width="348.6" height="56" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="285.0" y="560.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#241911">부드럽게 번지는 빛</text></g></g>
+</svg>

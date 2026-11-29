@@ -1,0 +1,64 @@
+{
+  "book": "NAM",
+  "ko": "나훔",
+  "chapterCount": 3,
+  "chapters": {
+    "1": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 7세기 말 아시리아 수도 함락 전후 · 티그리스강변 거대 군사 수도 니느웨 성벽 앞에서 전해 내려온 폭력 제국의 몰락을 그린 격렬한 전쟁 시가",
+      "signboard": {
+        "era": "기원전 7세기 말 아시리아 수도 함락 전후",
+        "terrain": "티그리스강변 거대 군사 수도 니느웨 성벽 앞",
+        "genreLabel": "폭력 제국의 몰락을 그린 격렬한 전쟁 시가"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "격렬한 경고와 낯선 상징 이미지들이 어둡거나 무겁게 다가오나요?",
+        "answer": "예언서와 묵시 문학은 먼 미래의 달력 암호가 아니라, 약자를 짓밟던 당대 권력과 제국의 폭력 한복판에서 성문 광장에 서서 외쳤던 저항 시이자 위로의 편지였습니다.",
+        "hunScene": "suffer",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "2": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 7세기 말 아시리아 수도 함락 전후 · 티그리스강변 거대 군사 수도 니느웨 성벽 앞에서 전해 내려온 폭력 제국의 몰락을 그린 격렬한 전쟁 시가",
+      "signboard": {
+        "era": "기원전 7세기 말 아시리아 수도 함락 전후",
+        "terrain": "티그리스강변 거대 군사 수도 니느웨 성벽 앞",
+        "genreLabel": "폭력 제국의 몰락을 그린 격렬한 전쟁 시가"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "격렬한 경고와 낯선 상징 이미지들이 어둡거나 무겁게 다가오나요?",
+        "answer": "예언서와 묵시 문학은 먼 미래의 달력 암호가 아니라, 약자를 짓밟던 당대 권력과 제국의 폭력 한복판에서 성문 광장에 서서 외쳤던 저항 시이자 위로의 편지였습니다.",
+        "hunScene": "suffer",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "3": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 7세기 말 아시리아 수도 함락 전후 · 티그리스강변 거대 군사 수도 니느웨 성벽 앞에서 전해 내려온 폭력 제국의 몰락을 그린 격렬한 전쟁 시가",
+      "signboard": {
+        "era": "기원전 7세기 말 아시리아 수도 함락 전후",
+        "terrain": "티그리스강변 거대 군사 수도 니느웨 성벽 앞",
+        "genreLabel": "폭력 제국의 몰락을 그린 격렬한 전쟁 시가"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "격렬한 경고와 낯선 상징 이미지들이 어둡거나 무겁게 다가오나요?",
+        "answer": "예언서와 묵시 문학은 먼 미래의 달력 암호가 아니라, 약자를 짓밟던 당대 권력과 제국의 폭력 한복판에서 성문 광장에 서서 외쳤던 저항 시이자 위로의 편지였습니다.",
+        "hunScene": "suffer",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    }
+  }
+}

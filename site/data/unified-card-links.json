@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "cardCount": 65,
+  "cards": {
+    "aa-leenamgyu": {
+      "scienceLabs": [
+        {
+          "labId": "lab_17",
+          "plateNo": "Plate 17",
+          "title": "중세 스테인드글라스 코발트·루비 금 나노입자 분광 투과율과 검은 H자 납선(Came)이 역광 번짐을 잡아주는 시각 대비 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_17.html",
+          "bibleRoute": "bible/index.html#/EXO/24",
+          "bibleLabel": "출애굽기 24장"
+        }
+      ]
+    },
+    "abb-bethlehem": {
+      "scienceLabs": [
+        {
+          "labId": "lab_20",
+          "plateNo": "Plate 20",
+          "title": "성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_20.html",
+          "bibleRoute": "bible/index.html#/PSA/95",
+          "bibleLabel": "시편 95장"
+        }
+      ]
+    },
+    "abb-gallen": {
+      "scienceLabs": [
+        {
+          "labId": "lab_15",
+          "plateNo": "Plate 15",
+          "title": "1386년 솔즈베리 대성당 무쇠 기계식 시계의 돌추 구동 토크와 버지·폴리오트(Verge & Foliot) 탈진기 관성모멘트 주기 조절기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_15.html",
+          "bibleRoute": "bible/index.html#/PSA/119",
+          "bibleLabel": "시편 119장"
+        }
+      ]
+    },
+    "abb-michel": {
+      "scienceLabs": [
+        {
+          "labId": "lab_08",
+          "plateNo": "Plate 08",
+          "title": "카이사리아 고대 해안 방파제 포졸란 화산재 수경성 콘크리트 파랑 에너지 감쇠 시뮬레이터",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_08.html",
+          "bibleRoute": "bible/index.html#/ACT/10",
+          "bibleLabel": "사도행전 10장"
+        },
+        {
+          "labId": "lab_16",
+          "plateNo": "Plate 16",
+          "title": "고딕 성당 석조 볼트 횡추력선(Line of Thrust)과 플라잉 버트레스·웰스 대성당 X자 가위 아치 하중 분산 구조역학 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_16.html",
+          "bibleRoute": "bible/index.html#/1KI/6",
+          "bibleLabel": "열왕기상 6장"
+        }
+      ]
+    },
+    "arch-p52": {
+      "scienceLabs": [
+        {
+          "labId": "lab_10",
+          "plateNo": "Plate 10",
+          "title": "고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_10.html",
+          "bibleRoute": "bible/index.html#/2TI/4",
+          "bibleLabel": "디모데후서 4장"
+        }
+      ]
+    },
+    "arch3-temppeliaukio": {
+      "diagram": {
+        "svg": "diagrams/arch3-temppeliaukio_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "art-opsolder": {
+      "diagram": {
+        "svg": "diagrams/art-opsolder_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "art-rouault": {
+      "diagram": {
+        "svg": "diagrams/art-rouault_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "ambientLabs": [
+        {
+          "title": "스테인드글라스 납선·색온도 광학 실험실",
+          "desc": "유리창 위를 돋보기(Loupe)로 비춰 기포와 H자 납선을 관찰하고 하루 해의 색온도를 움직여 보세요.",
+          "href": "labs-ambient/proto_stained_glass.html",
+          "beyondHref": "beyond.html#lab-stained-glass"
+        }
+      ],
+      "scienceLabs": [
+        {
+          "labId": "lab_17",
+          "plateNo": "Plate 17",
+          "title": "중세 스테인드글라스 코발트·루비 금 나노입자 분광 투과율과 검은 H자 납선(Came)이 역광 번짐을 잡아주는 시각 대비 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_17.html",
+          "bibleRoute": "bible/index.html#/EXO/24",
+          "bibleLabel": "출애굽기 24장"
+        }
+      ]
+    },
+    "bb-stone": {
+      "scienceLabs": [
+        {
+          "labId": "lab_03",
+          "plateNo": "Plate 03",
+          "title": "사해사본·팔림프세스트 양피지 가시광선 vs 940nm 근적외선(NIR) 다중스펙트럼 탄화 먹물 판독 루페",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_03.html",
+          "bibleRoute": "bible/index.html#/ISA/40",
+          "bibleLabel": "이사야 40장"
+        }
+      ]
+    },
+    "bk4-moontype": {
+      "diagram": {
+        "svg": "diagrams/bk4-moontype_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "book-sinaiticus": {
+      "sinaiSky": {
+        "title": "시나이 밤하늘 — 북위 28.54° 4K 실측 은하수 구면 천구",
+        "desc": "성 카타리나 수도원 화강암 산릉 위로 Gaia·Hipparcos 실측 성도가 일주하는 밤하늘을 전체 화면으로 감상해 보세요.",
+        "href": "sinai-sky/index.html"
+      },
+      "scienceLabs": [
+        {
+          "labId": "lab_03",
+          "plateNo": "Plate 03",
+          "title": "사해사본·팔림프세스트 양피지 가시광선 vs 940nm 근적외선(NIR) 다중스펙트럼 탄화 먹물 판독 루페",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_03.html",
+          "bibleRoute": "bible/index.html#/ISA/40",
+          "bibleLabel": "이사야 40장"
+        },
+        {
+          "labId": "lab_10",
+          "plateNo": "Plate 10",
+          "title": "고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_10.html",
+          "bibleRoute": "bible/index.html#/2TI/4",
+          "bibleLabel": "디모데후서 4장"
+        }
+      ]
+    },
+    "cin-demille": {
+      "diagram": {
+        "svg": "diagrams/cin-demille_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "east2-dura": {
+      "diagram": {
+        "svg": "diagrams/east2-dura_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "east2-marsaba": {
+      "scienceLabs": [
+        {
+          "labId": "lab_05",
+          "plateNo": "Plate 05",
+          "title": "1세기 로마·유대 올리브 착유기 지렛대(레버리지) 하중 토크 및 추출 압력 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_05.html",
+          "bibleRoute": "bible/index.html#/EXO/27",
+          "bibleLabel": "출애굽기 27장"
+        },
+        {
+          "labId": "lab_06",
+          "plateNo": "Plate 06",
+          "title": "제2성전기 예루살렘 석회암 우수 저수조(시스턴) 강우 집수량 및 회반죽 방수 수지 계산기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_06.html",
+          "bibleRoute": "bible/index.html#/JER/2",
+          "bibleLabel": "예레미야 2장"
+        }
+      ]
+    },
+    "east3-haghpat": {
+      "diagram": {
+        "svg": "diagrams/east3-haghpat_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "egy-sinai": {
+      "sinaiSky": {
+        "title": "시나이 밤하늘 — 북위 28.54° 4K 실측 은하수 구면 천구",
+        "desc": "성 카타리나 수도원 화강암 산릉 위로 Gaia·Hipparcos 실측 성도가 일주하는 밤하늘을 전체 화면으로 감상해 보세요.",
+        "href": "sinai-sky/index.html"
+      }
+    },
+    "gl-chartres": {
+      "ambientLabs": [
+        {
+          "title": "스테인드글라스 납선·색온도 광학 실험실",
+          "desc": "유리창 위를 돋보기(Loupe)로 비춰 기포와 H자 납선을 관찰하고 하루 해의 색온도를 움직여 보세요.",
+          "href": "labs-ambient/proto_stained_glass.html",
+          "beyondHref": "beyond.html#lab-stained-glass"
+        }
+      ],
+      "scienceLabs": [
+        {
+          "labId": "lab_12",
+          "plateNo": "Plate 12",
+          "title": "제임스 클러크 맥스웰의 3원색 회전 색팽이(Color Top) 및 타탄 리본 RGB 가산혼합 색도 좌표 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_12.html",
+          "bibleRoute": "bible/index.html#/GEN/1",
+          "bibleLabel": "창세기 1장"
+        },
+        {
+          "labId": "lab_17",
+          "plateNo": "Plate 17",
+          "title": "중세 스테인드글라스 코발트·루비 금 나노입자 분광 투과율과 검은 H자 납선(Came)이 역광 번짐을 잡아주는 시각 대비 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_17.html",
+          "bibleRoute": "bible/index.html#/EXO/24",
+          "bibleLabel": "출애굽기 24장"
+        }
+      ]
+    },
+    "gm2-biblios": {
+      "diagram": {
+        "svg": "diagrams/gm2-biblios_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "gm2-changeringing": {
+      "diagram": {
+        "svg": "diagrams/gm2-changeringing_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "gm2-sagrada": {
+      "diagram": {
+        "svg": "diagrams/gm2-sagrada_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "ambientLabs": [
+        {
+          "title": "스테인드글라스 납선·색온도 광학 실험실",
+          "desc": "유리창 위를 돋보기(Loupe)로 비춰 기포와 H자 납선을 관찰하고 하루 해의 색온도를 움직여 보세요.",
+          "href": "labs-ambient/proto_stained_glass.html",
+          "beyondHref": "beyond.html#lab-stained-glass"
+        }
+      ]
+    },
+    "house-chapelle": {
+      "ambientLabs": [
+        {
+          "title": "스테인드글라스 납선·색온도 광학 실험실",
+          "desc": "유리창 위를 돋보기(Loupe)로 비춰 기포와 H자 납선을 관찰하고 하루 해의 색온도를 움직여 보세요.",
+          "href": "labs-ambient/proto_stained_glass.html",
+          "beyondHref": "beyond.html#lab-stained-glass"
+        }
+      ],
+      "scienceLabs": [
+        {
+          "labId": "lab_16",
+          "plateNo": "Plate 16",
+          "title": "고딕 성당 석조 볼트 횡추력선(Line of Thrust)과 플라잉 버트레스·웰스 대성당 X자 가위 아치 하중 분산 구조역학 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_16.html",
+          "bibleRoute": "bible/index.html#/1KI/6",
+          "bibleLabel": "열왕기상 6장"
+        },
+        {
+          "labId": "lab_17",
+          "plateNo": "Plate 17",
+          "title": "중세 스테인드글라스 코발트·루비 금 나노입자 분광 투과율과 검은 H자 납선(Came)이 역광 번짐을 잡아주는 시각 대비 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_17.html",
+          "bibleRoute": "bible/index.html#/EXO/24",
+          "bibleLabel": "출애굽기 24장"
+        }
+      ]
+    },
+    "hymn-well": {
+      "scienceLabs": [
+        {
+          "labId": "lab_02",
+          "plateNo": "Plate 02",
+          "title": "고대 지중해 곡물선 사각돛 양력·항력 및 가을 북동 돌풍(유라굴로) 표류 벡터 계산기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_02.html",
+          "bibleRoute": "bible/index.html#/ACT/27",
+          "bibleLabel": "사도행전 27장"
+        }
+      ]
+    },
+    "kc-nabawi": {
+      "scienceLabs": [
+        {
+          "labId": "lab_02",
+          "plateNo": "Plate 02",
+          "title": "고대 지중해 곡물선 사각돛 양력·항력 및 가을 북동 돌풍(유라굴로) 표류 벡터 계산기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_02.html",
+          "bibleRoute": "bible/index.html#/ACT/27",
+          "bibleLabel": "사도행전 27장"
+        }
+      ]
+    },
+    "kch-dudong": {
+      "diagram": {
+        "svg": "diagrams/kch-dudong_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "ambientLabs": [
+        {
+          "title": "건축과 빛 실험실 — 롱샹 · 빛의 교회 · 금산교회",
+          "desc": "해의 고도와 벽 두께, 모서리 강단 시선을 손끝으로 움직이며 예배당의 빛과 공간 원리를 실험해 보세요.",
+          "href": "labs-ambient/proto_arch_light.html",
+          "beyondHref": "beyond.html#lab-arch-light"
+        }
+      ]
+    },
+    "kch-geumsan": {
+      "diagram": {
+        "svg": "diagrams/kch-geumsan_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": {
+          "title": "김제 금산교회 (1908) — ㄱ자 예배당 평면·시선 원리",
+          "principle": "남녀는 서로 보이지 않게 막으면서도, 모서리 설교자 한 사람은 양쪽 모두 바라보는 원리",
+          "steps": [
+            {
+              "n": 1,
+              "btn": "① 기본 구조",
+              "headline": "ㄱ자로 꺾인 마루에 남자석과 여자석이 나뉘어 앉아요",
+              "desc": "오른쪽 날개에는 여성 교우들이, 아래쪽 날개에는 남성 교우들이 모두 모서리 강단을 향해 앉았습니다."
+            },
+            {
+              "n": 2,
+              "btn": "② 문제 상황",
+              "headline": "가운데 하얀 광목천 가림막이 남녀의 시선을 막아 줘요",
+              "desc": "남녀가 내외하던 시절이라 두꺼운 광목천 주름 휘장을 대각선으로 쳐서 서로 마주 보지 않게 배려했습니다."
+            },
+            {
+              "n": 3,
+              "btn": "③ 해결 원리",
+              "headline": "모서리 강단에 서면 가림막 너머 양쪽 복도가 한눈에 다 보여요!",
+              "desc": "두 날개가 만나는 꼭짓점에 강단을 두었기 때문에 설교자의 목소리와 눈빛은 양쪽 모두에 똑같이 닿습니다."
+            }
+          ],
+          "svgFile": "diagrams/kch-geumsan_diagram.svg"
+        }
+      },
+      "ambientLabs": [
+        {
+          "title": "건축과 빛 실험실 — 롱샹 · 빛의 교회 · 금산교회",
+          "desc": "해의 고도와 벽 두께, 모서리 강단 시선을 손끝으로 움직이며 예배당의 빛과 공간 원리를 실험해 보세요.",
+          "href": "labs-ambient/proto_arch_light.html",
+          "beyondHref": "beyond.html#lab-arch-light"
+        }
+      ]
+    },
+    "keep-cassino": {
+      "scienceLabs": [
+        {
+          "labId": "lab_10",
+          "plateNo": "Plate 10",
+          "title": "고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_10.html",
+          "bibleRoute": "bible/index.html#/2TI/4",
+          "bibleLabel": "디모데후서 4장"
+        }
+      ]
+    },
+    "keep-sinai": {
+      "sinaiSky": {
+        "title": "시나이 밤하늘 — 북위 28.54° 4K 실측 은하수 구면 천구",
+        "desc": "성 카타리나 수도원 화강암 산릉 위로 Gaia·Hipparcos 실측 성도가 일주하는 밤하늘을 전체 화면으로 감상해 보세요.",
+        "href": "sinai-sky/index.html"
+      },
+      "scienceLabs": [
+        {
+          "labId": "lab_03",
+          "plateNo": "Plate 03",
+          "title": "사해사본·팔림프세스트 양피지 가시광선 vs 940nm 근적외선(NIR) 다중스펙트럼 탄화 먹물 판독 루페",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_03.html",
+          "bibleRoute": "bible/index.html#/ISA/40",
+          "bibleLabel": "이사야 40장"
+        }
+      ]
+    },
+    "kor2-parkduseong": {
+      "diagram": {
+        "svg": "diagrams/kor2-parkduseong_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "widget": {
+        "title": "1926 훈맹정음 6점 점자 타각기 (독립 위젯)",
+        "href": "widgets/index.html"
+      }
+    },
+    "kor5-kyungdong": {
+      "diagram": {
+        "svg": "diagrams/kor5-kyungdong_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "ks-jeju": {
+      "scienceLabs": [
+        {
+          "labId": "lab_02",
+          "plateNo": "Plate 02",
+          "title": "고대 지중해 곡물선 사각돛 양력·항력 및 가을 북동 돌풍(유라굴로) 표류 벡터 계산기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_02.html",
+          "bibleRoute": "bible/index.html#/ACT/27",
+          "bibleLabel": "사도행전 27장"
+        }
+      ]
+    },
+    "lib-beatty": {
+      "scienceLabs": [
+        {
+          "labId": "lab_10",
+          "plateNo": "Plate 10",
+          "title": "고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_10.html",
+          "bibleRoute": "bible/index.html#/2TI/4",
+          "bibleLabel": "디모데후서 4장"
+        }
+      ]
+    },
+    "lit-quovadis": {
+      "scienceLabs": [
+        {
+          "labId": "lab_08",
+          "plateNo": "Plate 08",
+          "title": "카이사리아 고대 해안 방파제 포졸란 화산재 수경성 콘크리트 파랑 에너지 감쇠 시뮬레이터",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_08.html",
+          "bibleRoute": "bible/index.html#/ACT/10",
+          "bibleLabel": "사도행전 10장"
+        }
+      ]
+    },
+    "mad-chartres": {
+      "scienceLabs": [
+        {
+          "labId": "lab_17",
+          "plateNo": "Plate 17",
+          "title": "중세 스테인드글라스 코발트·루비 금 나노입자 분광 투과율과 검은 H자 납선(Came)이 역광 번짐을 잡아주는 시각 대비 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_17.html",
+          "bibleRoute": "bible/index.html#/EXO/24",
+          "bibleLabel": "출애굽기 24장"
+        }
+      ]
+    },
+    "modch-ando": {
+      "diagram": {
+        "svg": "diagrams/modch-ando_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "ambientLabs": [
+        {
+          "title": "건축과 빛 실험실 — 롱샹 · 빛의 교회 · 금산교회",
+          "desc": "해의 고도와 벽 두께, 모서리 강단 시선을 손끝으로 움직이며 예배당의 빛과 공간 원리를 실험해 보세요.",
+          "href": "labs-ambient/proto_arch_light.html",
+          "beyondHref": "beyond.html#lab-arch-light"
+        }
+      ]
+    },
+    "modch-botta": {
+      "diagram": {
+        "svg": "diagrams/modch-botta_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "modch-ronchamp": {
+      "diagram": {
+        "svg": "diagrams/modch-ronchamp_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": {
+          "title": "롱샹 노트르담 뒤 오 성당 (1955) — 남쪽 ‘빛의 벽’ 단면 원리",
+          "principle": "아래가 3m나 두꺼운 나팔 모양 창벽이 따가운 직사광선을 부드러운 빛으로 바꾸는 원리",
+          "steps": [
+            {
+              "n": 1,
+              "btn": "① 기본 구조",
+              "headline": "어두운 예배당 옆에 아래 두께가 3m나 되는 나팔 모양 창벽을 세웠어요",
+              "desc": "바깥쪽 구멍은 아주 좁고 색유리가 끼워져 있지만, 안쪽으로 들어올수록 나팔처럼 하얗고 넓게 벌어집니다."
+            },
+            {
+              "n": 2,
+              "btn": "② 문제 상황",
+              "headline": "바깥의 따가운 직사광선이 좁은 창문 구멍으로 강하게 들이쳐요",
+              "desc": "보통 얇은 유리창이라면 눈이 부신 직사광선이 그대로 쏟아져 기도하는 사람들의 눈을 찌르게 됩니다."
+            },
+            {
+              "n": 3,
+              "btn": "③ 해결 원리",
+              "headline": "하얀 나팔 경사면을 타고 눈부심 없는 은은한 빛으로 퍼져 나가요!",
+              "desc": "두꺼운 하얀 창벽에 부딪힌 빛이 부드럽게 번지고, 무거운 지붕 아래 10cm 틈새 빛까지 더해져 지붕이 둥실 떠 보입니다."
+            }
+          ],
+          "svgFile": "diagrams/modch-ronchamp_diagram.svg"
+        }
+      },
+      "ambientLabs": [
+        {
+          "title": "건축과 빛 실험실 — 롱샹 · 빛의 교회 · 금산교회",
+          "desc": "해의 고도와 벽 두께, 모서리 강단 시선을 손끝으로 움직이며 예배당의 빛과 공간 원리를 실험해 보세요.",
+          "href": "labs-ambient/proto_arch_light.html",
+          "beyondHref": "beyond.html#lab-arch-light"
+        }
+      ]
+    },
+    "modch-shigeru": {
+      "diagram": {
+        "svg": "diagrams/modch-shigeru_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "mon2-wells": {
+      "diagram": {
+        "svg": "diagrams/mon2-wells_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": {
+          "title": "영국 웰스 대성당 (1338) — ‘X자 가위 아치’ 버팀 원리",
+          "principle": "물렁한 샘물 땅 위에서 안으로 휘어지던 돌기둥을 X자 돌가위로 맞버텨 세운 원리",
+          "steps": [
+            {
+              "n": 1,
+              "btn": "① 기본 구조",
+              "headline": "땅속에 샘물이 흐르는 물렁한 땅 위에 아주 무거운 중앙 탑을 올렸어요",
+              "desc": "‘웰스(샘물)’라는 이름처럼 땅 밑에 물길이 흘러, 높은 탑을 받치는 두 돌기둥의 발밑이 조금씩 내려앉기 시작했습니다."
+            },
+            {
+              "n": 2,
+              "btn": "② 문제 상황",
+              "headline": "위에서 누르는 엄청난 무게 때문에 양쪽 기둥이 안쪽으로 휘어졌어요!",
+              "desc": "기둥 허리가 안쪽으로 불룩하게 휘고 돌 틈에 금이 가면서 대성당 한가운데 탑이 무너질 위기에 처했습니다."
+            },
+            {
+              "n": 3,
+              "btn": "③ 해결 원리",
+              "headline": "기둥 사이에 거대한 ‘X자 가위 아치’를 끼워 양옆으로 단단히 밀어 버텨요!",
+              "desc": "석공 윌리엄 조이가 아래 아치 위에 뒤집힌 아치를 맞물려 끼우자, 700년이 지난 지금까지도 끄떡없이 서 있습니다."
+            }
+          ],
+          "svgFile": "diagrams/mon2-wells_diagram.svg"
+        }
+      },
+      "scienceLabs": [
+        {
+          "labId": "lab_16",
+          "plateNo": "Plate 16",
+          "title": "고딕 성당 석조 볼트 횡추력선(Line of Thrust)과 플라잉 버트레스·웰스 대성당 X자 가위 아치 하중 분산 구조역학 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_16.html",
+          "bibleRoute": "bible/index.html#/1KI/6",
+          "bibleLabel": "열왕기상 6장"
+        }
+      ]
+    },
+    "mon3-fountains": {
+      "diagram": {
+        "svg": "diagrams/mon3-fountains_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "scienceLabs": [
+        {
+          "labId": "lab_01",
+          "plateNo": "Plate 01",
+          "title": "히스기야 수로(실로암 터널) 533m 양방향 굴착 음향 유도 및 구배(0.06%) 유속 시뮬레이터",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_01.html",
+          "bibleRoute": "bible/index.html#/2KI/20",
+          "bibleLabel": "열왕기하 20장"
+        },
+        {
+          "labId": "lab_06",
+          "plateNo": "Plate 06",
+          "title": "제2성전기 예루살렘 석회암 우수 저수조(시스턴) 강우 집수량 및 회반죽 방수 수지 계산기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_06.html",
+          "bibleRoute": "bible/index.html#/JER/2",
+          "bibleLabel": "예레미야 2장"
+        }
+      ]
+    },
+    "mus-guido": {
+      "scienceLabs": [
+        {
+          "labId": "lab_07",
+          "plateNo": "Plate 07",
+          "title": "고대 수금(킨노르) 현의 길이·장력 비례와 피타고라스 순정 음정 배음 파형 합성기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_07.html",
+          "bibleRoute": "bible/index.html#/1SA/16",
+          "bibleLabel": "사무엘상 16장"
+        }
+      ]
+    },
+    "mus2-buxtehude": {
+      "scienceLabs": [
+        {
+          "labId": "lab_20",
+          "plateNo": "Plate 20",
+          "title": "성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_20.html",
+          "bibleRoute": "bible/index.html#/PSA/95",
+          "bibleLabel": "시편 95장"
+        }
+      ]
+    },
+    "mus2-sacredharp": {
+      "diagram": {
+        "svg": "diagrams/mus2-sacredharp_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "scienceLabs": [
+        {
+          "labId": "lab_07",
+          "plateNo": "Plate 07",
+          "title": "고대 수금(킨노르) 현의 길이·장력 비례와 피타고라스 순정 음정 배음 파형 합성기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_07.html",
+          "bibleRoute": "bible/index.html#/1SA/16",
+          "bibleLabel": "사무엘상 16장"
+        }
+      ]
+    },
+    "mus2-tallis": {
+      "diagram": {
+        "svg": "diagrams/mus2-tallis_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "scienceLabs": [
+        {
+          "labId": "lab_20",
+          "plateNo": "Plate 20",
+          "title": "성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_20.html",
+          "bibleRoute": "bible/index.html#/PSA/95",
+          "bibleLabel": "시편 95장"
+        }
+      ]
+    },
+    "mus3-venisancte": {
+      "scienceLabs": [
+        {
+          "labId": "lab_20",
+          "plateNo": "Plate 20",
+          "title": "성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_20.html",
+          "bibleRoute": "bible/index.html#/PSA/95",
+          "bibleLabel": "시편 95장"
+        }
+      ]
+    },
+    "ns-silos": {
+      "scienceLabs": [
+        {
+          "labId": "lab_20",
+          "plateNo": "Plate 20",
+          "title": "성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_20.html",
+          "bibleRoute": "bible/index.html#/PSA/95",
+          "bibleLabel": "시편 95장"
+        }
+      ]
+    },
+    "ob-alexandrinus": {
+      "scienceLabs": [
+        {
+          "labId": "lab_09",
+          "plateNo": "Plate 09",
+          "title": "알렉산드리아 에라토스테네스 하지 정오 영침 그림자 각도와 지구 둘레 실측 기하 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_09.html",
+          "bibleRoute": "bible/index.html#/ISA/40",
+          "bibleLabel": "이사야 40장"
+        }
+      ]
+    },
+    "ob-argenteus": {
+      "scienceLabs": [
+        {
+          "labId": "lab_10",
+          "plateNo": "Plate 10",
+          "title": "고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_10.html",
+          "bibleRoute": "bible/index.html#/2TI/4",
+          "bibleLabel": "디모데후서 4장"
+        }
+      ]
+    },
+    "ob-lxx": {
+      "scienceLabs": [
+        {
+          "labId": "lab_09",
+          "plateNo": "Plate 09",
+          "title": "알렉산드리아 에라토스테네스 하지 정오 영침 그림자 각도와 지구 둘레 실측 기하 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_09.html",
+          "bibleRoute": "bible/index.html#/ISA/40",
+          "bibleLabel": "이사야 40장"
+        }
+      ]
+    },
+    "ob-qumran": {
+      "scienceLabs": [
+        {
+          "labId": "lab_03",
+          "plateNo": "Plate 03",
+          "title": "사해사본·팔림프세스트 양피지 가시광선 vs 940nm 근적외선(NIR) 다중스펙트럼 탄화 먹물 판독 루페",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_03.html",
+          "bibleRoute": "bible/index.html#/ISA/40",
+          "bibleLabel": "이사야 40장"
+        }
+      ]
+    },
+    "or-matthew": {
+      "scienceLabs": [
+        {
+          "labId": "lab_20",
+          "plateNo": "Plate 20",
+          "title": "성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_20.html",
+          "bibleRoute": "bible/index.html#/PSA/95",
+          "bibleLabel": "시편 95장"
+        }
+      ]
+    },
+    "pas-judas": {
+      "scienceLabs": [
+        {
+          "labId": "lab_04",
+          "plateNo": "Plate 04",
+          "title": "고대 근동 양팔 저울과 실물 석제 분동(세겔·미나·달란트) 및 곡물 되(오멜·에바) 체감 비교기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_04.html",
+          "bibleRoute": "bible/index.html#/EXO/16",
+          "bibleLabel": "출애굽기 16장"
+        }
+      ]
+    },
+    "pas-tenebrae": {
+      "widget": {
+        "title": "테네브레 15초 감광 연출기 (독립 위젯)",
+        "href": "widgets/index.html"
+      }
+    },
+    "pas3-bethphage": {
+      "scienceLabs": [
+        {
+          "labId": "lab_01",
+          "plateNo": "Plate 01",
+          "title": "히스기야 수로(실로암 터널) 533m 양방향 굴착 음향 유도 및 구배(0.06%) 유속 시뮬레이터",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_01.html",
+          "bibleRoute": "bible/index.html#/2KI/20",
+          "bibleLabel": "열왕기하 20장"
+        },
+        {
+          "labId": "lab_05",
+          "plateNo": "Plate 05",
+          "title": "1세기 로마·유대 올리브 착유기 지렛대(레버리지) 하중 토크 및 추출 압력 실험기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_05.html",
+          "bibleRoute": "bible/index.html#/EXO/27",
+          "bibleLabel": "출애굽기 27장"
+        }
+      ]
+    },
+    "pil-catherine": {
+      "sinaiSky": {
+        "title": "시나이 밤하늘 — 북위 28.54° 4K 실측 은하수 구면 천구",
+        "desc": "성 카타리나 수도원 화강암 산릉 위로 Gaia·Hipparcos 실측 성도가 일주하는 밤하늘을 전체 화면으로 감상해 보세요.",
+        "href": "sinai-sky/index.html"
+      }
+    },
+    "ren-brancacci": {
+      "scienceLabs": [
+        {
+          "labId": "lab_04",
+          "plateNo": "Plate 04",
+          "title": "고대 근동 양팔 저울과 실물 석제 분동(세겔·미나·달란트) 및 곡물 되(오멜·에바) 체감 비교기",
+          "series": "1탄 · 고대 근동·지중해",
+          "href": "science-labs/lab_04.html",
+          "bibleRoute": "bible/index.html#/EXO/16",
+          "bibleLabel": "출애굽기 16장"
+        }
+      ]
+    },
+    "sci-meridian": {
+      "diagram": {
+        "svg": "diagrams/sci-meridian_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "ambientLabs": [
+        {
+          "title": "성당 자오선 해시계 · 중세 무쇠 탈진기 실험실",
+          "desc": "절기 날짜와 흔들 막대(폴리오트) 추 위치를 옮기며 성당 바닥 자오선과 기계식 시계 원리를 체감해 보세요.",
+          "href": "labs-ambient/proto_astronomy_meridian.html",
+          "beyondHref": "beyond.html#lab-astronomy"
+        }
+      ],
+      "widget": {
+        "title": "볼로냐 자오선 실시간 천문 계산기 (독립 위젯)",
+        "href": "widgets/index.html"
+      },
+      "scienceLabs": [
+        {
+          "labId": "lab_14",
+          "plateNo": "Plate 14",
+          "title": "산 페트로니오 대성당 67m 바닥 자오선(Meridian Line)과 27m 천장 채광공 바늘구멍 태양 상 계절·춘분 세차 측정기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_14.html",
+          "bibleRoute": "bible/index.html#/GEN/1",
+          "bibleLabel": "창세기 1장"
+        },
+        {
+          "labId": "lab_18",
+          "plateNo": "Plate 18",
+          "title": "요하네스 케플러의 화성 궤도 타원 이심률과 태양-행성 연결선 면적속도 일정(제2법칙) 기하 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_18.html",
+          "bibleRoute": "bible/index.html#/GEN/1",
+          "bibleLabel": "창세기 1장"
+        }
+      ]
+    },
+    "sci-salisburyclock": {
+      "diagram": {
+        "svg": "diagrams/sci-salisburyclock_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      },
+      "ambientLabs": [
+        {
+          "title": "성당 자오선 해시계 · 중세 무쇠 탈진기 실험실",
+          "desc": "절기 날짜와 흔들 막대(폴리오트) 추 위치를 옮기며 성당 바닥 자오선과 기계식 시계 원리를 체감해 보세요.",
+          "href": "labs-ambient/proto_astronomy_meridian.html",
+          "beyondHref": "beyond.html#lab-astronomy"
+        }
+      ],
+      "scienceLabs": [
+        {
+          "labId": "lab_15",
+          "plateNo": "Plate 15",
+          "title": "1386년 솔즈베리 대성당 무쇠 기계식 시계의 돌추 구동 토크와 버지·폴리오트(Verge & Foliot) 탈진기 관성모멘트 주기 조절기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_15.html",
+          "bibleRoute": "bible/index.html#/PSA/119",
+          "bibleLabel": "시편 119장"
+        }
+      ]
+    },
+    "sci2-pascal": {
+      "scienceLabs": [
+        {
+          "labId": "lab_11",
+          "plateNo": "Plate 11",
+          "title": "파스칼의 기계식 계산기 ‘파스칼린(Pascaline)’ 사이클로이드 치차와 중력 폴(Sautoir) 10진 자리올림 역학 시뮬레이터",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_11.html",
+          "bibleRoute": "bible/index.html#/EXO/3",
+          "bibleLabel": "출애굽기 3장"
+        },
+        {
+          "labId": "lab_19",
+          "plateNo": "Plate 19",
+          "title": "로버트 보일의 J자 유리관 수은주 압력-부피 반비례(PV = k) 등온 압축 및 토리첼리 진공 기압 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_19.html",
+          "bibleRoute": "bible/index.html#/JOB/28",
+          "bibleLabel": "욥기 28장"
+        }
+      ]
+    },
+    "sci2-santospirito": {
+      "scienceLabs": [
+        {
+          "labId": "lab_19",
+          "plateNo": "Plate 19",
+          "title": "로버트 보일의 J자 유리관 수은주 압력-부피 반비례(PV = k) 등온 압축 및 토리첼리 진공 기압 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_19.html",
+          "bibleRoute": "bible/index.html#/JOB/28",
+          "bibleLabel": "욥기 28장"
+        }
+      ]
+    },
+    "sci2-specola": {
+      "scienceLabs": [
+        {
+          "labId": "lab_13",
+          "plateNo": "Plate 13",
+          "title": "조르주 르메트르 팽창 우주 방정식과 은하 후퇴 거리별 스펙트럼 적색편이(z)·허블-르메트르 법칙 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_13.html",
+          "bibleRoute": "bible/index.html#/GEN/1",
+          "bibleLabel": "창세기 1장"
+        },
+        {
+          "labId": "lab_14",
+          "plateNo": "Plate 14",
+          "title": "산 페트로니오 대성당 67m 바닥 자오선(Meridian Line)과 27m 천장 채광공 바늘구멍 태양 상 계절·춘분 세차 측정기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_14.html",
+          "bibleRoute": "bible/index.html#/GEN/1",
+          "bibleLabel": "창세기 1장"
+        }
+      ]
+    },
+    "sci2-steno": {
+      "diagram": {
+        "svg": "diagrams/sci2-steno_diagram.svg",
+        "galleryHref": "diagrams/gallery.html",
+        "v2": null
+      }
+    },
+    "sci2-strasbourgclock": {
+      "scienceLabs": [
+        {
+          "labId": "lab_15",
+          "plateNo": "Plate 15",
+          "title": "1386년 솔즈베리 대성당 무쇠 기계식 시계의 돌추 구동 토크와 버지·폴리오트(Verge & Foliot) 탈진기 관성모멘트 주기 조절기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_15.html",
+          "bibleRoute": "bible/index.html#/PSA/119",
+          "bibleLabel": "시편 119장"
+        },
+        {
+          "labId": "lab_18",
+          "plateNo": "Plate 18",
+          "title": "요하네스 케플러의 화성 궤도 타원 이심률과 태양-행성 연결선 면적속도 일정(제2법칙) 기하 실험기",
+          "series": "2탄 · 중세·근대 자연철학·건축·광학",
+          "href": "science-labs/lab_18.html",
+          "bibleRoute": "bible/index.html#/GEN/1",
+          "bibleLabel": "창세기 1장"
+        }
+      ]
+    },
+    "sf-sagrada": {
+      "ambientLabs": [
+        {
+          "title": "스테인드글라스 납선·색온도 광학 실험실",
+          "desc": "유리창 위를 돋보기(Loupe)로 비춰 기포와 H자 납선을 관찰하고 하루 해의 색온도를 움직여 보세요.",
+          "href": "labs-ambient/proto_stained_glass.html",
+          "beyondHref": "beyond.html#lab-stained-glass"
+        }
+      ]
+    },
+    "sil-braille": {
+      "widget": {
+        "title": "점자 타각기 · 손끝 독서 모듈 (독립 위젯)",
+        "href": "widgets/index.html"
+      }
+    },
+    "sil-score": {
+      "widget": {
+        "title": "귀도의 손 계이름 체험기 (독립 위젯)",
+        "href": "widgets/index.html"
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>[기준 너머 더 좋은 제안] 1·2차 인터랙티브 카드 체험관 · 처음 만나는 기독교 문화</title>
+<title>[기준 너머 · 손끝 실험실] 빛·소리·건축·별밤 통합 체험관 · 처음 만나는 기독교 문화</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,14 +29,15 @@
 body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.72 var(--sans); word-break: keep-all; }
 a { color: inherit; }
 .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
-.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
-.topbar .wrap { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.topbar .wrap { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
 .brand-link { font: 600 14px var(--sans); text-decoration: none; color: var(--ink2); margin-right: auto; }
 .brand-link b { color: var(--ink); font-family: var(--serif); }
 .grp-label { font: 700 12px/1.2 var(--sans); color: var(--verm); margin: 16px 0 6px; letter-spacing: 0.04em; }
 .card-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .card-tab { border: 1px solid var(--rule); background: var(--leaf); color: var(--ink2); border-radius: 999px; padding: 7px 13px; font: 600 13px/1.2 var(--sans); cursor: pointer; text-decoration: none; }
 .card-tab.on { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.card-tab.wing { border-color: color-mix(in srgb, var(--gold) 55%, var(--rule)); color: var(--ink); }
 .showcase-card { background: var(--leaf); border: 1px solid var(--rule); border-radius: 16px; padding: 22px 24px; margin: 14px 0 20px; }
 @media (max-width: 520px) { .showcase-card { padding: 16px; } }
 .where-line { font-size: 13px; color: var(--verm); font-weight: 600; margin: 0 0 6px; }
@@ -46,17 +47,24 @@ a { color: inherit; }
 .fact-dl { margin: 0; display: grid; gap: 8px; padding: 12px 14px; border-radius: 10px; background: var(--ground); font-size: 13.5px; }
 .fact-dl dt { font-weight: 700; color: var(--verm); }
 .fact-dl dd { margin: 2px 0 0; color: var(--ink); }
-.kid-pill { border: 1px solid var(--rule); background: var(--leaf); border-radius: 999px; padding: 6px 13px; font: 600 13px var(--sans); cursor: pointer; }
+.kid-pill { border: 1px solid var(--rule); background: var(--leaf); border-radius: 999px; padding: 6px 13px; font: 600 13px var(--sans); cursor: pointer; text-decoration: none; }
 .kid-pill[aria-pressed="true"] { background: var(--gold); color: #1f1606; border-color: var(--gold); }
 .src-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }
 .src-box ul { margin: 6px 0 0; padding-left: 18px; }
+.ext-frame-shell { background: var(--leaf); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; margin: 12px 0 16px; }
+.ext-frame-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); }
+.ext-frame-bar a { font-weight: 600; color: var(--verm); text-decoration: none; }
+.ext-frame { width: 100%; border: 0; display: block; min-height: 760px; background: #141722; }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
     <a class="brand-link" href="index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a>
-    <a class="kid-pill" href="index.html#hub" style="text-decoration:none">🕸 전권 탐색 허브</a>
+    <a class="kid-pill" href="index.html#hub">전권 탐색 허브</a>
+    <a class="kid-pill" href="science-labs/index.html">물리 실험실 20선</a>
+    <a class="kid-pill" href="diagrams/index.html">3초 직관 도해</a>
+    <a class="kid-pill" href="bible/index.html">별과 모닥불 사이</a>
     <button type="button" class="kid-pill" id="kidBtn" aria-pressed="false">아이와 함께</button>
   </div>
 </header>
@@ -83,29 +91,127 @@ a { color: inherit; }
   const byId = {};
   if (GRAPH) GRAPH.nodes.forEach(n => { byId[n.id] = n; });
 
+  const EXT_LABS = [
+    {
+      id: 'lab-stained-glass',
+      title: '스테인드글라스 납선·색온도 광학 실험실',
+      src: 'labs-ambient/proto_stained_glass.html',
+      height: 820,
+      where: '제3장 그림과 유리 · 샤르트르 · 조르주 루오 · 사그라다 파밀리아',
+      subtitle: 'H자 검은 납선의 빛 번짐 차단 효과와 시간대별 색온도 변화, 유물 기포 돋보기(Loupe)',
+      lead: '색유리창의 굵고 검은 납선은 빛을 가리는 장애물이 아니라, 밝은 파란빛과 붉은빛이 서로 번져 뿌옇게 흐려지는 현상을 잡아 주는 광학 테두리였어요. 슬라이더로 동쪽 아침부터 서쪽 노을까지 해의 위치를 옮겨 보고 돋보기로 유리 기포를 살펴보세요.',
+      leadKid: '알록달록한 성당 유리창에 왜 까만 테두리를 두껍게 넣었을까요? 까만 선을 껐다 켜 보면서 빛이 어떻게 또렷해지는지 직접 실험해 봐요!',
+      related: ['gl-chartres', 'art-rouault', 'sf-sagrada']
+    },
+    {
+      id: 'lab-arch-light',
+      title: '건축과 빛 실험실 (롱샹·빛의교회·금산교회)',
+      src: 'labs-ambient/proto_arch_light.html',
+      height: 780,
+      where: '제5장 성당과 수도원 · 제12장 이 땅의 이야기 · 롱샹 · 오사카 · 김제 금산',
+      subtitle: '남쪽 햇빛 고도와 나팔형 빛의 벽 두께, ㄱ자 예배당 시선 배치를 손끝으로 움직이는 공간 실험실',
+      lead: '두꺼운 콘크리트 벽을 나팔처럼 파내 빛을 부드럽게 퍼뜨린 롱샹 성당, 어둠 속 십자 틈으로 빛을 들인 오사카 빛의 교회, 남녀가 서로 마주치지 않으면서도 설교자 한 사람을 함께 바라보게 지은 김제 금산교회의 지혜를 직접 움직여 보세요.',
+      leadKid: '해의 높이와 벽 두께를 슬라이더로 움직여 보세요! 창문 모양 하나만으로 예배당 안의 빛이 어떻게 달라지는지 한눈에 보여요.',
+      related: ['kch-geumsan', 'house-chapelle', 'cat-notredame']
+    },
+    {
+      id: 'lab-astronomy',
+      title: '성당 자오선 해시계 · 솔즈베리 무쇠 탈진기 실험실',
+      src: 'labs-ambient/proto_astronomy_meridian.html',
+      height: 800,
+      where: '제4장 책이 된 말씀 · 볼로냐 산 페트로니오(1655) · 솔즈베리 대성당(1386)',
+      subtitle: '성당 지붕 27m 바늘구멍이 바닥 황동선에 그리는 태양 타원과 중세 수도원의 무쇠 시계 탈진기',
+      lead: '절기 날짜를 옮기며 성당 바닥 67미터 자오선 위 정오의 햇빛이 이동하는 거리를 재어 보고, 추락하려는 무거운 돌추를 좌우 흔들 막대(폴리오트)로 1초씩 붙잡아 고른 시간으로 바꾼 중세 시계의 철컥거리는 박동을 들어 보세요.',
+      leadKid: '성당 전체를 커다란 해시계로 쓴 옛사람들의 방법과, 바늘도 없는 쇠톱니 시계가 어떻게 똑딱똑딱 시간을 잴 수 있었는지 만져 보세요!',
+      related: ['sci-meridian', 'book-sinaiticus']
+    },
+    {
+      id: 'lab-sinai-sky',
+      title: '시나이 밤하늘 4K 실측 은하수 천구 (v2)',
+      src: 'sinai-sky/index.html',
+      height: 780,
+      where: '제4장 책이 된 말씀 · 이집트 시나이반도 성 카타리나 수도원 (북위 28.54°)',
+      subtitle: 'NASA Gaia·Hipparcos 실측 성도로 복원한 사막 산등성이와 우산아카시아 너머 3D 구면 일주',
+      lead: '천오백 년 동안 옛 성경 사본을 품어 온 남부 시나이 화강암 산릉 위로, 실제 관측 별자리와 은하수가 북위 28.54도 천구 자전축을 따라 고요히 돕니다. 원화 100% 감상과 성경 도록 헤더 모드를 오가며 사막의 밤하늘을 바라보세요.',
+      leadKid: '사막 수도원 지붕 위로 수천 개의 별과 은하수가 천천히 돌아가는 모습을 실제 별자리 지도로 똑같이 재현했어요!',
+      related: ['keep-sinai', 'book-sinaiticus', 'ob-qumran']
+    }
+  ];
+
   function curId() {
     const h = decodeURIComponent(location.hash.slice(1));
-    return DEMOS.some(c => c.id === h) ? h : 'lent-tenebrae';
+    if (DEMOS.some(c => c.id === h) || EXT_LABS.some(x => x.id === h)) return h;
+    return 'lent-tenebrae';
   }
 
   function render() {
     const id = curId();
-    const C = DEMOS.find(x => x.id === id) || DEMOS[0];
+    const extHit = EXT_LABS.find(x => x.id === id) || null;
+    const C = extHit ? null : (DEMOS.find(x => x.id === id) || DEMOS[0]);
     const g2 = DEMOS.filter(d => (d.group || '').startsWith('2차'));
     const g1 = DEMOS.filter(d => !(d.group || '').startsWith('2차'));
 
     document.getElementById('tabsArea').innerHTML = `
       <p class="grp-label">✦ 2차 신규 명품 인터랙션 모듈 (테네브레 · P52 코덱스 · 귀도의 손 & 40성부 · 루오 납선)</p>
       <nav class="card-tabs" aria-label="2차 신규 인터랙션 카드">
-        ${g2.map(d => `<a class="card-tab${d.id === C.id ? ' on' : ''}" href="#${esc(d.id)}">${esc(d.title)}</a>`).join('')}
+        ${g2.map(d => `<a class="card-tab${!extHit && d.id === C.id ? ' on' : ''}" href="#${esc(d.id)}">${esc(d.title)}</a>`).join('')}
       </nav>
       <p class="grp-label">✦ 1차 핵심 인터랙션 모듈 (성당 자오선 · 6점 점자 · 시점·부조 회전)</p>
       <nav class="card-tabs" aria-label="1차 핵심 인터랙션 카드">
-        ${g1.map(d => `<a class="card-tab${d.id === C.id ? ' on' : ''}" href="#${esc(d.id)}">${esc(d.title)}</a>`).join('')}
+        ${g1.map(d => `<a class="card-tab${!extHit && d.id === C.id ? ' on' : ''}" href="#${esc(d.id)}">${esc(d.title)}</a>`).join('')}
+      </nav>
+      <p class="grp-label">✦ 광학·건축·별밤 심화 실험실 & 특별 도감 바로가기</p>
+      <nav class="card-tabs" aria-label="광학 건축 별밤 심화 실험실">
+        ${EXT_LABS.map(x => `<a class="card-tab${extHit && x.id === extHit.id ? ' on' : ''}" href="#${esc(x.id)}">${esc(x.title)}</a>`).join('')}
+        <a class="card-tab wing" href="diagrams/index.html">‘3초 직관 그림책’ 도해 25선 →</a>
+        <a class="card-tab wing" href="widgets/index.html">박물관 독립 위젯 4종 →</a>
+        <a class="card-tab wing" href="science-labs/index.html">자연과학 물리 실험실 20선 →</a>
       </nav>`;
 
     const modEl = document.getElementById('modMount');
     modEl.innerHTML = '';
+
+    if (extHit) {
+      modEl.innerHTML = `
+        <div class="ext-frame-shell">
+          <div class="ext-frame-bar">
+            <span>손끝으로 슬라이더와 버튼을 직접 조작해 보세요</span>
+            <a href="${esc(extHit.src)}" target="_blank" rel="noopener">새 창에서 전체 화면으로 열기 ↗</a>
+          </div>
+          <iframe class="ext-frame" src="${esc(extHit.src)}" style="min-height:${extHit.height}px" title="${esc(extHit.title)}" loading="eager"></iframe>
+        </div>`;
+      document.getElementById('cardStage').innerHTML = `
+        <div class="showcase-card">
+          <p class="where-line">${esc(extHit.where)}</p>
+          <h1>${esc(extHit.title)}</h1>
+          <p class="subtitle">${esc(extHit.subtitle)}</p>
+          <p class="lead-p">${esc(kid ? extHit.leadKid : extHit.lead)}</p>
+        </div>`;
+      const goEl = document.getElementById('goMount');
+      if (GRAPH && extHit.related && extHit.related.length) {
+        const relNodes = extHit.related.map(rid => byId[rid]).filter(Boolean);
+        goEl.innerHTML = relNodes.length ? `
+          <section class="go-net-box" style="max-width:none">
+            <div class="go-net-hd">
+              <h3>이 실험실과 맞닿은 카드 이야기 (${relNodes.length}장)</h3>
+              <a class="hub-jump" href="index.html#hub">전권 탐색 허브 열기 →</a>
+            </div>
+            <div class="go-net-list">
+              ${relNodes.map(n => {
+                const href = n.deep ? n.deep : (n.inSite ? `index.html#c-${n.id}` : `index.html#hub?focus=${n.id}`);
+                return `<a class="go-net-item" href="${esc(href)}">
+                  <span class="go-net-th">${n.img && !n.typ ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : esc([...n.t][0] || '✦')}</span>
+                  <span class="go-net-tx"><span class="go-dir-tag">↔ 연결 이야기</span><b>${esc(n.t)}</b><span>${n.chNo}장 · ${esc(n.sub || n.setName || '')}</span></span>
+                </a>`;
+              }).join('')}
+            </div>
+          </section>` : '';
+      } else {
+        goEl.innerHTML = '';
+      }
+      return;
+    }
+
     window.BeyondMods.mount(modEl, C.mod, { preset: C.preset });
 
     const nodeMeta = byId[C.id];

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="art_rouault_v2_t art_rouault_v2_d">
+<title id="art_rouault_v2_t">조르주 루오의 원형: 중세 스테인드글라스 검은 납선 광학 원리</title>
+<desc id="art_rouault_v2_d">이 안내서가 그린 스테인드글라스 납선 단면·광학 대조 모형 · 조르주 루오 재단 사료와 색유리 공방 기법을 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="art_rouault_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="art_rouault_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="art_rouault_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="art_rouault_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="art_rouault_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="art_rouault_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="art_rouault_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="art_rouault_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="art_rouault_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+  <linearGradient id="art_rouault_v2_bleed" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ff5a4d"/>
+    <stop offset="35%" stop-color="#f595b8"/>
+    <stop offset="50%" stop-color="#fff0f7"/>
+    <stop offset="65%" stop-color="#a89ef5"/>
+    <stop offset="100%" stop-color="#3b82f6"/>
+  </linearGradient>
+    
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#art_rouault_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="48" y="48" width="1104" height="764" rx="16" fill="#231d18" stroke="#241911" stroke-width="4"/>
+<path d="M 128 656 V 338 A 196 196 0 0 1 520 338 V 656 Z" fill="#fffdf5" stroke="#6e5d4b" stroke-width="6"/><path d="M 134 650 V 338 A 190 190 0 0 1 324 148 V 650 Z" fill="#e03528"/><path d="M 324 148 A 190 190 0 0 1 514 338 V 650 H 324 Z" fill="#245ec9"/>
+<g class="s-layer" data-s="2"><rect x="234" y="168" width="180" height="476" fill="url(#art_rouault_v2_bleed)" filter="url(#art_rouault_v2_soft)"/><g class="lbl"><rect x="149.3" y="713.0" width="349.4" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="149.3" y="710.0" width="349.4" height="52" rx="28" fill="#b32e1f" stroke="#70180d" stroke-width="2.6"/><text x="324.0" y="747.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">선 없으면 빛이 번짐</text></g></g>
+<path d="M 680 656 V 338 A 196 196 0 0 1 1072 338 V 656 Z" fill="#14110f" stroke="#6e5d4b" stroke-width="6"/><path d="M 688 648 V 338 A 188 188 0 0 1 876 150 V 648 Z" fill="#d9261c"/><path d="M 876 150 A 188 188 0 0 1 1064 338 V 648 H 876 Z" fill="#1d4ed8"/><circle cx="876" cy="348" r="88" fill="#f5b824"/>
+<g class="s-layer" data-s="3"><circle cx="876" cy="348" r="88" fill="none" stroke="#110d0a" stroke-width="20"/><line x1="876" y1="148" x2="876" y2="260" stroke="#110d0a" stroke-width="20"/><line x1="876" y1="436" x2="876" y2="652" stroke="#110d0a" stroke-width="20"/><line x1="684" y1="348" x2="788" y2="348" stroke="#110d0a" stroke-width="20"/><line x1="964" y1="348" x2="1068" y2="348" stroke="#110d0a" stroke-width="20"/><circle cx="600" cy="410" r="84" fill="#fffaf0" stroke="url(#art_rouault_v2_gold)" stroke-width="5" filter="url(#art_rouault_v2_sh)"/><rect x="526" y="392" width="58" height="36" rx="3" fill="#d9261c" stroke="#241911" stroke-width="2"/><rect x="616" y="392" width="58" height="36" rx="3" fill="#1d4ed8" stroke="#241911" stroke-width="2"/><path d="M 568 376 H 632 V 392 H 608 V 428 H 632 V 444 H 568 V 428 H 592 V 392 H 568 Z" fill="#2c2825" stroke="#241911" stroke-width="2"/><line x1="876.0" y1="515.0" x2="672.0" y2="452.0" stroke="#cf9424" stroke-width="3.5" stroke-linecap="round"/><circle cx="876.0" cy="515.0" r="6.5" fill="#fae295" stroke="#cf9424" stroke-width="2.2"/><g class="lbl"><rect x="463.5" y="523.5" width="273.0" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="463.5" y="520.5" width="273.0" height="49" rx="28" fill="#fff8cc" stroke="#8f5c0d" stroke-width="2.6"/><text x="600.0" y="555.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#241911">H모양 검은 납선</text></g><g class="lbl"><rect x="685.4" y="711.0" width="381.2" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="685.4" y="708.0" width="381.2" height="56" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="876.0" y="748.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#241911">보석처럼 또렷한 색빛</text></g></g>
+<g class="lbl"><rect x="409.4" y="71.0" width="381.2" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="409.4" y="68.0" width="381.2" height="56" rx="28" fill="#fffaf0" stroke="#cf9424" stroke-width="2.6"/><text x="600.0" y="108.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#241911">빨강·파랑 색유리 창</text></g>
+</svg>

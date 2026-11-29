@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>별과 모닥불 사이</title>
+  <meta name="description" content="삼천 년 전 사막의 그늘과 새벽 호숫가, 별밤 한가운데 서서 숨을 고르는 고대 시간의 공간.">
+  <meta name="theme-color" content="#050914">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/journey.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.min.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 여백 없는 풀스크린(100vw × 100dvh) 실시간 Three.js 2.5D 깊이·대기 WebGL 캔버스 -->
+  <canvas id="worldCanvas" aria-label="삼천 년 전 고대 풍경 입체 공간"></canvas>
+
+  <!-- 가장자리 호흡 비네트 (박스 없이 자막 가독성만 확보하는 광학 그라데이션) -->
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <!-- 최소한의 상단 공중 바 -->
+  <header class="top-whisper-bar">
+    <a href="#home" class="brand-whisper" id="brandHomeLink">
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span id="brandTitleText">별과 모닥불 사이</span>
+      <small id="sceneLocationHint"></small>
+    </a>
+
+    <div class="top-controls">
+      <a href="../index.html#home" class="glass-pill" id="cbReturnPill" style="text-decoration:none"><span>← 문화 카드책</span></a>
+      <button type="button" class="glass-pill" id="audioToggleBtn" aria-pressed="false">
+        <span class="sound-wave-dot" aria-hidden="true"></span>
+        <span id="audioToggleLabel">밤바람과 장작불 소리 켜기</span>
+      </button>
+      <button type="button" class="glass-pill" id="openCanonDrawerBtn" aria-expanded="false">
+        <span>전권 서가</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1) 대문(Lobby 3D World): 설명 박스 제로, 한 줄의 시적 초대와 5개의 공중 등불 입구 -->
+  <section id="lobbyStage" class="stage-overlay" aria-label="별밤 광야 입구">
+    <div class="lobby-center-poem">
+      <p class="poem-whisper">잠시 불빛을 낮추면, 삼천 년 전의 밤바람과 모닥불이 말을 건넵니다</p>
+    </div>
+
+    <nav class="lantern-portals" aria-label="다섯 곳의 시간 여정">
+      <a href="#journey/gen-18" class="portal-node" data-portal="gen-18">
+        <span class="portal-ember" aria-hidden="true"></span>
+        <span class="portal-kicker">창세기 18장 · 정오 36°C</span>
+        <strong>마므레 상수리나무 그늘</strong>
+        <small>아지랑이 너머 서늘한 잎사귀 바람</small>
+      </a>
+      <a href="#journey/ruth-1-2" class="portal-node" data-portal="ruth-1-2">
+        <span class="portal-ember" aria-hidden="true"></span>
+        <span class="portal-kicker">룻기 1–2장 · 해 질 녘</span>
+        <strong>베들레헴 황금 보리밭</strong>
+        <small>저녁 서풍에 물결치는 이삭의 바다</small>
+      </a>
+      <a href="#journey/night-sky" class="portal-node" data-portal="night-sky">
+        <span class="portal-ember is-star" aria-hidden="true"></span>
+        <span class="portal-kicker">시편 8·19 &amp; 욥기 38장 · 자정</span>
+        <strong>광야의 별밤과 수금</strong>
+        <small>묘성과 삼성을 손끝으로 잇는 하늘</small>
+      </a>
+      <a href="#journey/luke-1-2" class="portal-node" data-portal="luke-1-2">
+        <span class="portal-ember" aria-hidden="true"></span>
+        <span class="portal-kicker">누가복음 1–2장 · 겨울 밤</span>
+        <strong>양치기 언덕의 불씨</strong>
+        <small>차가운 밤이슬 속 타오르는 모닥불</small>
+      </a>
+      <a href="#journey/john-21" class="portal-node" data-portal="john-21">
+        <span class="portal-ember" aria-hidden="true"></span>
+        <span class="portal-kicker">요한복음 21장 · 동트기 전</span>
+        <strong>새벽 갈릴리 호숫가</strong>
+        <small>푸른 물안개를 데우는 따뜻한 숯불</small>
+      </a>
+    </nav>
+  </section>
+
+  <!-- 2) 5대 대표 여정: 손끝 동작(Diegetic Action) + 2줄 시네마 자막 + 우하단 반투명 유리 서랍 -->
+  <section id="journeyStage" class="stage-overlay" hidden aria-live="polite">
+    <!-- 별밤(시 8·욥 38) 실제 성좌 좌표 투영 터치 레이어 -->
+    <div id="constellationOverlay" class="constellation-overlay" hidden></div>
+
+    <!-- 공간 속 사물(옹기 물병, 화덕 돌판, 숯불, 보리 이삭, 밤번 모닥불) 직접 터치 핫스팟 -->
+    <div id="diegeticHotspots" class="diegetic-hotspots"></div>
+
+    <!-- 하단 중앙 2줄 호흡 시네마 자막 -->
+    <div class="cinema-caption-zone">
+      <p class="caption-cue" id="captionCue"></p>
+      <div class="caption-lines" id="captionLines"></div>
+      <div class="rail-dots" id="railDots" role="tablist" aria-label="장면 발걸음"></div>
+    </div>
+
+    <!-- 우측 하단 반투명 유리 버튼 (기본 화면을 가리지 않고 눌렀을 때만 열림) -->
+    <div class="corner-glass-dock">
+      <button type="button" class="glass-pill" id="openDeepStoryBtn">📜 이 장면의 깊은 이야기</button>
+      <button type="button" class="glass-pill" id="openPauseNoteBtn">🤔 멈칫 노트</button>
+      <button type="button" class="glass-pill" id="openFerryDrawerBtn">⛵ 나루터 <small id="journeyFerryCount"></small></button>
+    </div>
+  </section>
+
+  <!-- 3) 전권 1,189장 통합 반투명 두루마리 리더 (흰색 표·가짜 줄글 제로) -->
+  <section id="scrollStage" class="stage-overlay scroll-stage" hidden>
+    <div class="scroll-sheet">
+      <div class="scroll-sheet-head">
+        <div>
+          <span class="scroll-era-whisper" id="scrollEraWhisper"></span>
+          <h1 class="scroll-book-title" id="scrollBookTitle"></h1>
+        </div>
+        <div class="scroll-nav-mini">
+          <a class="glass-icon-btn" id="prevChBtn" href="#home" title="이전 장">‹</a>
+          <button type="button" class="glass-pill compact" id="openChapterPickerBtn">장 선택</button>
+          <a class="glass-icon-btn" id="nextChBtn" href="#home" title="다음 장">›</a>
+        </div>
+      </div>
+
+      <!-- 장 번호 선택 접이식 바 -->
+      <div id="inlineChapterGrid" class="inline-chapter-grid" hidden></div>
+
+      <!-- 수제 산문이 있는 장만 '이야기 / 원문' 스위치 노출, 미집필 장은 깨끗한 원문 두루마리 직행 -->
+      <div class="scroll-mode-row" id="scrollModeRow"></div>
+
+      <!-- 본문 스크롤 영역 -->
+      <div class="scroll-reading-body" id="scrollReadingBody"></div>
+
+      <!-- 하단 봉인 등불 도크 -->
+      <div class="scroll-sheet-foot">
+        <button type="button" class="glass-pill" id="scrollPauseBtn">🤔 멈칫 노트</button>
+        <button type="button" class="glass-pill" id="scrollFerryBtn">⛵ 문화·그림과 질문 노트 <small id="scrollFerryCount"></small></button>
+        <div class="official-inline-links" id="scrollOfficialLinks"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 어두운 반투명 블러 서랍 (깊은 이야기 / 멈칫 노트 / 나루터 / 전권 서가 공용, 뒤의 3D와 사운드는 계속 살아 움직임) -->
+  <aside id="frostedDrawer" class="frosted-drawer" hidden aria-modal="false">
+    <div class="fd-header">
+      <div>
+        <span class="fd-kicker" id="drawerKicker"></span>
+        <h2 class="fd-title" id="drawerTitle"></h2>
+      </div>
+      <button type="button" class="glass-icon-btn" id="closeDrawerBtn" aria-label="서랍 닫기">×</button>
+    </div>
+    <div class="fd-content" id="drawerContent"></div>
+  </aside>
+
+  <!-- 고대 일상 감각 사전(183종) 반투명 미니 팝오버 -->
+  <div id="lexPopover" class="lex-popover" hidden role="dialog" aria-label="고대 일상 감각 사전">
+    <div class="lp-head">
+      <small id="lexPopCat"></small>
+      <button type="button" class="glass-icon-btn compact" id="closeLexPopBtn" aria-label="닫기">×</button>
+    </div>
+    <strong id="lexPopTerm"></strong>
+    <p class="lp-compare" id="lexPopCompare"></p>
+    <p class="lp-desc" id="lexPopDesc"></p>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

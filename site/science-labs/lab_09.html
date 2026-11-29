@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 09 — 알렉산드리아 에라토스테네스 하지 정오 영침 그림자 각도와 지구 둘레 실측 기하 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #ECE5D5;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_08.html">‹ 이전 도판 (08)</a>
+      <a href="lab_10.html">다음 도판 (10) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 09 · Hellenistic Spherical Astronomy &amp; Geodesy · Alexandria &amp; Syene, c. 240 BCE</p>
+    <h1 class="plate-title">알렉산드리아 에라토스테네스 하지 정오 영침 그림자 각도와 지구 둘레 실측 기하 실험기</h1>
+    <p class="plate-subtitle">평행 태양광선의 엇각 정리, 시에네 심정(深井) 수직 입사 조건 및 고대 스타디온(Stadion) 단위 환산 오차 분해 실험실</p>
+  </header>
+
+  <section class="plate-card" aria-label="에라토스테네스 지구 둘레 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 지구 자오선 단면과 평행 태양광선 엇각 기하도, 우측 상단 알렉산드리아 영침 그림자와 하단 시에네 우물 수직 채광 단면도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#C2922E"></span>태양 적위(δ)에 따른 평행 입사 광선 및 우물 내부 투사광</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>북측 관측지(알렉산드리아) 수직 영침(Gnomon) 및 그림자</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>시에네(북위 24.09°) 기준 반경선 및 자오선 호(Arc)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>지구 중심각(Δφ)과 영침 천정거리(ζ) 동위·엇각 호</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slLat">북측 관측지 위도 (φ_N)</label>
+          <span class="control-val" id="valLat">31.20 °N</span>
+        </div>
+        <input type="range" id="slLat" min="25.50" max="41.90" step="0.05" value="31.20">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDecl">태양 적위 (계절 · 기원전 240년)</label>
+          <span class="control-val" id="valDecl">+23.72 °</span>
+        </div>
+        <input type="range" id="slDecl" min="-23.72" max="23.72" step="0.12" value="23.72">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slStad">1 스타디온(Stadion) 환산 길이</label>
+          <span class="control-val" id="valStad">157.5 m</span>
+        </div>
+        <input type="range" id="slStad" min="150.0" max="195.0" step="0.5" value="157.5">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slGnomon">청동 영침(Gnomon) 높이</label>
+          <span class="control-val" id="valGnomon">100 cm</span>
+        </div>
+        <input type="range" id="slGnomon" min="30" max="200" step="5" value="100">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="egypt">하지 정오 · 이집트 여정 스타디온 (157.5m → 39,375km)</button>
+      <button type="button" class="preset-btn" data-preset="attic">하지 정오 · 아티카 스타디온 (185.0m → 46,250km)</button>
+      <button type="button" class="preset-btn" data-preset="equinox">춘·추분 정오 비교 (적위 0° · 시에네 우물 벽면 그림자 발생)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">북측 천정각 / 그림자 길이</div>
+          <div class="metric-num"><span id="mZen">7.48</span><span class="metric-unit">° (<span id="mShad">13.1</span>cm)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">시에네 천정각 / 우물 바닥광</div>
+          <div class="metric-num"><span id="mZenS">0.37</span><span class="metric-unit">° (<span id="mWell">도달</span>)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">태양 시직경 반영(Penumbra)</div>
+          <div class="metric-num"><span id="mPen">4.73</span><span class="metric-unit">mm</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">보측 자오선 거리 (D)</div>
+          <div class="metric-num"><span id="mArcSt">5000</span><span class="metric-unit">스타디아 (<span id="mArcKm">787.5</span>km)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">동시 영침 차분 지구 둘레</div>
+          <div class="metric-num"><span id="mCircSim">39873</span><span class="metric-unit">km (<span id="mErrSim">-0.34</span>%)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">25만 스타디아 환산치</div>
+          <div class="metric-num"><span id="mErat">39375</span><span class="metric-unit">km</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(obsLatDeg, solarDeclDeg, stadionM, gnomonCm) {
+    const LAT_SYENE = 24.09;
+    const EARTH_MERID_KM = 40007.863;
+
+    const zenithObs = Math.abs(obsLatDeg - solarDeclDeg);
+    const zenithSyene = Math.abs(LAT_SYENE - solarDeclDeg);
+    const deltaLatTrue = Math.abs(obsLatDeg - LAT_SYENE);
+
+    const shadowObsCm = gnomonCm * Math.tan((zenithObs * Math.PI) / 180.0);
+    const shadowSyeneCm = gnomonCm * Math.tan((zenithSyene * Math.PI) / 180.0);
+    const penumbraMm = 10.0 * gnomonCm * (
+      Math.tan((Math.min(89.0, zenithObs + 0.266) * Math.PI) / 180.0) -
+      Math.tan((zenithObs * Math.PI) / 180.0)
+    );
+
+    const distStadia = 5000.0 * (deltaLatTrue / (31.20 - LAT_SYENE));
+    const distKm = (distStadia * stadionM) / 1000.0;
+
+    const circTwoStationStadia = (360.0 / Math.max(deltaLatTrue, 0.1)) * distStadia;
+    const circTwoStationKm = (circTwoStationStadia * stadionM) / 1000.0;
+
+    const circWellStadia = (360.0 / Math.max(zenithObs, 0.2)) * distStadia;
+    const circWellKm = (circWellStadia * stadionM) / 1000.0;
+
+    const erat250kKm = (250000.0 * stadionM) / 1000.0;
+    const errTwoStationPct = ((circTwoStationKm - EARTH_MERID_KM) / EARTH_MERID_KM) * 100.0;
+    const errWellPct = ((circWellKm - EARTH_MERID_KM) / EARTH_MERID_KM) * 100.0;
+    const wellIlluminated = zenithSyene <= 1.25;
+
+    return {
+      zenithObsDeg: Number(zenithObs.toFixed(3)),
+      zenithSyeneDeg: Number(zenithSyene.toFixed(3)),
+      shadowObsCm: Number(shadowObsCm.toFixed(2)),
+      shadowSyeneCm: Number(shadowSyeneCm.toFixed(2)),
+      penumbraBlurMm: Number(penumbraMm.toFixed(2)),
+      arcStadia: Number(distStadia.toFixed(1)),
+      arcKm: Number(distKm.toFixed(2)),
+      circWellStadia: Number(circWellStadia.toFixed(0)),
+      circWellKm: Number(circWellKm.toFixed(1)),
+      errWellPct: Number(errWellPct.toFixed(2)),
+      circSimultaneousKm: Number(circTwoStationKm.toFixed(1)),
+      errSimultaneousPct: Number(errTwoStationPct.toFixed(2)),
+      erat250kKm: Number(erat250kKm.toFixed(1)),
+      syeneWellLit: wellIlluminated
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slLat = document.getElementById('slLat');
+  const slDecl = document.getElementById('slDecl');
+  const slStad = document.getElementById('slStad');
+  const slGnomon = document.getElementById('slGnomon');
+
+  const dom = {
+    valLat: document.getElementById('valLat'),
+    valDecl: document.getElementById('valDecl'),
+    valStad: document.getElementById('valStad'),
+    valGnomon: document.getElementById('valGnomon'),
+    mZen: document.getElementById('mZen'),
+    mShad: document.getElementById('mShad'),
+    mZenS: document.getElementById('mZenS'),
+    mWell: document.getElementById('mWell'),
+    mPen: document.getElementById('mPen'),
+    mArcSt: document.getElementById('mArcSt'),
+    mArcKm: document.getElementById('mArcKm'),
+    mCircSim: document.getElementById('mCircSim'),
+    mErrSim: document.getElementById('mErrSim'),
+    mErat: document.getElementById('mErat'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { lat: 31.20, decl: 23.72, stad: 157.5, gnomon: 100, metrics: null };
+  let frameCount = 0;
+
+  function drawScene() {
+    frameCount++;
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.56);
+
+    // --- LEFT PANEL: Spherical Earth Meridian & Parallel Solar Rays Alternate-Angles Geometry ---
+    ctx.fillStyle = '#EAE2D0';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const ex = splitX * 0.36;
+    const ey = H * 0.56;
+    const R = 178;
+
+    // Parallel golden solar rays arriving from right at declination angle state.decl relative to Equator (+X)
+    const declRad = (state.decl * Math.PI) / 180.0;
+    const rayDirX = -Math.cos(declRad);
+    const rayDirY = Math.sin(declRad);
+
+    ctx.strokeStyle = 'rgba(194, 146, 46, 0.45)';
+    ctx.lineWidth = 1.8;
+    for (let i = -5; i <= 5; i++) {
+      const perpX = -rayDirY, perpY = rayDirX;
+      const sx = ex + perpX * (i * 34) - rayDirX * 300;
+      const sy = ey + perpY * (i * 34) - rayDirY * 300;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + rayDirX * 520, sy + rayDirY * 520);
+      ctx.stroke();
+    }
+
+    // Earth meridian disk
+    ctx.fillStyle = '#D7CCB7';
+    ctx.strokeStyle = '#6E6454';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(ex, ey, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Equator dashed axis
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = '#8F826C';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(ex - R, ey); ctx.lineTo(ex + R + 24, ey); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex, ey - R - 16); ctx.lineTo(ex, ey + R); ctx.stroke();
+    ctx.restore();
+
+    // Syene radial vector (24.09 deg N) & Northern Observer radial vector (state.lat deg N)
+    // Angle above +X equator in canvas coords (-Y is North): angCanvas = -latRad
+    const syeneRad = (24.09 * Math.PI) / 180.0;
+    const obsRad = (state.lat * Math.PI) / 180.0;
+
+    const sxSurf = ex + R * Math.cos(syeneRad);
+    const sySurf = ey - R * Math.sin(syeneRad);
+    const oxSurf = ex + R * Math.cos(obsRad);
+    const oySurf = ey - R * Math.sin(obsRad);
+
+    // Highlighted meridional arc between Syene and Observer
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(ex, ey, R, -obsRad, -syeneRad);
+    ctx.stroke();
+
+    // Radial lines from Earth center O through Syene & Observer (extending outward as gnomon!)
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(sxSurf, sySurf); ctx.stroke();
+
+    const gnomonExt = 46;
+    const gxTip = ex + (R + gnomonExt) * Math.cos(obsRad);
+    const gyTip = ey - (R + gnomonExt) * Math.sin(obsRad);
+    ctx.strokeStyle = '#944A35';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(gxTip, gyTip); ctx.stroke();
+
+    // Central angle arc at O
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(ex, ey, 48, -obsRad, -syeneRad);
+    ctx.stroke();
+
+    // Emphasized solar ray grazing gnomon tip at Northern Observer!
+    ctx.strokeStyle = '#C2922E';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(gxTip - rayDirX * 140, gyTip - rayDirY * 140);
+    ctx.lineTo(gxTip + rayDirX * 65, gyTip + rayDirY * 65);
+    ctx.stroke();
+
+    // Station dots
+    ctx.fillStyle = '#386961';
+    ctx.beginPath(); ctx.arc(sxSurf, sySurf, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#944A35';
+    ctx.beginPath(); ctx.arc(oxSurf, oySurf, 5, 0, Math.PI * 2); ctx.fill();
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL TOP: Alexandria Gnomon & Shadow Triangle ---
+    const rx0 = splitX + 1;
+    const rw = W - rx0;
+    const midY = Math.round(H * 0.52);
+
+    ctx.fillStyle = '#F4EFE3';
+    ctx.fillRect(rx0, 0, rw, midY);
+
+    const groundGy = midY - 38;
+    ctx.fillStyle = '#D5CBB8';
+    ctx.fillRect(rx0, groundGy, rw, midY - groundGy);
+    ctx.strokeStyle = '#8F826C';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(rx0, groundGy); ctx.lineTo(W, groundGy); ctx.stroke();
+
+    const gBaseX = rx0 + rw * 0.34;
+    const gHeightPx = 82 + (state.gnomon / 200) * 86;
+    const gTopY = groundGy - gHeightPx;
+    const zenRad = (m.zenithObsDeg * Math.PI) / 180.0;
+    const shadowPx = Math.min(rw * 0.58, gHeightPx * Math.tan(zenRad));
+
+    // Shadow wedge + dark ground shadow bar
+    ctx.fillStyle = 'rgba(35, 31, 27, 0.14)';
+    ctx.beginPath();
+    ctx.moveTo(gBaseX, gTopY);
+    ctx.lineTo(gBaseX + shadowPx, groundGy);
+    ctx.lineTo(gBaseX, groundGy);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = '#231F1B';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(gBaseX, groundGy); ctx.lineTo(gBaseX + shadowPx, groundGy); ctx.stroke();
+
+    // Bronze obelisk / gnomon rod
+    ctx.fillStyle = '#944A35';
+    ctx.beginPath();
+    ctx.moveTo(gBaseX - 5, groundGy);
+    ctx.lineTo(gBaseX - 2, gTopY);
+    ctx.lineTo(gBaseX + 2, gTopY);
+    ctx.lineTo(gBaseX + 5, groundGy);
+    ctx.closePath();
+    ctx.fill();
+
+    // Solar ray hitting gnomon tip + zenith angle arc
+    ctx.strokeStyle = '#C2922E';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(gBaseX - Math.sin(zenRad) * 60, gTopY - Math.cos(zenRad) * 60);
+    ctx.lineTo(gBaseX + shadowPx, groundGy);
+    ctx.stroke();
+
+    if (m.zenithObsDeg > 1.5) {
+      ctx.strokeStyle = '#3C566E';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(gBaseX, gTopY, 36, Math.PI * 0.5 - zenRad, Math.PI * 0.5);
+      ctx.stroke();
+    }
+
+    // Horizontal divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(rx0, midY); ctx.lineTo(W, midY); ctx.stroke();
+
+    // --- RIGHT PANEL BOTTOM: Syene Deep Stone Well Illumination Check ---
+    ctx.fillStyle = '#EBE3D3';
+    ctx.fillRect(rx0, midY + 1, rw, H - midY - 1);
+
+    const wTopY = midY + 46;
+    const wBotY = H - 28;
+    const wellCx = rx0 + rw * 0.50;
+    const wellHalfW = 28;
+
+    // Surrounding bedrock around Syene shaft
+    ctx.fillStyle = '#C9BDA6';
+    ctx.fillRect(rx0, wTopY, rw, H - wTopY);
+
+    // Dark vertical well shaft
+    ctx.fillStyle = '#332E28';
+    ctx.fillRect(wellCx - wellHalfW, wTopY, wellHalfW * 2, wBotY - wTopY);
+
+    // Sunbeam entering Syene well at angle zenithSyeneDeg
+    const syeneZenSigned = ((24.09 - state.decl) * Math.PI) / 180.0;
+    const shiftAtBottom = (wBotY - wTopY) * Math.tan(syeneZenSigned);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(wellCx - wellHalfW, wTopY, wellHalfW * 2, wBotY - wTopY);
+    ctx.clip();
+
+    ctx.fillStyle = 'rgba(218, 174, 68, 0.52)';
+    ctx.beginPath();
+    ctx.moveTo(wellCx - wellHalfW, wTopY);
+    ctx.lineTo(wellCx + wellHalfW, wTopY);
+    ctx.lineTo(wellCx + wellHalfW + shiftAtBottom, wBotY);
+    ctx.lineTo(wellCx - wellHalfW + shiftAtBottom, wBotY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Well bottom water reflection (glows bright gold/verdigris when lit at solstice!)
+    ctx.fillStyle = m.syeneWellLit ? '#64B0A2' : '#2C424A';
+    ctx.fillRect(wellCx - wellHalfW, wBotY - 14, wellHalfW * 2, 14);
+    ctx.restore();
+
+    // Masonry wellhead coping stones
+    ctx.fillStyle = '#9C917D';
+    ctx.fillRect(wellCx - wellHalfW - 16, wTopY - 12, 16, 12);
+    ctx.fillRect(wellCx + wellHalfW, wTopY - 12, 16, 12);
+  }
+
+  function updateUI() {
+    state.lat = parseFloat(slLat.value);
+    state.decl = parseFloat(slDecl.value);
+    state.stad = parseFloat(slStad.value);
+    state.gnomon = parseFloat(slGnomon.value);
+
+    const m = computePhysics(state.lat, state.decl, state.stad, state.gnomon);
+    state.metrics = m;
+
+    dom.valLat.textContent = state.lat.toFixed(2) + ' °N';
+    dom.valDecl.textContent = (state.decl >= 0 ? '+' : '') + state.decl.toFixed(2) + ' °';
+    dom.valStad.textContent = state.stad.toFixed(1) + ' m';
+    dom.valGnomon.textContent = state.gnomon.toFixed(0) + ' cm';
+
+    dom.mZen.textContent = m.zenithObsDeg.toFixed(2);
+    dom.mShad.textContent = m.shadowObsCm.toFixed(1);
+    dom.mZenS.textContent = m.zenithSyeneDeg.toFixed(2);
+    dom.mWell.textContent = m.syeneWellLit ? '수면 직사' : '벽면 차폐';
+    dom.mPen.textContent = m.penumbraBlurMm.toFixed(2);
+    dom.mArcSt.textContent = m.arcStadia.toFixed(0);
+    dom.mArcKm.textContent = m.arcKm.toFixed(1);
+    dom.mCircSim.textContent = m.circSimultaneousKm.toFixed(0);
+    dom.mErrSim.textContent = (m.errSimultaneousPct >= 0 ? '+' : '') + m.errSimultaneousPct.toFixed(2);
+    dom.mErat.textContent = m.erat250kKm.toFixed(0);
+
+    let s1, s2;
+    if (!m.syeneWellLit) {
+      s1 = `태양 적위가 ${state.decl >= 0 ? '+' : ''}${state.decl.toFixed(2)}°인 계절에는 시에네(북위 24.09°)에서도 정오 천정각이 ${m.zenithSyeneDeg.toFixed(2)}°로 벌어져 깊은 우물 바닥까지 직사광선이 닿지 않고 내벽에 그림자가 드리워진다.`;
+      s2 = `따라서 하지가 아닌 날에는 반드시 두 도시에서 동시에 영침 천정각의 차분(Δζ = ${(Math.abs(state.lat - 24.09)).toFixed(2)}°)을 측정해야만 실제 자오선 둘레(40,008km) 대비 ${m.errSimultaneousPct >= 0 ? '+' : ''}${m.errSimultaneousPct.toFixed(2)}% 오차의 정확한 지구 크기를 산출할 수 있다.`;
+    } else {
+      s1 = `기원전 240년 하지 정오(황도 경사각 +23.72°), 시에네 우물 수면에 태양이 수직에 가깝게 비칠 때 북위 ${state.lat.toFixed(2)}°의 ${state.gnomon.toFixed(0)}cm 영침은 ${m.shadowObsCm.toFixed(1)}cm의 그림자(천정각 ${m.zenithObsDeg.toFixed(2)}°, 태양 반시직경 반영 흐림 ${m.penumbraBlurMm.toFixed(2)}mm)를 만든다.`;
+      s2 = `에라토스테네스가 원주의 1/50(7.2°)과 보측 거리 5,000스타디아로부터 도출한 250,000스타디아는 1스타디온=${state.stad.toFixed(1)}m 기준 ${m.erat250kKm.toFixed(0)}km로 환산되어, 고대 기하학과 걸음 측량만으로 현대 지구 자오선 둘레에 육박한 정밀도를 보여준다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+    drawScene();
+  }
+
+  [slLat, slDecl, slStad, slGnomon].forEach((el) => el.addEventListener('input', updateUI));
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'egypt') {
+        slLat.value = '31.20'; slDecl.value = '23.72'; slStad.value = '157.5'; slGnomon.value = '100';
+      } else if (p === 'attic') {
+        slLat.value = '31.20'; slDecl.value = '23.72'; slStad.value = '185.0'; slGnomon.value = '100';
+      } else if (p === 'equinox') {
+        slLat.value = '31.20'; slDecl.value = '0.00'; slStad.value = '157.5'; slGnomon.value = '100';
+      }
+      updateUI();
+    });
+  });
+
+  let inViewport = true;
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) drawScene();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  updateUI();
+
+  window.__labTelemetry = {
+    labId: 'lab_09',
+    computePhysics: computePhysics,
+    get isRunning() { return false; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: function () {},
+    ensureRunning: function () { if (inViewport) drawScene(); }
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

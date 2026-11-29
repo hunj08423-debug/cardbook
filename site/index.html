@@ -275,7 +275,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .sh-fig{margin:0;background:#120E0B;border-radius:18px 18px 0 0;overflow:hidden}
 @media (min-width:761px){.sh-fig{border-radius:16px 16px 0 0}}
 .sh-frame{position:relative;display:grid;place-items:center;overflow:hidden;max-height:62svh}
-.sh-frame img{max-width:100%;max-height:62svh;width:auto;height:auto;transform-origin:var(--fx,50%) var(--fy,50%);transform:scale(var(--fz,1));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.sh-frame img{max-width:100%;max-height:62svh;width:auto;height:auto;transform-origin:var(--fx,50%) var(--fy,50%);transform:scale(var(--fz,1));transition:transform 1.2s cubic-bezier(.2,.8,.2,1),transform-origin 1.2s cubic-bezier(.2,.8,.2,1)}
 .sh-cap{display:block;padding:7px 14px 9px;font:12px/1.5 var(--sans);color:#A99E8B;background:#120E0B}
 .sh-cap a{color:#D8C9A8}
 .story{background:#1A1511;color:#F1E8D6;padding:16px max(18px,env(safe-area-inset-left,0px)) 14px}
@@ -674,7 +674,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 'use strict';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const BUILT = '2026년 11월 17일';
+const BUILT = '2026년 11월 30일';
 let IX = null; const CHD = {};
 let P = {got: {}, last: '', kid: false, ord: [], seen: {}};
 const KEY = 'book-v1';
@@ -740,7 +740,7 @@ async function getJSON(u){ const r = await fetch(u); if (!r.ok) throw new Error(
 async function loadCh(id){
   if (!CHD[id]) {
     const d = await getJSON(`data/ch-${id}.json`);
-    for (const [cid, m] of Object.entries(MY)) { const c = d.cards[cid]; if (c) Object.assign(c, {cr: m.cr, cru: m.u, alt: m.alt, qf: [m.cv[0], m.cv[1], 1]}); }
+    for (const [cid, m] of Object.entries(MY)) { const c = d.cards[cid]; if (c) Object.assign(c, {cr: m.cr, cru: m.u, alt: m.alt, qf: [m.cv[0], m.cv[1], 1], scenes: (c.scenes || []).map(x => x.f ? {...x, f: [m.cv[0], m.cv[1], 1]} : x)}); }   // 직접 넣은 사진은 원래 그림과 구도가 달라서, 이야기 장면에서 확대하지 않아요
     CHD[id] = d;
   }
   return CHD[id];
@@ -937,7 +937,6 @@ function renderHome(){
   <section class="wrap sec">${secH('마음을 움직이는 이야기', `카드 한 장으로는 다 못 한 이야기 ${IX.storyOrder.length}편이에요. 날마다 다른 이야기가 앞에 놓여요.`, '<a class="sec-more" href="#stories">모두 보기</a>')}<div class="sshelf">${so.map(storyCard).join('')}</div></section>
   <section class="wrap sec">${secH('열두 장', '마음 가는 장부터 펼쳐 보세요.', '<a class="sec-more" href="#toc">차례</a>')}<div class="ctiles">${IX.chapters.map(chTile).join('')}</div></section>
   <section class="wrap sec">${secH('꼭 만나 보세요', '처음 만나는 사람에게 먼저 권하고 싶은 것들이에요.', '<a class="sec-more" href="#all">모두 둘러보기</a>')}<div class="shelf">${musts.map(id => card(id)).join('')}</div></section>
-  <section class="wrap sec"><a class="pil" href="#pilgrim">${PILGRIM_SVG}<span class="pil-in"><span class="pil-k">특집</span><span class="pil-t">${esc(IX.pil.h)}</span><span class="pil-s">${esc(IX.pil.s)}</span><span class="pil-go">특집 읽기</span></span></a></section>
   <section class="wrap sec">${albumStrip(got, total)}</section>
   <nav class="wrap foot-links" aria-label="더 둘러보기"><a class="chip" href="#all">모두 둘러보기 ${Object.keys(IX.items).length}가지</a><a class="chip" href="#stories">긴 이야기 ${IX.storyOrder.length}편</a><a class="chip" href="#notes">만든 이의 노트</a></nav>`;
   try { sessionStorage.setItem('rib', '1'); } catch (e) {}
@@ -1254,7 +1253,10 @@ function renderNotes(){
   view.innerHTML = `<div class="wrap narrow band"><section class="leaf"><div class="leaf-in notes">
     <h1 class="h2">만든 이의 노트</h1>
     <p class="rub">이 책은</p>
-    <p>기독교 문화를 처음 만나는 사람을 위해, 그림과 노래, 성당과 책, 사람들의 이야기를 카드로 모은 책이에요. 카드마다 확인한 출처를 달았고, 전설이나 확실하지 않은 이야기는 그렇다고 밝혔어요.</p>
+    <p>기독교 문화를 처음 만나는 사람을 위해, 그림과 노래, 성당과 책, 사람들의 이야기를 카드로 모은 책이에요. 교회나 기관이 아니라, 한 사람의 봉사자가 비영리로 만들고 있어요.</p>
+    <p>카드마다 출처를 달았고, 전설이나 확실하지 않은 이야기는 그렇다고 밝혔어요. 다만 글의 초안은 AI의 도움을 받아 썼고, 아직 전문가의 검수를 마치지 않았어요. 그래서 틀린 곳이 있을 수 있어요. 찾는 대로 고쳐 갈게요.</p>
+    <p class="rub">여러 교회의 이야기</p>
+    <p>가톨릭, 정교회와 동방의 여러 교회, 성공회, 개신교까지 여러 교회의 문화를 함께 담았어요. 저마다 자기 전통을 어떻게 이해하는지 소개할 뿐, 어느 교회의 가르침이나 신앙 행위를 권하거나 옳고 그름을 가리려는 책은 아니에요.</p>
     <p class="rub">왜 카드일까요</p>
     <p>손바닥만 한 그림 카드를 간직하는 일은 오래된 전통이에요. 성인이나 성경 장면을 그린 작은 카드(홀리 카드)는 15세기 중반부터 만들어졌고, 뒷면에는 흔히 기도문이 적혔어요. 지금도 많은 사람이 이런 카드를 모아요. 이 책의 카드도 하루에 한 장씩, 마음에 남은 이야기를 간직하는 자리예요.</p>
     <p style="font:13px/1.7 var(--sans);color:var(--ink2)">출처: <a href="https://en.wikipedia.org/wiki/Holy_card" target="_blank" rel="noopener">위키백과 Holy card</a></p>
@@ -1262,7 +1264,7 @@ function renderNotes(){
     <p>표지의 리본은 오늘의 교회력 색을 따라 바뀌어요. 가톨릭과 많은 개신교회가 쓰는 서방 교회의 달력을 따랐어요. 대림절과 사순절은 보라(어떤 교회는 대림절에 파랑), 성탄과 부활 시기는 흰색, 종려주일과 성금요일, 성령강림절은 붉은색, 나머지 연중 시기는 초록이에요. 정교회는 달력도 색도 조금 달라요. 오늘은 ‘${esc(s.k)}’${ira(s.k)} ${esc(s.word)} 리본이에요.</p>
     <p style="font:13px/1.7 var(--sans);color:var(--ink2)">출처: <a href="https://en.wikipedia.org/wiki/Liturgical_colours" target="_blank" rel="noopener">위키백과 Liturgical colours</a></p>
     <p class="rub">사진과 글자 그림</p>
-    <p>사진과 그림은 저작권이 끝났거나 자유 이용이 허락된 것, 그리고 주인에게 이 책에서 쓰도록 따로 허락받은 사진만 쓰고, 카드마다 출처를 적었어요. 영화나 책 그림, 허락받지 못한 사람의 사진처럼 쓸 수 없는 것은 이 책에서 만든 글자 그림으로 대신했어요.</p>
+    <p>사진과 그림은 저작권이 끝났거나 자유 이용이 허락된 것, 그리고 주인에게 이 책에서 쓰도록 따로 허락받은 사진만 쓰고, 카드마다 출처를 적었어요. 영화나 책 그림, 허락받지 못한 사람의 사진처럼 쓸 수 없는 것은 이 책에서 만든 글자 그림으로 대신했어요. ‘AI 상상도’라고 적힌 그림과 영상은 AI로 만든 상상도라 실제 모습과 다를 수 있어요.</p>
     <p class="rub">나눠 쓰기</p>
     <p>이 책의 글은 출처(「처음 만나는 기독교 문화」)를 밝히면 비영리로 자유롭게 나누고 고쳐 써도 돼요. 고쳤다면 고쳤다고 밝히고, 고친 글도 같은 조건으로 나눠 주세요. 돈을 받는 곳에서 쓰려면 따로 허락을 받아야 해요. 표준 약속으로는 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>이에요.</p>
     <p>사진과 그림은 이 약속과 따로, 카드마다 적힌 출처와 조건을 따라요. ‘허락을 받아 씀’이라고 적힌 사진은 주인이 이 책에만 허락한 것이라 다른 곳에서는 쓸 수 없어요.</p>
@@ -1301,6 +1303,16 @@ function leaveSheet(){ location.hash = base; }
 sheet.addEventListener('click', e => { if (e.target === sheet) leaveSheet(); });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#gfx').hidden) { closeMoment(); return; } if (!sheet.hidden) leaveSheet(); });
 
+/* 그림 확대: f = [x%, y%, 배율]은 ‘보여 줄 곳의 가운데’예요. 그 점이 화면 가운데에 오게 하되, 그림 밖(빈 곳)이 보이지 않게 가장자리에서 멈춰요. */
+function zoomAt(img, f){
+  const z = +f[2] || 1, box = img.parentElement || img, W = img.offsetWidth || 1, H = img.offsetHeight || 1, Wc = box.clientWidth || W, Hc = box.clientHeight || H;
+  if (z <= 1.001) return {o: `${f[0]}% ${f[1]}%`, z: 1};
+  let cw = W, ch = H, ox = 0, oy = 0;
+  if (img.naturalWidth && getComputedStyle(img).objectFit === 'contain') { const r = Math.min(W / img.naturalWidth, H / img.naturalHeight); cw = img.naturalWidth * r; ch = img.naturalHeight * r; ox = (W - cw) / 2; oy = (H - ch) / 2; }
+  const il = box === img ? 0 : img.offsetLeft, it = box === img ? 0 : img.offsetTop;
+  const ax = (p, L, Lc, c, o, at) => { const ww = Lc / z, lo = at + o, P = lo + p / 100 * c, hi = lo + c - ww; const s = hi < lo ? lo + c / 2 - ww / 2 : Math.max(lo, Math.min(hi, P - ww / 2)); return ((s * z / (z - 1)) - at) / L * 100; };
+  return {o: `${ax(+f[0], W, Wc, cw, ox, il).toFixed(2)}% ${ax(+f[1], H, Hc, ch, oy, it).toFixed(2)}%`, z};
+}
 function drawCard(c, chd){
   const kid = P.kid, s = IX.sets[c.set], ch = chOf(s.ch), it = c.item ? chd.items[c.item] : null, st = stageOf(c.id), qf = c.qf || [50, 50, 1];
   const deep = IX.deep[c.id];
@@ -1341,7 +1353,7 @@ function drawCard(c, chd){
   let i = 0;
   const draw = () => {
     const x = sc[i], f = x.f || [50, 50, 1];
-    im.style.setProperty('--fx', f[0] + '%'); im.style.setProperty('--fy', f[1] + '%'); im.style.setProperty('--fz', f[2] || 1);
+    const zz = zoomAt(im, f); im.style.transformOrigin = zz.o; im.style.setProperty('--fz', zz.z);
     $('#stText').textContent = P.kid ? (x.kid || x.t) : x.t;
     $('#stDots').innerHTML = sc.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
     $('#stPrev').disabled = i === 0;
@@ -1352,7 +1364,7 @@ function drawCard(c, chd){
   $('#stNext').onclick = () => {
     if (i < sc.length - 1) { i++; draw(); return; }
     if (collect(c.id)) { $('#gotNote').innerHTML = gotLine(c.id); $('#stGo').textContent = '이야기 다시 보기'; }
-    i = 0; box.hidden = true; im.style.setProperty('--fz', 1); im.style.setProperty('--fx', '50%'); im.style.setProperty('--fy', '50%');
+    i = 0; box.hidden = true; im.style.setProperty('--fz', 1); im.style.transformOrigin = '50% 50%';
   };
   if (autoStory === c.id) { autoStory = null; if (sc.length && !stageOf(c.id)) $('#stGo').click(); }
 }
@@ -1483,12 +1495,16 @@ window.addEventListener('hashchange', route);
   await route();
 })();
 </script>
-<link rel="stylesheet" href="ext/beyond-mods.css?v=6">
-<link rel="stylesheet" href="ext/explore-hub.css?v=6">
-<link rel="stylesheet" href="ext/curated-passport.css?v=6">
-<script defer src="ext/beyond-mods.js?v=6"></script>
-<script defer src="ext/explore-hub.js?v=6"></script>
-<script defer src="ext/curated-passport.js?v=6"></script>
+<link rel="stylesheet" href="ext/beyond-mods.css?v=7">
+<link rel="stylesheet" href="ext/explore-hub.css?v=18">
+<link rel="stylesheet" href="ext/curated-passport.css?v=8">
+<link rel="stylesheet" href="ext/exhibit-home.css?v=8">
+<link rel="stylesheet" href="ext/unified-wing.css?v=1">
+<script defer src="ext/beyond-mods.js?v=7"></script>
+<script defer src="ext/explore-hub.js?v=51"></script>
+<script defer src="ext/curated-passport.js?v=9"></script>
+<script defer src="ext/exhibit-home.js?v=9"></script>
+<script defer src="ext/unified-wing.js?v=3"></script>
 
 </body>
 </html>

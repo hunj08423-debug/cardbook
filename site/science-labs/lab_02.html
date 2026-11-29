@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 02 — 고대 지중해 곡물선 사각돛 양력·항력 및 유라굴로 표류 벡터 계산기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #EAE3D2;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+    --umber: #6C5345;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_01.html">‹ 이전 도판 (01)</a>
+      <a href="lab_03.html">다음 도판 (03) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 02 · Ancient Naval Aerodynamics &amp; Seamanship · Central Mediterranean, 1st c. CE</p>
+    <h1 class="plate-title">고대 지중해 곡물선 사각돛 양력·항력 및 가을 북동 돌풍(유라굴로) 표류 벡터 계산기</h1>
+    <p class="plate-subtitle">알렉산드리아 곡물 수송선(Navis Oneraria)의 공력·유체저항 평형 방정식과 크레타-몰타 476해리 표류 궤적 시뮬레이터</p>
+  </header>
+
+  <section class="plate-card" aria-label="고대 곡물선 항해 역학 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 선체 사각돛 공력 벡터 평형도와 우측 중앙 지중해 크레타-시르티스-몰타 항적도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>진풍향(True Wind) 기류 및 파랑 방향</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>사각돛 양력(Lift) 벡터</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>사각돛·선체 항력(Drag) 및 시르티스 위험 구역</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>실제 대지 침로(COG) 및 가우다→몰타 표류 궤적</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slTwa">선수 기준 진풍각 (TWA)</label>
+          <span class="control-val" id="valTwa">115 °</span>
+        </div>
+        <input type="range" id="slTwa" min="50" max="180" step="1" value="115">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slWind">진풍속 (보퍼트 풍력)</label>
+          <span class="control-val" id="valWind">18 kt</span>
+        </div>
+        <input type="range" id="slWind" min="6" max="48" step="1" value="18">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slYard">활대(Yard) 조임각</label>
+          <span class="control-val" id="valYard">55 °</span>
+        </div>
+        <input type="range" id="slYard" min="38" max="90" step="1" value="55">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slReef">전개 범장 면적 비율</label>
+          <span class="control-val" id="valReef">85 %</span>
+        </div>
+        <input type="range" id="slReef" min="8" max="100" step="1" value="85">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="reach">순항 횡풍 항해 (TWA 115° · 18kt)</button>
+      <button type="button" class="preset-btn" data-preset="euraquilo">유라굴로(ENE 40kt) 폭풍 축범 표류 — 가우다→몰타 14일</button>
+      <button type="button" class="preset-btn" data-preset="downwind">순풍 만범 주행 (TWA 175° · 활대 88°)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">대지 선속 (SOG)</div>
+          <div class="metric-num"><span id="mSog">4.48</span><span class="metric-unit">kt</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">전진 / 횡표류 성분</div>
+          <div class="metric-num"><span id="mSurge">4.34</span><span class="metric-unit">/ <span id="mSway">1.11</span> kt</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">횡류각 (Leeway)</div>
+          <div class="metric-num"><span id="mLeeway">14.4</span><span class="metric-unit">°</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">사각돛 양력 / 항력</div>
+          <div class="metric-num"><span id="mLift">13.0</span><span class="metric-unit">/ <span id="mDrag">9.2</span> kN</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">풍상 유효속도 (VMG)</div>
+          <div class="metric-num"><span id="mVmg">-2.84</span><span class="metric-unit">kt</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">476해리 이동 소요일</div>
+          <div class="metric-num"><span id="mDays">4.4</span><span class="metric-unit">일</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(twaDeg, windKnots, yardAngleDeg, reefPct) {
+    const ktToMps = 0.514444;
+    const rhoAir = 1.225;
+    const rhoSw = 1025.0;
+    const AFull = 340.0;
+    const ASail = AFull * (reefPct / 100.0);
+    const AWindage = 42.0;
+
+    const vTw = windKnots * ktToMps;
+    const gamma = (twaDeg * Math.PI) / 180.0;
+    const deltaYard = (yardAngleDeg * Math.PI) / 180.0;
+
+    const wxTrue = -vTw * Math.cos(gamma);
+    const wyTrue = vTw * Math.sin(gamma);
+
+    let u = 1.5;
+    let v = 0.4;
+    for (let iter = 0; iter < 35; iter++) {
+      const wax = wxTrue - u;
+      const way = wyTrue - v;
+      const vApp = Math.hypot(wax, way);
+      let fxAero = 0.0, fyAero = 0.0;
+      if (vApp >= 1e-6) {
+        const betaApp = Math.atan2(way, -wax);
+        const alpha = betaApp - deltaYard;
+        let cl, cd;
+        if (alpha <= 0.0) {
+          cl = 0.85 * Math.sin(2.0 * alpha);
+          cd = 0.12 + 1.25 * Math.pow(Math.sin(alpha), 2);
+        } else {
+          cl = 1.18 * Math.sin(2.0 * alpha) * Math.exp(-0.35 * alpha * alpha) + 0.22 * Math.sin(2.0 * alpha);
+          cd = 0.10 + 1.32 * Math.pow(Math.sin(alpha), 2);
+        }
+        const qDyn = 0.5 * rhoAir * vApp * vApp;
+        const fDrag = qDyn * (ASail * cd + AWindage * 0.88);
+        const fLift = qDyn * ASail * cl;
+        const uxW = wax / vApp;
+        const uyW = way / vApp;
+        fxAero = fDrag * uxW + fLift * uyW;
+        fyAero = fDrag * uyW - fLift * uxW;
+      }
+
+      const galeExcess = Math.max(0.0, windKnots - 16.0);
+      const upwindExposure = Math.max(0.12, Math.pow(Math.cos(gamma * 0.55), 2));
+      const seaWavePenalty = 1.0 + 0.016 * (galeExcess * galeExcess) * upwindExposure;
+      const kSurge = 0.5 * rhoSw * 225.0 * 0.0185 * (1.0 + Math.pow(Math.abs(u) / 3.6, 2)) * seaWavePenalty;
+      const kSway = 0.5 * rhoSw * 84.0 * 0.54 * (1.0 + 0.0012 * (galeExcess * galeExcess));
+
+      const uTarget = (fxAero >= 0 ? 1 : -1) * Math.sqrt(Math.abs(fxAero) / kSurge);
+      const vTarget = (fyAero >= 0 ? 1 : -1) * Math.sqrt(Math.abs(fyAero) / kSway);
+      u = 0.55 * u + 0.45 * uTarget;
+      v = 0.55 * v + 0.45 * vTarget;
+    }
+
+    const wax = wxTrue - u;
+    const way = wyTrue - v;
+    const vApp = Math.hypot(wax, way);
+    const betaApp = Math.atan2(way, -wax);
+    const alpha = betaApp - deltaYard;
+    let cl, cd;
+    if (alpha <= 0.0) {
+      cl = 0.85 * Math.sin(2.0 * alpha);
+      cd = 0.12 + 1.25 * Math.pow(Math.sin(alpha), 2);
+    } else {
+      cl = 1.18 * Math.sin(2.0 * alpha) * Math.exp(-0.35 * alpha * alpha) + 0.22 * Math.sin(2.0 * alpha);
+      cd = 0.10 + 1.32 * Math.pow(Math.sin(alpha), 2);
+    }
+    const qDyn = 0.5 * rhoAir * vApp * vApp;
+    const liftKn = (qDyn * ASail * cl) / 1000.0;
+    const dragKn = (qDyn * ASail * cd) / 1000.0;
+
+    const sogMps = Math.hypot(u, v);
+    const sogKt = sogMps / ktToMps;
+    const leewayDeg = (Math.atan2(v, u) * 180.0) / Math.PI;
+    const vyWorld = u * Math.cos(gamma) - v * Math.sin(gamma);
+    const vmgUpwindKt = vyWorld / ktToMps;
+    const caudaMaltaDays = 476.6 / (Math.max(sogKt, 0.15) * 24.0);
+
+    return {
+      surgeKt: Number((u / ktToMps).toFixed(4)),
+      swayKt: Number((v / ktToMps).toFixed(4)),
+      sogKt: Number(sogKt.toFixed(4)),
+      leewayDeg: Number(leewayDeg.toFixed(3)),
+      vmgUpwindKt: Number(vmgUpwindKt.toFixed(4)),
+      aoaDeg: Number(((alpha * 180.0) / Math.PI).toFixed(3)),
+      liftKn: Number(liftKn.toFixed(3)),
+      dragKn: Number(dragKn.toFixed(3)),
+      driftDays476nm: Number(caudaMaltaDays.toFixed(2))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const slTwa = document.getElementById('slTwa');
+  const slWind = document.getElementById('slWind');
+  const slYard = document.getElementById('slYard');
+  const slReef = document.getElementById('slReef');
+
+  const dom = {
+    valTwa: document.getElementById('valTwa'),
+    valWind: document.getElementById('valWind'),
+    valYard: document.getElementById('valYard'),
+    valReef: document.getElementById('valReef'),
+    mSog: document.getElementById('mSog'),
+    mSurge: document.getElementById('mSurge'),
+    mSway: document.getElementById('mSway'),
+    mLeeway: document.getElementById('mLeeway'),
+    mLift: document.getElementById('mLift'),
+    mDrag: document.getElementById('mDrag'),
+    mVmg: document.getElementById('mVmg'),
+    mDays: document.getElementById('mDays'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { twa: 115, wind: 18, yard: 55, reef: 85, metrics: null };
+
+  function updateUI() {
+    state.twa = parseFloat(slTwa.value);
+    state.wind = parseFloat(slWind.value);
+    state.yard = parseFloat(slYard.value);
+    state.reef = parseFloat(slReef.value);
+
+    const m = computePhysics(state.twa, state.wind, state.yard, state.reef);
+    state.metrics = m;
+
+    dom.valTwa.textContent = state.twa.toFixed(0) + ' °';
+    dom.valWind.textContent = state.wind.toFixed(0) + ' kt';
+    dom.valYard.textContent = state.yard.toFixed(0) + ' °';
+    dom.valReef.textContent = state.reef.toFixed(0) + ' %';
+
+    dom.mSog.textContent = m.sogKt.toFixed(2);
+    dom.mSurge.textContent = m.surgeKt.toFixed(2);
+    dom.mSway.textContent = m.swayKt.toFixed(2);
+    dom.mLeeway.textContent = m.leewayDeg.toFixed(1);
+    dom.mLift.textContent = m.liftKn.toFixed(1);
+    dom.mDrag.textContent = m.dragKn.toFixed(1);
+    dom.mVmg.textContent = (m.vmgUpwindKt >= 0 ? '+' : '') + m.vmgUpwindKt.toFixed(2);
+    dom.mDays.textContent = m.driftDays476nm.toFixed(1);
+
+    let s1, s2;
+    if (state.wind >= 34 && state.reef <= 20) {
+      s1 = `가을 북동 돌풍 유라굴로(${state.wind.toFixed(0)}kt) 속에서 주범을 내리고 폭풍용 선수범(${state.reef.toFixed(0)}%)만으로 우현 흘수 버팀 자세를 취하면, 횡류각이 ${m.leewayDeg.toFixed(1)}°에 달하며 대지 표류 속도는 ${m.sogKt.toFixed(2)}kt로 억제된다.`;
+      s2 = `이 표류 벡터는 남서쪽 시르티스 만의 모래톱 좌초를 피하고 서북서쪽 몰타(멜리데)까지 476.6해리를 약 ${m.driftDays476nm.toFixed(1)}일 만에 주파하게 하여, 사도행전 27장의 ‘열나흘째 밤’ 항해 기록과 정밀하게 부합한다.`;
+    } else if (m.aoaDeg < 0) {
+      s1 = `겉보기 바람이 사각돛의 앞면을 때리는 역풍 받음각(${m.aoaDeg.toFixed(1)}°) 상태가 발생하여, 양력이 ${m.liftKn.toFixed(1)}kN으로 역전되고 선체가 전진 추진력을 상실한 채 풍하로 밀려난다.`;
+      s2 = `고대 지중해의 와인잔형 선체는 현대 요트와 같은 깊은 센터보드가 없어 진풍각 65°~70° 이내의 역풍에서는 풍상 유효속도(${m.vmgUpwindKt.toFixed(2)}kt) 확보가 사실상 불가능했다.`;
+    } else {
+      s1 = `배수량 650톤급 로마 곡물선의 사각돛(전개율 ${state.reef.toFixed(0)}%)이 받음각 ${m.aoaDeg.toFixed(1)}°에서 양력 ${m.liftKn.toFixed(1)}kN과 항력 ${m.dragKn.toFixed(1)}kN을 발생시켜 대지 선속 ${m.sogKt.toFixed(2)}kt의 평형 항주 상태를 이룬다.`;
+      s2 = `선저 용골이 얕은 고대 상선의 유체역학적 특성상 ${m.leewayDeg.toFixed(1)}°의 횡류각이 동반되며, 동일 속력 유지 시 중앙 지중해 476.6해리 구간을 약 ${m.driftDays476nm.toFixed(1)}일에 항해한다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  function drawArrow(x1, y1, x2, y2, color, width) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 3) return;
+    const ang = Math.atan2(dy, dx);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    const head = Math.min(10, len * 0.35);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.48);
+
+    // --- LEFT PANEL: Hull & Square-Sail Aero/Hydro Vector Polar Diagram ---
+    ctx.fillStyle = '#E6DFCE';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const cx = splitX * 0.5;
+    const cy = H * 0.54;
+
+    // Compass polar rings
+    ctx.strokeStyle = 'rgba(138, 124, 102, 0.3)';
+    ctx.lineWidth = 1;
+    [82, 148, 204].forEach((r) => {
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    });
+
+    // Wind stream lines coming from angle state.twa starboard of bow (bow points UP: -Y)
+    // In canvas coords: Bow = (0, -1), Starboard = (+1, 0), Port/Leeward = (-1, 0).
+    // Wind comes FROM (+sin(twa), -cos(twa)) and blows TOWARD (-sin(twa), +cos(twa)).
+    const gamma = (state.twa * Math.PI) / 180.0;
+    const wDirX = -Math.sin(gamma);
+    const wDirY = Math.cos(gamma);
+
+    ctx.strokeStyle = 'rgba(60, 86, 110, 0.25)';
+    ctx.lineWidth = 1.4;
+    const waveSpeed = 18 + state.wind * 1.6;
+    for (let i = -4; i <= 4; i++) {
+      const perpX = -wDirY, perpY = wDirX;
+      const shift = ((animTime * waveSpeed + i * 29) % 180) - 90;
+      const sx = cx + perpX * (i * 38) - wDirX * 120 + wDirX * shift;
+      const sy = cy + perpY * (i * 38) - wDirY * 120 + wDirY * shift;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + wDirX * 36, sy + wDirY * 36);
+      ctx.stroke();
+    }
+
+    // Wake V-trail along opposite of SOG vector
+    const leeRad = (m.leewayDeg * Math.PI) / 180.0;
+    // Bow = (0, -1), Port/Leeward = (-1, 0) => SOG unit = (-sin(leeRad), -cos(leeRad))
+    const cogX = -Math.sin(leeRad);
+    const cogY = -Math.cos(leeRad);
+    ctx.strokeStyle = 'rgba(250, 247, 240, 0.65)';
+    ctx.lineWidth = 2;
+    for (let k = 1; k <= 4; k++) {
+      const dist = k * 24 + ((animTime * m.sogKt * 8) % 24);
+      ctx.beginPath();
+      ctx.arc(cx - cogX * dist, cy - cogY * dist, 5 + k * 4, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Broad Roman grain ship hull (bow up)
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = '#C8B698';
+    ctx.strokeStyle = '#5C4632';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(0, -76);
+    ctx.bezierCurveTo(32, -46, 34, 42, 16, 74);
+    ctx.lineTo(-16, 74);
+    ctx.bezierCurveTo(-34, 42, -32, -46, 0, -76);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Keel spine
+    ctx.strokeStyle = 'rgba(92, 70, 50, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, -70); ctx.lineTo(0, 68); ctx.stroke();
+
+    // Square-sail yard braced by deltaYard from bow toward port-aft / starboard-fore
+    const yardRad = (state.yard * Math.PI) / 180.0;
+    const yardHalf = 58 * (0.45 + 0.55 * (state.reef / 100));
+    const yx = Math.sin(yardRad) * yardHalf;
+    const yy = -Math.cos(yardRad) * yardHalf;
+
+    // Billowing flax sail arc pushed toward leeward
+    const belly = 10 + Math.min(22, Math.hypot(m.liftKn, m.dragKn) * 0.75);
+    const normX = -Math.cos(yardRad), normY = -Math.sin(yardRad);
+    ctx.strokeStyle = '#FAF7F0';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(yx, yy);
+    ctx.quadraticCurveTo(normX * belly, normY * belly, -yx, -yy);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#6C5345';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(yx, yy);
+    ctx.lineTo(-yx, -yy);
+    ctx.stroke();
+
+    // Mast center
+    ctx.fillStyle = '#5C4632';
+    ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Force & velocity vectors from mast center
+    // True Wind vector arriving at ship outer ring
+    drawArrow(cx - wDirX * 175, cy - wDirY * 175, cx - wDirX * 112, cy - wDirY * 112, '#3C566E', 2.8);
+
+    // Lift & Drag vectors scaled cleanly
+    const vScale = 4.6;
+    const dragVecX = wDirX * m.dragKn * vScale;
+    const dragVecY = wDirY * m.dragKn * vScale;
+    // Lift perpendicular to wind flow toward bow/leeward: (-wDirY, wDirX) -> when wDir=(-1,0), (0,-1)=Bow!
+    const liftVecX = -wDirY * m.liftKn * vScale;
+    const liftVecY = wDirX * m.liftKn * vScale;
+
+    drawArrow(cx, cy, cx + liftVecX, cy + liftVecY, '#386961', 3.0);
+    drawArrow(cx, cy, cx + dragVecX, cy + dragVecY, '#944A35', 2.6);
+    drawArrow(cx, cy, cx + cogX * (28 + m.sogKt * 14), cy + cogY * (28 + m.sogKt * 14), '#8C6230', 3.2);
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL: Central Mediterranean Drift Chart (Crete / Cauda -> Malta vs Syrtis) ---
+    const mapX0 = splitX + 1;
+    const mapW = W - mapX0;
+    ctx.fillStyle = '#E2DDD0';
+    ctx.fillRect(mapX0, 0, mapW, H);
+
+    // Latitude/Longitude graticule lines
+    ctx.strokeStyle = 'rgba(138, 124, 102, 0.22)';
+    ctx.lineWidth = 1;
+    for (let g = 1; g <= 4; g++) {
+      const gx = mapX0 + (mapW * g) / 5;
+      const gy = (H * g) / 5;
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mapX0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    const ptM = (nx, ny) => [mapX0 + nx * mapW, ny * H];
+
+    // Stylized pure geometric landmasses: Crete (east), Sicily & Boot tip (north-west), Malta (west-center), Libya/Syrtis Major (south)
+    ctx.fillStyle = '#CBBFA8';
+    ctx.strokeStyle = '#8F826C';
+    ctx.lineWidth = 1.5;
+
+    // Crete + Cauda island
+    ctx.beginPath();
+    const crete = [[0.73, 0.44], [0.93, 0.45], [0.95, 0.49], [0.72, 0.48]];
+    crete.forEach((p, idx) => { const [x, y] = ptM(p[0], p[1]); if (!idx) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Cauda islet south of Crete
+    const cauda = ptM(0.76, 0.53);
+    ctx.beginPath(); ctx.arc(cauda[0], cauda[1], 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Sicily triangle (NW)
+    ctx.beginPath();
+    [[0.12, 0.22], [0.28, 0.20], [0.24, 0.32]].forEach((p, idx) => {
+      const [x, y] = ptM(p[0], p[1]); if (!idx) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Malta (Melita) target dot
+    const malta = ptM(0.22, 0.39);
+    ctx.fillStyle = '#386961';
+    ctx.beginPath(); ctx.arc(malta[0], malta[1], 6, 0, Math.PI * 2); ctx.fill();
+
+    // North African coast & Syrtis Major shallow shoals hazard arc
+    ctx.fillStyle = '#CBBFA8';
+    ctx.beginPath();
+    [[0.0, 0.72], [0.22, 0.75], [0.38, 0.88], [0.58, 0.86], [0.76, 0.76], [1.0, 0.78], [1.0, 1.0], [0.0, 1.0]].forEach((p, idx) => {
+      const [x, y] = ptM(p[0], p[1]); if (!idx) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Syrtis Major quicksand hazard arc (shaded terracotta)
+    ctx.fillStyle = 'rgba(148, 74, 53, 0.20)';
+    ctx.strokeStyle = '#944A35';
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    const syr = ptM(0.47, 0.84);
+    ctx.ellipse(syr[0], syr[1], mapW * 0.18, H * 0.08, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Reference historical Cauda -> Malta rhumb line (dashed green)
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = 'rgba(56, 105, 97, 0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cauda[0], cauda[1]);
+    ctx.lineTo(malta[0], malta[1]);
+    ctx.stroke();
+    ctx.restore();
+
+    // Simulated drift trajectory under ENE Euraquilo (wind coming from 067.5 deg ENE -> blowing toward 247.5 deg WSW!)
+    // If ship is on starboard tack heading (67.5 - twa) or port tack:
+    // Under starboard tack into ENE (67.5 deg), ship heading = 67.5 - twa (clockwise from North),
+    // leeway pushes port (counter-clockwise by leewayDeg), so Course Over Ground = 67.5 - twa - leewayDeg!
+    // Check at Euraquilo preset (twa=70, leeway=55.6): COG = 67.5 - 70 - 55.6 = -58.1 deg = 301.9 deg (WNW right from Cauda (0.76,0.53) to Malta (0.22,0.39)!!).
+    // Check if running dead downwind (twa=180, leeway=0): COG = 67.5 + 180 = 247.5 deg WSW -> straight into Syrtis Major (0.47, 0.84)!!
+    const cogCompassRad = ((67.5 - state.twa - m.leewayDeg) * Math.PI) / 180.0;
+    const stepX = Math.sin(cogCompassRad);
+    const stepY = -Math.cos(cogCompassRad);
+    const maxLenPx = Math.hypot(malta[0] - cauda[0], malta[1] - cauda[1]) * 1.05;
+
+    const endX = Math.max(mapX0 + 18, Math.min(W - 18, cauda[0] + stepX * maxLenPx));
+    const endY = Math.max(24, Math.min(H - 24, cauda[1] + stepY * maxLenPx));
+
+    drawArrow(cauda[0], cauda[1], endX, endY, '#8C6230', 2.8);
+
+    // Animated ship marker along trajectory
+    const prog = (animTime * (0.08 + m.sogKt * 0.03)) % 1.0;
+    const sx = cauda[0] + (endX - cauda[0]) * prog;
+    const sy = cauda[1] + (endY - cauda[1]) * prog;
+    ctx.fillStyle = '#8C6230';
+    ctx.beginPath(); ctx.arc(sx, sy, 4.8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slTwa, slWind, slYard, slReef].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'reach') {
+        slTwa.value = '115'; slWind.value = '18'; slYard.value = '55'; slReef.value = '85';
+      } else if (p === 'euraquilo') {
+        slTwa.value = '70'; slWind.value = '40'; slYard.value = '42'; slReef.value = '8';
+      } else if (p === 'downwind') {
+        slTwa.value = '175'; slWind.value = '14'; slYard.value = '88'; slReef.value = '100';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_02',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

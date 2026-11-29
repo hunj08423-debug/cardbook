@@ -1,0 +1,1446 @@
+{
+  "schema_version": "1.1.0-merged",
+  "project": "bible-journey",
+  "design_philosophy": "비침습적 박물관 도록 스타일 정중동(靜中動) 앰비언트 레이어 (순검정 다크모드 배제 · WCAG AAA 저채도 종이 색온도)",
+  "canon_standard": {
+    "tradition": "개신교 정경 66권 (구약 39권 929장, 신약 27권 260장)",
+    "total_books": 66,
+    "total_chapters": 1189,
+    "rule_count": 34,
+    "milestone_count": 15
+  },
+  "book_code_aliases": {
+    "NAH": "NAM",
+    "NAM": "NAM"
+  },
+  "reading_mode_policy": {
+    "cinema_view": {
+      "label_ko": "영화로 보기 (수제 이야기 서사 뷰)",
+      "host_selectors": [
+        "[data-scroll-tab='story']",
+        "[data-reading-mode='cinema_view']"
+      ],
+      "ambient_banner_enabled": true,
+      "ambient_banner_opacity": 0.22,
+      "paper_tone_enabled": true,
+      "milestone_widgets_enabled": true
+    },
+    "deep_read": {
+      "label_ko": "깊이 읽기 (원문 두루마리 정독 뷰)",
+      "host_selectors": [
+        "[data-scroll-tab='verses']",
+        "[data-reading-mode='deep_read']"
+      ],
+      "ambient_banner_enabled": true,
+      "ambient_banner_opacity": 0.2,
+      "paper_tone_enabled": true,
+      "milestone_widgets_enabled": true
+    },
+    "with_kids": {
+      "label_ko": "아이와 함께",
+      "host_selectors": [
+        "[data-reading-mode='with_kids']",
+        "[data-ambient-tab='kids']"
+      ],
+      "ambient_banner_enabled": true,
+      "ambient_banner_opacity": 0.19,
+      "paper_tone_enabled": true,
+      "milestone_widgets_enabled": true
+    }
+  },
+  "paper_tone_palettes": {
+    "basalt_mist": {
+      "mode_id": "basalt_mist",
+      "label_ko": "갈릴리 현무암 새벽 물안개 톤",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "surface_elevated_hex": "#F4F6F9",
+      "ink_muted_hex": "#434E5B",
+      "border_subtle_hex": "#CFD6DF",
+      "accent_ink_hex": "#2F4863",
+      "color_temp_kelvin": 6500,
+      "wcag_contrast_ratio": 13.56,
+      "wcag_level": "AAA"
+    },
+    "limestone_ivory": {
+      "mode_id": "limestone_ivory",
+      "label_ko": "유대 석회암 한낮 아이보리 톤",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "surface_elevated_hex": "#FAF8F3",
+      "ink_muted_hex": "#524D44",
+      "border_subtle_hex": "#DCD5C6",
+      "accent_ink_hex": "#5C4728",
+      "color_temp_kelvin": 4800,
+      "wcag_contrast_ratio": 14.54,
+      "wcag_level": "AAA"
+    },
+    "papyrus_warm": {
+      "mode_id": "papyrus_warm",
+      "label_ko": "나일 파피루스·토기 등잔 온백색 톤",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "surface_elevated_hex": "#F7F2EB",
+      "ink_muted_hex": "#564D42",
+      "border_subtle_hex": "#D8CCB9",
+      "accent_ink_hex": "#6B4623",
+      "color_temp_kelvin": 4100,
+      "wcag_contrast_ratio": 13.55,
+      "wcag_level": "AAA"
+    },
+    "obsidian_parchment": {
+      "mode_id": "obsidian_parchment",
+      "label_ko": "시나이 밤하늘·사경 블루그레이 양피지 톤",
+      "paper_bg_hex": "#E1E6EE",
+      "ink_text_hex": "#19202A",
+      "surface_elevated_hex": "#EAEFF5",
+      "ink_muted_hex": "#3E4A59",
+      "border_subtle_hex": "#C3CDDC",
+      "accent_ink_hex": "#283D5A",
+      "color_temp_kelvin": 7500,
+      "wcag_contrast_ratio": 13.08,
+      "wcag_level": "AAA"
+    }
+  },
+  "pilot_spaces": [
+    "amb_galilee_dawn",
+    "amb_judean_wind",
+    "amb_sinai_night",
+    "amb_clay_lamp_scroll"
+  ],
+  "phase2_expansion_spaces": [
+    "amb_mesopotamia_river",
+    "amb_nile_reed_delta",
+    "amb_lebanon_cedar",
+    "amb_sharon_olive_terrace",
+    "amb_jerusalem_courtyard",
+    "amb_jordan_tamarisk",
+    "amb_aegean_patmos_coast",
+    "amb_roman_portico_study"
+  ],
+  "range_rules": [
+    {
+      "rule_id": "R01",
+      "book": "GEN",
+      "book_ko": "창세기",
+      "ch_start": 1,
+      "ch_end": 11,
+      "global_ch_start": 1,
+      "global_ch_end": 11,
+      "chapter_count": 11,
+      "canonical_span": [
+        {
+          "book": "GEN",
+          "book_ko": "창세기",
+          "ch_start": 1,
+          "ch_end": 11
+        }
+      ],
+      "ambient_id": "amb_mesopotamia_river",
+      "fallback_pilot_id": "amb_galilee_dawn",
+      "paper_tone_mode": "basalt_mist",
+      "audio_preset": "river_reed_hush",
+      "caption_ko": "태초의 수면과 메소포타미아 충적 평원의 강줄기가 원역사의 배경을 이룹니다. 잔잔한 물안개 위로 갈대 잎 끝만 미세하게 흔들립니다.",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "wcag_contrast_ratio": 13.56
+    },
+    {
+      "rule_id": "R02",
+      "book": "GEN",
+      "book_ko": "창세기",
+      "ch_start": 12,
+      "ch_end": 36,
+      "global_ch_start": 12,
+      "global_ch_end": 36,
+      "chapter_count": 25,
+      "canonical_span": [
+        {
+          "book": "GEN",
+          "book_ko": "창세기",
+          "ch_start": 12,
+          "ch_end": 36
+        }
+      ],
+      "ambient_id": "amb_judean_wind",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "dry_grass_breeze",
+      "caption_ko": "세겜에서 브엘세바까지 이어지는 중앙 산지와 네게브 석회암 능선의 족장 여정입니다. 메마른 겨울 보리풀 사이로 고원 바람이 낮게 지나갑니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R03",
+      "book": "GEN",
+      "book_ko": "창세기",
+      "ch_start": 37,
+      "ch_end": 50,
+      "global_ch_start": 37,
+      "global_ch_end": 50,
+      "chapter_count": 14,
+      "canonical_span": [
+        {
+          "book": "GEN",
+          "book_ko": "창세기",
+          "ch_start": 37,
+          "ch_end": 50
+        }
+      ],
+      "ambient_id": "amb_nile_reed_delta",
+      "fallback_pilot_id": "amb_galilee_dawn",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "delta_water_whisper",
+      "caption_ko": "나일 삼각주 동부 고센의 완만한 수로와 파피루스 군락이 요셉 일가의 체류지를 감쌉니다. 얕은 수면 위로 새벽빛이 고요히 번집니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R04",
+      "book": "EXO",
+      "book_ko": "출애굽기",
+      "ch_start": 1,
+      "ch_end": 12,
+      "global_ch_start": 51,
+      "global_ch_end": 62,
+      "chapter_count": 12,
+      "canonical_span": [
+        {
+          "book": "EXO",
+          "book_ko": "출애굽기",
+          "ch_start": 1,
+          "ch_end": 12
+        }
+      ],
+      "ambient_id": "amb_nile_reed_delta",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "hearth_wick_whisper",
+      "caption_ko": "나일강 수변 진흙 벽돌 거주지와 유월절 밤의 실내 등잔불이 교차하는 시간입니다. 낮게 타오르는 심지가 출발 직전의 정적을 비춥니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R05",
+      "book": "EXO",
+      "book_ko": "출애굽기",
+      "ch_start": 13,
+      "ch_end": 40,
+      "global_ch_start": 63,
+      "global_ch_end": 90,
+      "chapter_count": 28,
+      "canonical_span": [
+        {
+          "book": "EXO",
+          "book_ko": "출애굽기",
+          "ch_start": 13,
+          "ch_end": 40
+        }
+      ],
+      "ambient_id": "amb_sinai_night",
+      "fallback_pilot_id": "amb_sinai_night",
+      "paper_tone_mode": "obsidian_parchment",
+      "audio_preset": "high_desert_stillness",
+      "caption_ko": "홍해를 건너 남부 시나이의 붉은 화강암 산악 지대로 들어선 야영 여정입니다. 서늘한 고산 대기 위로 고대의 별빛이 맑게 내려앉습니다.",
+      "paper_bg_hex": "#E1E6EE",
+      "ink_text_hex": "#19202A",
+      "wcag_contrast_ratio": 13.08
+    },
+    {
+      "rule_id": "R06",
+      "book": "LEV",
+      "book_ko": "레위기",
+      "ch_start": 1,
+      "ch_end": 27,
+      "global_ch_start": 91,
+      "global_ch_end": 117,
+      "chapter_count": 27,
+      "canonical_span": [
+        {
+          "book": "LEV",
+          "book_ko": "레위기",
+          "ch_start": 1,
+          "ch_end": 27
+        }
+      ],
+      "ambient_id": "amb_clay_lamp_scroll",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "hearth_wick_whisper",
+      "caption_ko": "회막 안 순결한 감람유 등잔불 아래 제사 규례와 정결 법도를 새기는 공간입니다. 다듬지 않은 돌책상 위로 따뜻한 불빛이 머뭅니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R07",
+      "book": "NUM~DEU",
+      "book_ko": "민수기~신명기",
+      "ch_start": 1,
+      "ch_end": 34,
+      "global_ch_start": 118,
+      "global_ch_end": 187,
+      "chapter_count": 70,
+      "canonical_span": [
+        {
+          "book": "NUM",
+          "book_ko": "민수기",
+          "ch_start": 1,
+          "ch_end": 36
+        },
+        {
+          "book": "DEU",
+          "book_ko": "신명기",
+          "ch_start": 1,
+          "ch_end": 34
+        }
+      ],
+      "ambient_id": "amb_judean_wind",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "dry_grass_breeze",
+      "caption_ko": "바란 광야 행군을 지나 모압 고원 느보산 능선에서 요단 건너편을 바라보는 여정입니다. 석회암 자갈 비탈 위로 마른 낮 바람이 스칩니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R08",
+      "book": "JOS",
+      "book_ko": "여호수아",
+      "ch_start": 1,
+      "ch_end": 24,
+      "global_ch_start": 188,
+      "global_ch_end": 211,
+      "chapter_count": 24,
+      "canonical_span": [
+        {
+          "book": "JOS",
+          "book_ko": "여호수아",
+          "ch_start": 1,
+          "ch_end": 24
+        }
+      ],
+      "ambient_id": "amb_jordan_tamarisk",
+      "fallback_pilot_id": "amb_galilee_dawn",
+      "paper_tone_mode": "basalt_mist",
+      "audio_preset": "water_lap_dawn",
+      "caption_ko": "봄철 불어난 요단강 위성류 여울을 건너 세겜 산지에 언약의 돌을 세우기까지의 기록입니다. 강기슭 잔물결이 이른 아침 공기를 깨웁니다.",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "wcag_contrast_ratio": 13.56
+    },
+    {
+      "rule_id": "R09",
+      "book": "JDG~RUT",
+      "book_ko": "사사기~룻기",
+      "ch_start": 1,
+      "ch_end": 4,
+      "global_ch_start": 212,
+      "global_ch_end": 236,
+      "chapter_count": 25,
+      "canonical_span": [
+        {
+          "book": "JDG",
+          "book_ko": "사사기",
+          "ch_start": 1,
+          "ch_end": 21
+        },
+        {
+          "book": "RUT",
+          "book_ko": "룻기",
+          "ch_start": 1,
+          "ch_end": 4
+        }
+      ],
+      "ambient_id": "amb_sharon_olive_terrace",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "terrace_barley_breeze",
+      "caption_ko": "사사 시대 산지 마을에서 베들레헴 계단식 보리밭의 추수철로 이어지는 농경 풍경입니다. 건식 돌담 너머로 올리브 잎 뒷면이 은빛으로 반짝입니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R10",
+      "book": "1SA",
+      "book_ko": "사무엘상",
+      "ch_start": 1,
+      "ch_end": 31,
+      "global_ch_start": 237,
+      "global_ch_end": 267,
+      "chapter_count": 31,
+      "canonical_span": [
+        {
+          "book": "1SA",
+          "book_ko": "사무엘상",
+          "ch_start": 1,
+          "ch_end": 31
+        }
+      ],
+      "ambient_id": "amb_judean_wind",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "dry_grass_breeze",
+      "caption_ko": "실로의 산지 성소와 엔게디·십 광야의 험준한 석회암 협곡이 교차하는 전환기입니다. 바위 능선을 타고 사해 쪽으로 메마른 바람이 불어 내려갑니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R11",
+      "book": "2SA",
+      "book_ko": "사무엘하",
+      "ch_start": 1,
+      "ch_end": 24,
+      "global_ch_start": 268,
+      "global_ch_end": 291,
+      "chapter_count": 24,
+      "canonical_span": [
+        {
+          "book": "2SA",
+          "book_ko": "사무엘하",
+          "ch_start": 1,
+          "ch_end": 24
+        }
+      ],
+      "ambient_id": "amb_jerusalem_courtyard",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "courtyard_stone_echo",
+      "caption_ko": "헤브론을 거쳐 예루살렘 석조 성채 안뜰에 왕국의 기틀이 자리 잡는 시기입니다. 미찌 석회암 벽면 위로 한낮의 그림자가 단정하게 드리웁니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R12",
+      "book": "1KI",
+      "book_ko": "열왕기상",
+      "ch_start": 1,
+      "ch_end": 11,
+      "global_ch_start": 292,
+      "global_ch_end": 302,
+      "chapter_count": 11,
+      "canonical_span": [
+        {
+          "book": "1KI",
+          "book_ko": "열왕기상",
+          "ch_start": 1,
+          "ch_end": 11
+        }
+      ],
+      "ambient_id": "amb_lebanon_cedar",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "mountain_cedar_hush",
+      "caption_ko": "성전 건축을 위해 벌채한 레바논 고산 백향목 숲과 다듬은 석재의 결을 담았습니다. 침엽수 가지 사이로 높은 산맥의 엷은 안개가 스며듭니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R13",
+      "book": "1KI",
+      "book_ko": "열왕기상",
+      "ch_start": 12,
+      "ch_end": 22,
+      "global_ch_start": 303,
+      "global_ch_end": 313,
+      "chapter_count": 11,
+      "canonical_span": [
+        {
+          "book": "1KI",
+          "book_ko": "열왕기상",
+          "ch_start": 12,
+          "ch_end": 22
+        }
+      ],
+      "ambient_id": "amb_judean_wind",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "dry_grass_breeze",
+      "caption_ko": "남북 왕국이 갈라진 뒤 갈멜산 능선과 호렙으로 이어진 엘리야의 광야 행로입니다. 가뭄 끝 석회암 고원 위로 먼 바람 소리가 감돕니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R14",
+      "book": "2KI",
+      "book_ko": "열왕기하",
+      "ch_start": 1,
+      "ch_end": 25,
+      "global_ch_start": 314,
+      "global_ch_end": 338,
+      "chapter_count": 25,
+      "canonical_span": [
+        {
+          "book": "2KI",
+          "book_ko": "열왕기하",
+          "ch_start": 1,
+          "ch_end": 25
+        }
+      ],
+      "ambient_id": "amb_jerusalem_courtyard",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "courtyard_stone_echo",
+      "caption_ko": "요단강 여울의 엘리사 서사부터 예루살렘 성벽이 허물어지는 왕정 말기까지의 시간입니다. 오래된 석조 안뜰 위로 늦오후 그림자가 길게 눕습니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R15",
+      "book": "1CH~2CH",
+      "book_ko": "역대상~역대하",
+      "ch_start": 1,
+      "ch_end": 36,
+      "global_ch_start": 339,
+      "global_ch_end": 403,
+      "chapter_count": 65,
+      "canonical_span": [
+        {
+          "book": "1CH",
+          "book_ko": "역대상",
+          "ch_start": 1,
+          "ch_end": 29
+        },
+        {
+          "book": "2CH",
+          "book_ko": "역대하",
+          "ch_start": 1,
+          "ch_end": 36
+        }
+      ],
+      "ambient_id": "amb_clay_lamp_scroll",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "hearth_wick_whisper",
+      "caption_ko": "계보와 성전 봉헌의 기억을 두루마리에 차분히 갈무리한 역대기 필사 공간입니다. 토기 등잔의 잔잔한 불꽃이 파피루스 결을 비춥니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R16",
+      "book": "EZR~EST",
+      "book_ko": "에스라~에스더",
+      "ch_start": 1,
+      "ch_end": 10,
+      "global_ch_start": 404,
+      "global_ch_end": 436,
+      "chapter_count": 33,
+      "canonical_span": [
+        {
+          "book": "EZR",
+          "book_ko": "에스라",
+          "ch_start": 1,
+          "ch_end": 10
+        },
+        {
+          "book": "NEH",
+          "book_ko": "느헤미야",
+          "ch_start": 1,
+          "ch_end": 13
+        },
+        {
+          "book": "EST",
+          "book_ko": "에스더",
+          "ch_start": 1,
+          "ch_end": 10
+        }
+      ],
+      "ambient_id": "amb_jerusalem_courtyard",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "courtyard_stone_echo",
+      "caption_ko": "페르시아 시대 예루살렘 성벽 재건 현장과 수사 궁전의 조서 두루마리를 함께 아우릅니다. 다듬은 석회암 회랑 위로 고요한 아침 햇살이 비칩니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R17",
+      "book": "JOB",
+      "book_ko": "욥기",
+      "ch_start": 1,
+      "ch_end": 42,
+      "global_ch_start": 437,
+      "global_ch_end": 478,
+      "chapter_count": 42,
+      "canonical_span": [
+        {
+          "book": "JOB",
+          "book_ko": "욥기",
+          "ch_start": 1,
+          "ch_end": 42
+        }
+      ],
+      "ambient_id": "amb_sinai_night",
+      "fallback_pilot_id": "amb_sinai_night",
+      "paper_tone_mode": "obsidian_parchment",
+      "audio_preset": "high_desert_stillness",
+      "caption_ko": "동방 우스 변방의 거친 돌산과 폭풍이 지나간 뒤 드러난 짙은 밤하늘입니다. 수천 년 전 고원의 별자리가 침묵 속에서 천천히 빛납니다.",
+      "paper_bg_hex": "#E1E6EE",
+      "ink_text_hex": "#19202A",
+      "wcag_contrast_ratio": 13.08
+    },
+    {
+      "rule_id": "R18",
+      "book": "PSA",
+      "book_ko": "시편",
+      "ch_start": 1,
+      "ch_end": 72,
+      "global_ch_start": 479,
+      "global_ch_end": 550,
+      "chapter_count": 72,
+      "canonical_span": [
+        {
+          "book": "PSA",
+          "book_ko": "시편",
+          "ch_start": 1,
+          "ch_end": 72
+        }
+      ],
+      "ambient_id": "amb_judean_wind",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "dry_grass_breeze",
+      "caption_ko": "유대 광야의 바위 그늘과 시냇가 목초지를 오가며 읊조린 시편 전기 모음입니다. 풀잎을 스치는 바람이 고독한 탄원과 관조의 여백을 채웁니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R19",
+      "book": "PSA",
+      "book_ko": "시편",
+      "ch_start": 73,
+      "ch_end": 150,
+      "global_ch_start": 551,
+      "global_ch_end": 628,
+      "chapter_count": 78,
+      "canonical_span": [
+        {
+          "book": "PSA",
+          "book_ko": "시편",
+          "ch_start": 73,
+          "ch_end": 150
+        }
+      ],
+      "ambient_id": "amb_jerusalem_courtyard",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "courtyard_stone_echo",
+      "caption_ko": "성전에 오르는 순례 계단과 석조 안뜰의 밤번제를 배경으로 한 시편 후기 모음입니다. 고요한 회랑 위로 맑은 여명과 등불의 잔광이 교차합니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R20",
+      "book": "PRO~ECC",
+      "book_ko": "잠언~전도서",
+      "ch_start": 1,
+      "ch_end": 12,
+      "global_ch_start": 629,
+      "global_ch_end": 671,
+      "chapter_count": 43,
+      "canonical_span": [
+        {
+          "book": "PRO",
+          "book_ko": "잠언",
+          "ch_start": 1,
+          "ch_end": 31
+        },
+        {
+          "book": "ECC",
+          "book_ko": "전도서",
+          "ch_start": 1,
+          "ch_end": 12
+        }
+      ],
+      "ambient_id": "amb_clay_lamp_scroll",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "hearth_wick_whisper",
+      "caption_ko": "일상의 격언과 해 아래 그림자의 덧없음을 차분히 기록한 지혜 문헌의 서재입니다. 유약 바르지 않은 토기 등잔이 늦은 밤 서판을 비춥니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R21",
+      "book": "SNG",
+      "book_ko": "아가",
+      "ch_start": 1,
+      "ch_end": 8,
+      "global_ch_start": 672,
+      "global_ch_end": 679,
+      "chapter_count": 8,
+      "canonical_span": [
+        {
+          "book": "SNG",
+          "book_ko": "아가",
+          "ch_start": 1,
+          "ch_end": 8
+        }
+      ],
+      "ambient_id": "amb_lebanon_cedar",
+      "fallback_pilot_id": "amb_galilee_dawn",
+      "paper_tone_mode": "basalt_mist",
+      "audio_preset": "mountain_cedar_hush",
+      "caption_ko": "겨울비가 그친 뒤 무화과가 익어 가는 언덕과 레바논 백향목 숲의 새벽 향기입니다. 이슬 맺힌 나뭇잎 위로 부드러운 아침 빛이 머뭅니다.",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "wcag_contrast_ratio": 13.56
+    },
+    {
+      "rule_id": "R22",
+      "book": "ISA",
+      "book_ko": "이사야",
+      "ch_start": 1,
+      "ch_end": 39,
+      "global_ch_start": 680,
+      "global_ch_end": 718,
+      "chapter_count": 39,
+      "canonical_span": [
+        {
+          "book": "ISA",
+          "book_ko": "이사야",
+          "ch_start": 1,
+          "ch_end": 39
+        }
+      ],
+      "ambient_id": "amb_jerusalem_courtyard",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "courtyard_stone_echo",
+      "caption_ko": "제국의 파도 앞에 선 시온 산성 석조 회랑과 히스기야 시대의 예루살렘입니다. 석회암 기둥 그림자가 단단한 침묵을 지킵니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R23",
+      "book": "ISA",
+      "book_ko": "이사야",
+      "ch_start": 40,
+      "ch_end": 66,
+      "global_ch_start": 719,
+      "global_ch_end": 745,
+      "chapter_count": 27,
+      "canonical_span": [
+        {
+          "book": "ISA",
+          "book_ko": "이사야",
+          "ch_start": 40,
+          "ch_end": 66
+        }
+      ],
+      "ambient_id": "amb_judean_wind",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "dry_grass_breeze",
+      "caption_ko": "귀환의 평탄한 길을 예비하는 광야 능선과 마른 풀 위로 부는 새 숨결입니다. 먼 지평선 너머로 밝아 오는 고원의 빛을 담았습니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R24",
+      "book": "JER~LAM",
+      "book_ko": "예레미야~예레미야애가",
+      "ch_start": 1,
+      "ch_end": 5,
+      "global_ch_start": 746,
+      "global_ch_end": 802,
+      "chapter_count": 57,
+      "canonical_span": [
+        {
+          "book": "JER",
+          "book_ko": "예레미야",
+          "ch_start": 1,
+          "ch_end": 52
+        },
+        {
+          "book": "LAM",
+          "book_ko": "예레미야애가",
+          "ch_start": 1,
+          "ch_end": 5
+        }
+      ],
+      "ambient_id": "amb_clay_lamp_scroll",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "hearth_wick_whisper",
+      "caption_ko": "아나돗의 메마른 언덕에서 바룩의 두루마리와 애가의 탄식으로 이어지는 밤입니다. 그을음 묻은 작은 토기 등잔이 어두운 돌방을 지킵니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R25",
+      "book": "EZK~DAN",
+      "book_ko": "에스겔~다니엘",
+      "ch_start": 1,
+      "ch_end": 12,
+      "global_ch_start": 803,
+      "global_ch_end": 862,
+      "chapter_count": 60,
+      "canonical_span": [
+        {
+          "book": "EZK",
+          "book_ko": "에스겔",
+          "ch_start": 1,
+          "ch_end": 48
+        },
+        {
+          "book": "DAN",
+          "book_ko": "다니엘",
+          "ch_start": 1,
+          "ch_end": 12
+        }
+      ],
+      "ambient_id": "amb_mesopotamia_river",
+      "fallback_pilot_id": "amb_sinai_night",
+      "paper_tone_mode": "obsidian_parchment",
+      "audio_preset": "river_reed_hush",
+      "caption_ko": "바벨론 그발 강변의 물결과 이방 도성 위로 펼쳐진 포로기 밤하늘입니다. 어두운 수면과 별빛이 묵시적 관조의 깊이를 더합니다.",
+      "paper_bg_hex": "#E1E6EE",
+      "ink_text_hex": "#19202A",
+      "wcag_contrast_ratio": 13.08
+    },
+    {
+      "rule_id": "R26",
+      "book": "HOS~OBA",
+      "book_ko": "호세아~오바댜",
+      "ch_start": 1,
+      "ch_end": 1,
+      "global_ch_start": 863,
+      "global_ch_end": 889,
+      "chapter_count": 27,
+      "canonical_span": [
+        {
+          "book": "HOS",
+          "book_ko": "호세아",
+          "ch_start": 1,
+          "ch_end": 14
+        },
+        {
+          "book": "JOL",
+          "book_ko": "요엘",
+          "ch_start": 1,
+          "ch_end": 3
+        },
+        {
+          "book": "AMO",
+          "book_ko": "아모스",
+          "ch_start": 1,
+          "ch_end": 9
+        },
+        {
+          "book": "OBA",
+          "book_ko": "오바댜",
+          "ch_start": 1,
+          "ch_end": 1
+        }
+      ],
+      "ambient_id": "amb_judean_wind",
+      "fallback_pilot_id": "amb_judean_wind",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "dry_grass_breeze",
+      "caption_ko": "북왕국 산지와 드고아 목자 고원, 에돔 바위 협곡을 가로지르는 초기 소예언서 구간입니다. 거친 석회암 구릉 위로 건기의 바람이 지나갑니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R27",
+      "book": "JON",
+      "book_ko": "요나",
+      "ch_start": 1,
+      "ch_end": 4,
+      "global_ch_start": 890,
+      "global_ch_end": 893,
+      "chapter_count": 4,
+      "canonical_span": [
+        {
+          "book": "JON",
+          "book_ko": "요나",
+          "ch_start": 1,
+          "ch_end": 4
+        }
+      ],
+      "ambient_id": "amb_aegean_patmos_coast",
+      "fallback_pilot_id": "amb_galilee_dawn",
+      "paper_tone_mode": "basalt_mist",
+      "audio_preset": "sea_swell_low",
+      "caption_ko": "욥바 포구를 떠나 동지중해의 깊은 물결과 니느웨 성 밖 동풍에 이르는 여정입니다. 어두운 바위 해안으로 둔중한 너울이 밀려왔다 물러납니다.",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "wcag_contrast_ratio": 13.56
+    },
+    {
+      "rule_id": "R28",
+      "book": "MIC~MAL",
+      "book_ko": "미가~말라기",
+      "ch_start": 1,
+      "ch_end": 4,
+      "global_ch_start": 894,
+      "global_ch_end": 929,
+      "chapter_count": 36,
+      "canonical_span": [
+        {
+          "book": "MIC",
+          "book_ko": "미가",
+          "ch_start": 1,
+          "ch_end": 7
+        },
+        {
+          "book": "NAM",
+          "book_aliases": [
+            "NAH"
+          ],
+          "book_ko": "나훔",
+          "ch_start": 1,
+          "ch_end": 3
+        },
+        {
+          "book": "HAB",
+          "book_ko": "하박국",
+          "ch_start": 1,
+          "ch_end": 3
+        },
+        {
+          "book": "ZEP",
+          "book_ko": "스바냐",
+          "ch_start": 1,
+          "ch_end": 3
+        },
+        {
+          "book": "HAG",
+          "book_ko": "학개",
+          "ch_start": 1,
+          "ch_end": 2
+        },
+        {
+          "book": "ZEC",
+          "book_ko": "스가랴",
+          "ch_start": 1,
+          "ch_end": 14
+        },
+        {
+          "book": "MAL",
+          "book_ko": "말라기",
+          "ch_start": 1,
+          "ch_end": 4
+        }
+      ],
+      "ambient_id": "amb_jerusalem_courtyard",
+      "fallback_pilot_id": "amb_sinai_night",
+      "paper_tone_mode": "obsidian_parchment",
+      "audio_preset": "high_desert_stillness",
+      "caption_ko": "세벨라 구릉의 파수대 밤하늘부터 재건 성전의 새벽 해 돋는 뜰까지 이어집니다. 긴 밤의 끝자락에서 여명을 기다리는 정적을 담았습니다.",
+      "paper_bg_hex": "#E1E6EE",
+      "ink_text_hex": "#19202A",
+      "wcag_contrast_ratio": 13.08
+    },
+    {
+      "rule_id": "R29",
+      "book": "MAT~JHN",
+      "book_ko": "마태복음~요한복음",
+      "ch_start": 1,
+      "ch_end": 21,
+      "global_ch_start": 930,
+      "global_ch_end": 1018,
+      "chapter_count": 89,
+      "canonical_span": [
+        {
+          "book": "MAT",
+          "book_ko": "마태복음",
+          "ch_start": 1,
+          "ch_end": 28
+        },
+        {
+          "book": "MRK",
+          "book_ko": "마가복음",
+          "ch_start": 1,
+          "ch_end": 16
+        },
+        {
+          "book": "LUK",
+          "book_ko": "누가복음",
+          "ch_start": 1,
+          "ch_end": 24
+        },
+        {
+          "book": "JHN",
+          "book_ko": "요한복음",
+          "ch_start": 1,
+          "ch_end": 21
+        }
+      ],
+      "ambient_id": "amb_galilee_dawn",
+      "fallback_pilot_id": "amb_galilee_dawn",
+      "paper_tone_mode": "basalt_mist",
+      "audio_preset": "water_lap_dawn",
+      "caption_ko": "갈릴리 호수 현무암 해변의 새벽 물안개에서 시작해 예루살렘을 거쳐 다시 디베랴 호숫가로 이어지는 사복음서 여정입니다. 어스름이 걷히는 수면 위로 잔잔한 윤슬이 어립니다.",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "wcag_contrast_ratio": 13.56
+    },
+    {
+      "rule_id": "R30",
+      "book": "ACT",
+      "book_ko": "사도행전",
+      "ch_start": 1,
+      "ch_end": 12,
+      "global_ch_start": 1019,
+      "global_ch_end": 1030,
+      "chapter_count": 12,
+      "canonical_span": [
+        {
+          "book": "ACT",
+          "book_ko": "사도행전",
+          "ch_start": 1,
+          "ch_end": 12
+        }
+      ],
+      "ambient_id": "amb_jerusalem_courtyard",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "limestone_ivory",
+      "audio_preset": "courtyard_stone_echo",
+      "caption_ko": "예루살렘 석조 다락방과 성전 회랑에서 유대 해안 평야로 번져 가는 초창기 기록입니다. 서늘한 석회암 바닥 위로 아침 빛이 스며듭니다.",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54
+    },
+    {
+      "rule_id": "R31",
+      "book": "ACT",
+      "book_ko": "사도행전",
+      "ch_start": 13,
+      "ch_end": 28,
+      "global_ch_start": 1031,
+      "global_ch_end": 1046,
+      "chapter_count": 16,
+      "canonical_span": [
+        {
+          "book": "ACT",
+          "book_ko": "사도행전",
+          "ch_start": 13,
+          "ch_end": 28
+        }
+      ],
+      "ambient_id": "amb_aegean_patmos_coast",
+      "fallback_pilot_id": "amb_galilee_dawn",
+      "paper_tone_mode": "basalt_mist",
+      "audio_preset": "sea_swell_low",
+      "caption_ko": "소아시아와 에게해, 몰타 해안을 거쳐 로마로 나아가는 지중해 항해 구간입니다. 어두운 갯바위로 짙푸른 바다 너울이 낮게 밀려옵니다.",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "wcag_contrast_ratio": 13.56
+    },
+    {
+      "rule_id": "R32",
+      "book": "ROM~PHM",
+      "book_ko": "로마서~빌레몬서",
+      "ch_start": 1,
+      "ch_end": 1,
+      "global_ch_start": 1047,
+      "global_ch_end": 1133,
+      "chapter_count": 87,
+      "canonical_span": [
+        {
+          "book": "ROM",
+          "book_ko": "로마서",
+          "ch_start": 1,
+          "ch_end": 16
+        },
+        {
+          "book": "1CO",
+          "book_ko": "고린도전서",
+          "ch_start": 1,
+          "ch_end": 16
+        },
+        {
+          "book": "2CO",
+          "book_ko": "고린도후서",
+          "ch_start": 1,
+          "ch_end": 13
+        },
+        {
+          "book": "GAL",
+          "book_ko": "갈라디아서",
+          "ch_start": 1,
+          "ch_end": 6
+        },
+        {
+          "book": "EPH",
+          "book_ko": "에베소서",
+          "ch_start": 1,
+          "ch_end": 6
+        },
+        {
+          "book": "PHP",
+          "book_ko": "빌립보서",
+          "ch_start": 1,
+          "ch_end": 4
+        },
+        {
+          "book": "COL",
+          "book_ko": "골로새서",
+          "ch_start": 1,
+          "ch_end": 4
+        },
+        {
+          "book": "1TH",
+          "book_ko": "데살로니가전서",
+          "ch_start": 1,
+          "ch_end": 5
+        },
+        {
+          "book": "2TH",
+          "book_ko": "데살로니가후서",
+          "ch_start": 1,
+          "ch_end": 3
+        },
+        {
+          "book": "1TI",
+          "book_ko": "디모데전서",
+          "ch_start": 1,
+          "ch_end": 6
+        },
+        {
+          "book": "2TI",
+          "book_ko": "디모데후서",
+          "ch_start": 1,
+          "ch_end": 4
+        },
+        {
+          "book": "TIT",
+          "book_ko": "디도서",
+          "ch_start": 1,
+          "ch_end": 3
+        },
+        {
+          "book": "PHM",
+          "book_ko": "빌레몬서",
+          "ch_start": 1,
+          "ch_end": 1
+        }
+      ],
+      "ambient_id": "amb_roman_portico_study",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "hearth_wick_whisper",
+      "caption_ko": "지중해 도시의 석조 주랑 실내에서 구술하고 파피루스에 옮겨 적은 바울 서신 열세 권입니다. 올리브유 등잔 옆에 말린 두루마리가 단정히 놓여 있습니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R33",
+      "book": "HEB~JUD",
+      "book_ko": "히브리서~유다서",
+      "ch_start": 1,
+      "ch_end": 1,
+      "global_ch_start": 1134,
+      "global_ch_end": 1167,
+      "chapter_count": 34,
+      "canonical_span": [
+        {
+          "book": "HEB",
+          "book_ko": "히브리서",
+          "ch_start": 1,
+          "ch_end": 13
+        },
+        {
+          "book": "JAS",
+          "book_ko": "야고보서",
+          "ch_start": 1,
+          "ch_end": 5
+        },
+        {
+          "book": "1PE",
+          "book_ko": "베드로전서",
+          "ch_start": 1,
+          "ch_end": 5
+        },
+        {
+          "book": "2PE",
+          "book_ko": "베드로후서",
+          "ch_start": 1,
+          "ch_end": 3
+        },
+        {
+          "book": "1JN",
+          "book_ko": "요한일서",
+          "ch_start": 1,
+          "ch_end": 5
+        },
+        {
+          "book": "2JN",
+          "book_ko": "요한이서",
+          "ch_start": 1,
+          "ch_end": 1
+        },
+        {
+          "book": "3JN",
+          "book_ko": "요한삼서",
+          "ch_start": 1,
+          "ch_end": 1
+        },
+        {
+          "book": "JUD",
+          "book_ko": "유다서",
+          "ch_start": 1,
+          "ch_end": 1
+        }
+      ],
+      "ambient_id": "amb_clay_lamp_scroll",
+      "fallback_pilot_id": "amb_clay_lamp_scroll",
+      "paper_tone_mode": "papyrus_warm",
+      "audio_preset": "hearth_wick_whisper",
+      "caption_ko": "각지에 흩어진 공동체가 등잔불 아래 함께 회람하며 읽던 공동서신 여덟 권입니다. 돌책상 위 파피루스 결을 따라 따뜻한 불빛이 머뭅니다.",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55
+    },
+    {
+      "rule_id": "R34",
+      "book": "REV",
+      "book_ko": "요한계시록",
+      "ch_start": 1,
+      "ch_end": 22,
+      "global_ch_start": 1168,
+      "global_ch_end": 1189,
+      "chapter_count": 22,
+      "canonical_span": [
+        {
+          "book": "REV",
+          "book_ko": "요한계시록",
+          "ch_start": 1,
+          "ch_end": 22
+        }
+      ],
+      "ambient_id": "amb_aegean_patmos_coast",
+      "fallback_pilot_id": "amb_sinai_night",
+      "paper_tone_mode": "obsidian_parchment",
+      "audio_preset": "sea_swell_low",
+      "caption_ko": "에게해 밧모섬의 거친 화산암 해안과 수평선 너머 별빛을 마주한 마지막 권입니다. 깊은 밤바다와 새벽의 경계에서 전권 여정이 고요히 갈무리됩니다.",
+      "paper_bg_hex": "#E1E6EE",
+      "ink_text_hex": "#19202A",
+      "wcag_contrast_ratio": 13.08
+    }
+  ],
+  "milestones": [
+    {
+      "milestone_id": "MS01",
+      "book": "GEN",
+      "book_ko": "창세기",
+      "chapter": 1,
+      "ambient_override_id": null,
+      "widget_type": "lexicon_trace",
+      "widget_item_ids": [
+        "lex_bereshit",
+        "lex_ruach"
+      ],
+      "caption_ko": "깊은 수면 위로 스치는 바람과 첫 빛의 분리를 고대 히브리 어휘의 감각으로 더듬어 봅니다. 문자 이전의 숨결과 산마루의 첫머리 심상이 겹쳐집니다.",
+      "fallback_pilot_id": null
+    },
+    {
+      "milestone_id": "MS02",
+      "book": "GEN",
+      "book_ko": "창세기",
+      "chapter": 15,
+      "ambient_override_id": "amb_sinai_night",
+      "widget_type": "ancient_sky",
+      "widget_item_ids": [
+        "sky_canaan_starfield_gen15"
+      ],
+      "caption_ko": "장막 밖 헤브론 고원의 건조한 대기 위로 맨눈에 쏟아지던 고대 가나안의 밤하늘입니다. 인공조명 없는 석회암 능선에서는 은하수와 수천 개의 별이 지평선 가까이 내려앉습니다.",
+      "fallback_pilot_id": "amb_sinai_night"
+    },
+    {
+      "milestone_id": "MS03",
+      "book": "EXO",
+      "book_ko": "출애굽기",
+      "chapter": 3,
+      "ambient_override_id": "amb_judean_wind",
+      "widget_type": "lexicon_trace",
+      "widget_item_ids": [
+        "lex_midbar"
+      ],
+      "caption_ko": "양 떼를 몰고 광야 서편 호렙산 기슭에 이른 목자의 걸음을 따라갑니다. 메마른 자갈 비탈과 가시떨기나무 사이로 고요한 낮 바람이 머뭅니다.",
+      "fallback_pilot_id": "amb_judean_wind"
+    },
+    {
+      "milestone_id": "MS04",
+      "book": "JOB",
+      "book_ko": "욥기",
+      "chapter": 38,
+      "ambient_override_id": "amb_sinai_night",
+      "widget_type": "ancient_sky",
+      "widget_item_ids": [
+        "sky_pleiades_orion_ursa_job38"
+      ],
+      "caption_ko": "폭풍우가 걷힌 고원 밤하늘에 계절의 질서를 따라 떠오르는 묘성과 삼성, 북방 주극성입니다. 기원전 철기시대 세차운동을 반영한 실제 관측 고도를 함께 살핍니다.",
+      "fallback_pilot_id": "amb_sinai_night"
+    },
+    {
+      "milestone_id": "MS05",
+      "book": "PSA",
+      "book_ko": "시편",
+      "chapter": 8,
+      "ambient_override_id": "amb_sinai_night",
+      "widget_type": "ancient_sky",
+      "widget_item_ids": [
+        "sky_judea_lunar_stars_psa8"
+      ],
+      "caption_ko": "유대 산지 능선에서 달빛과 별자리의 운행을 올려다보던 밤의 시선입니다. 차가운 바위 위에서 마주한 천구의 깊이가 짧은 시구 속에 응축되어 있습니다.",
+      "fallback_pilot_id": "amb_sinai_night"
+    },
+    {
+      "milestone_id": "MS06",
+      "book": "PSA",
+      "book_ko": "시편",
+      "chapter": 19,
+      "ambient_override_id": "amb_judean_wind",
+      "widget_type": "ancient_sky",
+      "widget_item_ids": [
+        "sky_jerusalem_equinox_arc_psa19"
+      ],
+      "caption_ko": "동쪽 지평선에서 떠올라 남중 고도를 지나 서쪽으로 기우는 유대 고원의 태양 궤적입니다. 해시계 영침 그림자가 그리는 반원형 자취로 하루의 순환을 헤아립니다.",
+      "fallback_pilot_id": "amb_judean_wind"
+    },
+    {
+      "milestone_id": "MS07",
+      "book": "PSA",
+      "book_ko": "시편",
+      "chapter": 23,
+      "ambient_override_id": "amb_judean_wind",
+      "widget_type": "lexicon_trace",
+      "widget_item_ids": [
+        "lex_shalom",
+        "lex_chesed"
+      ],
+      "caption_ko": "겨울비 직후 석회암 비탈에 돋아난 푸른 풀밭과 고인 물가를 지나는 목축 풍경입니다. 온전한 돌담의 평안과 장막의 신실한 환대를 뜻하는 원어를 함께 새깁니다.",
+      "fallback_pilot_id": "amb_judean_wind"
+    },
+    {
+      "milestone_id": "MS08",
+      "book": "ISA",
+      "book_ko": "이사야",
+      "chapter": 40,
+      "ambient_override_id": "amb_judean_wind",
+      "widget_type": "lexicon_trace",
+      "widget_item_ids": [
+        "lex_midbar",
+        "lex_ruach"
+      ],
+      "caption_ko": "건조한 바람에 시드는 들풀과 그 너머로 열려 있는 귀환의 광야 길입니다. 거친 숨결과 목초지 길을 가리키는 히브리 낱말의 결을 따라갑니다.",
+      "fallback_pilot_id": "amb_judean_wind"
+    },
+    {
+      "milestone_id": "MS09",
+      "book": "AMO",
+      "book_ko": "아모스",
+      "chapter": 5,
+      "ambient_override_id": "amb_sinai_night",
+      "widget_type": "ancient_sky",
+      "widget_item_ids": [
+        "sky_pleiades_orion_dawn_amo5"
+      ],
+      "caption_ko": "드고아의 목자가 새벽녘 동쪽 지평선에서 관측하던 묘성과 삼성의 출현입니다. 짙은 밤그늘이 아침 여명으로 바뀌는 황도 부근의 천문 현상을 담았습니다.",
+      "fallback_pilot_id": "amb_sinai_night"
+    },
+    {
+      "milestone_id": "MS10",
+      "book": "MRK",
+      "book_ko": "마가복음",
+      "chapter": 4,
+      "ambient_override_id": "amb_galilee_dawn",
+      "widget_type": "lexicon_trace",
+      "widget_item_ids": [
+        "lex_eirene"
+      ],
+      "caption_ko": "해면보다 낮은 갈릴리 분지로 골란 고원의 찬 공기가 쏟아져 내리다 멎은 뒤의 호수입니다. 거친 물결이 다시 하나로 맞물려 잠잠해진 평온을 원어로 음미합니다.",
+      "fallback_pilot_id": "amb_galilee_dawn"
+    },
+    {
+      "milestone_id": "MS11",
+      "book": "MRK",
+      "book_ko": "마가복음",
+      "chapter": 15,
+      "ambient_override_id": "amb_jerusalem_courtyard",
+      "widget_type": "ancient_sky",
+      "widget_item_ids": [
+        "sky_jerusalem_hours_3_6_9"
+      ],
+      "caption_ko": "춘분 무렵 유월절 시기 예루살렘의 제3시, 제6시, 제9시 태양 고도와 석조 해시계 그림자입니다. 오전 서북서쪽에서 정오 정북을 거쳐 오후 동북동쪽으로 돌아가는 시간의 결을 보여줍니다.",
+      "fallback_pilot_id": "amb_judean_wind"
+    },
+    {
+      "milestone_id": "MS12",
+      "book": "JHN",
+      "book_ko": "요한복음",
+      "chapter": 1,
+      "ambient_override_id": "amb_clay_lamp_scroll",
+      "widget_type": "lexicon_trace",
+      "widget_item_ids": [
+        "lex_logos"
+      ],
+      "caption_ko": "어두운 돌방 안 올리브유 등잔불이 파피루스 섬유 결을 고요히 밝히는 첫 장입니다. 흩어진 것들을 거두어 질서 있게 잇는 그리스어 어휘의 본래 감각을 살핍니다.",
+      "fallback_pilot_id": "amb_clay_lamp_scroll"
+    },
+    {
+      "milestone_id": "MS13",
+      "book": "JHN",
+      "book_ko": "요한복음",
+      "chapter": 21,
+      "ambient_override_id": "amb_galilee_dawn",
+      "widget_type": "dual_lexicon_sky",
+      "widget_item_ids": [
+        "lex_agape",
+        "sky_fourth_watch_dawn"
+      ],
+      "caption_ko": "밤 사경의 어둠이 걷히며 물안개 낀 현무암 자갈 해변에 숯불 연기가 피어오르는 새벽입니다. 추운 밤바다에서 돌아온 이를 맞아 먹이고 돌보는 환대의 어원을 함께 마주합니다.",
+      "fallback_pilot_id": "amb_galilee_dawn"
+    },
+    {
+      "milestone_id": "MS14",
+      "book": "ACT",
+      "book_ko": "사도행전",
+      "chapter": 27,
+      "ambient_override_id": "amb_aegean_patmos_coast",
+      "widget_type": "ancient_sky",
+      "widget_item_ids": [
+        "sky_fourth_watch_dawn"
+      ],
+      "caption_ko": "열나흘 밤낮 별과 해가 가려진 지중해 풍랑 속에서 납추로 수심을 재며 버틴 밤 사경입니다. 항해자들이 동쪽 수평선의 박명을 기다리던 고대 해상 시간대를 복원했습니다.",
+      "fallback_pilot_id": "amb_sinai_night"
+    },
+    {
+      "milestone_id": "MS15",
+      "book": "REV",
+      "book_ko": "요한계시록",
+      "chapter": 1,
+      "ambient_override_id": "amb_aegean_patmos_coast",
+      "widget_type": "lexicon_trace",
+      "widget_item_ids": [
+        "lex_logos",
+        "lex_eirene"
+      ],
+      "caption_ko": "에게해 밧모섬의 검은 화산암 해안 위로 파도 소리와 일곱 별의 심상이 겹쳐지는 도입부입니다. 처음과 나중을 잇는 말씀과 평화의 두 그리스어 어휘로 여정을 여닫습니다.",
+      "fallback_pilot_id": "amb_sinai_night"
+    }
+  ]
+}

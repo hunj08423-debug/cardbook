@@ -1,0 +1,1370 @@
+{
+  "about": "특집 전시(사람관·고고과학관·쉼관)의 카드 목록이에요. 카드를 고치거나 더할 때는 이 파일 한 곳만 고치면 돼요. ext/exhibit-halls.js 가 이 파일을 읽어서 카드를 그려요.",
+  "updated": "2026-11-30",
+  "fields": {
+    "id": "카드 이름표 (영문, 겹치면 안 돼요)",
+    "hall": "관: people 사람관 · arch 고고과학관 · rest 쉼관",
+    "group": "관 안의 묶음: open 열린 서재 · soon 곧 열릴 서재 · labs 손으로 움직여 보기 · scenes 장면과 그림 · rest 쉼관",
+    "status": "열림 · 준비 중 · (검수가 끝나면) 검수 끝",
+    "review": "전문가 검수 상태",
+    "kind": "종류: 서재 · 그림 설명 · 실험 · 영상 · 그림 · 여정",
+    "era": "시대 (카드의 meta 앞부분)",
+    "place": "장소 (카드의 meta 뒷부분)",
+    "bible": "성경 위치: book(대한성서공회 책 약어) · ch(장) · to(끝 장) · v(절) · label(보여 줄 글)",
+    "sources": "출처: name(기관·글 이름) · url(있으면)",
+    "title·meta·img·alt·clip·href·go·tryHref·tryLabel·what·story·ref·fast": "카드에 보이는 글과 그림, 링크 (예전과 같아요)",
+    "hub": "첫 화면(특집 전시)에 먼저 보일 순서: 1, 2, 3… (없으면 목록 순서대로 채워요)",
+    "hubLimit": "첫 화면에 묶음마다 보일 개수 (나머지는 전체 보기 exhibits.html 에서 봐요)"
+  },
+  "hubLimit": {
+    "open": 6,
+    "soon": 3,
+    "labs": 6,
+    "scenes": 6,
+    "rest": 6
+  },
+  "notes": [
+    "사람관: 르메트르는 ‘논란 소지가 조금이라도 있으면 뺀다’는 원칙(DRAFTS_HANDOFF.md)에 따라 넣지 않았어요.",
+    "고고과학관 장면과 그림: 영상은 준비된 것만 카드로 나와요. always 는 영상 없이 늘 보여요.",
+    "사람관 카드와 장면·쉼관 카드의 출처(sources)는 아직 비어 있어요. 차례로 채울 거예요.",
+    "첫 화면에는 묶음마다 hubLimit 개수만 보여요. 나머지 카드는 ‘전체 보기’(exhibits.html)에 성경 순서로 모두 나와요."
+  ],
+  "items": [
+    {
+      "id": "augustine",
+      "hall": "people",
+      "group": "open",
+      "hub": 1,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "서재",
+        "영상"
+      ],
+      "era": "354–430",
+      "place": "북아프리카 히포",
+      "bible": [],
+      "sources": [],
+      "title": "아우구스티누스",
+      "meta": "354–430 · 북아프리카 히포",
+      "img": "augustine.webp",
+      "alt": "보티첼리가 그린 서재의 아우구스티누스(1480년 무렵)",
+      "clip": "veo-06",
+      "face": "face-augustine.webp",
+      "href": "study/augustine.html",
+      "go": "서재 들어가기",
+      "what": "1,600년 전 북아프리카의 주교예요. 『고백록』을 썼어요.",
+      "story": "젊을 때 별의 움직임을 물었는데, 이름난 선생이 제대로 답하지 못하자 그 모임에서 마음이 멀어졌어요. 나이 들어서는 땅과 별에 관해 엉뚱한 말을 하면서 그것을 성경의 뜻이라고 우기지 말라고 신자들에게 당부했어요."
+    },
+    {
+      "id": "pascal",
+      "hall": "people",
+      "group": "open",
+      "hub": 2,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "서재",
+        "실험",
+        "영상"
+      ],
+      "era": "1623–1662",
+      "place": "프랑스 파리",
+      "bible": [],
+      "sources": [],
+      "title": "블레즈 파스칼",
+      "meta": "1623–1662 · 프랑스 파리",
+      "img": "pascal.webp",
+      "alt": "블레즈 파스칼 초상",
+      "clip": "veo-07",
+      "face": "face-pascal.webp",
+      "href": "study/pascal.html",
+      "go": "서재 들어가기",
+      "tryHref": "science-labs/lab_11.html",
+      "tryLabel": "직접 해 보기 · 톱니바퀴 계산기",
+      "what": "수학자이자 발명가예요. 열아홉 살 무렵, 세금 계산에 지친 아버지를 도우려고 톱니바퀴 계산기를 만들었어요.",
+      "story": "서른한 살이던 1654년 11월 23일 밤, 마음 깊이 겪은 일을 쪽지에 적었어요. 그 쪽지를 죽을 때까지 외투 안에 꿰매 두고 다녔어요."
+    },
+    {
+      "id": "maxwell",
+      "hall": "people",
+      "group": "open",
+      "hub": 3,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "서재",
+        "실험",
+        "영상"
+      ],
+      "era": "1831–1879",
+      "place": "영국",
+      "bible": [],
+      "sources": [],
+      "title": "제임스 클러크 맥스웰",
+      "meta": "1831–1879 · 영국",
+      "img": "maxwell.webp",
+      "alt": "제임스 클러크 맥스웰 사진",
+      "clip": "veo-10",
+      "face": "face-maxwell.webp",
+      "href": "study/maxwell.html",
+      "go": "서재 들어가기",
+      "tryHref": "science-labs/lab_12.html",
+      "tryLabel": "직접 해 보기 · 색팽이",
+      "what": "전기와 자석과 빛이 한 가족이라는 것을 밝힌 물리학자예요.",
+      "story": "1861년에는 빨강·초록·파랑 세 빛을 겹쳐 색 사진을 처음 보여 주었어요. 그러면서도 금방 바뀌는 과학 이론에 성경 풀이를 묶어 두지 말자고 했어요."
+    },
+    {
+      "id": "cassini",
+      "hall": "people",
+      "group": "soon",
+      "hub": 1,
+      "status": "준비 중",
+      "review": "전문가 검수 전",
+      "kind": [
+        "서재",
+        "실험",
+        "영상"
+      ],
+      "era": "1625–1712",
+      "place": "이탈리아 볼로냐",
+      "bible": [],
+      "sources": [],
+      "title": "조반니 카시니",
+      "meta": "1625–1712 · 이탈리아 볼로냐",
+      "img": "diagrams/sci-meridian_diagram.svg",
+      "fit": "contain",
+      "alt": "성당 천장 구멍으로 들어온 햇빛이 바닥 줄 위에 떨어지는 그림",
+      "clip": "veo-08",
+      "tryHref": "science-labs/lab_14.html",
+      "tryLabel": "미리 해 보기",
+      "what": "성당 바닥에 긴 줄을 긋고, 천장의 작은 구멍으로 들어온 햇빛을 재던 천문학자예요.",
+      "story": "성당 하나가 통째로 커다란 해시계가 되었어요. 그 햇빛으로 한 해의 길이를 쟀어요."
+    },
+    {
+      "id": "kepler",
+      "hall": "people",
+      "group": "soon",
+      "hub": 2,
+      "status": "준비 중",
+      "review": "전문가 검수 전",
+      "kind": [
+        "서재",
+        "실험",
+        "영상"
+      ],
+      "era": "1571–1630",
+      "place": "독일과 프라하",
+      "bible": [],
+      "sources": [],
+      "title": "요하네스 케플러",
+      "meta": "1571–1630 · 독일과 프라하",
+      "img": "lab-18.webp",
+      "alt": "타원 궤도를 도는 행성 실험 화면",
+      "clip": "veo-09",
+      "tryHref": "science-labs/lab_18.html",
+      "tryLabel": "미리 해 보기",
+      "what": "행성이 동그라미가 아니라 조금 길쭉한 타원을 그리며 돈다는 것을 찾아냈어요.",
+      "story": "화성의 길을 맞추려고 몇 해 동안 계산을 고치고 또 고쳤어요. 마녀로 몰린 어머니를 구하려고 재판을 몇 해 동안 돕기도 했어요."
+    },
+    {
+      "id": "boyle",
+      "hall": "people",
+      "group": "soon",
+      "hub": 3,
+      "status": "준비 중",
+      "review": "전문가 검수 전",
+      "kind": [
+        "서재",
+        "실험"
+      ],
+      "era": "1627–1691",
+      "place": "영국",
+      "bible": [],
+      "sources": [],
+      "title": "로버트 보일",
+      "meta": "1627–1691 · 영국",
+      "img": "lab-19.webp",
+      "alt": "J자 유리관 공기 실험 화면",
+      "tryHref": "science-labs/lab_19.html",
+      "tryLabel": "미리 해 보기",
+      "what": "공기를 누르면 부피가 줄어든다는 것을 실험으로 보여 준 과학자예요.",
+      "story": "물려받은 재산을 들여 성경을 여러 나라 말로 옮겨 펴내는 일을 도왔어요."
+    },
+    {
+      "id": "steno",
+      "hall": "people",
+      "group": "soon",
+      "status": "준비 중",
+      "review": "전문가 검수 전",
+      "kind": [
+        "서재"
+      ],
+      "era": "1638–1686",
+      "place": "덴마크",
+      "bible": [],
+      "sources": [],
+      "title": "니콜라스 스테노",
+      "meta": "1638–1686 · 덴마크",
+      "img": "diagrams/sci2-steno_diagram.svg",
+      "fit": "contain",
+      "alt": "산꼭대기 지층 속 상어 이빨 화석 그림",
+      "what": "‘혀 돌’이라 불리던 돌이 상어 이빨 화석이라는 것을 밝히고, 땅이 아래부터 층층이 쌓인다는 것을 알아냈어요.",
+      "story": "이름난 과학자였다가 신부가 되고, 주교가 되었어요."
+    },
+    {
+      "id": "siloam",
+      "hall": "arch",
+      "group": "labs",
+      "hub": 1,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험"
+      ],
+      "era": "기원전 700년 무렵",
+      "place": "예루살렘",
+      "bible": [
+        {
+          "book": "2ki",
+          "ch": 20,
+          "v": "20",
+          "label": "열왕기하 20:20"
+        },
+        {
+          "book": "2ch",
+          "ch": 32,
+          "v": "2–4",
+          "label": "역대하 32:2–4"
+        },
+        {
+          "book": "2ch",
+          "ch": 32,
+          "v": "30",
+          "label": "역대하 32:30"
+        },
+        {
+          "book": "jhn",
+          "ch": 9,
+          "v": "7",
+          "label": "요한복음 9:7"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "Wikipedia: Siloam tunnel (길이·높이 차이)"
+        },
+        {
+          "name": "W. F. Albright 번역, ANET 321 (실로암 비문)"
+        },
+        {
+          "name": "Bible Odyssey"
+        },
+        {
+          "name": "Biblical Archaeology Society, Hezekiah’s Tunnel Revisited"
+        },
+        {
+          "name": "Tabletalk (2023), Christianity Today (1994)"
+        }
+      ],
+      "title": "실로암 터널",
+      "meta": "기원전 700년 무렵 · 예루살렘",
+      "img": "lab-01.webp",
+      "alt": "구불구불한 터널 물길 실험 화면",
+      "href": "exhibit/siloam-tunnel.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_01.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "히스기야 왕 때 바위 밑으로 판 533m 물길이에요. 성 밖 샘물을 성 안으로 끌어왔어요.",
+      "story": "두 무리가 양쪽 끝에서 파 들어가다, 서로 부르는 소리를 듣고 한가운데서 만났어요. 그 이야기가 터널 벽에 새겨져 있었어요.",
+      "ref": "열왕기하 20:20"
+    },
+    {
+      "id": "euraquilo",
+      "hall": "arch",
+      "group": "labs",
+      "hub": 2,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험"
+      ],
+      "era": "1세기",
+      "place": "지중해",
+      "bible": [
+        {
+          "book": "act",
+          "ch": 27,
+          "label": "사도행전 27장"
+        },
+        {
+          "book": "act",
+          "ch": 28,
+          "v": "1–14",
+          "label": "사도행전 28:1–14"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "Oxford Helps to the Study of the Bible (제임스 스미스의 표류 계산 요약)",
+          "url": "https://www.ccel.org/ccel/oxford/helps.xxix.html"
+        },
+        {
+          "name": "W. M. Ramsay, St. Paul the Traveller 14장",
+          "url": "https://www.ccel.org/ccel/ramsay/paul_roman.xvii.html"
+        },
+        {
+          "name": "Jewish Encyclopedia: Alexandrian Ships",
+          "url": "https://www.jewishencyclopedia.com/articles/1175-alexandrian-ships"
+        },
+        {
+          "name": "IVP New Testament Commentary: Acts 27:9-12",
+          "url": "https://www.biblegateway.com/resources/ivp-nt/Rejecting-Apostolic-Warning"
+        },
+        {
+          "name": "UBS Handbook on Acts (Newman·Nida)",
+          "url": "https://tips.translation.bible/tip_verse/acts-279/"
+        },
+        {
+          "name": "Thayer 사전: Σύρτις",
+          "url": "https://biblehub.com/greek/4950.htm"
+        },
+        {
+          "name": "Natural Earth 1:50m 해안선 (퍼블릭 도메인)"
+        }
+      ],
+      "title": "바울이 탄 곡물선",
+      "meta": "1세기 · 지중해",
+      "img": "lab-02.webp",
+      "alt": "바람을 받는 돛배 실험 화면",
+      "href": "exhibit/grain-ship.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_02.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "바울을 태우고 로마로 가던 곡물선이에요.",
+      "story": "‘유라굴로’라는 거센 북동풍에 열나흘 밤을 떠밀려 다니다, 몰타(멜리데) 섬 앞바다에서 부서졌어요. 그래도 배에 탄 사람은 모두 살았어요.",
+      "ref": "사도행전 27장"
+    },
+    {
+      "id": "scrolls",
+      "hall": "arch",
+      "group": "labs",
+      "hub": 3,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험"
+      ],
+      "era": "",
+      "place": "쿰란 동굴",
+      "bible": [
+        {
+          "book": "isa",
+          "label": "이사야서 두루마리"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NASA JPL (1993) Infrared Imaging Reveals Details On Dead Sea Scrolls",
+          "url": "https://www.jpl.nasa.gov/news/infrared-imaging-reveals-details-on-dead-sea-scrolls/"
+        },
+        {
+          "name": "Physics Today (2005) Infrared Illuminates Ancient Scrolls",
+          "url": "https://physicstoday.aip.org/news/infrared-illuminates-ancient-scrolls"
+        },
+        {
+          "name": "Caltech IPAC Cool Cosmos",
+          "url": "https://coolcosmos.ipac.caltech.edu/page/history"
+        },
+        {
+          "name": "이스라엘 유물청 리언 레비 사해사본 디지털 도서관",
+          "url": "https://www.deadseascrolls.org.il/about-the-project/the-digital-library"
+        },
+        {
+          "name": "미국 국립의학도서관 소식지",
+          "url": "https://www.nlm.nih.gov/pubs/nlmnews/as99/as99_deadsea.html"
+        },
+        {
+          "name": "JNS (2026) 이스라엘 박물관 이사야서 두루마리",
+          "url": "https://www.jns.org/feature/ancient-words-unrolled-israel-museum-displays-great-isaiah-scroll"
+        }
+      ],
+      "title": "사해사본을 읽는 빛",
+      "meta": "쿰란 동굴",
+      "img": "lab-03.webp",
+      "alt": "양피지 위 글자를 비추는 돋보기 실험 화면",
+      "href": "exhibit/scroll-light.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_03.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "2,000년 넘게 동굴 속에 잠들어 있던 성경 사본이에요.",
+      "story": "까맣게 바래 안 보이던 글자도, 사람 눈에 보이지 않는 빛(근적외선)을 비추면 다시 또렷해져요.",
+      "ref": "이사야서 두루마리"
+    },
+    {
+      "id": "shekel",
+      "hall": "arch",
+      "group": "labs",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험"
+      ],
+      "era": "기원전 8세기 무렵",
+      "place": "유다",
+      "bible": [
+        {
+          "book": "amo",
+          "ch": 8,
+          "v": "4–6",
+          "label": "아모스 8:4–6"
+        },
+        {
+          "book": "deu",
+          "ch": 25,
+          "v": "13–15",
+          "label": "신명기 25:13–15"
+        },
+        {
+          "book": "lev",
+          "ch": 19,
+          "v": "35–36",
+          "label": "레위기 19:35–36"
+        },
+        {
+          "book": "pro",
+          "ch": 11,
+          "v": "1",
+          "label": "잠언 11:1"
+        },
+        {
+          "book": "gen",
+          "ch": 23,
+          "v": "16",
+          "label": "창세기 23:16"
+        },
+        {
+          "book": "jer",
+          "ch": 32,
+          "v": "9–10",
+          "label": "예레미야 32:9–10"
+        },
+        {
+          "book": "exo",
+          "ch": 30,
+          "v": "13",
+          "label": "출애굽기 30:13"
+        },
+        {
+          "book": "exo",
+          "ch": 38,
+          "v": "26",
+          "label": "출애굽기 38:26"
+        },
+        {
+          "book": "1sa",
+          "ch": 13,
+          "v": "19–21",
+          "label": "사무엘상 13:19–21"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "성전산 체질 프로젝트: Weights",
+          "url": "https://tmsifting.org/en/weights/"
+        },
+        {
+          "name": "A. Millard, Themelios 서평 (R. Kletter, Economic Keystones)",
+          "url": "https://www.thegospelcoalition.org/themelios/review/economic-keystones-the-weight-system-of-the-kingdom-of-judah/"
+        },
+        {
+          "name": "Biblical Archaeology Society 도서관: pym",
+          "url": "https://library.biblicalarchaeology.org/?p=101946"
+        },
+        {
+          "name": "Center for Online Judaic Studies: Beqa weight",
+          "url": "https://cojs.org/beqa-_weight-_7th-6th_century_bce/"
+        }
+      ],
+      "title": "세겔 분동과 저울",
+      "meta": "기원전 8세기 무렵 · 유다",
+      "img": "lab-04.webp",
+      "alt": "양팔 저울 실험 화면",
+      "href": "exhibit/shekel-scale.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_04.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "‘세겔’은 돈 이름이기 전에 무게 이름이었어요. 돌로 만든 분동을 저울에 달아 은의 무게를 쟀어요.",
+      "story": "아모스 예언자는 되는 작게, 분동은 무겁게 속여 파는 장사꾼들을 꾸짖었어요.",
+      "ref": "아모스 8:5"
+    },
+    {
+      "id": "olive",
+      "hall": "arch",
+      "group": "labs",
+      "hub": 4,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험",
+        "영상"
+      ],
+      "era": "1세기",
+      "place": "갈릴리와 유대",
+      "bible": [
+        {
+          "book": "mrk",
+          "ch": 14,
+          "v": "32",
+          "label": "마가복음 14:32"
+        },
+        {
+          "book": "mat",
+          "ch": 26,
+          "v": "36",
+          "label": "마태복음 26:36"
+        },
+        {
+          "book": "jhn",
+          "ch": 18,
+          "v": "1",
+          "label": "요한복음 18:1"
+        },
+        {
+          "book": "exo",
+          "ch": 27,
+          "v": "20",
+          "label": "출애굽기 27:20"
+        },
+        {
+          "book": "deu",
+          "ch": 8,
+          "v": "8",
+          "label": "신명기 8:8"
+        },
+        {
+          "book": "1ki",
+          "ch": 17,
+          "v": "12",
+          "label": "열왕기상 17:12"
+        },
+        {
+          "book": "mic",
+          "ch": 6,
+          "v": "15",
+          "label": "미가 6:15"
+        },
+        {
+          "book": "1sa",
+          "ch": 5,
+          "v": "10",
+          "label": "사무엘상 5:10"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "Biblical Archaeology Society 도서관: 텔 미크네-에그론 기름틀 복원도",
+          "url": "https://library.biblicalarchaeology.org/images/bsba160203713ljpg/"
+        },
+        {
+          "name": "Biblical Archaeology Society 도서관: L. Ritmeyer 기름틀 복원도",
+          "url": "https://library.biblicalarchaeology.org/?p=105840"
+        },
+        {
+          "name": "Britannica: Gethsemane",
+          "url": "https://www.britannica.com/place/Gethsemane"
+        }
+      ],
+      "title": "올리브 기름틀",
+      "meta": "1세기 · 갈릴리와 유대",
+      "img": "lab-05.webp",
+      "alt": "긴 나무 보로 누르는 기름틀 실험 화면",
+      "clip": "veo-12",
+      "href": "exhibit/olive-press.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_05.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "으깬 올리브를 바구니에 담고 무거운 나무 보로 눌러 기름을 짜요.",
+      "story": "예수님이 마지막 밤에 기도하신 ‘겟세마네’는 ‘기름틀’이라는 뜻이에요.",
+      "ref": "마가복음 14:32"
+    },
+    {
+      "id": "cistern",
+      "hall": "arch",
+      "group": "labs",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험"
+      ],
+      "era": "1세기",
+      "place": "예루살렘",
+      "bible": [
+        {
+          "book": "jer",
+          "ch": 2,
+          "v": "13",
+          "label": "예레미야 2:13"
+        },
+        {
+          "book": "jer",
+          "ch": 38,
+          "v": "6",
+          "label": "예레미야 38:6"
+        },
+        {
+          "book": "gen",
+          "ch": 37,
+          "v": "24",
+          "label": "창세기 37:24"
+        },
+        {
+          "book": "deu",
+          "ch": 11,
+          "v": "14",
+          "label": "신명기 11:14"
+        },
+        {
+          "book": "2ki",
+          "ch": 18,
+          "v": "31",
+          "label": "열왕기하 18:31"
+        },
+        {
+          "book": "pro",
+          "ch": 5,
+          "v": "15",
+          "label": "잠언 5:15"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "Britannica: Israel – Climate",
+          "url": "https://www.britannica.com/place/Israel/Climate"
+        },
+        {
+          "name": "Encyclopaedia Judaica: Cistern",
+          "url": "https://www.encyclopedia.com/humanities/dictionaries-thesauruses-pictures-and-press-releases/cistern"
+        },
+        {
+          "name": "Nazareth Village: Cisterns",
+          "url": "https://nazarethvillage.com/about/research-and-archaeology/the-houses/cisterns"
+        }
+      ],
+      "title": "빗물 저수조",
+      "meta": "1세기 · 예루살렘",
+      "img": "lab-06.webp",
+      "alt": "바위 구덩이에 빗물이 차는 실험 화면",
+      "href": "exhibit/cistern.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_06.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "비가 겨울에만 오는 땅이라, 바위를 파서 만든 구덩이에 빗물을 모아 한 해를 버텼어요.",
+      "story": "예레미야는 생수의 샘을 버리고 물이 새는 웅덩이를 판 백성을 꾸짖었어요.",
+      "ref": "예레미야 2:13"
+    },
+    {
+      "id": "kinnor",
+      "hall": "arch",
+      "group": "labs",
+      "hub": 5,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험"
+      ],
+      "era": "다윗 시대",
+      "place": "이스라엘",
+      "bible": [
+        {
+          "book": "1sa",
+          "ch": 16,
+          "v": "23",
+          "label": "사무엘상 16:23"
+        },
+        {
+          "book": "gen",
+          "ch": 4,
+          "v": "21",
+          "label": "창세기 4:21"
+        },
+        {
+          "book": "psa",
+          "ch": 33,
+          "v": "2",
+          "label": "시편 33:2"
+        },
+        {
+          "book": "psa",
+          "ch": 137,
+          "v": "1–2",
+          "label": "시편 137:1–2"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "코네티컷 대학교 물리학과: Vibrating Strings",
+          "url": "https://www.phys.uconn.edu/~gibson/Notes/Section3_3/Sec3_3.htm"
+        },
+        {
+          "name": "메릴랜드 대학교 물리 강의 시연 H3-52",
+          "url": "https://lecdem.physics.umd.edu/h/h3/h3-52.html"
+        },
+        {
+          "name": "J. C. Franklin, Kinyras (하버드 그리스학 연구소)",
+          "url": "https://www-current.chs.harvard.edu/?p=228653"
+        },
+        {
+          "name": "B. Lawergren, BASOR 309 (1998)",
+          "url": "https://www.journals.uchicago.edu/toc/basor/1998/309"
+        },
+        {
+          "name": "Britannica: lyre",
+          "url": "https://www.britannica.com/art/lyre"
+        }
+      ],
+      "title": "다윗의 수금",
+      "meta": "다윗 시대 · 이스라엘",
+      "img": "lab-07.webp",
+      "alt": "줄을 튕기는 수금 실험 화면",
+      "href": "exhibit/kinnor.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_07.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "줄이 짧을수록, 팽팽할수록 높은 소리가 나요. 소리를 직접 내 볼 수 있어요.",
+      "story": "다윗이 수금을 타면 사울 왕의 괴로운 마음이 가라앉았어요.",
+      "ref": "사무엘상 16:23"
+    },
+    {
+      "id": "caesarea",
+      "hall": "arch",
+      "group": "labs",
+      "hub": 6,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험",
+        "영상"
+      ],
+      "era": "기원전 1세기",
+      "place": "가이사랴",
+      "bible": [
+        {
+          "book": "act",
+          "ch": 18,
+          "v": "22",
+          "label": "사도행전 18:22"
+        },
+        {
+          "book": "act",
+          "ch": 8,
+          "v": "40",
+          "label": "사도행전 8:40"
+        },
+        {
+          "book": "act",
+          "ch": 9,
+          "v": "30",
+          "label": "사도행전 9:30"
+        },
+        {
+          "book": "act",
+          "ch": 10,
+          "v": "1",
+          "label": "사도행전 10:1"
+        },
+        {
+          "book": "act",
+          "ch": 13,
+          "v": "4",
+          "label": "사도행전 13:4"
+        },
+        {
+          "book": "act",
+          "ch": 21,
+          "v": "8",
+          "label": "사도행전 21:8"
+        },
+        {
+          "book": "act",
+          "ch": 23,
+          "v": "23–33",
+          "label": "사도행전 23:23–33"
+        },
+        {
+          "book": "act",
+          "ch": 24,
+          "v": "27",
+          "label": "사도행전 24:27"
+        },
+        {
+          "book": "act",
+          "ch": 28,
+          "v": "13",
+          "label": "사도행전 28:13"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "ROMACONS 2005 조사 보고 (J. P. Oleson 외)",
+          "url": "https://web.uvic.ca/~jpoleson/ROMACONS/Caesarea2005.htm"
+        },
+        {
+          "name": "Biblical Archaeology Society: Caesarea’s Mighty Harbor",
+          "url": "https://library.biblicalarchaeology.org/sidebar/caesareas-mighty-harbor/"
+        },
+        {
+          "name": "칼턴 대학교 후퍼 박물관: Caesarea",
+          "url": "https://hoopermuseum.earthsci.carleton.ca/caesarea/research.html"
+        },
+        {
+          "name": "IJNA (2007) Imported Building Materials of Sebastos Harbour",
+          "url": "https://doi.org/10.1111/j.1095-9270.2007.00152.x"
+        },
+        {
+          "name": "유타 대학교 (2017) How seawater strengthens ancient Roman concrete",
+          "url": "https://www.eurekalert.org/news-releases/778694"
+        }
+      ],
+      "title": "가이사랴 바다 항구",
+      "meta": "기원전 1세기 · 가이사랴",
+      "img": "lab-08.webp",
+      "alt": "파도를 막는 방파제 실험 화면",
+      "clip": "veo-18",
+      "href": "exhibit/caesarea-harbor.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_08.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "fast": "실제로는 아주 오랜 세월에 걸쳐 자라요.",
+      "what": "헤롯 왕이 바다 위에 쌓은 항구예요. 화산재를 섞은 로마 콘크리트로 지었어요.",
+      "story": "이런 로마 콘크리트는 바닷물이 스며들면 작은 빈틈 속에서 새 결정이 자라 더 단단해져요. 바울도 이 항구에 배를 대고 내렸어요.",
+      "ref": "사도행전 18:22"
+    },
+    {
+      "id": "papyrus",
+      "hall": "arch",
+      "group": "labs",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명",
+        "실험"
+      ],
+      "era": "",
+      "place": "이집트와 페르가몬",
+      "bible": [
+        {
+          "book": "2ti",
+          "ch": 4,
+          "v": "13",
+          "label": "디모데후서 4:13"
+        },
+        {
+          "book": "2jn",
+          "ch": 1,
+          "v": "12",
+          "label": "요한이서 1:12"
+        },
+        {
+          "book": "3jn",
+          "ch": 1,
+          "v": "13",
+          "label": "요한삼서 1:13"
+        },
+        {
+          "book": "jer",
+          "ch": 36,
+          "v": "23",
+          "label": "예레미야 36:23"
+        },
+        {
+          "book": "rev",
+          "ch": 2,
+          "v": "12",
+          "label": "요한계시록 2:12"
+        }
+      ],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "Britannica: papyrus (writing material)",
+          "url": "https://www.britannica.com/topic/papyrus-writing-material"
+        },
+        {
+          "name": "메트로폴리탄 미술관: Papyrus-Making in Egypt",
+          "url": "https://www.metmuseum.org/en/essays/papyrus-making-in-egypt"
+        },
+        {
+          "name": "L. Hurtado, BAR 2018: 코덱스와 두루마리",
+          "url": "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/early-christian-manuscripts-codex-bookroll/"
+        },
+        {
+          "name": "코넬 대학교 도서관 보존실: Parchment making",
+          "url": "https://blogs.cornell.edu/culconservation/2015/04/03/parchment-making"
+        },
+        {
+          "name": "Britannica: parchment",
+          "url": "https://www.britannica.com/topic/parchment"
+        }
+      ],
+      "title": "파피루스와 양피지",
+      "meta": "이집트와 페르가몬",
+      "img": "lab-10.webp",
+      "alt": "파피루스와 양피지를 견주는 실험 화면",
+      "href": "exhibit/papyrus-parchment.html",
+      "go": "그림으로 먼저 보기",
+      "tryHref": "science-labs/lab_10.html",
+      "tryLabel": "직접 해 보기 · 시뮬레이터",
+      "what": "물가 풀의 줄기 속살을 엇갈려 붙인 파피루스, 짐승 가죽을 펴서 말린 양피지. 성경은 이 두 가지에 적혔어요.",
+      "story": "감옥에 갇힌 바울은 디모데에게 ‘가죽 종이에 쓴 것’을 꼭 가져와 달라고 부탁했어요.",
+      "ref": "디모데후서 4:13"
+    },
+    {
+      "id": "wineskin",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "영상"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "mat",
+          "ch": 9,
+          "v": "17",
+          "label": "마태복음 9:17"
+        }
+      ],
+      "sources": [],
+      "clip": "veo-11",
+      "title": "새 포도주와 가죽 부대",
+      "what": "포도주가 익으면서 생긴 가스로 가죽 부대가 팽팽하게 부풀어요. 낡은 부대는 늘어나지 못해 터져요.",
+      "ref": "마태복음 9:17"
+    },
+    {
+      "id": "millstone",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "영상"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "mat",
+          "ch": 24,
+          "v": "41",
+          "label": "마태복음 24:41"
+        }
+      ],
+      "sources": [],
+      "clip": "veo-13",
+      "title": "현무암 맷돌",
+      "what": "구멍이 숭숭한 검은 돌 두 개 사이에서 밀알이 깨져 거친 가루가 돼요.",
+      "ref": "마태복음 24:41"
+    },
+    {
+      "id": "murex",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "영상"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "act",
+          "ch": 16,
+          "v": "14",
+          "label": "사도행전 16:14"
+        }
+      ],
+      "sources": [],
+      "clip": "veo-14",
+      "title": "뿔고둥 보라색",
+      "what": "바다 고둥에서 나온 하얀 즙이 햇빛을 받으면 노랑, 초록을 거쳐 짙은 보라색이 돼요.",
+      "ref": "사도행전 16:14",
+      "fast": "실제로는 햇빛 아래서 몇 분이 걸려요."
+    },
+    {
+      "id": "flatbread",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "영상"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "exo",
+          "ch": 12,
+          "v": "39",
+          "label": "출애굽기 12:39"
+        }
+      ],
+      "sources": [],
+      "clip": "veo-15",
+      "title": "누룩 없는 납작빵",
+      "what": "달군 자갈 위에 얇은 반죽을 올려 구워요. 누룩이 없어 부풀지 않아요.",
+      "ref": "출애굽기 12:39"
+    },
+    {
+      "id": "boat",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림 설명"
+      ],
+      "era": "1세기",
+      "place": "갈릴리 호수",
+      "bible": [
+        {
+          "book": "luk",
+          "ch": 5,
+          "v": "3",
+          "label": "누가복음 5:3"
+        }
+      ],
+      "sources": [],
+      "always": true,
+      "title": "갈릴리 배의 이음새",
+      "meta": "1세기 · 갈릴리 호수",
+      "img": "boat-joint.svg",
+      "alt": "판자 두 장이 참나무 촉과 나무못으로 맞물린 그림",
+      "href": "exhibit/galilee-boat.html",
+      "go": "그림으로 보기",
+      "what": "판자 가장자리 홈에 나무촉을 끼우고 나무못으로 고정해요. 판자끼리는 쇠못 없이 맞물려요.",
+      "story": "1986년 갈릴리 호숫가 진흙에서 2,000년쯤 된 고깃배가 나왔어요. 바로 이 방법으로 만든 배였어요.",
+      "ref": "누가복음 5:3"
+    },
+    {
+      "id": "fleece",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "영상"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "jdg",
+          "ch": 6,
+          "v": "38",
+          "label": "사사기 6:38"
+        }
+      ],
+      "sources": [],
+      "clip": "veo-17",
+      "title": "기드온의 양털",
+      "what": "밤새 양털에 맺힌 이슬을 짜면 물이 한 그릇 나와요.",
+      "ref": "사사기 6:38"
+    },
+    {
+      "id": "silver",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "영상"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "psa",
+          "ch": 12,
+          "v": "6",
+          "label": "시편 12:6"
+        }
+      ],
+      "sources": [],
+      "clip": "veo-19",
+      "title": "순은 한 방울",
+      "what": "뼈 재로 만든 접시에서 납은 스며들고, 깨끗한 은 한 방울만 남아요.",
+      "ref": "시편 12:6",
+      "fast": "실제로는 몇십 분이 걸려요."
+    },
+    {
+      "id": "incense",
+      "hall": "arch",
+      "group": "scenes",
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "영상"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "mat",
+          "ch": 2,
+          "v": "11",
+          "label": "마태복음 2:11"
+        }
+      ],
+      "sources": [],
+      "clip": "veo-20",
+      "title": "돌 분향단의 유향",
+      "what": "숯불 위에서 유향이 녹아 하얀 향기 연기가 천천히 피어올라요.",
+      "ref": "마태복음 2:11"
+    },
+    {
+      "id": "annunciation",
+      "hall": "rest",
+      "group": "rest",
+      "hub": 1,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "luk",
+          "ch": 1,
+          "label": "누가복음 1장"
+        }
+      ],
+      "sources": [],
+      "title": "그림 앞의 말씀",
+      "meta": "헨리 오사와 태너 · 〈수태고지〉 · 1898",
+      "img": "annunciation-full.webp",
+      "iw": 640,
+      "ih": 517,
+      "fit": "contain",
+      "dark": true,
+      "big": "exhibit/art/luke_annunciation.jpg",
+      "bigW": 1600,
+      "bigH": 1292,
+      "alt": "헨리 오사와 태너, 수태고지(1898)",
+      "href": "exhibit/annunciation.html",
+      "go": "그림 앞에 앉기",
+      "what": "천사를 사람 대신 한 줄기 빛으로 그린 그림이에요. 그 앞에 앉아 누가복음 1장을 천천히 읽어요."
+    },
+    {
+      "id": "sinai",
+      "hall": "rest",
+      "group": "rest",
+      "hub": 2,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "그림"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "exo",
+          "ch": 19,
+          "label": "출애굽기 19장"
+        }
+      ],
+      "sources": [],
+      "title": "시나이 광야의 밤",
+      "meta": "출애굽기 19장 · 시나이 반도",
+      "img": "sinai.webp",
+      "alt": "별이 가득한 광야의 밤과 바위산",
+      "ai": true,
+      "href": "exhibit/sinai.html",
+      "go": "밤하늘 보기",
+      "what": "모세가 십계명을 받은 시나이 산 일대의 밤하늘이에요. 별은 NASA 별 지도로 맞췄고, 산은 상상해 그렸어요."
+    },
+    {
+      "id": "journey",
+      "hall": "rest",
+      "group": "rest",
+      "hub": 3,
+      "status": "열림",
+      "review": "전문가 검수 전",
+      "kind": [
+        "여정"
+      ],
+      "era": "",
+      "place": "",
+      "bible": [
+        {
+          "book": "gen",
+          "ch": 18,
+          "label": "창세기 18장"
+        },
+        {
+          "book": "rut",
+          "ch": 1,
+          "to": 2,
+          "label": "룻기 1–2장"
+        },
+        {
+          "book": "psa",
+          "ch": 8,
+          "label": "시편 8·19편"
+        },
+        {
+          "book": "psa",
+          "ch": 19,
+          "label": "시편 8·19편"
+        },
+        {
+          "book": "luk",
+          "ch": 2,
+          "label": "누가복음 2장"
+        },
+        {
+          "book": "jhn",
+          "ch": 21,
+          "label": "요한복음 21장"
+        }
+      ],
+      "sources": [],
+      "title": "별과 모닥불 사이",
+      "meta": "성경 다섯 장면 · 66권 서가",
+      "wide": true,
+      "href": "bible/",
+      "go": "여정 시작하기",
+      "what": "성경 다섯 장면 속을 천천히 걸어요. 바람 소리, 모닥불, 새벽 호숫가. 66권 성경 서가도 있어요.",
+      "scenes": [
+        {
+          "t": "마므레 상수리나무",
+          "ref": "창세기 18장",
+          "img": "mamre.webp",
+          "alt": "제임스 티소, 아브라함과 세 나그네",
+          "clip": "veo-01",
+          "href": "bible/#journey/gen-18",
+          "bible": [
+            {
+              "book": "gen",
+              "ch": 18,
+              "label": "창세기 18장"
+            }
+          ]
+        },
+        {
+          "t": "베들레헴 보리밭",
+          "ref": "룻기 1–2장",
+          "img": "ruth.webp",
+          "alt": "밀레, 이삭 줍는 여인들",
+          "clip": "veo-02",
+          "href": "bible/#journey/ruth-1-2",
+          "bible": [
+            {
+              "book": "rut",
+              "ch": 1,
+              "to": 2,
+              "label": "룻기 1–2장"
+            }
+          ]
+        },
+        {
+          "t": "광야의 별밤",
+          "ref": "시편 8·19편",
+          "img": "night-sky.webp",
+          "alt": "헨리 오사와 태너, 베다니로 가는 길",
+          "clip": "veo-03",
+          "href": "bible/#journey/night-sky",
+          "bible": [
+            {
+              "book": "psa",
+              "ch": 8,
+              "label": "시편 8·19편"
+            },
+            {
+              "book": "psa",
+              "ch": 19,
+              "label": "시편 8·19편"
+            }
+          ]
+        },
+        {
+          "t": "양치기 언덕",
+          "ref": "누가복음 2장",
+          "img": "shepherds.webp",
+          "alt": "헨리 오사와 태너, 목자들에게 나타난 천사들",
+          "clip": "veo-04",
+          "href": "bible/#journey/luke-1-2",
+          "bible": [
+            {
+              "book": "luk",
+              "ch": 2,
+              "label": "누가복음 2장"
+            }
+          ]
+        },
+        {
+          "t": "갈릴리 새벽",
+          "ref": "요한복음 21장",
+          "img": "galilee.webp",
+          "alt": "헨리 오사와 태너, 물 위의 그리스도를 본 제자들",
+          "clip": "veo-05",
+          "href": "bible/#journey/john-21",
+          "bible": [
+            {
+              "book": "jhn",
+              "ch": 21,
+              "label": "요한복음 21장"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

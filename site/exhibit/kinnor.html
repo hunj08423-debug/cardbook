@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>다윗의 수금 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css?v=1">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_07.html) 앞에서 원리를 네 단계로 보여 줘요.
+     성경 본문: 개역한글 삼상 16:23, 창 4:21, 시 33:2, 시 137:1–2 (bskorea.or.kr)
+     줄 길이를 반으로 하면 진동수가 두 배(옥타브), 진동수는 길이에 반비례 — 코네티컷 대학교 물리학과 강의 노트 'Vibrating Strings'
+     진동수는 장력의 제곱근에 비례, 추를 네 배로 하면 진동수 두 배(옥타브) — 메릴랜드 대학교 물리 강의 시연 H3-52; 메르센의 법칙
+     킨노르는 '하프'가 아니라 리라, 구약에 40번 넘게 — J. C. Franklin, Kinyras (하버드 대학교 그리스학 연구소); 성서땅 박물관 전시(Jerusalem Report 2008)
+     킨노르는 '가는 리라'일 가능성, 바르 코크바 동전(133년)의 리라 — B. Lawergren, BASOR 309 (1998); 바르 코크바 동전의 리라 — Biblical Archaeology Society 도서관
+     리라 = 울림통에서 나온 두 팔과 가로대, 줄은 울림통 쪽에서 가로대까지 — Britannica 'lyre', 케임브리지 대학교 피츠윌리엄 박물관 용어 정의
+     소리는 컴퓨터로 흉내 낸 줄 소리(카플러스-스트롱 방식)예요. 전문가 검수 전이에요. -->
+<style>
+:root { --str: #6B4A2B; --peg: #8B6B44; --wave: #C4532A; --wood2: #A87A45; --wood2-edge: #7A5530; --coin: #CDB57A; --coin-edge: #9C8348; --weight: #8D8374; }
+@media (prefers-color-scheme: dark) { :root { --str: #E3C9A0; --peg: #C9A271; --wave: #F0997B; --wood2: #B58A55; --wood2-edge: #E0BE8E; --coin: #B9A26A; --coin-edge: #E0CC92; --weight: #ABA290; } }
+.str { stroke: var(--str); stroke-width: 2.4; fill: none; }
+.env { fill: var(--wave); opacity: .18; }
+.sw-arc { fill: none; stroke: var(--wave); stroke-width: 2; }
+#fig[data-step="1"] .sw-arc { animation: arc 1.6s ease-out infinite; transform-box: fill-box; transform-origin: left center; }
+.sw-arc:nth-child(2) { animation-delay: .5s !important; } .sw-arc:nth-child(3) { animation-delay: 1s !important; }
+@keyframes arc { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.3); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>수금 줄은 왜 소리가 저마다 다를까</h1>
+  <p class="lead">다윗은 ‘수금’을 탔어요. 히브리어로는 ‘킨노르’라고 하는데, 하프보다는 리라에 가까운 악기예요. 줄 하나에서 어떻게 높은 소리와 낮은 소리가 나는지 네 단계로 보고, 소리도 들어 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">줄의 길이와 팽팽함에 따라 소리가 달라지는 네 단계</title>
+      <desc id="svgDesc">떨리는 줄과 퍼져 나가는 소리, 길이가 다른 세 줄, 같은 길이에 매단 추의 무게가 다른 두 줄, 그리고 울림통과 두 팔과 가로대로 된 리라 모양 수금 그림</desc>
+      <defs>
+        <marker id="ka" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink3)"/></marker>
+      </defs>
+
+      <!-- 1단계: 줄이 떨려요 -->
+      <g data-on="1">
+        <rect x="96" y="140" width="14" height="40" rx="3" fill="var(--peg)"/>
+        <rect x="490" y="140" width="14" height="40" rx="3" fill="var(--peg)"/>
+        <path class="env" d="M110 160 Q 300 118 490 160 Q 300 202 110 160 Z"/>
+        <path class="str" d="M110 160 Q 300 160 490 160">
+          <animate attributeName="d" dur="0.14s" repeatCount="indefinite" values="M110 160 Q 300 124 490 160;M110 160 Q 300 196 490 160;M110 160 Q 300 124 490 160"/>
+        </path>
+        <g transform="translate(520 160)"><path class="sw-arc" d="M0 -26 Q 16 0 0 26"/><path class="sw-arc" d="M18 -40 Q 42 0 18 40"/><path class="sw-arc" d="M36 -54 Q 68 0 36 54"/></g>
+        <text x="300" y="86" class="lb" text-anchor="middle">줄을 튕기면 빠르게 떨려요</text>
+        <text x="300" y="240" class="sm" text-anchor="middle">떨림이 공기를 흔들어 소리가 돼요</text>
+        <text x="300" y="262" class="sm" text-anchor="middle">1초에 떠는 횟수가 많을수록 높은 소리</text>
+        <text x="600" y="236" class="xs" text-anchor="middle">귀까지 퍼지는 소리</text>
+      </g>
+
+      <!-- 2단계: 길이 -->
+      <g data-on="2">
+        <text x="340" y="36" class="lb" text-anchor="middle">같은 줄, 다른 길이</text>
+        <g id="lenRows"></g>
+      </g>
+
+      <!-- 3단계: 팽팽함 -->
+      <g data-on="3">
+        <text x="340" y="36" class="lb" text-anchor="middle">같은 길이, 다른 팽팽함</text>
+        <rect x="60" y="86" width="14" height="28" rx="3" fill="var(--peg)"/>
+        <line class="str" x1="74" y1="100" x2="470" y2="100"/>
+        <path class="env" d="M74 100 Q 272 76 470 100 Q 272 124 74 100 Z"><animate attributeName="opacity" dur="0.3s" repeatCount="indefinite" values=".1;.3;.1"/></path>
+        <circle cx="478" cy="108" r="10" fill="none" stroke="var(--peg)" stroke-width="3"/>
+        <line x1="488" y1="108" x2="488" y2="140" stroke="var(--str)" stroke-width="2"/>
+        <rect x="474" y="140" width="28" height="26" rx="3" fill="var(--weight)"/>
+        <text x="520" y="152" class="sm">추 1개</text>
+        <text x="520" y="170" class="xs">낮은 소리</text>
+
+        <rect x="60" y="196" width="14" height="28" rx="3" fill="var(--peg)"/>
+        <line class="str" x1="74" y1="210" x2="470" y2="210"/>
+        <path class="env" d="M74 210 Q 272 192 470 210 Q 272 228 74 210 Z"><animate attributeName="opacity" dur="0.15s" repeatCount="indefinite" values=".1;.3;.1"/></path>
+        <circle cx="478" cy="218" r="10" fill="none" stroke="var(--peg)" stroke-width="3"/>
+        <line x1="488" y1="218" x2="488" y2="236" stroke="var(--str)" stroke-width="2"/>
+        <g fill="var(--weight)"><rect x="474" y="236" width="28" height="18" rx="3"/><rect x="474" y="256" width="28" height="18" rx="3"/><rect x="474" y="276" width="28" height="18" rx="3"/><rect x="474" y="296" width="28" height="18" rx="3"/></g>
+        <text x="520" y="262" class="sm">추 4개</text>
+        <text x="520" y="280" class="xs">두 배 빨리,</text>
+        <text x="520" y="298" class="xs">한 옥타브 위</text>
+      </g>
+
+      <!-- 4단계: 다윗의 수금 -->
+      <g data-on="4">
+        <path d="M222 236 L 458 236 L 444 292 L 236 292 Z" fill="var(--wood2)" stroke="var(--wood2-edge)" stroke-width="2"/>
+        <path d="M240 236 C 228 180, 222 120, 236 62" fill="none" stroke="var(--wood2-edge)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M440 236 C 452 180, 462 112, 450 52" fill="none" stroke="var(--wood2-edge)" stroke-width="10" stroke-linecap="round"/>
+        <line x1="224" y1="66" x2="462" y2="50" stroke="var(--wood2-edge)" stroke-width="10" stroke-linecap="round"/>
+        <rect x="270" y="250" width="140" height="6" rx="2" fill="var(--wood2-edge)"/>
+        <g stroke="var(--str)" stroke-width="1.4" id="lyreStrings"></g>
+        <text x="200" y="58" class="sm" text-anchor="end">가로대</text>
+        <text x="200" y="150" class="sm" text-anchor="end">팔</text>
+        <text x="340" y="312" class="sm" text-anchor="middle">울림통</text>
+        <text x="476" y="150" class="sm">줄</text>
+        <g transform="translate(590 150)">
+          <circle r="54" fill="var(--coin)" stroke="var(--coin-edge)" stroke-width="3"/>
+          <circle r="46" fill="none" stroke="var(--coin-edge)" stroke-width="1"/>
+          <path d="M-20 22 L 20 22 L 16 32 L -16 32 Z M-16 22 C -22 0, -20 -18, -12 -30 M16 22 C 22 0, 20 -18, 12 -30 M-16 -28 L 16 -32" fill="none" stroke="var(--coin-edge)" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M-8 22 L -8 -29 M0 22 L 0 -30 M8 22 L 8 -31" stroke="var(--coin-edge)" stroke-width="1.4"/>
+        </g>
+        <text x="590" y="226" class="xs" text-anchor="middle">2세기 유대</text>
+        <text x="590" y="243" class="xs" text-anchor="middle">동전의 리라</text>
+        <text x="590" y="260" class="xs" text-anchor="middle">(흉내 낸 그림)</text>
+        <text x="96" y="236" class="sm" text-anchor="middle">손으로 탔어요</text>
+        <text x="96" y="254" class="xs" text-anchor="middle">사무엘상 16:23</text>
+      </g>
+    </svg>
+    <div class="ctl" data-on="1"><span>소리 듣기</span><button type="button" data-f="1">♪ 튕겨 보기</button></div>
+    <div class="ctl" data-on="2"><span>소리 듣기</span><button type="button" data-f="1">♪ 온 줄</button><button type="button" data-f="1.5">♪ 3분의 2</button><button type="button" data-f="2">♪ 2분의 1</button></div>
+    <div class="ctl" data-on="3"><span>소리 듣기</span><button type="button" data-f="1">♪ 추 1개</button><button type="button" data-f="2">♪ 추 4개</button></div>
+    <div class="ctl" data-on="4"><span>소리 듣기</span><button type="button" data-seq="1 1.5 2">♪ 도·솔·도 차례로</button></div>
+    <div class="cap" aria-live="polite">
+      <p data-cap="1">1. 줄을 튕기면 줄이 아주 빠르게 떨려요. 이 떨림이 둘레의 공기를 흔들고, 그 흔들림이 귀에 닿아 소리로 들려요. 1초에 떠는 횟수가 많을수록 높은 소리예요.</p>
+      <p data-cap="2">2. 같은 줄이라도 짧게 잡으면 소리가 높아져요. 길이를 반으로 하면 두 배 빨리 떨어서 한 옥타브(낮은 ‘도’에서 높은 ‘도’) 높아져요. 3분의 2로 하면 1.5배 빨리 떨어서, ‘도’와 ‘솔’처럼 잘 어울리는 소리가 나요.</p>
+      <p data-cap="3">3. 줄을 더 팽팽하게 당겨도 소리가 높아져요. 그런데 당기는 힘을 두 배로 해서는 한 옥타브가 되지 않아요. 네 배로 당겨야 두 배 빨리 떨어서 한 옥타브 높아져요.</p>
+      <p data-cap="4">4. 다윗의 수금(킨노르)은 하프보다 리라에 가까운 악기예요. 울림통에서 두 팔이 솟고, 두 팔 끝을 가로대가 이어요. 줄은 울림통 쪽에서 가로대까지 매어요. 다윗은 이 수금을 손으로 탔어요.</p>
+    </div>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 줄이 떨려요</button>
+      <button type="button" data-s="2" aria-pressed="false">2 짧으면 높게</button>
+      <button type="button" data-s="3" aria-pressed="false">3 팽팽하면 높게</button>
+      <button type="button" data-s="4" aria-pressed="false">4 다윗의 수금</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>수금은 어떤 악기였을까</h2>
+  <p>성경에서 ‘수금’으로 옮긴 히브리어 ‘킨노르’는 구약에 40번 넘게 나와요. 학자들은 이 악기를 하프가 아니라 리라 종류로 봐요. 리라는 울림통에서 솟은 두 팔을 가로대가 잇고, 줄이 울림통 쪽에서 가로대까지 이어지는 악기예요.</p>
+  <p>2세기에 로마에 맞서 일어난 바르 코크바 때 유대 사람들이 만든 동전에도 리라가 새겨져 있어요. 다만 다윗의 수금이 정확히 어떻게 생겼는지, 줄이 몇 개였는지는 성경에 나오지 않아요.</p>
+
+  <h2>성경에서</h2>
+  <p>다윗이 수금을 손으로 타면 사울이 상쾌해져 나았어요. 창세기는 유발을 ‘수금과 퉁소를 잡는 모든 자의 조상’이라고 해요. 시편은 수금으로 여호와께 감사하자고 노래하고, 바벨론에 끌려간 사람들은 강가 버드나무에 수금을 걸었다고 노래해요.</p>
+  <p class="ref">사무엘상 16:23 · 창세기 4:21 · 시편 33:2 · 시편 137:1–2</p>
+
+  <h2>직접 해 보기</h2>
+  <p>시뮬레이터에서는 줄의 길이와 팽팽함, 튕기는 자리를 바꾸며 소리와 떨림 모양을 볼 수 있어요. 옥타브(2분의 1), 완전5도(3분의 2) 같은 단추로 잘 어울리는 소리도 들어 보세요.</p>
+  <a class="try" href="../science-labs/lab_07.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+
+  <div class="note">
+    <p>그림 속 수금과 동전은 생김새를 단순하게 흉내 낸 것이에요. 소리는 컴퓨터로 흉내 낸 줄 소리라서 실제 수금 소리와는 달라요.</p>
+    <p>이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  // 2단계: 길이가 다른 세 줄
+  var rows = [
+    { f: 1, frac: 1, y: 92, t: '온 줄', s: '도' },
+    { f: 1.5, frac: 2 / 3, y: 172, t: '3분의 2', s: '솔 · 1.5배 빨리' },
+    { f: 2, frac: 1 / 2, y: 252, t: '2분의 1', s: '높은 도 · 2배 빨리' }
+  ];
+  var g = document.getElementById('lenRows'), X0 = 60, L = 420;
+  rows.forEach(function (r) {
+    var x1 = X0 + L * r.frac;
+    g.appendChild(el('rect', { x: X0 - 12, y: r.y - 14, width: 12, height: 28, rx: 3, fill: 'var(--peg)' }));
+    g.appendChild(el('line', { x1: X0, y1: r.y, x2: X0 + L, y2: r.y, stroke: 'var(--rule)', 'stroke-width': 2 }));
+    var env = el('path', { 'class': 'env', d: 'M' + X0 + ' ' + r.y + ' Q ' + ((X0 + x1) / 2) + ' ' + (r.y - 26) + ' ' + x1 + ' ' + r.y + ' Q ' + ((X0 + x1) / 2) + ' ' + (r.y + 26) + ' ' + X0 + ' ' + r.y + ' Z' });
+    var an = el('animate', { attributeName: 'opacity', dur: (0.3 / r.f).toFixed(2) + 's', repeatCount: 'indefinite', values: '.08;.32;.08' });
+    env.appendChild(an); g.appendChild(env);
+    g.appendChild(el('line', { 'class': 'str', x1: X0, y1: r.y, x2: x1, y2: r.y }));
+    g.appendChild(el('path', { d: 'M' + (x1 - 8) + ' ' + (r.y + 14) + ' L ' + x1 + ' ' + r.y + ' L ' + (x1 + 8) + ' ' + (r.y + 14) + ' Z', fill: 'var(--wave)' }));
+    var t1 = el('text', { x: 500, y: r.y - 2, 'class': 'lb' }); t1.textContent = r.t; g.appendChild(t1);
+    var t2 = el('text', { x: 500, y: r.y + 18, 'class': 'sm' }); t2.textContent = r.s; g.appendChild(t2);
+  });
+  // 4단계: 수금 줄
+  var ls = document.getElementById('lyreStrings');
+  for (var i = 0; i < 7; i++) {
+    var xb = 282 + i * 19, yt = 64 - (xb - 224) * (16 / 238);
+    ls.appendChild(el('line', { x1: xb, y1: 280, x2: xb + 6, y2: yt.toFixed(1) }));
+  }
+  // 소리: 카플러스-스트롱 방식으로 줄 소리를 흉내 내요 (단추를 눌렀을 때만 소리가 나요)
+  var AC = window.AudioContext || window.webkitAudioContext, ctx = null, BASE = 196;
+  function pluck(freq, when) {
+    if (!AC) return;
+    if (!ctx) ctx = new AC();
+    if (ctx.state === 'suspended') ctx.resume();
+    var sr = ctx.sampleRate, n = Math.floor(sr * 1.8), N = Math.max(2, Math.round(sr / freq));
+    var buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0), ring = new Float32Array(N), idx = 0;
+    for (var i = 0; i < N; i++) ring[i] = Math.random() * 2 - 1;
+    for (var j = 0; j < n; j++) { var a = ring[idx], b = ring[(idx + 1) % N]; ring[idx] = 0.996 * 0.5 * (a + b); d[j] = a * 0.45; idx = (idx + 1) % N; }
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var gain = ctx.createGain(); gain.gain.value = 0.7;
+    src.connect(gain); gain.connect(ctx.destination);
+    src.start(ctx.currentTime + (when || 0));
+  }
+  document.querySelectorAll('.ctl button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var seq = b.getAttribute('data-seq');
+      if (seq) seq.split(' ').forEach(function (r, k) { pluck(BASE * parseFloat(r), k * 0.55); });
+      else pluck(BASE * parseFloat(b.getAttribute('data-f')), 0);
+      b.classList.add('playing'); setTimeout(function () { b.classList.remove('playing'); }, 700);
+    });
+  });
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('#fig animate').forEach(function (a) { a.parentNode.removeChild(a); });
+  }
+})();
+</script>
+<script src="explain.js?v=1"></script>
+</body>
+</html>

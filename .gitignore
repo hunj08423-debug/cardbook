@@ -12,3 +12,18 @@ tools/deep/cards_staged/
 deep_src/
 tools/deep/prep/.sync_drive_delta_state.json
 
+# 공개 저장소·공개 주소에 올리지 않을 작업 파일 (2026-11-30)
+DRAFTS_HANDOFF.md
+RESEARCH_PLAN.md
+site/drafts.html
+site/exhibit-draft.html
+site/home-v3-draft.html
+site/chapter-ruth2-draft.html
+site/chapter-ruth2-v2-draft.html
+site/assets/exhibit/
+site/exhibit/audio/
+site/bible/assets/audio/
+site/ambient-mods/raw/
+site/science-labs/qa-logs/
+_retired/
+site/data/story-links-draft.json
