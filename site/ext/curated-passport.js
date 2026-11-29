@@ -29,9 +29,8 @@
     7:  { ink: '#23201C', kind: 'sumi', shape: 'square' },
     8:  { ink: '#9E3426', kind: 'verm', shape: 'round'  },
     9:  { ink: '#23201C', kind: 'sumi', shape: 'square' },
-    10: { ink: '#23201C', kind: 'sumi', shape: 'round'  },
-    11: { ink: '#9E3426', kind: 'verm', shape: 'round'  },
-    12: { ink: '#9E3426', kind: 'verm', shape: 'square' }
+    10: { ink: '#9E3426', kind: 'verm', shape: 'round'  },
+    11: { ink: '#9E3426', kind: 'verm', shape: 'square' }
   };
 
   let DATA_CACHE = null;
@@ -51,13 +50,13 @@
 
   function buildVisitedProse(stampedCount) {
     if (!stampedCount || stampedCount <= 0) {
-      return '열두 장의 빈 종이가 고요히 펼쳐져 있습니다.';
+      return '열한 장의 빈 종이가 고요히 펼쳐져 있습니다.';
     }
-    if (stampedCount >= 12) {
-      return '열두 장 모든 곳에 발길이 머물렀습니다.';
+    if (stampedCount >= 11) {
+      return '열한 장 모든 곳에 발길이 머물렀습니다.';
     }
     const w = COUNT_WORD_KO[stampedCount] || String(stampedCount);
-    return `열두 장 가운데 ${w} 곳에 발길이 머물렀습니다.`;
+    return `열한 장 가운데 ${w} 곳에 발길이 머물렀습니다.`;
   }
 
   /* =========================================================================
@@ -179,7 +178,7 @@
   async function ensureData() {
     if (DATA_CACHE) return DATA_CACHE;
     if (!DATA_LOADING) {
-      DATA_LOADING = fetch(`${BASE}data/curated-courses.json?v=3`)
+      DATA_LOADING = fetch(`${BASE}data/curated-courses.json?v=4`)
         .then(r => {
           if (!r.ok) throw new Error('curated-courses ' + r.status);
           return r.json();
@@ -438,7 +437,7 @@
         return `<path d="M43.5 29.5a6.5 6.5 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="${wSub}"/>
                 <path d="M39 34h22l-2.8 23.5H41.8zM36.5 34h27M38 57.5h24M40.5 62h19" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M50 40.5c3 3.8 3.4 7.4 0 10-3.4-2.6-3-6.2 0-10z" fill="currentColor"/>`;
-      case 'hanok_tile': // XII. 이 땅의 이야기
+      case 'hanok_tile': // XI. 이 땅의 이야기
       default:
         return `<path d="M26 44.5c10.8-2.2 18.4-8.6 24-16.2 5.6 7.6 13.2 14 24 16.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M31 49.5c8.4-1.2 14.8-4.4 19-8.8 4.2 4.4 10.6 7.6 19 8.8" fill="none" stroke="currentColor" stroke-width="${wSub}" stroke-linecap="round"/>
@@ -1059,8 +1058,8 @@
 
     const btn = document.getElementById('pasTopBtn');
     if (btn) {
-      btn.setAttribute('aria-label', `순례자의 작은 여권 열기, 열두 장 중 ${summary.stampedCount}곳 방문`);
-      btn.innerHTML = `${penEmblemSVG('seal')}<span class="pas-lbl-full">순례 여권</span><span class="pas-lbl-short">여권</span><span class="pas-cnt">${summary.stampedCount}/12</span>`;
+      btn.setAttribute('aria-label', `순례자의 작은 여권 열기, 열한 장 중 ${summary.stampedCount}곳 방문`);
+      btn.innerHTML = `${penEmblemSVG('seal')}<span class="pas-lbl-full">순례 여권</span><span class="pas-lbl-short">여권</span><span class="pas-cnt">${summary.stampedCount}/11</span>`;
     }
   }
 
@@ -1196,7 +1195,7 @@
       let bodyHTML = '';
       if (activeTab === 'stamps') {
         bodyHTML = `
-          <div class="pas-credencial" role="list" aria-label="열두 장 크레덴시알 인장첩">
+          <div class="pas-credencial" role="list" aria-label="열한 장 크레덴시알 인장첩">
             ${summary.chStates.map((ch, idx) => {
               const chHref = IS_DEEP ? `../#ch-${ch.id}` : `#ch-${ch.id}`;
               return `
@@ -1267,13 +1266,13 @@
             <div class="pas-hd-top">
               <div>
                 <p class="pas-kicker">CREDENCIAL · 순례자의 작은 여권</p>
-                <h2 id="pasModalTitle">열두 장 인장첩</h2>
+                <h2 id="pasModalTitle">열한 장 인장첩</h2>
                 <p class="pas-hd-prose">${esc(buildVisitedProse(summary.stampedCount))}</p>
               </div>
               <button type="button" class="pas-x" id="pasCloseBtn">닫기</button>
             </div>
             <div class="pas-tabs" role="tablist" aria-label="여권 색인">
-              <button type="button" class="pas-tab" role="tab" data-ptab="stamps" aria-selected="${activeTab === 'stamps'}">열두 장 인장</button>
+              <button type="button" class="pas-tab" role="tab" data-ptab="stamps" aria-selected="${activeTab === 'stamps'}">열한 장 인장</button>
               <span class="pas-tab-sep" aria-hidden="true">|</span>
               <button type="button" class="pas-tab" role="tab" data-ptab="quotes" aria-selected="${activeTab === 'quotes'}">남긴 문장</button>
               <span class="pas-tab-sep" aria-hidden="true">|</span>

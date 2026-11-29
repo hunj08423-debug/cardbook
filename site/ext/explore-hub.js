@@ -39,8 +39,8 @@
   const CURATED_HUB_SHELVES = [
     {
       title: '빛과 돌, 손끝으로 빚은 성소',
-      desc: '색유리 예배당부터 바위를 깎은 교회와 나무 성탄 탑까지',
-      ids: ['house-chapelle', 'house-sophia', 'craft-pyramid', 'house-lalibela', 'cat-notredame', 'orth-kizhi']
+      desc: '색유리 예배당부터 바위를 깎은 교회와 나무로 지은 교회까지',
+      ids: ['house-chapelle', 'house-sophia', 'house-lalibela', 'cat-notredame', 'orth-kizhi']
     },
     {
       title: '사막에서 인쇄소까지, 천 년을 건넌 책',
@@ -50,7 +50,7 @@
     {
       title: '어둠을 건넌 노래와 이 땅의 이웃들',
       desc: '작은 마을에서 시작된 선율과 곁을 지킨 사람들의 발자취',
-      ids: ['sil-score', 'hymn-grace', 'res-chambon', 'kor-sorokdo', 'kor-kwon', 'kor-leetaeseok']
+      ids: ['sil-chapel', 'hymn-grace', 'res-chambon', 'kor-sorokdo', 'kor-kwon', 'kor-leetaeseok']
     }
   ];
 
@@ -648,7 +648,7 @@
   async function ensureGraph() {
     if (G) return G;
     if (!loadingGraph) {
-      loadingGraph = fetch('data/hub-graph.json?v=4').then(r => {
+      loadingGraph = fetch('data/hub-graph.json?v=5').then(r => {
         if (!r.ok) throw new Error('hub-graph ' + r.status);
         return r.json();
       }).then(data => {
@@ -855,7 +855,7 @@
 
     const pos = {};
     simNodes.forEach((n, idx) => {
-      const ang = ((n.chNo - 1) / 12) * Math.PI * 2 + ((idx % 11) - 5) * 0.045;
+      const ang = ((n.chNo - 1) / (G.chapters.length || 12)) * Math.PI * 2 + ((idx % 11) - 5) * 0.045;
       const r = 75 + ((idx * 37) % 165);
       pos[n.id] = { x: Math.cos(ang) * r, y: Math.sin(ang) * r, vx: 0, vy: 0, node: n };
     });
@@ -880,7 +880,7 @@
       const arr = Object.values(pos);
       for (let i = 0; i < arr.length; i++) {
         const a = arr[i];
-        const targetAng = ((a.node.chNo - 1) / 12) * Math.PI * 2;
+        const targetAng = ((a.node.chNo - 1) / (G.chapters.length || 12)) * Math.PI * 2;
         const tx = a.node.id === STATE.focus ? 0 : Math.cos(targetAng) * 155;
         const ty = a.node.id === STATE.focus ? 0 : Math.sin(targetAng) * 155;
         a.vx += (tx - a.x) * 0.012; a.vy += (ty - a.y) * 0.012;
@@ -990,7 +990,7 @@
   function ensureCourses() {
     if (COURSES) return Promise.resolve(COURSES);
     if (!loadingCourses) {
-      loadingCourses = fetch('data/curated-courses.json?v=3')
+      loadingCourses = fetch('data/curated-courses.json?v=4')
         .then(r => (r.ok ? r.json() : null))
         .then(d => {
           COURSES = ((d && d.courses) || []).filter(c => (c.steps || []).some(st => byId[st.id] && byId[st.id].lat != null));
@@ -1854,7 +1854,7 @@
     if (!ch || !G) { SEASON = base; return Promise.resolve(SEASON); }
     base.count = G.nodes.filter(n => n.ch === ch && n.inSite && n.lat != null).length;
     if (ch !== 'christmas') { SEASON = base; return Promise.resolve(SEASON); }
-    seasonLoading = fetch('data/advent-windows.json?v=1')
+    seasonLoading = fetch('data/advent-windows.json?v=2')
       .then(r => (r.ok ? r.json() : null))
       .catch(() => null)
       .then(cfg => { if (cfg) Object.assign(base, buildWindows(cfg)); SEASON = base; seasonLoading = null; return SEASON; });
@@ -3319,7 +3319,7 @@
   function ensureLinks() {
     if (LINKS) return Promise.resolve(LINKS);
     if (linksLoading) return linksLoading;
-    linksLoading = fetch('data/story-links.json?v=2')
+    linksLoading = fetch('data/story-links.json?v=3')
       .then(r => (r.ok ? r.json() : null))
       .catch(() => null)
       .then(d => {
@@ -4092,7 +4092,7 @@
 
         <div class="hub-filter-drawer" id="hubFilterDrawer"${STATE.filtersOpen && !netFind ? '' : ' hidden'}>
           <select class="hub-select" id="hubCh" aria-label="장 선택">
-            <option value="">열두 장 전체</option>
+            <option value="">열한 장 전체</option>
             ${G.chapters.map(c => `<option value="${c.id}"${STATE.ch === c.id ? ' selected' : ''}>${c.no}장 ${esc(c.t)}</option>`).join('')}
           </select>
           <select class="hub-select" id="hubEra" aria-label="시대 선택">

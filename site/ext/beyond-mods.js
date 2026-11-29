@@ -1344,7 +1344,6 @@
     'poly-braille':     { mod: 'braille',   preset: 'lux' },
     'kor2-parkduseong': { mod: 'braille',   preset: 'hangul' },
     'epi2-schwibbogen': { mod: 'rotate',    preset: 'schwibbogen' },
-    'craft-pyramid':    { mod: 'rotate',    preset: 'pyramid' },
     'art2-conques':     { mod: 'rotate',    preset: 'conques' },
     'ch-wieliczka':     { mod: 'rotate',    preset: 'wieliczka' },
     'cat-notredame':    { mod: 'rotate',    preset: 'notredame' },
@@ -1381,7 +1380,7 @@
     }
 
     try {
-      const res = await fetch('../data/hub-graph.json?v=4');
+      const res = await fetch('../data/hub-graph.json?v=5');
       if (!res.ok) return;
       const G = await res.json();
       const byId = {}; G.nodes.forEach(n => { byId[n.id] = n; });

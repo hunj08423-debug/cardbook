@@ -22,7 +22,7 @@
   function ensureCardLinks() {
     if (CARD_LINKS) return Promise.resolve(CARD_LINKS);
     if (LOADING_LINKS) return LOADING_LINKS;
-    LOADING_LINKS = fetch(BASE + 'data/unified-card-links.json?v=1')
+    LOADING_LINKS = fetch(BASE + 'data/unified-card-links.json?v=2')
       .then(r => (r.ok ? r.json() : { cards: {} }))
       .then(d => { CARD_LINKS = (d && d.cards) || {}; return CARD_LINKS; })
       .catch(() => { CARD_LINKS = {}; return CARD_LINKS; });
