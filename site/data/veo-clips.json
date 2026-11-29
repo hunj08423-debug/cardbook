@@ -1,5 +1,5 @@
 {
-  "note": "준비된 Veo 영상만 적어요. 번호(veo-01~veo-20)는 시트 번호와 같아요. 'b'가 붙은 파일은 15초 판에서 잘라 낸 것이고, 붙지 않은 파일은 1차(4초) 판이에요. 10번과 13번은 1차 판을 써요.",
+  "note": "준비된 Veo 영상만 적어요. 번호(veo-01~veo-20)는 시트 번호와 같아요. 'b'가 붙은 파일은 15초 판에서 잘라 낸 것이고, 붙지 않은 파일은 1차(4초) 판이에요. 10번과 13번은 1차 판을 써요. 16번(갈릴리 배의 이음새)은 2026년 11월 30일 첫 장면 그림을 먼저 만들고 그 그림에서 따로 만든 판이에요.",
   "clips": {
     "veo-01": {
       "src": "media/veo/veo-01b.mp4",
@@ -61,6 +61,10 @@
       "src": "media/veo/veo-15b.mp4",
       "poster": "media/veo/veo-15b.webp"
     },
+    "veo-16": {
+      "src": "media/veo/veo-16.mp4",
+      "poster": "media/veo/veo-16.webp"
+    },
     "veo-17": {
       "src": "media/veo/veo-17b.mp4",
       "poster": "media/veo/veo-17b.webp"
@@ -78,7 +82,5 @@
       "poster": "media/veo/veo-20b.webp"
     }
   },
-  "held": {
-    "veo-16": "만들지 않음 — 장부 이음 그림으로 대신 (exhibit/galilee-boat.html)"
-  }
+  "held": {}
 }
