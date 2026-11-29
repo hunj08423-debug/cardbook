@@ -88,12 +88,6 @@
               "title": "스켈강 물줄기 위에 지은 파운틴스 시토회 수도원",
               "chapter": "abbey",
               "route": "../index.html#c-mon3-fountains"
-            },
-            {
-              "id": "pas3-bethphage",
-              "title": "예루살렘 올리브산 베트파게에서 성안까지 — 종려주일 올리브 가지 행렬",
-              "chapter": "easter",
-              "route": "../index.html#c-pas3-bethphage"
             }
           ],
           "studyPages": []
@@ -178,18 +172,6 @@
           "mountSlot": "card-beyond-science-tab",
           "beyondMod": null,
           "cards": [
-            {
-              "id": "ks-jeju",
-              "title": "제주 김대건 신부 표착기념관",
-              "chapter": "korea",
-              "route": "../index.html#c-ks-jeju"
-            },
-            {
-              "id": "kc-nabawi",
-              "title": "익산 나바위성당",
-              "chapter": "korea",
-              "route": "../index.html#c-kc-nabawi"
-            },
             {
               "id": "hymn-well",
               "title": "내 평생에 가는 길",
@@ -295,12 +277,6 @@
               "title": "사해 사본",
               "chapter": "word",
               "route": "../deep/ob-qumran.html"
-            },
-            {
-              "id": "keep-sinai",
-              "title": "시나이의 쌍둥이 자매",
-              "chapter": "word",
-              "route": "../deep/keep-sinai.html"
             },
             {
               "id": "book-sinaiticus",
@@ -420,20 +396,7 @@
         "cardbook": {
           "mountSlot": "card-beyond-science-tab",
           "beyondMod": null,
-          "cards": [
-            {
-              "id": "ren-brancacci",
-              "title": "마사초와 브랑카치 예배당 「성전세」",
-              "chapter": "art",
-              "route": "../index.html#c-ren-brancacci"
-            },
-            {
-              "id": "pas-judas",
-              "title": "유다의 입맞춤",
-              "chapter": "easter",
-              "route": "../deep/pas-judas.html"
-            }
-          ],
+          "cards": [],
           "studyPages": []
         },
         "hun": {
@@ -534,12 +497,6 @@
               "title": "유대 광야 벼랑 1,500년 마르 사바 수도원",
               "chapter": "east",
               "route": "../index.html#c-east2-marsaba"
-            },
-            {
-              "id": "pas3-bethphage",
-              "title": "예루살렘 올리브산 베트파게에서 성안까지 — 종려주일 올리브 가지 행렬",
-              "chapter": "easter",
-              "route": "../index.html#c-pas3-bethphage"
             }
           ],
           "studyPages": []
@@ -1113,12 +1070,6 @@
               "title": "은 성경",
               "chapter": "word",
               "route": "../deep/ob-argenteus.html"
-            },
-            {
-              "id": "keep-cassino",
-              "title": "몬테카시노의 책들",
-              "chapter": "word",
-              "route": "../deep/keep-cassino.html"
             }
           ],
           "studyPages": []
@@ -1446,14 +1397,7 @@
         "cardbook": {
           "mountSlot": "study-interactive-plate",
           "beyondMod": null,
-          "cards": [
-            {
-              "id": "sci2-specola",
-              "title": "볼로냐 스페콜라 천문대 탑과 교황 베네딕토 14세 과학원",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-specola"
-            }
-          ],
+          "cards": [],
           "studyPages": [
             {
               "file": "lemaitre.html",
@@ -1566,12 +1510,6 @@
               "title": "볼로냐 산 페트로니오 대성당의 자오선",
               "chapter": "word",
               "route": "../index.html#c-sci-meridian"
-            },
-            {
-              "id": "sci2-specola",
-              "title": "볼로냐 스페콜라 천문대 탑과 교황 베네딕토 14세 과학원",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-specola"
             }
           ],
           "studyPages": [
@@ -1689,18 +1627,6 @@
               "title": "솔즈베리 대성당의 1386년 기계식 시계",
               "chapter": "word",
               "route": "../index.html#c-sci-salisburyclock"
-            },
-            {
-              "id": "sci2-strasbourgclock",
-              "title": "스트라스부르 대성당 1842년 천문시계와 정오의 열두 사도 행진",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-strasbourgclock"
-            },
-            {
-              "id": "abb-gallen",
-              "title": "장크트갈렌 수도원 도서관",
-              "chapter": "abbey",
-              "route": "../index.html#c-abb-gallen"
             }
           ],
           "studyPages": []
@@ -1921,12 +1847,6 @@
               "route": "../index.html#c-art-rouault"
             },
             {
-              "id": "mad-chartres",
-              "title": "아름다운 유리창의 성모",
-              "chapter": "christmas",
-              "route": "../deep/mad-chartres.html"
-            },
-            {
               "id": "gl-chartres",
               "title": "샤르트르의 장미창과 셀로판 창",
               "chapter": "art",
@@ -2056,12 +1976,6 @@
               "title": "볼로냐 산 페트로니오 대성당의 자오선",
               "chapter": "word",
               "route": "../index.html#c-sci-meridian"
-            },
-            {
-              "id": "sci2-strasbourgclock",
-              "title": "스트라스부르 대성당 1842년 천문시계와 정오의 열두 사도 행진",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-strasbourgclock"
             }
           ],
           "studyPages": [
@@ -2321,12 +2235,6 @@
               "route": "../index.html#c-mus2-tallis"
             },
             {
-              "id": "mus2-buxtehude",
-              "title": "스무 살 바흐가 400km 걸어간 뤼베크 저녁 음악회",
-              "chapter": "song",
-              "route": "../index.html#c-mus2-buxtehude"
-            },
-            {
               "id": "abb-bethlehem",
               "title": "프라하 베들레헴 예배당",
               "chapter": "abbey",
@@ -2454,12 +2362,6 @@
               "title": "스켈강 물줄기 위에 지은 파운틴스 시토회 수도원",
               "chapter": "abbey",
               "route": "../index.html#c-mon3-fountains"
-            },
-            {
-              "id": "pas3-bethphage",
-              "title": "예루살렘 올리브산 베트파게에서 성안까지 — 종려주일 올리브 가지 행렬",
-              "chapter": "easter",
-              "route": "../index.html#c-pas3-bethphage"
             }
           ],
           "studyPages": []
@@ -2544,18 +2446,6 @@
           "mountSlot": "card-beyond-science-tab",
           "beyondMod": null,
           "cards": [
-            {
-              "id": "ks-jeju",
-              "title": "제주 김대건 신부 표착기념관",
-              "chapter": "korea",
-              "route": "../index.html#c-ks-jeju"
-            },
-            {
-              "id": "kc-nabawi",
-              "title": "익산 나바위성당",
-              "chapter": "korea",
-              "route": "../index.html#c-kc-nabawi"
-            },
             {
               "id": "hymn-well",
               "title": "내 평생에 가는 길",
@@ -2661,12 +2551,6 @@
               "title": "사해 사본",
               "chapter": "word",
               "route": "../deep/ob-qumran.html"
-            },
-            {
-              "id": "keep-sinai",
-              "title": "시나이의 쌍둥이 자매",
-              "chapter": "word",
-              "route": "../deep/keep-sinai.html"
             },
             {
               "id": "book-sinaiticus",
@@ -2786,20 +2670,7 @@
         "cardbook": {
           "mountSlot": "card-beyond-science-tab",
           "beyondMod": null,
-          "cards": [
-            {
-              "id": "ren-brancacci",
-              "title": "마사초와 브랑카치 예배당 「성전세」",
-              "chapter": "art",
-              "route": "../index.html#c-ren-brancacci"
-            },
-            {
-              "id": "pas-judas",
-              "title": "유다의 입맞춤",
-              "chapter": "easter",
-              "route": "../deep/pas-judas.html"
-            }
-          ],
+          "cards": [],
           "studyPages": []
         },
         "hun": {
@@ -2900,12 +2771,6 @@
               "title": "유대 광야 벼랑 1,500년 마르 사바 수도원",
               "chapter": "east",
               "route": "../index.html#c-east2-marsaba"
-            },
-            {
-              "id": "pas3-bethphage",
-              "title": "예루살렘 올리브산 베트파게에서 성안까지 — 종려주일 올리브 가지 행렬",
-              "chapter": "easter",
-              "route": "../index.html#c-pas3-bethphage"
             }
           ],
           "studyPages": []
@@ -3479,12 +3344,6 @@
               "title": "은 성경",
               "chapter": "word",
               "route": "../deep/ob-argenteus.html"
-            },
-            {
-              "id": "keep-cassino",
-              "title": "몬테카시노의 책들",
-              "chapter": "word",
-              "route": "../deep/keep-cassino.html"
             }
           ],
           "studyPages": []
@@ -3812,14 +3671,7 @@
         "cardbook": {
           "mountSlot": "study-interactive-plate",
           "beyondMod": null,
-          "cards": [
-            {
-              "id": "sci2-specola",
-              "title": "볼로냐 스페콜라 천문대 탑과 교황 베네딕토 14세 과학원",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-specola"
-            }
-          ],
+          "cards": [],
           "studyPages": [
             {
               "file": "lemaitre.html",
@@ -3932,12 +3784,6 @@
               "title": "볼로냐 산 페트로니오 대성당의 자오선",
               "chapter": "word",
               "route": "../index.html#c-sci-meridian"
-            },
-            {
-              "id": "sci2-specola",
-              "title": "볼로냐 스페콜라 천문대 탑과 교황 베네딕토 14세 과학원",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-specola"
             }
           ],
           "studyPages": [
@@ -4055,18 +3901,6 @@
               "title": "솔즈베리 대성당의 1386년 기계식 시계",
               "chapter": "word",
               "route": "../index.html#c-sci-salisburyclock"
-            },
-            {
-              "id": "sci2-strasbourgclock",
-              "title": "스트라스부르 대성당 1842년 천문시계와 정오의 열두 사도 행진",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-strasbourgclock"
-            },
-            {
-              "id": "abb-gallen",
-              "title": "장크트갈렌 수도원 도서관",
-              "chapter": "abbey",
-              "route": "../index.html#c-abb-gallen"
             }
           ],
           "studyPages": []
@@ -4287,12 +4121,6 @@
               "route": "../index.html#c-art-rouault"
             },
             {
-              "id": "mad-chartres",
-              "title": "아름다운 유리창의 성모",
-              "chapter": "christmas",
-              "route": "../deep/mad-chartres.html"
-            },
-            {
               "id": "gl-chartres",
               "title": "샤르트르의 장미창과 셀로판 창",
               "chapter": "art",
@@ -4422,12 +4250,6 @@
               "title": "볼로냐 산 페트로니오 대성당의 자오선",
               "chapter": "word",
               "route": "../index.html#c-sci-meridian"
-            },
-            {
-              "id": "sci2-strasbourgclock",
-              "title": "스트라스부르 대성당 1842년 천문시계와 정오의 열두 사도 행진",
-              "chapter": "word",
-              "route": "../index.html#c-sci2-strasbourgclock"
             }
           ],
           "studyPages": [
@@ -4685,12 +4507,6 @@
               "title": "마흔 개 목소리로 쌓아 올린 소리의 성당, 스펨 인 알리움",
               "chapter": "song",
               "route": "../index.html#c-mus2-tallis"
-            },
-            {
-              "id": "mus2-buxtehude",
-              "title": "스무 살 바흐가 400km 걸어간 뤼베크 저녁 음악회",
-              "chapter": "song",
-              "route": "../index.html#c-mus2-buxtehude"
             },
             {
               "id": "abb-bethlehem",

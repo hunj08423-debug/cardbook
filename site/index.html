@@ -935,7 +935,7 @@ function renderHome(){
   ${sea}
   ${deepId ? deepBand(deepId) : ''}
   <section class="wrap sec">${secH('마음을 움직이는 이야기', `카드 한 장으로는 다 못 한 이야기 ${IX.storyOrder.length}편이에요. 날마다 다른 이야기가 앞에 놓여요.`, '<a class="sec-more" href="#stories">모두 보기</a>')}<div class="sshelf">${so.map(storyCard).join('')}</div></section>
-  <section class="wrap sec">${secH('열두 장', '마음 가는 장부터 펼쳐 보세요.', '<a class="sec-more" href="#toc">차례</a>')}<div class="ctiles">${IX.chapters.map(chTile).join('')}</div></section>
+  <section class="wrap sec">${secH('열한 장', '마음 가는 장부터 펼쳐 보세요.', '<a class="sec-more" href="#toc">차례</a>')}<div class="ctiles">${IX.chapters.map(chTile).join('')}</div></section>
   <section class="wrap sec">${secH('꼭 만나 보세요', '처음 만나는 사람에게 먼저 권하고 싶은 것들이에요.', '<a class="sec-more" href="#all">모두 둘러보기</a>')}<div class="shelf">${musts.map(id => card(id)).join('')}</div></section>
   <section class="wrap sec">${albumStrip(got, total)}</section>
   <nav class="wrap foot-links" aria-label="더 둘러보기"><a class="chip" href="#all">모두 둘러보기 ${Object.keys(IX.items).length}가지</a><a class="chip" href="#stories">긴 이야기 ${IX.storyOrder.length}편</a><a class="chip" href="#notes">만든 이의 노트</a></nav>`;
@@ -948,7 +948,7 @@ function renderHome(){
 function renderToc(){
   const total = Object.keys(IX.cards).length, got = totalGot();
   view.innerHTML = `<div class="wrap band"><section class="leaf"><div class="leaf-in">
-    <h1 class="h2">차례</h1><p class="lede">열두 장, 카드 ${total}장이에요. ${got ? `지금까지 ${got}장을 모았어요.` : '마음 가는 장부터 펼쳐 보세요.'}</p>
+    <h1 class="h2">차례</h1><p class="lede">열한 장, 카드 ${total}장이에요. ${got ? `지금까지 ${got}장을 모았어요.` : '마음 가는 장부터 펼쳐 보세요.'}</p>
     <div class="ctiles" style="margin-top:18px">${IX.chapters.map(chTile).join('')}</div>
     <ol class="toc sets">${IX.chapters.map(ch => `<li><a href="#ch-${ch.id}"><span class="no">${ch.no}</span><span><span class="t">${esc(ch.t)}</span><span class="d">${esc(ch.intro)}</span><span class="n">${ch.sets.map(x => esc(IX.sets[x].k)).join(', ')}</span></span></a></li>`).join('')}</ol>
   </div></section></div>`;
@@ -1500,11 +1500,11 @@ window.addEventListener('hashchange', route);
 <link rel="stylesheet" href="ext/curated-passport.css?v=8">
 <link rel="stylesheet" href="ext/exhibit-home.css?v=8">
 <link rel="stylesheet" href="ext/unified-wing.css?v=1">
-<script defer src="ext/beyond-mods.js?v=7"></script>
-<script defer src="ext/explore-hub.js?v=51"></script>
-<script defer src="ext/curated-passport.js?v=9"></script>
+<script defer src="ext/beyond-mods.js?v=8"></script>
+<script defer src="ext/explore-hub.js?v=52"></script>
+<script defer src="ext/curated-passport.js?v=10"></script>
 <script defer src="ext/exhibit-home.js?v=9"></script>
-<script defer src="ext/unified-wing.js?v=3"></script>
+<script defer src="ext/unified-wing.js?v=4"></script>
 
 </body>
 </html>
