@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="kor5_kyungdong_v2_t kor5_kyungdong_v2_d">
+<title id="kor5_kyungdong_v2_t">서울 경동교회 순례 비탈길과 17m 천창 십자가 빛 단면도</title>
+<desc id="kor5_kyungdong_v2_d">이 안내서가 그린 경동교회 종단면·순례 동선 모형 · 경동교회 공식 건축사료와 한국민족문화대백과사전 제원을 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="kor5_kyungdong_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="kor5_kyungdong_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="kor5_kyungdong_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="kor5_kyungdong_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="kor5_kyungdong_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="kor5_kyungdong_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="kor5_kyungdong_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="kor5_kyungdong_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="kor5_kyungdong_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+  <pattern id="kor5_kyungdong_v2_brick" width="28" height="16" patternUnits="userSpaceOnUse">
+    <rect width="28" height="16" fill="#a8422f"/>
+    <path d="M0 0 H28 M0 8 H28 M14 0 V8 M0 8 V16" stroke="#5e1f14" stroke-width="1.8" fill="none"/>
+  </pattern>
+  <linearGradient id="kor5_kyungdong_v2_womb" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#2e2620"/>
+    <stop offset="100%" stop-color="#171310"/>
+  </linearGradient>
+    
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#kor5_kyungdong_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="48" y="756" width="1104" height="62" rx="8" fill="#cbb692" stroke="#241911" stroke-width="3.5"/>
+<rect x="150" y="640" width="660" height="116" fill="#e6d5b8" stroke="#241911" stroke-width="3"/>
+<path d="M 150 640 V 390 Q 370 340, 625 180 L 706 118 H 768 L 810 640 Z" fill="url(#kor5_kyungdong_v2_womb)" stroke="#241911" stroke-width="4"/>
+<path d="M 768 104 L 832 82 L 876 756 H 810 L 768 118 Z" fill="url(#kor5_kyungdong_v2_brick)" stroke="#241911" stroke-width="3.8" stroke-linejoin="round" filter="url(#kor5_kyungdong_v2_sh)"/><path d="M 116 640 V 366 Q 355 314, 610 154 L 696 98 L 706 118 L 625 180 Q 370 340, 150 390 V 640 Z" fill="url(#kor5_kyungdong_v2_brick)" stroke="#241911" stroke-width="3.5" stroke-linejoin="round"/>
+<g class="s-layer" data-s="3"><rect x="704" y="96" width="66" height="24" rx="4" fill="#fffbe0" stroke="#8f5c0d" stroke-width="3"/><polygon points="708,120 766,120 796,638 618,638" fill="url(#kor5_kyungdong_v2_beam_down)"/><path d="M 737 152 V 236 M 708 184 H 766" stroke="#fffbe0" stroke-width="8" stroke-linecap="round"/></g>
+<rect x="690" y="592" width="76" height="48" rx="4" fill="#c9954c" stroke="#fae29c" stroke-width="2"/>
+<g transform="translate(270.0,640.0) scale(0.96,0.96)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g transform="translate(375.0,640.0) scale(0.96,0.96)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g transform="translate(480.0,640.0) scale(0.96,0.96)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g class="s-layer" data-s="2"><polygon points="790,756 810,722 150,606 116,640" fill="rgba(168,66,47,0.34)" stroke="#6e2316" stroke-width="3" stroke-dasharray="10 6"/><g transform="translate(520.0,696.0) scale(0.76)"><circle cx="0" cy="-68" r="10" fill="#241911"/><path d="M-13 -54 C -15 -38, -11 -22, -9 0 L -2 0 L 0 -24 L 2 0 L 9 0 C 11 -22, 15 -38, 13 -54 Z" fill="#8c3b2b"/></g><g transform="translate(320.0,660.0) scale(0.76)"><circle cx="0" cy="-68" r="10" fill="#241911"/><path d="M-13 -54 C -15 -38, -11 -22, -9 0 L -2 0 L 0 -24 L 2 0 L 9 0 C 11 -22, 15 -38, 13 -54 Z" fill="#2c4c7e"/></g><path d="M 660 724 L 210 644" stroke="#b32e1f" stroke-width="5" stroke-linecap="round" marker-end="url(#kor5_kyungdong_v2_arr_verm)"/><g class="lbl"><rect x="298.4" y="762.5" width="313.2" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="298.4" y="759.5" width="313.2" height="49" rx="28" fill="#8c3324" stroke="#241911" stroke-width="2.6"/><text x="455.0" y="794.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">돌아 오르는 비탈길</text></g></g>
+<g class="s-layer" data-s="2" data-off="3"><path d="M 940 520 A 45 45 0 0 0 940 610" fill="none" stroke="#b32e1f" stroke-width="5" stroke-linecap="round"/><path d="M 970 495 A 75 75 0 0 0 970 635" fill="none" stroke="#b32e1f" stroke-width="5" stroke-linecap="round" opacity="0.7"/><circle cx="902" cy="565" r="22" fill="#b32e1f" stroke="#fffaf0" stroke-width="3"/><path d="M893 556 L911 574 M911 556 L893 574" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/><g class="lbl"><rect x="902.2" y="658.5" width="255.6" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="902.2" y="655.5" width="255.6" height="49" rx="28" fill="#b32e1f" stroke="#70180d" stroke-width="2.6"/><text x="1030.0" y="690.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">큰길 소음 차단</text></g></g>
+<g class="lbl"><rect x="194.9" y="442.0" width="300.2" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="194.9" y="439.0" width="300.2" height="52" rx="28" fill="#241d17" stroke="#a89274" stroke-width="2.6"/><text x="345.0" y="476.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">창문 없는 예배당</text></g>
+<line x1="846.0" y1="330.0" x2="882.0" y2="330.0" stroke="#241911" stroke-width="3.5" stroke-linecap="round"/><circle cx="846.0" cy="330.0" r="6.5" fill="#fae295" stroke="#241911" stroke-width="2.2"/>
+<g class="lbl"><rect x="867.3" y="309.0" width="277.3" height="48" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="867.3" y="306.0" width="277.3" height="48" rx="28" fill="#8c3324" stroke="#241911" stroke-width="2.6"/><text x="1006.0" y="340.4" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="29" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">기도하는 두 손 벽</text></g>
+<g class="s-layer" data-s="3"><line x1="737.0" y1="108.0" x2="575.0" y2="108.0" stroke="#8f5c0d" stroke-width="3.5" stroke-linecap="round"/><circle cx="737.0" cy="108.0" r="6.5" fill="#fffbe0" stroke="#8f5c0d" stroke-width="2.2"/><g class="lbl"><rect x="236.2" y="85.0" width="343.7" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="236.2" y="82.0" width="343.7" height="52" rx="28" fill="#fff8cc" stroke="#8f5c0d" stroke-width="2.6"/><text x="408.0" y="119.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">17m 천장 십자가 창</text></g><g class="lbl"><rect x="370.7" y="320.0" width="348.6" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="370.7" y="317.0" width="348.6" height="56" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="545.0" y="357.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#241911">하늘에서 내리는 빛</text></g></g>
+</svg>

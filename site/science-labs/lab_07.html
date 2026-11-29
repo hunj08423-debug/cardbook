@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 07 — 고대 수금(킨노르) 현의 길이·장력 비례와 피타고라스 배음 파형 합성기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #ECE5D5;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; align-items: center; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .audio-btn {
+    background: var(--bg-slot); color: var(--ink); border: 1px solid var(--ochre);
+    border-radius: 3px; padding: 6px 13px; font-size: 0.81rem; font-weight: 700; cursor: pointer;
+  }
+  .audio-btn.unmuted { background: var(--verdigris); color: #FAF7F0; border-color: var(--verdigris); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_06.html">‹ 이전 도판 (06)</a>
+      <a href="lab_08.html">다음 도판 (08) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 07 · Ancient Acoustics &amp; Harmonic String Theory · Levant &amp; Eastern Mediterranean, Iron Age – Hellenistic</p>
+    <h1 class="plate-title">고대 수금(킨노르) 현의 길이·장력 비례와 피타고라스 순정 음정 배음 파형 합성기</h1>
+    <p class="plate-subtitle">양창자 현(Gut String)의 메르센 파동 방정식, 탄현 위치별 푸리에 배음 스펙트럼 및 리사주(Lissajous) 협화 궤적 실험실</p>
+  </header>
+
+  <section class="plate-card" aria-label="킨노르 수금 음향 물리 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 킨노르 수금 정상파 현 진동도와 우측 중첩 파형, 리사주 위상 도형 및 1~8차 배음 스펙트럼"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>기준현(220.0Hz, L₀=48cm, 장력 42N) 정상파</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>실험현(유효 길이비·장력 가변) 정상파 및 탄현점</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>두 현의 중첩 음압 파형 및 리사주 위상 궤적</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>탄현 위치(p)에 따른 제1~8배음 푸리에 진폭 막대</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slLen">실험현 유효 길이 비율 (L/L₀)</label>
+          <span class="control-val" id="valLen">0.667</span>
+        </div>
+        <input type="range" id="slLen" min="0.500" max="1.000" step="0.001" value="0.667">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slTen">실험현 조율 장력 (T)</label>
+          <span class="control-val" id="valTen">42.0 N</span>
+        </div>
+        <input type="range" id="slTen" min="20.0" max="85.0" step="0.5" value="42.0">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slPluck">탄현(뜯는) 위치 (브리지 기준)</label>
+          <span class="control-val" id="valPluck">20 %</span>
+        </div>
+        <input type="range" id="slPluck" min="8" max="50" step="1" value="20">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="audio-btn" id="btnAudio" aria-pressed="false">음소거 상태 (클릭하여 배음 청음 켜기)</button>
+      <button type="button" class="preset-btn" data-ratio="0.6666667">완전5도 (3:2 · 현 길이 2/3)</button>
+      <button type="button" class="preset-btn" data-ratio="0.75">완전4도 (4:3 · 현 길이 3/4)</button>
+      <button type="button" class="preset-btn" data-ratio="0.80">순정 장3도 (5:4 · 현 4/5)</button>
+      <button type="button" class="preset-btn" data-ratio="0.7901235">피타고라스 장3도 (81:64 · 맥놀이 비교)</button>
+      <button type="button" class="preset-btn" data-ratio="0.50">옥타브 (2:1 · 현 1/2)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">기준현 / 실험현 주파수</div>
+          <div class="metric-num"><span id="mFref">220.0</span><span class="metric-unit">/ <span id="mFtest">330.0</span> Hz</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">주파수비 / 센트 음정</div>
+          <div class="metric-num"><span id="mRatio">1.500</span><span class="metric-unit">(<span id="mCents">702.0</span> ¢)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">최근접 정수비 / 편차</div>
+          <div class="metric-num"><span id="mInt">3:2</span><span class="metric-unit">(<span id="mDev">0.0</span> ¢)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">배음 맥놀이 주파수</div>
+          <div class="metric-num"><span id="mBeat">0.00</span><span class="metric-unit">Hz</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">횡파 전파 속도</div>
+          <div class="metric-num"><span id="mSpeed">211.2</span><span class="metric-unit">m/s</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">양창자 현 인장 응력</div>
+          <div class="metric-num"><span id="mStress">58.9</span><span class="metric-unit">MPa</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const PYTH_RATIOS = [
+    [1, 1], [9, 8], [5, 4], [81, 64], [4, 3], [3, 2], [5, 3], [27, 16], [16, 9], [2, 1]
+  ];
+
+  function computePhysics(lengthRatio, tensionN, pluckPct) {
+    const LRef = 0.48;
+    const TRef = 42.0;
+    const muGut = TRef / Math.pow(2.0 * LRef * 220.0, 2);
+
+    const fRef = (1.0 / (2.0 * LRef)) * Math.sqrt(TRef / muGut);
+    const LTest = LRef * lengthRatio;
+    const waveSpeed = Math.sqrt(tensionN / muGut);
+    const fTest = waveSpeed / (2.0 * LTest);
+
+    const ratioF = fTest / fRef;
+    const cents = 1200.0 * Math.log2(ratioF);
+
+    let best = PYTH_RATIOS[0];
+    let bestAbs = Infinity;
+    for (let i = 0; i < PYTH_RATIOS.length; i++) {
+      const r = PYTH_RATIOS[i][0] / PYTH_RATIOS[i][1];
+      const d = Math.abs(1200.0 * Math.log2(ratioF / r));
+      if (d < bestAbs) { bestAbs = d; best = PYTH_RATIOS[i]; }
+    }
+    const pInt = best[0], qInt = best[1];
+    const centsError = 1200.0 * Math.log2(ratioF / (pInt / qInt));
+    const beatHz = Math.abs(qInt * fTest - pInt * fRef);
+
+    const pPos = pluckPct / 100.0;
+    const harmonics = [];
+    for (let n = 1; n <= 8; n++) {
+      const amp = Math.abs((2.0 / (n * n * Math.PI * Math.PI * pPos * (1.0 - pPos))) * Math.sin(n * Math.PI * pPos));
+      harmonics.push(Number(amp.toFixed(5)));
+    }
+    const gutStressMpa = tensionN / (7.133e-7 * 1e6);
+
+    return {
+      fRefHz: Number(fRef.toFixed(3)),
+      fTestHz: Number(fTest.toFixed(3)),
+      waveSpeedMps: Number(waveSpeed.toFixed(3)),
+      freqRatio: Number(ratioF.toFixed(5)),
+      cents: Number(cents.toFixed(2)),
+      nearestRatio: pInt + ':' + qInt,
+      centsDeviation: Number(centsError.toFixed(3)),
+      beatHz: Number(beatHz.toFixed(3)),
+      gutStressMpa: Number(gutStressMpa.toFixed(2)),
+      harmonics1to8: harmonics
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slLen = document.getElementById('slLen');
+  const slTen = document.getElementById('slTen');
+  const slPluck = document.getElementById('slPluck');
+  const btnAudio = document.getElementById('btnAudio');
+
+  const dom = {
+    valLen: document.getElementById('valLen'),
+    valTen: document.getElementById('valTen'),
+    valPluck: document.getElementById('valPluck'),
+    mFref: document.getElementById('mFref'),
+    mFtest: document.getElementById('mFtest'),
+    mRatio: document.getElementById('mRatio'),
+    mCents: document.getElementById('mCents'),
+    mInt: document.getElementById('mInt'),
+    mDev: document.getElementById('mDev'),
+    mBeat: document.getElementById('mBeat'),
+    mSpeed: document.getElementById('mSpeed'),
+    mStress: document.getElementById('mStress'),
+    note: document.getElementById('catalogNote')
+  };
+
+  // Exact ratio override when clicking a pure fraction button so 2/3 has 0.00 Hz beat!
+  let exactLengthRatio = 2.0 / 3.0;
+  let state = { lenRatio: 2.0 / 3.0, tension: 42.0, pluck: 20, metrics: null };
+
+  // Web Audio API (STRICTLY DEFAULT MUTED — instantiated only on explicit user click)
+  let audioCtx = null;
+  let oscRef = null;
+  let oscTest = null;
+  let masterGain = null;
+  let isMuted = true;
+
+  function updateAudioTimbre() {
+    if (isMuted || !audioCtx || !oscRef || !oscTest) return;
+    const m = state.metrics;
+    const real = new Float32Array(9);
+    const imag = new Float32Array(9);
+    for (let n = 1; n <= 8; n++) {
+      imag[n] = m.harmonics1to8[n - 1];
+    }
+    const wave = audioCtx.createPeriodicWave(real, imag, { disableNormalization: false });
+    oscRef.setPeriodicWave(wave);
+    oscTest.setPeriodicWave(wave);
+    const now = audioCtx.currentTime;
+    oscRef.frequency.setTargetAtTime(m.fRefHz, now, 0.02);
+    oscTest.frequency.setTargetAtTime(m.fTestHz, now, 0.02);
+  }
+
+  function setMuteState(mute) {
+    isMuted = mute;
+    if (isMuted) {
+      btnAudio.textContent = '음소거 상태 (클릭하여 배음 청음 켜기)';
+      btnAudio.classList.remove('unmuted');
+      btnAudio.setAttribute('aria-pressed', 'false');
+      if (audioCtx && masterGain) {
+        masterGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.03);
+      }
+    } else {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0;
+        masterGain.connect(audioCtx.destination);
+
+        oscRef = audioCtx.createOscillator();
+        oscTest = audioCtx.createOscillator();
+        const g1 = audioCtx.createGain(); g1.gain.value = 0.5;
+        const g2 = audioCtx.createGain(); g2.gain.value = 0.5;
+        oscRef.connect(g1); g1.connect(masterGain);
+        oscTest.connect(g2); g2.connect(masterGain);
+        oscRef.start();
+        oscTest.start();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      updateAudioTimbre();
+      masterGain.gain.setTargetAtTime(0.09, audioCtx.currentTime, 0.04);
+      btnAudio.textContent = '배음 청음 작동 중 (클릭하여 음소거)';
+      btnAudio.classList.add('unmuted');
+      btnAudio.setAttribute('aria-pressed', 'true');
+    }
+  }
+
+  btnAudio.addEventListener('click', () => setMuteState(!isMuted));
+
+  function updateUI() {
+    state.lenRatio = exactLengthRatio !== null ? exactLengthRatio : parseFloat(slLen.value);
+    state.tension = parseFloat(slTen.value);
+    state.pluck = parseFloat(slPluck.value);
+
+    const m = computePhysics(state.lenRatio, state.tension, state.pluck);
+    state.metrics = m;
+
+    dom.valLen.textContent = state.lenRatio.toFixed(3);
+    dom.valTen.textContent = state.tension.toFixed(1) + ' N';
+    dom.valPluck.textContent = state.pluck.toFixed(0) + ' %';
+
+    dom.mFref.textContent = m.fRefHz.toFixed(1);
+    dom.mFtest.textContent = m.fTestHz.toFixed(1);
+    dom.mRatio.textContent = m.freqRatio.toFixed(3);
+    dom.mCents.textContent = m.cents.toFixed(1);
+    dom.mInt.textContent = m.nearestRatio;
+    dom.mDev.textContent = (m.centsDeviation >= 0 ? '+' : '') + m.centsDeviation.toFixed(1);
+    dom.mBeat.textContent = m.beatHz.toFixed(2);
+    dom.mSpeed.textContent = m.waveSpeedMps.toFixed(1);
+    dom.mStress.textContent = m.gutStressMpa.toFixed(1);
+
+    let s1, s2;
+    if (m.nearestRatio === '81:64') {
+      s1 = `완전5도를 네 번 쌓아 산출한 피타고라스 장3도(81:64, 407.8센트)는 순정 장3도(5:4, 386.3센트)보다 신토닉 콤마(81/80, 약 21.5센트)만큼 높아 리사주 곡선이 빠르게 세차 회전하며 거친 맥놀이를 일으킨다.`;
+    } else if (m.beatHz < 0.8) {
+      s1 = `기준현(220.0Hz) 대비 유효 길이비 ${state.lenRatio.toFixed(3)}과 장력 ${state.tension.toFixed(1)}N이 결합하여 정수비 ${m.nearestRatio}(${m.fTestHz.toFixed(1)}Hz)의 순정 협화 음정을 형성하며, 리사주 위상 궤적이 흔들림 없이 닫힌 기하 도형으로 고정된다.`;
+    } else {
+      s1 = `메르센의 현 진동 법칙(f = √(T/μ)/2L)에 따라 현재 주파수비 ${m.freqRatio.toFixed(3)}은 정수비 ${m.nearestRatio}에서 ${m.centsDeviation.toFixed(1)}센트 벗어나 초당 ${m.beatHz.toFixed(2)}회의 배음 맥놀이와 위상 회전을 발생시킨다.`;
+    }
+
+    if (state.pluck === 50) {
+      s2 = `현의 정중앙(50%)을 뜯으면 대칭 경계 조건에 의해 2·4·6·8차 등 모든 짝수 배음 진폭이 0으로 소거되어 맑고 둥근 기음 위주의 음색이 합성되며, 양창자 현에는 ${m.gutStressMpa.toFixed(1)}MPa의 인장 응력이 걸린다.`;
+    } else {
+      s2 = `또한 브리지로부터 ${state.pluck.toFixed(0)}% 지점을 골제 채(플렉트럼)로 탄현하면 마디점과 겹치는 고차 배음이 선택적으로 억제되고 풍부한 배음 스펙트럼이 살아나 고대 레반트 킨노르 수금 특유의 선명한 음색을 구현한다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+    updateAudioTimbre();
+  }
+
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.40);
+
+    // --- LEFT PANEL: Ancient Levantine Kinnor Box-Lyre & Vibrating Gut Strings ---
+    ctx.fillStyle = '#E8E3DA';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const lyreCx = splitX * 0.5;
+    const yokeY = 74;
+    const bridgeY = H - 88;
+    const boxTopY = H - 156;
+    const strLenPx = bridgeY - yokeY;
+
+    // Wooden soundbox (trapezoidal Megiddo / Bar Kokhba kinnor resonance chest)
+    ctx.fillStyle = '#7D634B';
+    ctx.strokeStyle = '#453628';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(lyreCx - 102, boxTopY);
+    ctx.lineTo(lyreCx + 102, boxTopY);
+    ctx.lineTo(lyreCx + 86, H - 36);
+    ctx.lineTo(lyreCx - 86, H - 36);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Curved arms rising to crossbar yoke
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#68523E';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(lyreCx - 92, boxTopY + 6);
+    ctx.quadraticCurveTo(lyreCx - 128, (boxTopY + yokeY) * 0.5, lyreCx - 104, yokeY - 12);
+    ctx.moveTo(lyreCx + 92, boxTopY + 6);
+    ctx.quadraticCurveTo(lyreCx + 128, (boxTopY + yokeY) * 0.5, lyreCx + 104, yokeY - 12);
+    ctx.stroke();
+
+    // Crossbar yoke + kollopes leather/cloth tuning wraps
+    ctx.strokeStyle = '#52371E';
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(lyreCx - 122, yokeY);
+    ctx.lineTo(lyreCx + 122, yokeY);
+    ctx.stroke();
+
+    // Bridge bar on soundboard
+    ctx.strokeStyle = '#3D2815';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(lyreCx - 66, bridgeY);
+    ctx.lineTo(lyreCx + 66, bridgeY);
+    ctx.stroke();
+
+    // Faint decorative passive gut strings + two active highlighted strings (Ref left, Test right)
+    const passiveX = [-52, -34, 34, 52];
+    ctx.strokeStyle = 'rgba(250, 247, 240, 0.42)';
+    ctx.lineWidth = 1.3;
+    passiveX.forEach((dx) => {
+      ctx.beginPath(); ctx.moveTo(lyreCx + dx, yokeY); ctx.lineTo(lyreCx + dx * 0.85, bridgeY); ctx.stroke();
+    });
+
+    // Reference string (x = lyreCx - 14) vibrating with Fourier modes
+    const refX = lyreCx - 15;
+    const testX = lyreCx + 15;
+    const visOmegaRef = 2.0 * Math.PI * 2.4; // Slowed time-scale factor (f/91.6) so 60fps eye sees exact ratio!
+    const visOmegaTest = visOmegaRef * m.freqRatio;
+
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 48; s++) {
+      const u = s / 48;
+      const py = bridgeY - u * strLenPx;
+      let disp = 0;
+      for (let n = 1; n <= 5; n++) {
+        disp += m.harmonics1to8[n - 1] * Math.sin(n * Math.PI * u) * Math.cos(n * visOmegaRef * animTime);
+      }
+      const px = refX + disp * 13;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Test string stopped at lengthRatio from bridge!
+    const activeLenPx = strLenPx * state.lenRatio;
+    const stopY = bridgeY - activeLenPx;
+
+    // Stopped upper portion (inactive above stopping finger/bar)
+    ctx.strokeStyle = 'rgba(148, 74, 53, 0.35)';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.moveTo(testX, yokeY); ctx.lineTo(testX, stopY); ctx.stroke();
+
+    // Vibrating active portion of Test String
+    ctx.strokeStyle = '#944A35';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    for (let s = 0; s <= 48; s++) {
+      const u = s / 48;
+      const py = bridgeY - u * activeLenPx;
+      let disp = 0;
+      for (let n = 1; n <= 5; n++) {
+        disp += m.harmonics1to8[n - 1] * Math.sin(n * Math.PI * u) * Math.cos(n * visOmegaTest * animTime);
+      }
+      const px = testX + disp * 13;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Stopping bridge node circle & Pluck position triangle marker
+    ctx.fillStyle = '#944A35';
+    ctx.beginPath(); ctx.arc(testX, stopY, 5, 0, Math.PI * 2); ctx.fill();
+
+    const pluckY = bridgeY - activeLenPx * (state.pluck / 100.0);
+    ctx.fillStyle = '#8C6230';
+    ctx.beginPath();
+    ctx.moveTo(testX + 18, pluckY - 5);
+    ctx.lineTo(testX + 7, pluckY);
+    ctx.lineTo(testX + 18, pluckY + 5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL: Top = Superposed Waveform, Bottom-Left = Lissajous, Bottom-Right = Harmonic Bars ---
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(splitX + 1, 0, W - splitX - 1, H);
+
+    // 1) Top Superposed Acoustic Waveform Box
+    const wx0 = splitX + 26, wx1 = W - 24;
+    const wy0 = 26, wy1 = 232;
+    const ww = wx1 - wx0, wh = wy1 - wy0;
+    const wMidY = (wy0 + wy1) * 0.5;
+
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(wx0, wy0, ww, wh);
+    ctx.strokeRect(wx0, wy0, ww, wh);
+
+    ctx.strokeStyle = '#D6CEBE';
+    ctx.beginPath(); ctx.moveTo(wx0, wMidY); ctx.lineTo(wx1, wMidY); ctx.stroke();
+
+    function evalSignal(freqRatioMult, phaseT) {
+      let sum = 0;
+      for (let n = 1; n <= 6; n++) {
+        sum += m.harmonics1to8[n - 1] * Math.sin(n * freqRatioMult * phaseT);
+      }
+      return sum;
+    }
+
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    const samples = 220;
+    for (let i = 0; i <= samples; i++) {
+      const t = (i / samples) * (Math.PI * 8) + animTime * 3.2;
+      const y1 = evalSignal(1.0, t);
+      const y2 = evalSignal(m.freqRatio, t);
+      const px = wx0 + (i / samples) * ww;
+      const py = wMidY - (y1 + y2) * (wh * 0.23);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 2) Bottom-Left: Lissajous Phase-Space Curve (y_ref vs y_test)
+    const lx0 = wx0, ly0 = 256;
+    const lSize = H - ly0 - 26;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.fillRect(lx0, ly0, lSize, lSize);
+    ctx.strokeRect(lx0, ly0, lSize, lSize);
+
+    const lCx = lx0 + lSize * 0.5, lCy = ly0 + lSize * 0.5;
+    const lRad = lSize * 0.39;
+    ctx.strokeStyle = '#D6CEBE';
+    ctx.beginPath();
+    ctx.moveTo(lx0, lCy); ctx.lineTo(lx0 + lSize, lCy);
+    ctx.moveTo(lCx, ly0); ctx.lineTo(lCx, ly0 + lSize);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    const lSteps = 260;
+    // Slight phase drift proportional to beatHz so pure ratios stand rock-solid while impure ratios precess!
+    const driftPhase = animTime * m.beatHz * 0.35;
+    for (let i = 0; i <= lSteps; i++) {
+      const th = (i / lSteps) * Math.PI * 12;
+      const sx = Math.sin(th);
+      const sy = Math.sin(m.freqRatio * th + driftPhase + 0.45);
+      const px = lCx + sx * lRad;
+      const py = lCy - sy * lRad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 3) Bottom-Right: Fourier Harmonic Overtone Spectrum Bars (n = 1..8)
+    const hx0 = lx0 + lSize + 22;
+    const hx1 = wx1;
+    const hw = hx1 - hx0;
+    const hy0 = ly0, hh = lSize;
+
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.fillRect(hx0, hy0, hw, hh);
+    ctx.strokeRect(hx0, hy0, hw, hh);
+
+    const maxAmp = Math.max(0.85, ...m.harmonics1to8);
+    const barSlot = hw / 8;
+    for (let n = 0; n < 8; n++) {
+      const amp = m.harmonics1to8[n];
+      const bh = (amp / maxAmp) * (hh - 28);
+      const bx = hx0 + n * barSlot + barSlot * 0.22;
+      ctx.fillStyle = amp < 0.005 ? '#D6CEBE' : '#8C6230';
+      ctx.fillRect(bx, hy0 + hh - 10 - Math.max(2, bh), barSlot * 0.56, Math.max(2, bh));
+    }
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (!isMuted && audioCtx && masterGain) {
+      masterGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.02);
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) {
+      ensureRunning();
+      if (!isMuted && audioCtx && masterGain) masterGain.gain.setTargetAtTime(0.09, audioCtx.currentTime, 0.04);
+    } else {
+      pauseLoop();
+    }
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) {
+      ensureRunning();
+      if (!isMuted && audioCtx && masterGain) masterGain.gain.setTargetAtTime(0.09, audioCtx.currentTime, 0.04);
+    } else {
+      pauseLoop();
+    }
+  });
+
+  slLen.addEventListener('input', () => {
+    exactLengthRatio = null;
+    updateUI();
+    if (!rafId) drawFrame(0.016);
+  });
+  [slTen, slPluck].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('[data-ratio]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const r = parseFloat(btn.getAttribute('data-ratio'));
+      exactLengthRatio = r;
+      slLen.value = r.toFixed(3);
+      slTen.value = '42.0';
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_07',
+    computePhysics: computePhysics,
+    get isAudioMuted() { return isMuted; },
+    get hasAudioContext() { return audioCtx !== null; },
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

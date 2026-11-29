@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.1.0-merged",
+  "dataset_id": "lexicon-trace",
+  "orthography_standard": {
+    "hebrew_aramaic": "제2성전기 무모음 정사각형 자모 (Ketav Ashuri, 중세 마소라 모음점 Niqqud U+0591~U+05C7 전면 제거)",
+    "koine_greek": "1~4세기 파피루스 언셜 대문자 (Majuscule/Uncial, 기식부호·악센트·소문자 전면 배제)"
+  },
+  "render_policy": {
+    "canvas_text_overlay": false,
+    "caption_placement": "bottom_independent_slot"
+  },
+  "total_entries": 17,
+  "items": [
+    {
+      "id": "lex_bereshit",
+      "aliases": [],
+      "target_chapters": [
+        "GEN 1"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "בראשית",
+      "transliteration": "베레쉬트 · Bereshit",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 갈대펜의 굵은 수평 윗획과 짧은 수직 기둥이 맞물리는 제2성전기 정사각형 히브리 자모(ב-ר-א-ש-י-ת) 여섯 글자를 차례로 긋습니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 갈대펜의 굵은 수평 윗획과 짧은 수직 기둥이 맞물리는 제2성전기 정사각형 히브리 자모(ב-ר-א-ש-י-ת) 여섯 글자를 차례로 긋습니다.",
+      "sensory_etymology": "머리와 산마루를 뜻하는 '로쉬(ראש)'에서 왔습니다. 능선이 처음 솟는 꼭대기이자 봄 들판에서 가장 먼저 베어 낸 첫 보리 이삭의 감각을 품고 있습니다.",
+      "sensory_meaning": "머리와 산마루를 뜻하는 '로쉬(ראש)'에서 왔습니다. 능선이 처음 솟는 꼭대기이자 봄 들판에서 가장 먼저 베어 낸 첫 보리 이삭의 감각을 품고 있습니다.",
+      "target_tags": [
+        "태초",
+        "창조",
+        "첫머리",
+        "창세기 1장"
+      ]
+    },
+    {
+      "id": "lex_ruach",
+      "aliases": [],
+      "target_chapters": [
+        "GEN 1",
+        "ISA 40"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "רוח",
+      "transliteration": "루아흐 · Ruach",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 완만히 굽은 레쉬(ר)와 곧은 수직 기둥 바브(ו) 뒤에 두 기둥을 지붕으로 이은 헤트(ח)로 단정히 닫습니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 완만히 굽은 레쉬(ר)와 곧은 수직 기둥 바브(ו) 뒤에 두 기둥을 지붕으로 이은 헤트(ח)로 단정히 닫습니다.",
+      "sensory_etymology": "광야의 수면과 모래 위를 스치는 눈에 보이지 않는 바람이자, 서늘한 새벽 코끝으로 뿜어져 나오는 살아 있는 생물의 따뜻한 날숨입니다.",
+      "sensory_meaning": "광야의 수면과 모래 위를 스치는 눈에 보이지 않는 바람이자, 서늘한 새벽 코끝으로 뿜어져 나오는 살아 있는 생물의 따뜻한 날숨입니다.",
+      "target_tags": [
+        "바람",
+        "숨결",
+        "호흡",
+        "창세기 1장",
+        "이사야 40장"
+      ]
+    },
+    {
+      "id": "lex_midbar",
+      "aliases": [],
+      "target_chapters": [
+        "EXO 3",
+        "ISA 40"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "מדבר",
+      "transliteration": "미드바르 · Midbar",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 사각형 멤(מ)에서 시작해 달렛(ד)과 베트(ב)의 수평 윗획이 연이어 흐르며 레쉬(ר)의 완만한 곡선으로 열립니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 사각형 멤(מ)에서 시작해 달렛(ד)과 베트(ב)의 수평 윗획이 연이어 흐르며 레쉬(ר)의 완만한 곡선으로 열립니다.",
+      "sensory_etymology": "가축 떼를 몰고 나아간다는 목축 동사 '다바르(דבר)'와 맞닿아 있습니다. 모래만 가득한 불모지가 아니라 겨울비 뒤 짧은 풀이 돋는 고요한 돌밭 방목지입니다.",
+      "sensory_meaning": "가축 떼를 몰고 나아간다는 목축 동사 '다바르(דבר)'와 맞닿아 있습니다. 모래만 가득한 불모지가 아니라 겨울비 뒤 짧은 풀이 돋는 고요한 돌밭 방목지입니다.",
+      "target_tags": [
+        "광야",
+        "목초지",
+        "유목",
+        "출애굽기 3장",
+        "이사야 40장"
+      ]
+    },
+    {
+      "id": "lex_chesed",
+      "aliases": [
+        "lex_hesed"
+      ],
+      "target_chapters": [
+        "PSA 23"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "חסד",
+      "transliteration": "헤세드 · Chesed",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 두 기둥을 지붕으로 이은 헤트(ח)와 둥글게 여민 사멕(ס), 직각 어깨의 달렛(ד) 세 글자가 단단히 맞물립니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 두 기둥을 지붕으로 이은 헤트(ח)와 둥글게 여민 사멕(ס), 직각 어깨의 달렛(ד) 세 글자가 단단히 맞물립니다.",
+      "sensory_etymology": "메마른 광야에서 지친 나그네에게 우물물을 길어 주고, 한번 맺은 약속의 울타리를 끝까지 떠나지 않고 지키는 질기고 따뜻한 천막의 신의입니다.",
+      "sensory_meaning": "메마른 광야에서 지친 나그네에게 우물물을 길어 주고, 한번 맺은 약속의 울타리를 끝까지 떠나지 않고 지키는 질기고 따뜻한 천막의 신의입니다.",
+      "target_tags": [
+        "인자",
+        "신의",
+        "환대",
+        "언약",
+        "시편 23편"
+      ]
+    },
+    {
+      "id": "lex_shalom",
+      "aliases": [],
+      "target_chapters": [
+        "PSA 23",
+        "NUM 6",
+        "JHN 20"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "שלום",
+      "transliteration": "샬롬 · Shalom",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 세 갈래 불꽃 같은 신(ש)에서 시작해 위로 솟은 라메드(ל)와 곧은 기둥 바브(ו)를 거쳐 닫힌 사각형 멤 소피트(ם)로 여밉니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 세 갈래 불꽃 같은 신(ש)에서 시작해 위로 솟은 라메드(ל)와 곧은 기둥 바브(ו)를 거쳐 닫힌 사각형 멤 소피트(ם)로 여밉니다.",
+      "sensory_etymology": "다듬지 않은 돌들이 빈틈없이 맞물려 금이 가지 않은 성벽이나, 해 질 녘 한 마리도 잃지 않고 돌담 우리로 돌아와 모자람이 없는 온전함의 감각입니다.",
+      "sensory_meaning": "다듬지 않은 돌들이 빈틈없이 맞물려 금이 가지 않은 성벽이나, 해 질 녘 한 마리도 잃지 않고 돌담 우리로 돌아와 모자람이 없는 온전함의 감각입니다.",
+      "target_tags": [
+        "평화",
+        "안식",
+        "온전함",
+        "시편 23편",
+        "민수기 6장"
+      ]
+    },
+    {
+      "id": "lex_logos",
+      "aliases": [],
+      "target_chapters": [
+        "JHN 1",
+        "REV 1",
+        "HEB 4"
+      ],
+      "language": "Koine Greek",
+      "writing_direction": "ltr",
+      "script": "ΛΟΓΟΣ",
+      "transliteration": "로고스 · Logos",
+      "stroke_direction": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자(언셜체)입니다. 지붕 모양 람다(Λ)와 둥근 오미크론(Ο), 직각 감마(Γ)를 거쳐 다시 Ο와 시그마(Σ)로 맺습니다.",
+      "stroke_hint": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자(언셜체)입니다. 지붕 모양 람다(Λ)와 둥근 오미크론(Ο), 직각 감마(Γ)를 거쳐 다시 Ο와 시그마(Σ)로 맺습니다.",
+      "sensory_etymology": "바닥에 흩어진 올리브 열매나 조약돌을 하나씩 주워 모아 가지런히 세어 놓는 동사 '레고(ΛΕΓΩ)'에서 나왔습니다. 질서 있게 엮어 낸 이치이자 건네진 말입니다.",
+      "sensory_meaning": "바닥에 흩어진 올리브 열매나 조약돌을 하나씩 주워 모아 가지런히 세어 놓는 동사 '레고(ΛΕΓΩ)'에서 나왔습니다. 질서 있게 엮어 낸 이치이자 건네진 말입니다.",
+      "target_tags": [
+        "말씀",
+        "질서",
+        "두루마리",
+        "요한복음 1장",
+        "요한계시록 1장"
+      ]
+    },
+    {
+      "id": "lex_eirene",
+      "aliases": [],
+      "target_chapters": [
+        "MRK 4",
+        "REV 1"
+      ],
+      "language": "Koine Greek",
+      "writing_direction": "ltr",
+      "script": "ΕΙΡΗΝΗ",
+      "transliteration": "에이레네 · Eirene",
+      "stroke_direction": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. Ε와 Ι로 열고 둥근 머리의 Ρ 뒤에 수직 기둥이 고른 Η-Ν-Η를 물결처럼 나란히 세웁니다.",
+      "stroke_hint": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. Ε와 Ι로 열고 둥근 머리의 Ρ 뒤에 수직 기둥이 고른 Η-Ν-Η를 물결처럼 나란히 세웁니다.",
+      "sensory_etymology": "끊어지거나 찢긴 가닥을 다시 엮어 하나로 맞춘 결속의 상태를 가리킵니다. 돌풍에 뒤집혔던 호수 수면과 일상의 자리가 본래의 결대로 맞물린 고요입니다.",
+      "sensory_meaning": "끊어지거나 찢긴 가닥을 다시 엮어 하나로 맞춘 결속의 상태를 가리킵니다. 돌풍에 뒤집혔던 호수 수면과 일상의 자리가 본래의 결대로 맞물린 고요입니다.",
+      "target_tags": [
+        "평안",
+        "잠잠함",
+        "결속",
+        "마가복음 4장",
+        "요한계시록 1장"
+      ]
+    },
+    {
+      "id": "lex_agape",
+      "aliases": [],
+      "target_chapters": [
+        "JHN 21",
+        "1CO 13",
+        "1JN 4"
+      ],
+      "language": "Koine Greek",
+      "writing_direction": "ltr",
+      "script": "ΑΓΑΠΗ",
+      "transliteration": "아가페 · Agape",
+      "stroke_direction": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. 삼각 지붕의 알파(Α) 두 개 사이로 직각의 감마(Γ)와 두 기둥의 피(Π), 마지막 에타(Η)가 수평 축을 이룹니다.",
+      "stroke_hint": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. 삼각 지붕의 알파(Α) 두 개 사이로 직각의 감마(Γ)와 두 기둥의 피(Π), 마지막 에타(Η)가 수평 축을 이룹니다.",
+      "sensory_etymology": "먼 길이나 추운 밤바다에서 지쳐 돌아온 손님을 문밖에서 맞아 숯불을 피우고 발 씻을 물과 양식을 내어주는 정성스러운 환대와 돌봄입니다.",
+      "sensory_meaning": "먼 길이나 추운 밤바다에서 지쳐 돌아온 손님을 문밖에서 맞아 숯불을 피우고 발 씻을 물과 양식을 내어주는 정성스러운 환대와 돌봄입니다.",
+      "target_tags": [
+        "환대",
+        "돌봄",
+        "사랑",
+        "요한복음 21장",
+        "고린도전서 13장"
+      ]
+    },
+    {
+      "id": "lex_nephesh",
+      "aliases": [],
+      "target_chapters": [
+        "GEN 2",
+        "PSA 42"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "נפש",
+      "transliteration": "네페쉬 · Nephesh",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 굽은 눈(נ)에서 안으로 말린 페(פ)를 지나 세 갈래로 뻗은 신(ש)으로 생동감 있게 열어 줍니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 굽은 눈(נ)에서 안으로 말린 페(פ)를 지나 세 갈래로 뻗은 신(ש)으로 생동감 있게 열어 줍니다.",
+      "sensory_etymology": "육체와 분리된 추상적 혼령이 아니라, 찬 시냇물을 갈급하게 들이켜고 숨이 드나드는 목구멍이자 허기와 갈증을 느끼는 살아 있는 생명체 전체입니다.",
+      "sensory_meaning": "육체와 분리된 추상적 혼령이 아니라, 찬 시냇물을 갈급하게 들이켜고 숨이 드나드는 목구멍이자 허기와 갈증을 느끼는 살아 있는 생명체 전체입니다.",
+      "target_tags": [
+        "생명",
+        "호흡",
+        "목마름",
+        "창세기 2장",
+        "시편 42편"
+      ]
+    },
+    {
+      "id": "lex_emet",
+      "aliases": [],
+      "target_chapters": [
+        "EXO 34",
+        "PSA 117"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "אמת",
+      "transliteration": "에메트 · Emet",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 히브리 자모의 첫 글자 알레프(א)와 가운데 글자 멤(מ), 마지막 글자 타브(ת)가 처음부터 끝까지 흔들림 없이 서 있습니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 히브리 자모의 첫 글자 알레프(א)와 가운데 글자 멤(מ), 마지막 글자 타브(ת)가 처음부터 끝까지 흔들림 없이 서 있습니다.",
+      "sensory_etymology": "유모의 두 팔이 어린아이를 단단히 받치듯 기둥이 흔들리지 않고 버텨 서서, 몸을 기대어 디뎌도 무너지지 않는 믿음직한 단단함입니다.",
+      "sensory_meaning": "유모의 두 팔이 어린아이를 단단히 받치듯 기둥이 흔들리지 않고 버텨 서서, 몸을 기대어 디뎌도 무너지지 않는 믿음직한 단단함입니다.",
+      "target_tags": [
+        "진실",
+        "신실함",
+        "기둥",
+        "출애굽기 34장",
+        "시편 117편"
+      ]
+    },
+    {
+      "id": "lex_or",
+      "aliases": [],
+      "target_chapters": [
+        "GEN 1",
+        "PSA 27",
+        "ISA 60"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "אור",
+      "transliteration": "오르 · Or",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 대각선 획이 교차하는 알레프(א)와 곧은 등불 심지 같은 바브(ו), 부드럽게 굽은 레쉬(ר) 세 글자로 간결히 씁니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 대각선 획이 교차하는 알레프(א)와 곧은 등불 심지 같은 바브(ו), 부드럽게 굽은 레쉬(ר) 세 글자로 간결히 씁니다.",
+      "sensory_etymology": "캄캄한 광야 천막 밖으로 동쪽 지평선이 붉게 트며 사물의 윤곽을 드러내고, 어두운 방 안 토기 등잔에 불이 켜지는 첫 밝음입니다.",
+      "sensory_meaning": "캄캄한 광야 천막 밖으로 동쪽 지평선이 붉게 트며 사물의 윤곽을 드러내고, 어두운 방 안 토기 등잔에 불이 켜지는 첫 밝음입니다.",
+      "target_tags": [
+        "빛",
+        "새벽",
+        "등불",
+        "창세기 1장",
+        "시편 27편"
+      ]
+    },
+    {
+      "id": "lex_hineni",
+      "aliases": [],
+      "target_chapters": [
+        "GEN 22",
+        "EXO 3",
+        "1SA 3",
+        "ISA 6"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "הנני",
+      "transliteration": "히네니 · Hineni",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 숨구멍이 트인 헤(ה) 뒤에 두 개의 눈(נ-נ)이 나란히 서고 가장 작은 점 획인 요드(י)로 조용히 응답하듯 맺습니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 숨구멍이 트인 헤(ה) 뒤에 두 개의 눈(נ-נ)이 나란히 서고 가장 작은 점 획인 요드(י)로 조용히 응답하듯 맺습니다.",
+      "sensory_etymology": "누군가 어둠 속에서 이름을 불렀을 때 숨지 않고 걸어 나와, 두 눈을 맞추며 보십시오 제가 바로 여기 서 있습니다라고 응답하는 자세입니다.",
+      "sensory_meaning": "누군가 어둠 속에서 이름을 불렀을 때 숨지 않고 걸어 나와, 두 눈을 맞추며 보십시오 제가 바로 여기 서 있습니다라고 응답하는 자세입니다.",
+      "target_tags": [
+        "응답",
+        "부르심",
+        "현존",
+        "출애굽기 3장",
+        "사무엘상 3장"
+      ]
+    },
+    {
+      "id": "lex_selah",
+      "aliases": [],
+      "target_chapters": [
+        "PSA 3",
+        "PSA 46",
+        "HAB 3"
+      ],
+      "language": "Biblical Hebrew",
+      "writing_direction": "rtl",
+      "script": "סלה",
+      "transliteration": "셀라 · Selah",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 둥근 울타리 같은 사멕(ס)과 높이 솟은 라메드(ל), 창이 열린 헤(ה)로 숨결을 비워 두듯 마무리합니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 둥근 울타리 같은 사멕(ס)과 높이 솟은 라메드(ל), 창이 열린 헤(ה)로 숨결을 비워 두듯 마무리합니다.",
+      "sensory_etymology": "성전 뜰에서 노랫소리가 잠시 잦아들고 현악기 가락만 울릴 때, 앞서 부른 시의 문장을 되새기며 조용히 숨을 고르는 음악적 여백입니다.",
+      "sensory_meaning": "성전 뜰에서 노랫소리가 잠시 잦아들고 현악기 가락만 울릴 때, 앞서 부른 시의 문장을 되새기며 조용히 숨을 고르는 음악적 여백입니다.",
+      "target_tags": [
+        "여백",
+        "간주",
+        "묵상",
+        "시편",
+        "하박국 3장"
+      ]
+    },
+    {
+      "id": "lex_abba",
+      "aliases": [],
+      "target_chapters": [
+        "MRK 14",
+        "ROM 8",
+        "GAL 4"
+      ],
+      "language": "Galilean Aramaic",
+      "writing_direction": "rtl",
+      "script": "אבא",
+      "transliteration": "아바 · Abba",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 알레프(א)와 집 모양의 베트(ב), 다시 알레프(א)가 대칭을 이루며 어린아이도 쉽게 따라 쓸 수 있는 세 글자입니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 알레프(א)와 집 모양의 베트(ב), 다시 알레프(א)가 대칭을 이루며 어린아이도 쉽게 따라 쓸 수 있는 세 글자입니다.",
+      "sensory_etymology": "갈릴리의 소박한 돌집 마당이나 작업장에서 어린아이가 맨발로 달려가 부르던, 격식 없이 가장 가깝고 따뜻한 일상 아람어 호칭입니다.",
+      "sensory_meaning": "갈릴리의 소박한 돌집 마당이나 작업장에서 어린아이가 맨발로 달려가 부르던, 격식 없이 가장 가깝고 따뜻한 일상 아람어 호칭입니다.",
+      "target_tags": [
+        "아이와 함께",
+        "일상어",
+        "친밀함",
+        "마가복음 14장",
+        "로마서 8장"
+      ]
+    },
+    {
+      "id": "lex_talitha",
+      "aliases": [],
+      "target_chapters": [
+        "MRK 5"
+      ],
+      "language": "Galilean Aramaic",
+      "writing_direction": "rtl",
+      "script": "טליתא",
+      "transliteration": "탈리타 · Talitha",
+      "stroke_direction": "오른쪽에서 왼쪽(←)으로 씁니다. 바구니처럼 위가 오목한 테트(ט)와 높게 솟은 라메드(ל), 작은 요드(י)를 지나 타브(ת)와 알레프(א)로 부드럽게 끝맺습니다.",
+      "stroke_hint": "오른쪽에서 왼쪽(←)으로 씁니다. 바구니처럼 위가 오목한 테트(ט)와 높게 솟은 라메드(ל), 작은 요드(י)를 지나 타브(ת)와 알레프(א)로 부드럽게 끝맺습니다.",
+      "sensory_etymology": "어미 양 곁을 맴도는 어린 양을 부르던 목자의 다정한 아람어 말투에서 비롯되어, 잠든 어린 소녀의 손을 잡고 깨우는 일상어입니다.",
+      "sensory_meaning": "어미 양 곁을 맴도는 어린 양을 부르던 목자의 다정한 아람어 말투에서 비롯되어, 잠든 어린 소녀의 손을 잡고 깨우는 일상어입니다.",
+      "target_tags": [
+        "아이와 함께",
+        "치유",
+        "갈릴리",
+        "마가복음 5장"
+      ]
+    },
+    {
+      "id": "lex_charis",
+      "aliases": [],
+      "target_chapters": [
+        "JHN 1",
+        "ROM 5",
+        "EPH 2"
+      ],
+      "language": "Koine Greek",
+      "writing_direction": "ltr",
+      "script": "ΧΑΡΙΣ",
+      "transliteration": "카리스 · Charis",
+      "stroke_direction": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. 교차하는 키(Χ)와 알파(Α), 둥근 로(Ρ)와 곧은 이오타(Ι), 마지막 시그마(Σ)로 이어집니다.",
+      "stroke_hint": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. 교차하는 키(Χ)와 알파(Α), 둥근 로(Ρ)와 곧은 이오타(Ι), 마지막 시그마(Σ)로 이어집니다.",
+      "sensory_etymology": "갚을 대가나 셈을 따지지 않고 빈손에 건네는 선물과, 그것을 받아 든 사람의 얼굴에 자연스럽게 번지는 환한 기쁨과 고마움의 빛깔입니다.",
+      "sensory_meaning": "갚을 대가나 셈을 따지지 않고 빈손에 건네는 선물과, 그것을 받아 든 사람의 얼굴에 자연스럽게 번지는 환한 기쁨과 고마움의 빛깔입니다.",
+      "target_tags": [
+        "선물",
+        "기쁨",
+        "은혜",
+        "요한복음 1장",
+        "에베소서 2장"
+      ]
+    },
+    {
+      "id": "lex_hodos",
+      "aliases": [],
+      "target_chapters": [
+        "ISA 40",
+        "JHN 14",
+        "ACT 9"
+      ],
+      "language": "Koine Greek",
+      "writing_direction": "ltr",
+      "script": "ΟΔΟΣ",
+      "transliteration": "호도스 · Hodos",
+      "stroke_direction": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. 둥근 오미크론(Ο)과 삼각형 델타(Δ), 다시 오미크론(Ο)과 시그마(Σ) 네 글자로 단단히 딛습니다.",
+      "stroke_hint": "왼쪽에서 오른쪽(→)으로 쓰는 고대 파피루스 대문자입니다. 둥근 오미크론(Ο)과 삼각형 델타(Δ), 다시 오미크론(Ο)과 시그마(Σ) 네 글자로 단단히 딛습니다.",
+      "sensory_etymology": "수많은 나그네의 샌들과 수레바퀴가 언덕과 골짜기를 오가며 단단히 다져 놓은 돌길이자, 함께 걸어가는 삶의 여정을 가리키는 말입니다.",
+      "sensory_meaning": "수많은 나그네의 샌들과 수레바퀴가 언덕과 골짜기를 오가며 단단히 다져 놓은 돌길이자, 함께 걸어가는 삶의 여정을 가리키는 말입니다.",
+      "target_tags": [
+        "여정",
+        "돌길",
+        "동행",
+        "요한복음 14장",
+        "사도행전 9장"
+      ]
+    }
+  ]
+}

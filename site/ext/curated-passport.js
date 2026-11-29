@@ -657,6 +657,7 @@
       if (rawHref.includes(k) && typeof val === 'string') u = val;
     }
     if (IS_DEEP && u.startsWith('../')) u = '../' + u;
+    else if (IS_DEEP && !/^(https?:|\.\.\/|\/|#)/.test(u)) u = '../' + u;
     if (isKidActive() && !/[?&]kid=/.test(u)) {
       u += (u.includes('?') ? '&' : '?') + 'kid=1';
     }
@@ -668,15 +669,19 @@
     const fallback = [
       { id: 'hun',           title: '그림과 질문 노트', href: '../hun/' },
       { id: 'vcs-ko',        title: '성경 미술 주석',   href: '../vcs-ko/' },
-      { id: 'bible-journey', title: '별밤 성경 여정',   href: '../bible-journey/' }
+      { id: 'bible-journey', title: '별과 모닥불 사이', href: 'bible/index.html' }
     ];
     const raw = (data && Array.isArray(data.sisterSpaces) && data.sisterSpaces.length) ? data.sisterSpaces : fallback;
     return raw.map(sp => {
       let t = sp.title || '';
+      let h = sp.href || '';
       if (sp.id === 'hun' || t.includes('질문')) t = '그림과 질문 노트';
       else if (sp.id === 'vcs-ko' || t.includes('미술 주석')) t = '성경 미술 주석';
-      else if (sp.id === 'bible-journey' || t.includes('별밤')) t = '별밤 성경 여정';
-      return { id: sp.id, title: t, href: sp.href };
+      else if (sp.id === 'bible-journey' || t.includes('별밤') || t.includes('모닥불')) {
+        t = '별과 모닥불 사이';
+        h = 'bible/index.html';
+      }
+      return { id: sp.id, title: t, href: h };
     });
   }
 
@@ -693,7 +698,15 @@
     return `
       <footer class="sister-foot-line" aria-label="특별 서재 및 이웃 서재">
         <span class="sister-foot-k">특별 서재</span>
-        <a class="sister-foot-a is-study" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재 — 질문하는 지성들</a>
+        <a class="sister-foot-a is-study" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재</a>
+        <span class="sister-foot-dot" aria-hidden="true">·</span>
+        <a class="sister-foot-a" href="${esc(resolveStudyHref('beyond.html'))}">기준 너머 체험관</a>
+        <span class="sister-foot-dot" aria-hidden="true">·</span>
+        <a class="sister-foot-a" href="${esc(resolveStudyHref('science-labs/index.html'))}">물리 실험실 20선</a>
+        <span class="sister-foot-dot" aria-hidden="true">·</span>
+        <a class="sister-foot-a" href="${esc(resolveStudyHref('diagrams/index.html'))}">3초 직관 도해</a>
+        <span class="sister-foot-dot" aria-hidden="true">·</span>
+        <a class="sister-foot-a" href="${esc(resolveStudyHref('sinai-sky/index.html'))}">시나이 4K 밤하늘</a>
         <span class="sister-foot-dot" aria-hidden="true">|</span>
         <span class="sister-foot-k">이웃 서재</span>
         ${spaces.map((sp, i) => `${i > 0 ? '<span class="sister-foot-dot" aria-hidden="true">·</span>' : ''}<a class="sister-foot-a" href="${esc(resolveSisterHref(sp.href))}">${esc(sp.title)}</a>`).join('')}
@@ -782,9 +795,9 @@
       : (cs.isDone ? '다시 거닐기' : `이어 읽기 (${cs.doneSteps + 1}/${cs.stepCount})`);
     let studyCompanion = '';
     if (cs.id === 'stars-science-books') {
-      studyCompanion = `<a class="cur-study-link" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재 5편 →</a>`;
+      studyCompanion = `<a class="cur-study-link" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재 →</a>`;
     } else if (cs.id === 'night-neighbors-care') {
-      studyCompanion = `<a class="cur-study-link" href="${esc(resolveStudyHref('study/dostoevsky-weil.html'))}">밤의 서재 · 도스토옙스키·베유 →</a>`;
+      studyCompanion = '';
     }
     return `
       <div class="cur-foot">
@@ -914,31 +927,12 @@
           ${renderPassportStripBarHTML(summary)}
         </div>
         ${renderEditorialCoursesHTML(summary)}
-        <div class="cur-night-banner">
-          <div class="cur-night-copy">
-            <span class="cur-night-k">NIGHT STUDY · 특별 섹션</span>
-            <h3>밤의 서재 — 질문하는 지성들</h3>
-            <p>아우구스티누스 · 파스칼 · 맥스웰 · 르메트르 · 도스토옙스키와 시몬 베유. 성급한 확신과 값싼 위로에 맞서 지성과 양심의 선을 지킨 다섯 편의 1차 사료와 전체 화면 암실 감상실입니다.</p>
-          </div>
-          <div class="cur-night-links">
-            <a class="cur-night-cta" href="${esc(resolveStudyHref('study/index.html'))}">밤의 서재 열기 →</a>
-          </div>
-        </div>
       </div>`;
     wireCourseLinks(curSec, data);
 
-    // 메인 페이지 최하단 푸터(.foot-links 바로 아래)에 정갈한 타이포그래피 서재 링크 줄 배치
-    const footNav = document.querySelector('#view .foot-links');
-    if (footNav) {
-      let sisWrap = document.getElementById('sisterHomeSec');
-      if (!sisWrap) {
-        sisWrap = document.createElement('div');
-        sisWrap.id = 'sisterHomeSec';
-        sisWrap.className = 'wrap';
-        footNav.insertAdjacentElement('afterend', sisWrap);
-      }
-      sisWrap.innerHTML = renderFooterSisterLinksHTML(data);
-    }
+    // 맨 아래 '특별 서재 · 이웃 서재' 링크 줄은 뺐어요(2026-11-29, 지저분해 보인다는 의견).
+    const oldSis = document.getElementById('sisterHomeSec');
+    if (oldSis) oldSis.remove();
   }
 
   async function injectHubSections() {
@@ -949,19 +943,13 @@
     try { data = await ensureData(); } catch (e) { return; }
     if (!(document.querySelector('#view .hub-page') || document.querySelector('#view .hub-wrap'))) return;
 
-    // 상단 중복 여권 버튼 및 테마 산책 접힘 바는 제거하고, 최하단 이웃 서재 타이포그래피 푸터만 조용히 유지
+    // 상단 중복 여권 버튼 및 테마 산책 접힘 바는 제거
     const oldFold = document.getElementById('curatedHubFold');
     if (oldFold) oldFold.remove();
 
-    let sis = document.getElementById('sisterHubSec');
-    if (!sis) {
-      sis = document.createElement('div');
-      sis.id = 'sisterHubSec';
-      hubWrap.appendChild(sis);
-    } else if (sis.parentElement !== hubWrap || sis !== hubWrap.lastElementChild) {
-      hubWrap.appendChild(sis);
-    }
-    sis.innerHTML = renderFooterSisterLinksHTML(data);
+    // 맨 아래 '특별 서재 · 이웃 서재' 링크 줄도 뺐어요(2026-11-29).
+    const oldSis = document.getElementById('sisterHubSec');
+    if (oldSis) oldSis.remove();
   }
 
   /* =========================================================================

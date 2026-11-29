@@ -1,0 +1,197 @@
+{
+  "book": "EZR",
+  "ko": "에스라",
+  "chapterCount": 10,
+  "chapters": {
+    "1": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "고대 문헌의 낯선 관습과 말투 때문에 거리감이 느껴지나요?",
+        "answer": "수천 년 전 유목민과 마을 사람들이 자기 시대의 언어로 남긴 삶의 기록입니다. 점선으로 표시된 옛 살림 어휘를 눌러 일상 감각을 짚어 보며 천천히 걸어가 보세요.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "2": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "낯선 이름과 계보가 길게 이어져 막막하게 느껴지나요?",
+        "answer": "전쟁과 유랑을 겪은 옛사람들에게 족보는 자신들의 뿌리와 이웃의 이름을 잊지 않으려 정성껏 베껴 남긴 생명의 등기부였습니다. 이름의 강물이 흘러가는 박자만 가볍게 훑으며 지나가도 충분합니다.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "3": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "고대 문헌의 낯선 관습과 말투 때문에 거리감이 느껴지나요?",
+        "answer": "수천 년 전 유목민과 마을 사람들이 자기 시대의 언어로 남긴 삶의 기록입니다. 점선으로 표시된 옛 살림 어휘를 눌러 일상 감각을 짚어 보며 천천히 걸어가 보세요.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "4": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "고대 문헌의 낯선 관습과 말투 때문에 거리감이 느껴지나요?",
+        "answer": "수천 년 전 유목민과 마을 사람들이 자기 시대의 언어로 남긴 삶의 기록입니다. 점선으로 표시된 옛 살림 어휘를 눌러 일상 감각을 짚어 보며 천천히 걸어가 보세요.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "5": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "고대 문헌의 낯선 관습과 말투 때문에 거리감이 느껴지나요?",
+        "answer": "수천 년 전 유목민과 마을 사람들이 자기 시대의 언어로 남긴 삶의 기록입니다. 점선으로 표시된 옛 살림 어휘를 눌러 일상 감각을 짚어 보며 천천히 걸어가 보세요.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "6": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "고대 문헌의 낯선 관습과 말투 때문에 거리감이 느껴지나요?",
+        "answer": "수천 년 전 유목민과 마을 사람들이 자기 시대의 언어로 남긴 삶의 기록입니다. 점선으로 표시된 옛 살림 어휘를 눌러 일상 감각을 짚어 보며 천천히 걸어가 보세요.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "7": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "고대 문헌의 낯선 관습과 말투 때문에 거리감이 느껴지나요?",
+        "answer": "수천 년 전 유목민과 마을 사람들이 자기 시대의 언어로 남긴 삶의 기록입니다. 점선으로 표시된 옛 살림 어휘를 눌러 일상 감각을 짚어 보며 천천히 걸어가 보세요.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "8": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "낯선 이름과 계보가 길게 이어져 막막하게 느껴지나요?",
+        "answer": "전쟁과 유랑을 겪은 옛사람들에게 족보는 자신들의 뿌리와 이웃의 이름을 잊지 않으려 정성껏 베껴 남긴 생명의 등기부였습니다. 이름의 강물이 흘러가는 박자만 가볍게 훑으며 지나가도 충분합니다.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "9": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "고대 문헌의 낯선 관습과 말투 때문에 거리감이 느껴지나요?",
+        "answer": "수천 년 전 유목민과 마을 사람들이 자기 시대의 언어로 남긴 삶의 기록입니다. 점선으로 표시된 옛 살림 어휘를 눌러 일상 감각을 짚어 보며 천천히 걸어가 보세요.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    },
+    "10": {
+      "tier": "scroll_only",
+      "hasStory": false,
+      "title": "",
+      "sceneOpening": "기원전 6~5세기 페르시아 통치기 · 바빌론 운하에서 예루살렘 폐허까지 귀향길에서 전해 내려온 귀향 칙령·명단 및 공동체 재건 회고록",
+      "signboard": {
+        "era": "기원전 6~5세기 페르시아 통치기",
+        "terrain": "바빌론 운하에서 예루살렘 폐허까지 귀향길",
+        "genreLabel": "귀향 칙령·명단 및 공동체 재건 회고록"
+      },
+      "narrative": [],
+      "hesitation": {
+        "title": "낯선 이름과 계보가 길게 이어져 막막하게 느껴지나요?",
+        "answer": "전쟁과 유랑을 겪은 옛사람들에게 족보는 자신들의 뿌리와 이웃의 이름을 잊지 않으려 정성껏 베껴 남긴 생명의 등기부였습니다. 이름의 강물이 흘러가는 박자만 가볍게 훑으며 지나가도 충분합니다.",
+        "hunScene": "inerrancy",
+        "hunLabel": "그림과 질문 노트에서 이어 보기"
+      },
+      "livingDetail": null
+    }
+  }
+}

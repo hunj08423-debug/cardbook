@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시나이 밤하늘 4K WebGL 구면 천구 모듈 (v2) — amb_sinai_night_sky</title>
+  <link rel="stylesheet" href="sinai-ambient.css" />
+</head>
+<body class="mode-artwork">
+
+<style>
+  .cb-sinai-back { position: fixed; top: 14px; left: 16px; z-index: 900; display: flex; gap: 8px; flex-wrap: wrap; }
+  .cb-sinai-back a { text-decoration: none; padding: 8px 14px; border-radius: 999px; background: rgba(16, 20, 32, 0.78); backdrop-filter: blur(8px); border: 1px solid rgba(211, 176, 103, 0.42); color: #F2EAD7; font: 600 13px/1.2 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; }
+  .cb-sinai-back a:hover { border-color: #D3B067; background: rgba(28, 34, 52, 0.92); }
+</style>
+<div class="cb-sinai-back" id="cb-sinai-back">
+  <a href="../index.html#home">← 처음 만나는 기독교 문화</a>
+  <a href="../deep/keep-sinai.html">시나이의 쌍둥이 자매 카드 →</a>
+</div>
+<script>if(window.self!==window.top){var b=document.getElementById('cb-sinai-back');if(b)b.style.display='none';}</script>
+
+  <!-- 우측 상단 접이식 검수 및 도록 시뮬레이션 컨트롤 바 (모든 버튼 >= 48x48px, 무문자 SVG) -->
+  <nav class="sinai-control-dock" id="sinai-control-dock" aria-label="시나이 밤하늘 검수 및 뷰 모드 제어">
+    <button
+      type="button"
+      class="sinai-dock-toggle"
+      id="sinai-dock-toggle"
+      aria-expanded="true"
+      aria-controls="sinai-dock-panel"
+      aria-label="컨트롤 바 접기 또는 펼치기"
+      title="컨트롤 바 접기/펼치기"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <circle cx="9" cy="7" r="2.2"></circle>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+        <circle cx="15" cy="17" r="2.2"></circle>
+      </svg>
+    </button>
+
+    <div class="sinai-dock-panel" id="sinai-dock-panel" role="region" aria-label="회전 속도 및 도록 시뮬레이션 설정">
+      <div class="sinai-control-group" role="group" aria-label="천구 회전 속도 전환">
+        <div class="sinai-group-label">
+          <span>시나이(28.54°N) 3D 구면 일주</span>
+          <span class="sinai-status-badge" id="sinai-status-readout">300s / 1회전</span>
+        </div>
+        <button type="button" class="sinai-ctrl-btn is-active" data-sinai-speed="300" aria-pressed="true">
+          고요 실전: 300초
+        </button>
+        <button type="button" class="sinai-ctrl-btn" data-sinai-speed="120" aria-pressed="false">
+          체감: 120초
+        </button>
+        <button type="button" class="sinai-ctrl-btn" data-sinai-speed="15" aria-pressed="false">
+          고속 검수: 15초
+        </button>
+        <button type="button" class="sinai-ctrl-btn" data-sinai-speed="pause" aria-pressed="false">
+          일시정지
+        </button>
+      </div>
+
+      <div class="sinai-divider" role="separator"></div>
+
+      <div class="sinai-control-group" role="group" aria-label="뷰 모드 전환">
+        <div class="sinai-group-label">
+          <span>뷰 모드 전환</span>
+          <span class="sinai-status-badge" id="sinai-mode-readout">원화 100%</span>
+        </div>
+        <button type="button" class="sinai-ctrl-btn is-active" data-sinai-mode="artwork" aria-pressed="true">
+          원화 100% 감상
+        </button>
+        <button type="button" class="sinai-ctrl-btn" data-sinai-mode="catalog" aria-pressed="false">
+          성경 도록 헤더 시뮬레이션
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="sinai-page-shell">
+    <div class="sinai-main-column">
+      <!-- 공용 삽입 컴포넌트 (v2): amb_sinai_night_sky -->
+      <section
+        class="amb-sinai-widget"
+        id="amb-sinai-night-sky"
+        data-amb-module="amb_sinai_night_sky"
+        aria-label="NASA 실측 은하수 성도와 시나이 산맥·우산아카시아 위로 일주하는 3D 구면 밤하늘"
+      >
+        <div class="amb-sinai-stage">
+          <!-- L0: 고정 대기광 저주파 배경층 (초기 페인트 및 대기광 기준면) -->
+          <img
+            class="amb-sinai-layer-l0"
+            id="amb-sinai-airglow-img"
+            src="assets/sinai_airglow_base.webp"
+            width="1376"
+            height="768"
+            alt=""
+            decoding="async"
+          />
+
+          <!-- L1 (Primary v2): 4K DPR 대응 순수 WebGL 3D 구면 천구 투영 캔버스 -->
+          <canvas
+            class="amb-sinai-webgl-canvas"
+            id="amb-sinai-webgl-canvas"
+            aria-hidden="true"
+          ></canvas>
+
+          <!-- L1-Fallback: WebGL 미지원 환경 전용 NASA 실측 기반 스테레오그래픽 원판 폴백 -->
+          <div class="amb-sinai-layer-l1-fallback" id="amb-sinai-l1-fallback" aria-hidden="true">
+            <img
+              class="amb-sinai-sky-wheel"
+              id="amb-sinai-wheel"
+              src="assets/sinai_sky_wheel.webp"
+              width="2200"
+              height="2200"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <!-- L2: Guided Filter 서브픽셀 매팅 & 역합성 색 오염 제거 전경 매트 -->
+          <img
+            class="amb-sinai-layer-l2"
+            src="assets/sinai_foreground_matte.webp"
+            width="1376"
+            height="768"
+            alt="남부 시나이 화강암 봉우리와 청회색 원경 능선, 와디 자갈밭의 우산아카시아 실루엣"
+            decoding="async"
+          />
+
+          <!-- 도록 헤더 모드 전용 한지 하단 페이드 -->
+          <div class="amb-sinai-hanji-fade" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 성경 도록 헤더 시뮬레이션 본문 오버레이 (출애굽기 / 욥기 실제 본문 및 박물관 도록 해설) -->
+      <article class="sinai-catalog-article" id="sinai-catalog-article" aria-label="성경 도록 헤더 시뮬레이션 샘플 본문">
+        <span class="sinai-catalog-kicker">SINAI WILDERNESS &amp; ANCIENT NEAR EASTERN ASTRONOMY</span>
+        <h1 class="sinai-catalog-title">화강암 봉우리와 가시나무 수관 너머로 기우는 광야의 별자리</h1>
+        <p class="sinai-catalog-lead">
+          남부 시나이 산괴는 선캄브리아기 적갈색 화강암 봉우리와 메마른 자갈 와디(Wadi)가 맞물리는 고원 지대다.
+          인공 광원이 없는 사막의 밤하늘에서는 북위 28.54°에 맞춰 기울어진 천구 자전축을 중심으로 은하수와 황도·적도 성군들이
+          우산아카시아 잔가지 사이를 가로질러 서쪽 암봉 뒤로 침강한다.
+        </p>
+
+        <div class="sinai-scripture-grid">
+          <section class="sinai-scripture-card" aria-label="출애굽기 본문 및 지리·식물학 해설">
+            <p class="sinai-scripture-ref">출애굽기 3:1–2 · 19:18 (호렙산과 떨기나무)</p>
+            <blockquote class="sinai-scripture-quote">
+              “모세가 그의 장인 미디안 제사장 이드로의 양 떼를 치더니 그 떼를 광야 서쪽으로 인도하여 하나님의 산 호렙에 이르매,
+              여호와의 사자가 떨기나무 가운데로부터 나오는 불꽃 안에서 그에게 나타나시니라.”
+            </blockquote>
+            <p class="sinai-scripture-note">
+              히브리어 본문의 ‘세네(seneh, 떨기나무)’는 시나이 와디 바닥의 지하수맥을 따라 자생하는 우산아카시아(<em>Vachellia tortilis</em>)와
+              깊은 연관을 지닌다. 억센 가시와 평평한 수관이 겹겹이 얽힌 가지 틈으로 사막의 대기광과 별빛이 투과한다.
+            </p>
+          </section>
+
+          <section class="sinai-scripture-card" aria-label="욥기 본문 및 고대 근동 천문 해설">
+            <p class="sinai-scripture-ref">욥기 38:31–33 · 9:9 (묘성과 삼성의 일주)</p>
+            <blockquote class="sinai-scripture-quote">
+              “네가 묘성을 매어 묶을 수 있으며 삼성의 띠를 풀 수 있겠느냐.
+              네가 별자리들을 각각 제때에 이끌어 낼 수 있으며 북두성을 그 자식들과 함께 인도할 수 있겠느냐.”
+            </blockquote>
+            <p class="sinai-scripture-note">
+              고대 근동 유목민에게 묘성(‘키마’, 황소자리 M45 성단)과 삼성(‘케실’, 오리온자리 삼태성)의 출몰 고도는
+              건기와 우기의 전환 및 야간 이동 방위를 가늠하는 자연 천문력이었다.
+            </p>
+          </section>
+        </div>
+
+        <div class="sinai-docent-body">
+          <p>
+            <strong>사실(천문·자연사):</strong> 본 배경 천구는 NASA 과학시각화스튜디오(SVS #4851)가 Hipparcos·Tycho-2 및 Gaia DR2 실측 관측치를
+            기반으로 구축한 전천구 은하수·항성 성도를 시나이 반도 위도(28.54°N)와 72° 화각에 맞춰 3차원 구면 투영한 것이다.
+            지평선 부근에서는 대기 통과 두께(Airmass) 증가에 따른 물리적 대기 소광으로 별빛이 고정 대기광 속에 서서히 녹아든다.
+          </p>
+          <p>
+            <strong>해석(도록 연출 노트):</strong> 평면 회전 왜곡이 없는 구면 일주 운동을 300초 주기의 초저속 흐름으로 제어하여,
+            한지 지면 위 본문 가독성을 해치지 않으면서도 고대 광야의 깊은 공간감과 시간의 결을 함께 전달한다.
+          </p>
+        </div>
+      </article>
+
+      <!-- 하단 독립 HTML 슬롯: 정확히 2문장 도록 캡션 표기 -->
+      <aside class="sinai-caption-slot" id="sinai-caption-slot" data-slot="exhibition-caption" aria-label="도판 해설 캡션">
+        <p class="sinai-caption-meta">PLATE AMBIENT V2 · NASA SVS #4851 GAIA/HIPPARCOS CELESTIAL SPHERE AT SINAI (28.54°N)</p>
+        <p class="sinai-caption-text" id="sinai-caption-text">
+          남부 시나이의 적갈색 화강암 산릉과 와디 자갈밭의 우산아카시아(<em>Vachellia tortilis</em>) 수관 너머로, Hipparcos·Gaia 실측 천문 성도에 기반한 은하수와 성군들이 북위 28.54° 천구 자전축을 따라 입체적으로 일주한다.
+          지평선과 먼 청회색 산릉 직상방에서는 대기 두께(Airmass)에 비례한 자연 감광으로 별빛이 대기광 속에 스며들듯 저물어, 출애굽기와 욥기가 증언하는 사막의 밤하늘을 도판 위에 실사 그대로 복원한다.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="sinai-ambient.js"></script>
+</body>
+</html>

@@ -253,7 +253,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .sh-fig{margin:0;background:#120E0B;border-radius:18px 18px 0 0;overflow:hidden}
 @media (min-width:761px){.sh-fig{border-radius:16px 16px 0 0}}
 .sh-frame{position:relative;display:grid;place-items:center;overflow:hidden;max-height:62svh}
-.sh-frame img{max-width:100%;max-height:62svh;width:auto;height:auto;transform-origin:var(--fx,50%) var(--fy,50%);transform:scale(var(--fz,1));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.sh-frame img{max-width:100%;max-height:62svh;width:auto;height:auto;transform-origin:var(--fx,50%) var(--fy,50%);transform:scale(var(--fz,1));transition:transform 1.2s cubic-bezier(.2,.8,.2,1),transform-origin 1.2s cubic-bezier(.2,.8,.2,1)}
 .sh-cap{display:block;padding:7px 14px 9px;font:12px/1.5 var(--sans);color:#A99E8B;background:#120E0B}
 .sh-cap a{color:#D8C9A8}
 .story{background:#1A1511;color:#F1E8D6;padding:16px max(18px,env(safe-area-inset-left,0px)) 14px}
@@ -715,7 +715,7 @@ async function getJSON(u){ const r = await fetch(u); if (!r.ok) throw new Error(
 async function loadCh(id){
   if (!CHD[id]) {
     const d = await getJSON(`data/ch-${id}.json`);
-    for (const [cid, m] of Object.entries(MY)) { const c = d.cards[cid]; if (c) Object.assign(c, {cr: m.cr, cru: m.u, alt: m.alt, qf: [m.cv[0], m.cv[1], 1]}); }
+    for (const [cid, m] of Object.entries(MY)) { const c = d.cards[cid]; if (c) Object.assign(c, {cr: m.cr, cru: m.u, alt: m.alt, qf: [m.cv[0], m.cv[1], 1], scenes: (c.scenes || []).map(x => x.f ? {...x, f: [m.cv[0], m.cv[1], 1]} : x)}); }   // 직접 넣은 사진은 원래 그림과 구도가 달라서, 이야기 장면에서 확대하지 않아요
     CHD[id] = d;
   }
   return CHD[id];
@@ -1276,6 +1276,16 @@ function leaveSheet(){ location.hash = base; }
 sheet.addEventListener('click', e => { if (e.target === sheet) leaveSheet(); });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#gfx').hidden) { closeMoment(); return; } if (!sheet.hidden) leaveSheet(); });
 
+/* 그림 확대: f = [x%, y%, 배율]은 ‘보여 줄 곳의 가운데’예요. 그 점이 화면 가운데에 오게 하되, 그림 밖(빈 곳)이 보이지 않게 가장자리에서 멈춰요. */
+function zoomAt(img, f){
+  const z = +f[2] || 1, box = img.parentElement || img, W = img.offsetWidth || 1, H = img.offsetHeight || 1, Wc = box.clientWidth || W, Hc = box.clientHeight || H;
+  if (z <= 1.001) return {o: `${f[0]}% ${f[1]}%`, z: 1};
+  let cw = W, ch = H, ox = 0, oy = 0;
+  if (img.naturalWidth && getComputedStyle(img).objectFit === 'contain') { const r = Math.min(W / img.naturalWidth, H / img.naturalHeight); cw = img.naturalWidth * r; ch = img.naturalHeight * r; ox = (W - cw) / 2; oy = (H - ch) / 2; }
+  const il = box === img ? 0 : img.offsetLeft, it = box === img ? 0 : img.offsetTop;
+  const ax = (p, L, Lc, c, o, at) => { const ww = Lc / z, lo = at + o, P = lo + p / 100 * c, hi = lo + c - ww; const s = hi < lo ? lo + c / 2 - ww / 2 : Math.max(lo, Math.min(hi, P - ww / 2)); return ((s * z / (z - 1)) - at) / L * 100; };
+  return {o: `${ax(+f[0], W, Wc, cw, ox, il).toFixed(2)}% ${ax(+f[1], H, Hc, ch, oy, it).toFixed(2)}%`, z};
+}
 function drawCard(c, chd){
   const kid = P.kid, s = IX.sets[c.set], ch = chOf(s.ch), it = c.item ? chd.items[c.item] : null, st = stageOf(c.id), qf = c.qf || [50, 50, 1];
   const deep = IX.deep[c.id];
@@ -1316,7 +1326,7 @@ function drawCard(c, chd){
   let i = 0;
   const draw = () => {
     const x = sc[i], f = x.f || [50, 50, 1];
-    im.style.setProperty('--fx', f[0] + '%'); im.style.setProperty('--fy', f[1] + '%'); im.style.setProperty('--fz', f[2] || 1);
+    const zz = zoomAt(im, f); im.style.transformOrigin = zz.o; im.style.setProperty('--fz', zz.z);
     $('#stText').textContent = P.kid ? (x.kid || x.t) : x.t;
     $('#stDots').innerHTML = sc.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
     $('#stPrev').disabled = i === 0;
@@ -1327,7 +1337,7 @@ function drawCard(c, chd){
   $('#stNext').onclick = () => {
     if (i < sc.length - 1) { i++; draw(); return; }
     if (collect(c.id)) { $('#gotNote').innerHTML = gotLine(c.id); $('#stGo').textContent = '이야기 다시 보기'; }
-    i = 0; box.hidden = true; im.style.setProperty('--fz', 1); im.style.setProperty('--fx', '50%'); im.style.setProperty('--fy', '50%');
+    i = 0; box.hidden = true; im.style.setProperty('--fz', 1); im.style.transformOrigin = '50% 50%';
   };
   if (autoStory === c.id) { autoStory = null; if (sc.length && !stageOf(c.id)) $('#stGo').click(); }
 }

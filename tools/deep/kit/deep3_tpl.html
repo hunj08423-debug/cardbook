@@ -1208,13 +1208,23 @@ $('#flipBtn').onclick = () => {
 };
 $('#prog').onclick = () => $('#cardcol').scrollIntoView({behavior: 'smooth', block: 'center'});
 
+/* 그림 확대: f = [x%, y%, 배율]은 ‘보여 줄 곳의 가운데’예요. 그 점이 화면 가운데에 오게 하되, 그림 밖(빈 곳)이 보이지 않게 가장자리에서 멈춰요. */
+function zoomAt(img, f){
+  const z = +f[2] || 1, box = img.parentElement || img, W = img.offsetWidth || 1, H = img.offsetHeight || 1, Wc = box.clientWidth || W, Hc = box.clientHeight || H;
+  if (z <= 1.001) return {o: `${f[0]}% ${f[1]}%`, z: 1};
+  let cw = W, ch = H, ox = 0, oy = 0;
+  if (img.naturalWidth && getComputedStyle(img).objectFit === 'contain') { const r = Math.min(W / img.naturalWidth, H / img.naturalHeight); cw = img.naturalWidth * r; ch = img.naturalHeight * r; ox = (W - cw) / 2; oy = (H - ch) / 2; }
+  const il = box === img ? 0 : img.offsetLeft, it = box === img ? 0 : img.offsetTop;
+  const ax = (p, L, Lc, c, o, at) => { const ww = Lc / z, lo = at + o, P = lo + p / 100 * c, hi = lo + c - ww; const s = hi < lo ? lo + c / 2 - ww / 2 : Math.max(lo, Math.min(hi, P - ww / 2)); return ((s * z / (z - 1)) - at) / L * 100; };
+  return {o: `${ax(+f[0], W, Wc, cw, ox, il).toFixed(2)}% ${ax(+f[1], H, Hc, ch, oy, it).toFixed(2)}%`, z};
+}
 /* 앞면 이야기(1단계) */
 let sti = 0;
 const story = $('#story');
 function drawStory(){
   const s = DATA.front[sti], kid = document.body.classList.contains('kid'), img = $('#stImg');
   const f = s.f || [55, 35, 1];
-  img.style.transformOrigin = `${f[0]}% ${f[1]}%`; img.style.transform = `scale(${f[2] || 1})`;
+  const zz = zoomAt(img, f); img.style.transformOrigin = zz.o; img.style.transform = `scale(${zz.z})`;
   $('#stNo').textContent = `${sti + 1} / ${DATA.front.length}`;
   $('#stSay').textContent = kid ? s.kid : s.t;
   $('#stDots').innerHTML = DATA.front.map((x, i) => `<i class="${i <= sti ? 'on' : ''}"></i>`).join('');

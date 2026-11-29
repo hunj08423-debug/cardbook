@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 06 — 제2성전기 예루살렘 석회암 우수 저수조(시스턴) 강우 집수량 및 회반죽 방수 수지 계산기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #ECE5D5;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_05.html">‹ 이전 도판 (05)</a>
+      <a href="lab_07.html">다음 도판 (07) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 06 · Urban Hydrology &amp; Hydraulic Plaster Engineering · Jerusalem Upper City, 1st c. BCE – 1st c. CE</p>
+    <h1 class="plate-title">제2성전기 예루살렘 석회암 우수 저수조(시스턴) 강우 집수량 및 회반죽 방수 수지 계산기</h1>
+    <p class="plate-subtitle">우기 편중 지중해성 강우(10월~9월 365일 일별 수지)와 파쇄 토기·화산회 수경성 회반죽의 다르시(Darcy) 누수 방정식</p>
+  </header>
+
+  <section class="plate-card" aria-label="예루살렘 시스턴 물수지 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 석회암 종형 지하 시스턴 및 회반죽 방수벽 단면도와 우측 12개월 강우·저수량 수문 곡선"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>월별 우기 강우 유입 막대(10월~4월 집중)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>지하 시스턴(용량 90m³) 월말 저수량 추이 곡선</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#C27D60"></span>파쇄 토기분(샤모트) 혼합 수경성 회반죽 방수층</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>석회암 균열 누수 손실 및 건기 고갈 임계선</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slRain">연간 총강수량 (예루살렘)</label>
+          <span class="control-val" id="valRain">550 mm</span>
+        </div>
+        <input type="range" id="slRain" min="250" max="850" step="10" value="550">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slArea">안뜰·지붕 집수 면적</label>
+          <span class="control-val" id="valArea">220 m²</span>
+        </div>
+        <input type="range" id="slArea" min="60" max="400" step="10" value="220">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slPlaster">수경성 회반죽 미장 두께</label>
+          <span class="control-val" id="valPlaster">18 mm</span>
+        </div>
+        <input type="range" id="slPlaster" min="0" max="35" step="1" value="18">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slPop">거주 가구원 수 (1인 18L/일)</label>
+          <span class="control-val" id="valPop">10 명</span>
+        </div>
+        <input type="range" id="slPop" min="4" max="28" step="1" value="10">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="herodian">헤롯 귀족 저택 표준 (강우 550mm · 회반죽 18mm · 10명)</button>
+      <button type="button" class="preset-btn" data-preset="cracked">무방수 균열 석회암 웅덩이 (회반죽 0mm — ‘터진 웅덩이’ 고갈)</button>
+      <button type="button" class="preset-btn" data-preset="drought">기원전 25년 유대 대기근 가뭄 (강우 300mm · 집수 160m² · 14명)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">연간 유효 집수 유입량</div>
+          <div class="metric-num"><span id="mIn">97.9</span><span class="metric-unit">m³</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">벽체·바닥 누수 손실량</div>
+          <div class="metric-num"><span id="mSeep">14.9</span><span class="metric-unit">m³ (<span id="mSeepPct">13.6</span>%)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">연간 생활·정결례 소비량</div>
+          <div class="metric-num"><span id="mUse">65.7</span><span class="metric-unit">m³</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">9월 말 건기 잔여 저수량</div>
+          <div class="metric-num"><span id="mEnd">29.3</span><span class="metric-unit">m³</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">연중 최저 저수량 / 월류</div>
+          <div class="metric-num"><span id="mMin">8.3</span><span class="metric-unit">/ <span id="mOver">0.0</span> m³</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">연간 단수(고갈) 일수</div>
+          <div class="metric-num"><span id="mDef">0</span><span class="metric-unit">일</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const RAIN_FRACS = [0.025, 0.115, 0.205, 0.255, 0.215, 0.135, 0.045, 0.005, 0.000, 0.000, 0.000, 0.000];
+  const MONTH_DAYS = [31, 30, 31, 31, 28, 31, 30, 31, 30, 31, 31, 30];
+
+  function computePhysics(annualRainMm, catchmentM2, plasterMm, householdPop) {
+    const ABase = 20.0;
+    const PWall = 2.0 * Math.sqrt(Math.PI * ABase);
+    const HMax = 4.50;
+    const VMax = ABase * HMax;
+    const qDailyM3 = (householdPop * 18.0) / 1000.0;
+
+    const tPM = plasterMm / 1000.0;
+    const RRockDays = 12.0;
+    const kPlasterMpd = 6.0e-6;
+    const RHydDays = RRockDays + (tPM / kPlasterMpd);
+
+    let storage = 12.0;
+    let totalIn = 0.0;
+    let totalSeep = 0.0;
+    let totalUse = 0.0;
+    let totalOverflow = 0.0;
+    let deficitDays = 0;
+    let minStorage = storage;
+    const monthlyEnd = [];
+
+    for (let mIdx = 0; mIdx < 12; mIdx++) {
+      const days = MONTH_DAYS[mIdx];
+      const rainM = annualRainMm * RAIN_FRACS[mIdx];
+      const effRainMm = rainM > 0.0 ? Math.max(0.0, rainM - 2.5) * 0.84 : 0.0;
+      const inflowDaily = ((effRainMm / 1000.0) * catchmentM2) / days;
+
+      for (let d = 0; d < days; d++) {
+        storage += inflowDaily;
+        totalIn += inflowDaily;
+        if (storage > VMax) {
+          totalOverflow += (storage - VMax);
+          storage = VMax;
+        }
+
+        const headM = storage / ABase;
+        const wettedArea = storage > 1e-6 ? (ABase + PWall * headM) : 0.0;
+        const seepDaily = Math.min(storage, wettedArea * (headM / RHydDays));
+        storage -= seepDaily;
+        totalSeep += seepDaily;
+
+        if (storage >= qDailyM3) {
+          storage -= qDailyM3;
+          totalUse += qDailyM3;
+        } else {
+          totalUse += storage;
+          storage = 0.0;
+          deficitDays += 1;
+        }
+
+        if (storage < minStorage) minStorage = storage;
+      }
+      monthlyEnd.push(Number(storage.toFixed(3)));
+    }
+
+    const seepPct = (totalSeep / Math.max(totalIn + 12.0, 1e-6)) * 100.0;
+    return {
+      totalInflowM3: Number(totalIn.toFixed(3)),
+      totalSeepageM3: Number(totalSeep.toFixed(3)),
+      totalUseM3: Number(totalUse.toFixed(3)),
+      totalOverflowM3: Number(totalOverflow.toFixed(3)),
+      endYearStorageM3: Number(storage.toFixed(3)),
+      minStorageM3: Number(minStorage.toFixed(3)),
+      seepageLossPct: Number(seepPct.toFixed(2)),
+      deficitDays: deficitDays,
+      monthlyStorageM3: monthlyEnd
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const slRain = document.getElementById('slRain');
+  const slArea = document.getElementById('slArea');
+  const slPlaster = document.getElementById('slPlaster');
+  const slPop = document.getElementById('slPop');
+
+  const dom = {
+    valRain: document.getElementById('valRain'),
+    valArea: document.getElementById('valArea'),
+    valPlaster: document.getElementById('valPlaster'),
+    valPop: document.getElementById('valPop'),
+    mIn: document.getElementById('mIn'),
+    mSeep: document.getElementById('mSeep'),
+    mSeepPct: document.getElementById('mSeepPct'),
+    mUse: document.getElementById('mUse'),
+    mEnd: document.getElementById('mEnd'),
+    mMin: document.getElementById('mMin'),
+    mOver: document.getElementById('mOver'),
+    mDef: document.getElementById('mDef'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { rain: 550, area: 220, plaster: 18, pop: 10, metrics: null };
+  let frameCount = 0;
+
+  function drawScene() {
+    frameCount++;
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.44);
+
+    // --- LEFT PANEL: Subterranean Bell-Shaped Cistern & Plaster Lining Cross-Section ---
+    ctx.fillStyle = '#E8E0CE';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const groundY = 112;
+    // Sky & rain streaks above courtyard
+    ctx.strokeStyle = 'rgba(60, 86, 110, 0.35)';
+    ctx.lineWidth = 1.4;
+    const nDrops = Math.round(state.rain / 45);
+    for (let i = 0; i < nDrops; i++) {
+      const rx = 24 + ((i * 37) % (splitX - 60));
+      const ry = 16 + ((i * 23) % 72);
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 16); ctx.stroke();
+    }
+
+    // Paved courtyard catchment slab sloping into settling basin + cistern shaft
+    ctx.fillStyle = '#D5CBB7';
+    ctx.fillRect(0, groundY, splitX, H - groundY);
+
+    ctx.fillStyle = '#B8AD98';
+    ctx.strokeStyle = '#6E6556';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(16, groundY - 12);
+    ctx.lineTo(splitX * 0.46, groundY);
+    ctx.lineTo(splitX * 0.46, groundY + 12);
+    ctx.lineTo(16, groundY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Settling trap basin (bor shiku'a) before main cistern mouth
+    const trapX = splitX * 0.36;
+    ctx.fillStyle = '#EFE9DC';
+    ctx.fillRect(trapX, groundY, 34, 28);
+    ctx.strokeRect(trapX, groundY, 34, 28);
+    ctx.fillStyle = '#386961';
+    ctx.fillRect(trapX + 2, groundY + 12, 30, 14);
+
+    // Bell-shaped cistern cavity (neck + wide chamber)
+    const cCx = splitX * 0.56;
+    const cTopY = groundY;
+    const cNeckY = groundY + 62;
+    const cBotY = H - 52;
+    const cHalfW = 112;
+
+    function traceCisternPath(inset) {
+      ctx.beginPath();
+      ctx.moveTo(cCx - 24 + inset, cTopY);
+      ctx.lineTo(cCx - 24 + inset, cNeckY);
+      ctx.bezierCurveTo(cCx - cHalfW + inset, cNeckY + 26, cCx - cHalfW + inset, cBotY - 28, cCx - cHalfW + 18 + inset, cBotY - inset);
+      ctx.lineTo(cCx + cHalfW - 18 - inset, cBotY - inset);
+      ctx.bezierCurveTo(cCx + cHalfW - inset, cBotY - 28, cCx + cHalfW - inset, cNeckY + 26, cCx + 24 - inset, cNeckY);
+      ctx.lineTo(cCx + 24 - inset, cTopY);
+      ctx.closePath();
+    }
+
+    // Karst seepage halo outside cistern when plaster is thin!
+    if (m.seepageLossPct > 18) {
+      const leakAlpha = Math.min(0.45, (m.seepageLossPct - 12) / 110);
+      ctx.fillStyle = `rgba(148, 74, 53, ${leakAlpha.toFixed(3)})`;
+      traceCisternPath(-14);
+      ctx.fill();
+
+      // Fissure leak streaks
+      ctx.strokeStyle = 'rgba(148, 74, 53, 0.55)';
+      ctx.lineWidth = 1.6;
+      for (let f = 0; f < 6; f++) {
+        const fy = cNeckY + 55 + f * 36;
+        const side = f % 2 === 0 ? -1 : 1;
+        ctx.beginPath();
+        ctx.moveTo(cCx + side * (cHalfW - 6), fy);
+        ctx.lineTo(cCx + side * (cHalfW + 26), fy + 18);
+        ctx.stroke();
+      }
+    }
+
+    // Outer chamotte-lime hydraulic plaster coat (pinkish-terracotta opus signinum / Herodian gray-ash mortar)
+    if (state.plaster > 0) {
+      traceCisternPath(0);
+      ctx.fillStyle = '#C27D60';
+      ctx.fill();
+    }
+
+    const pInset = Math.max(0, Math.round((state.plaster / 35) * 11));
+    traceCisternPath(pInset);
+    ctx.fillStyle = '#EFE9DC';
+    ctx.fill();
+    ctx.strokeStyle = '#6E6556';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // Fill water inside cistern to peak vs end-of-summer level
+    const peakM3 = Math.max(...m.monthlyStorageM3);
+    const endM3 = m.endYearStorageM3;
+    const chamberH = cBotY - pInset - (cNeckY + 16);
+
+    ctx.save();
+    traceCisternPath(pInset + 1);
+    ctx.clip();
+
+    // Peak winter water mark (faint verdigris)
+    const peakH = (peakM3 / 90.0) * chamberH;
+    ctx.fillStyle = 'rgba(56, 105, 97, 0.20)';
+    ctx.fillRect(cCx - cHalfW, cBotY - pInset - peakH, cHalfW * 2, peakH);
+
+    // End-of-dry-season September reserve (solid verdigris)
+    const endH = (endM3 / 90.0) * chamberH;
+    ctx.fillStyle = 'rgba(56, 105, 97, 0.68)';
+    ctx.fillRect(cCx - cHalfW, cBotY - pInset - endH, cHalfW * 2, endH);
+
+    // Peak level dashed line
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cCx - cHalfW, cBotY - pInset - peakH);
+    ctx.lineTo(cCx + cHalfW, cBotY - pInset - peakH);
+    ctx.stroke();
+    ctx.restore();
+
+    // Feeder channel connecting settling trap to cistern neck
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(trapX + 34, groundY + 18);
+    ctx.lineTo(cCx - 22, groundY + 24);
+    ctx.stroke();
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL: 12-Month Jerusalem Water Balance Hydrograph (Oct -> Sep) ---
+    ctx.fillStyle = '#F4EFE3';
+    ctx.fillRect(splitX + 1, 0, W - splitX - 1, H);
+
+    const gx0 = splitX + 42;
+    const gx1 = W - 28;
+    const gy0 = 52;
+    const gy1 = H - 56;
+    const gw = gx1 - gx0;
+    const gh = gy1 - gy0;
+
+    // Summer rainless dry-season shaded band (months index 7..11: May..Sep)
+    const dryX0 = gx0 + (6.5 / 12) * gw;
+    ctx.fillStyle = 'rgba(140, 98, 48, 0.08)';
+    ctx.fillRect(dryX0, gy0, gx1 - dryX0, gh);
+
+    // Horizontal reference lines (0, 30, 60, 90 m^3 max capacity)
+    ctx.strokeStyle = '#D6CEBE';
+    ctx.lineWidth = 1;
+    for (let k = 0; k <= 3; k++) {
+      const yy = gy1 - (k / 3) * gh;
+      ctx.beginPath(); ctx.moveTo(gx0, yy); ctx.lineTo(gx1, yy); ctx.stroke();
+    }
+
+    // Max capacity ceiling line (90 m^3) & zero-storage drought line
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = '#8C6230';
+    ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx1, gy0); ctx.stroke();
+    ctx.strokeStyle = '#944A35';
+    ctx.beginPath(); ctx.moveTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = '#8F826C';
+    ctx.strokeRect(gx0, gy0, gw, gh);
+
+    // Monthly rainfall inflow bars (scaled to 90 m^3 axis)
+    const colW = gw / 12;
+    for (let i = 0; i < 12; i++) {
+      const rainM = state.rain * RAIN_FRACS[i];
+      const effMm = rainM > 0 ? Math.max(0, rainM - 2.5) * 0.84 : 0;
+      const inM3 = (effMm / 1000.0) * state.area;
+      const barH = Math.min(gh, (inM3 / 90.0) * gh);
+      const bx = gx0 + i * colW + colW * 0.22;
+      ctx.fillStyle = 'rgba(60, 86, 110, 0.48)';
+      ctx.fillRect(bx, gy1 - barH, colW * 0.56, barH);
+
+      // Month tick along bottom axis
+      ctx.strokeStyle = '#8F826C';
+      ctx.beginPath();
+      ctx.moveTo(gx0 + (i + 0.5) * colW, gy1);
+      ctx.lineTo(gx0 + (i + 0.5) * colW, gy1 + 6);
+      ctx.stroke();
+    }
+
+    // Monthly storage trajectory curve S(m)
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 3.0;
+    ctx.beginPath();
+    for (let i = 0; i < 12; i++) {
+      const px = gx0 + (i + 0.5) * colW;
+      const py = gy1 - (m.monthlyStorageM3[i] / 90.0) * gh;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {
+      const px = gx0 + (i + 0.5) * colW;
+      const val = m.monthlyStorageM3[i];
+      const py = gy1 - (val / 90.0) * gh;
+      ctx.fillStyle = val <= 0.05 ? '#944A35' : '#386961';
+      ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function updateUI() {
+    state.rain = parseFloat(slRain.value);
+    state.area = parseFloat(slArea.value);
+    state.plaster = parseFloat(slPlaster.value);
+    state.pop = parseInt(slPop.value, 10);
+
+    const m = computePhysics(state.rain, state.area, state.plaster, state.pop);
+    state.metrics = m;
+
+    dom.valRain.textContent = state.rain.toFixed(0) + ' mm';
+    dom.valArea.textContent = state.area.toFixed(0) + ' m²';
+    dom.valPlaster.textContent = state.plaster.toFixed(0) + ' mm';
+    dom.valPop.textContent = state.pop + ' 명';
+
+    dom.mIn.textContent = m.totalInflowM3.toFixed(1);
+    dom.mSeep.textContent = m.totalSeepageM3.toFixed(1);
+    dom.mSeepPct.textContent = m.seepageLossPct.toFixed(1);
+    dom.mUse.textContent = m.totalUseM3.toFixed(1);
+    dom.mEnd.textContent = m.endYearStorageM3.toFixed(1);
+    dom.mMin.textContent = m.minStorageM3.toFixed(1);
+    dom.mOver.textContent = m.totalOverflowM3.toFixed(1);
+    dom.mDef.textContent = String(m.deficitDays);
+
+    let s1, s2;
+    if (state.plaster <= 2) {
+      s1 = `수경성 회반죽 미장이 ${state.plaster.toFixed(0)}mm로 결여된 다공질 석회암 암반에서는 다르시 수두 투수 현상으로 연간 유입수의 ${m.seepageLossPct.toFixed(1)}%(${m.totalSeepageM3.toFixed(1)}m³)가 벽체 균열로 빠져나간다.`;
+      s2 = `그 결과 비가 전혀 내리지 않는 5월~9월 건기 동안 총 ${m.deficitDays}일의 단수 사태가 발생하며, 예레미야 2장 13절의 ‘물을 가두지 못하는 터진 웅덩이’ 비유가 예루살렘 석회암 지질의 실제 수리학적 현상이었음을 입증한다.`;
+    } else if (m.deficitDays > 0) {
+      s1 = `연강수량 ${state.rain.toFixed(0)}mm·집수면적 ${state.area.toFixed(0)}m² 조건에서는 총유입량(${m.totalInflowM3.toFixed(1)}m³)이 ${state.pop}인 가구의 소비량 및 누수 합계를 감당하지 못해 늦여름 건기에 ${m.deficitDays}일간 저수조가 바닥을 드러낸다.`;
+      s2 = `요세푸스가 기록한 기원전 25년 유대 대기근처럼 연강수량이 300mm 안팎으로 급감할 때 예루살렘 상부 도시가 왜 외곽 수로교와 대형 공공 저수조 확충에 사활을 걸었는지 정량적으로 보여준다.`;
+    } else {
+      s1 = `파쇄 토기 분말(샤모트)과 화산회 성분을 섞어 ${state.plaster.toFixed(0)}mm 두께로 미장한 제2성전기 수경성 회반죽은 암반 투수 저항을 수백 배 높여 연간 누수 손실을 ${m.seepageLossPct.toFixed(1)}%(${m.totalSeepageM3.toFixed(1)}m³)로 억제한다.`;
+      s2 = `덕분에 11월~3월 겨울 우기에만 집중 집수된 ${m.totalInflowM3.toFixed(1)}m³의 빗물만으로도 ${state.pop}인 가구가 5개월간의 완전 무강우 건기를 단수일 0일(9월 말 잔여량 ${m.endYearStorageM3.toFixed(1)}m³)로 안전하게 넘길 수 있다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+    drawScene();
+  }
+
+  [slRain, slArea, slPlaster, slPop].forEach((el) => el.addEventListener('input', updateUI));
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'herodian') {
+        slRain.value = '550'; slArea.value = '220'; slPlaster.value = '18'; slPop.value = '10';
+      } else if (p === 'cracked') {
+        slRain.value = '550'; slArea.value = '220'; slPlaster.value = '0'; slPop.value = '10';
+      } else if (p === 'drought') {
+        slRain.value = '300'; slArea.value = '160'; slPlaster.value = '18'; slPop.value = '14';
+      }
+      updateUI();
+    });
+  });
+
+  let inViewport = true;
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) drawScene();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  updateUI();
+
+  window.__labTelemetry = {
+    labId: 'lab_06',
+    computePhysics: computePhysics,
+    get isRunning() { return false; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: function () {},
+    ensureRunning: function () { if (inViewport) drawScene(); }
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

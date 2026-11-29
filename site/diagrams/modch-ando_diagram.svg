@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="modch_ando_v2_t modch_ando_v2_d">
+<title id="modch_ando_v2_t">오사카 빛의 교회 십자 틈새 입사각과 15도 가벽 원리</title>
+<desc id="modch_ando_v2_d">이 안내서가 그린 빛의 교회 단면·평면 광로 모형 · 이바라키 카스가오카 교회 공식 제원과 프리츠커상 도면 비평을 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="modch_ando_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="modch_ando_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="modch_ando_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="modch_ando_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="modch_ando_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="modch_ando_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="modch_ando_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="modch_ando_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="modch_ando_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+  <linearGradient id="modch_ando_v2_conc" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#3b3632"/>
+    <stop offset="100%" stop-color="#1c1917"/>
+  </linearGradient>
+  <linearGradient id="modch_ando_v2_floor_glow" x1="100%" y1="30%" x2="0%" y2="70%">
+    <stop offset="0%" stop-color="#fff8c9" stop-opacity="0.95"/>
+    <stop offset="45%" stop-color="#ffd768" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#ffd768" stop-opacity="0.0"/>
+  </linearGradient>
+    
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#modch_ando_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="760" y="54" width="396" height="742" rx="14" fill="#e4f0ff"/>
+<polygon points="76,136 656,86 826,184 246,244" fill="#2c2825" stroke="#241911" stroke-width="3.5"/>
+<polygon points="76,136 656,86 656,596 76,686" fill="url(#modch_ando_v2_conc)" stroke="#241911" stroke-width="3.5"/>
+<circle cx="150" cy="239.6" r="3.2" fill="#5e564e"/>
+<circle cx="150" cy="359.6" r="3.2" fill="#5e564e"/>
+<circle cx="150" cy="479.6" r="3.2" fill="#5e564e"/>
+<circle cx="245" cy="231.4" r="3.2" fill="#5e564e"/>
+<circle cx="245" cy="351.4" r="3.2" fill="#5e564e"/>
+<circle cx="245" cy="471.4" r="3.2" fill="#5e564e"/>
+<circle cx="340" cy="223.2" r="3.2" fill="#5e564e"/>
+<circle cx="340" cy="343.2" r="3.2" fill="#5e564e"/>
+<circle cx="340" cy="463.2" r="3.2" fill="#5e564e"/>
+<circle cx="435" cy="215.1" r="3.2" fill="#5e564e"/>
+<circle cx="435" cy="335.1" r="3.2" fill="#5e564e"/>
+<circle cx="435" cy="455.1" r="3.2" fill="#5e564e"/>
+<circle cx="530" cy="206.9" r="3.2" fill="#5e564e"/>
+<circle cx="530" cy="326.9" r="3.2" fill="#5e564e"/>
+<circle cx="530" cy="446.9" r="3.2" fill="#5e564e"/>
+<polygon points="76,686 656,596 826,728 246,796" fill="#4f351e" stroke="#241911" stroke-width="3.5"/>
+<line x1="192.0" y1="668.0" x2="362.0" y2="782.4" stroke="#8a603a" stroke-width="2.5"/>
+<line x1="308.0" y1="650.0" x2="478.0" y2="768.8" stroke="#8a603a" stroke-width="2.5"/>
+<line x1="424.0" y1="632.0" x2="594.0" y2="755.2" stroke="#8a603a" stroke-width="2.5"/>
+<line x1="540.0" y1="614.0" x2="710.0" y2="741.6" stroke="#8a603a" stroke-width="2.5"/>
+<polygon points="154,218 338,162 338,672 154,742" fill="#4d4640" stroke="#241911" stroke-width="3.5" filter="url(#modch_ando_v2_sh)"/>
+<polygon points="656,86 732,130 732,292 656,246" fill="#25211e" stroke="#241911" stroke-width="3"/><polygon points="752,141 826,184 826,348 752,304" fill="#25211e" stroke="#241911" stroke-width="3"/><polygon points="656,268 732,314 732,655 656,596" fill="#25211e" stroke="#241911" stroke-width="3"/><polygon points="752,326 826,370 826,728 752,670" fill="#25211e" stroke="#241911" stroke-width="3"/>
+<polygon points="732,130 752,141 752,670 732,655" fill="#fffdf2"/><polygon points="656,246 826,348 826,370 656,268" fill="#fffdf2"/>
+<g class="s-layer" data-s="3"><polygon points="732,135 752,146 826,365 390,778 265,710 656,256" fill="url(#modch_ando_v2_floor_glow)"/><polygon points="731,130 753,141 753,670 731,655" fill="#fff9c4" filter="url(#modch_ando_v2_soft)"/><polygon points="656,245 826,347 826,371 656,269" fill="#fff9c4" filter="url(#modch_ando_v2_soft)"/><polygon points="733,130 751,141 751,670 733,655" fill="#ffffff"/><polygon points="656,247 826,349 826,369 656,267" fill="#ffffff"/></g>
+<g transform="translate(418.0,728.0) scale(0.95,0.95)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g transform="translate(516.0,712.0) scale(0.95,0.95)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g transform="translate(612.0,696.0) scale(0.95,0.95)"><rect x="-26" y="-34" width="44" height="10" rx="3" fill="#7c4f28" stroke="#1b140e" stroke-width="2"/><rect x="-20" y="-24" width="8" height="24" fill="#5c381a"/><rect x="6" y="-24" width="8" height="24" fill="#5c381a"/><circle cx="-2" cy="-86" r="13" fill="#ead8bc"/><path d="M-14 -70 C -22 -52, -20 -34, -8 -34 L 14 -34 L 18 -4 L 28 -4 L 24 -42 L 6 -46 L 16 -58 L 8 -66 Z" fill="#cbb490"/></g>
+<g class="s-layer" data-s="2"><circle cx="1045" cy="235" r="54" fill="#ffe175" opacity="0.55" filter="url(#modch_ando_v2_soft)"/><circle cx="1045" cy="235" r="38" fill="url(#modch_ando_v2_gold)" stroke="#8f5c0d" stroke-width="3"/><line x1="999" y1="245" x2="758" y2="295" stroke="#e68a15" stroke-width="6" stroke-linecap="round"/><line x1="1001" y1="263" x2="758" y2="455" stroke="#e68a15" stroke-width="6" stroke-linecap="round"/><g class="lbl"><rect x="834.9" y="89.0" width="300.2" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="834.9" y="86.0" width="300.2" height="52" rx="28" fill="#fff3b8" stroke="#c97a10" stroke-width="2.6"/><text x="985.0" y="123.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">동남쪽 아침 햇빛</text></g><line x1="816.0" y1="358.0" x2="885.0" y2="445.0" stroke="#b32e1f" stroke-width="3.5" stroke-linecap="round"/><circle cx="816.0" cy="358.0" r="6.5" fill="#ffffff" stroke="#b32e1f" stroke-width="2.2"/><g class="lbl"><rect x="841.1" y="454.5" width="301.8" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="841.1" y="451.5" width="301.8" height="49" rx="28" fill="#b32e1f" stroke="#70180d" stroke-width="2.6"/><text x="992.0" y="486.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">유리 없는 십자 틈</text></g></g>
+<g class="lbl"><rect x="319.6" y="161.0" width="330.9" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="319.6" y="158.0" width="330.9" height="52" rx="28" fill="#26211d" stroke="#a89274" stroke-width="2.6"/><text x="485.0" y="195.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">어두운 콘크리트 방</text></g>
+<g class="lbl"><rect x="72.8" y="370.5" width="290.4" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="72.8" y="367.5" width="290.4" height="49" rx="28" fill="#463f39" stroke="#fae295" stroke-width="2.6"/><text x="218.0" y="402.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">15도 비스듬한 벽</text></g>
+<g class="s-layer" data-s="3"><g class="lbl"><rect x="356.9" y="509.5" width="366.2" height="59" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="356.9" y="506.5" width="366.2" height="59" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="540.0" y="549.0" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="36" font-weight="800" letter-spacing="-0.3" fill="#241911">빛으로 그린 십자가</text></g></g>
+</svg>

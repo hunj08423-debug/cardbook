@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 12 — 제임스 클러크 맥스웰의 3원색 회전 색팽이(Color Top) 및 타탄 리본 색도 좌표 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E8E3DA;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_11.html">‹ 이전 도판 (11)</a>
+      <a href="lab_13.html">다음 도판 (13) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 12 · Trichromatic Vision &amp; Colorimetry · Edinburgh &amp; Royal Institution, 1855–1861</p>
+    <h1 class="plate-title">제임스 클러크 맥스웰의 3원색 회전 색팽이(Color Top) 및 타탄 리본 RGB 가산혼합 색도 좌표 실험기</h1>
+    <p class="plate-subtitle">탈보-플라토(Talbot-Plateau) 시간 가산혼합 법칙, 점멸 융합 주파수(CFF) 및 맥스웰 색삼각형 무게중심 좌표 시뮬레이터</p>
+  </header>
+
+  <section class="plate-card" aria-label="맥스웰 색팽이 삼원색 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 맥스웰 회전 색팽이 외륜 3원색·내륜 흑백 대조 원판과 우측 맥스웰 정삼각형 색도 좌표계"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#A64B38"></span>버밀리언 적색(Vermilion) 부채꼴 비중</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#467A56"></span>에메랄드 녹색(Emerald) 부채꼴 비중</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3B5684"></span>울트라마린 청색(Ultramarine) 부채꼴 비중</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>맥스웰 색삼각형 내 합성 색도점 및 백색 중성점(W) 편차</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slR">버밀리언 적색 상대 면적</label>
+          <span class="control-val" id="valR">37</span>
+        </div>
+        <input type="range" id="slR" min="0" max="100" step="1" value="37">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slG">에메랄드 녹색 상대 면적</label>
+          <span class="control-val" id="valG">27</span>
+        </div>
+        <input type="range" id="slG" min="0" max="100" step="1" value="27">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slB">울트라마린 청색 상대 면적</label>
+          <span class="control-val" id="valB">36</span>
+        </div>
+        <input type="range" id="slB" min="0" max="100" step="1" value="36">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slRpm">색팽이 분당 회전수 (RPM)</label>
+          <span class="control-val" id="valRpm">2400 RPM</span>
+        </div>
+        <input type="range" id="slRpm" min="60" max="3200" step="20" value="2400">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="neutral">1855년 에든버러 무채색 등색 공식 (37:27:36 · 2400RPM)</button>
+      <button type="button" class="preset-btn" data-preset="slow">저속 회전 잔상 분리 관찰 (300RPM · 점멸 임계 미달)</button>
+      <button type="button" class="preset-btn" data-preset="tartan">1861년 타탄 리본 황금 격자 배합 (적 55 : 녹 38 : 청 7)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">정규화 R:G:B 면적비</div>
+          <div class="metric-num"><span id="mRgb">37:27:36</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">CIE 1931 색도 (x, y)</div>
+          <div class="metric-num"><span id="mXY">0.327, 0.312</span><span class="metric-unit"></span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">시간 평균 반사 휘도 (Y)</div>
+          <div class="metric-num"><span id="mLum">24.0</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">점멸 주파수 / 임계 CFF</div>
+          <div class="metric-num"><span id="mFreq">80.0</span><span class="metric-unit">/ <span id="mCff">30.7</span> Hz</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">망막 잔상 융합률</div>
+          <div class="metric-num"><span id="mFus">100.0</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">중성 회색점 색차 (Δxy)</div>
+          <div class="metric-num"><span id="mDist">0.022</span><span class="metric-unit"></span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(redWeight, greenWeight, blueWeight, spinRpm) {
+    const tot = Math.max(1e-6, redWeight + greenWeight + blueWeight);
+    const wR = redWeight / tot;
+    const wG = greenWeight / tot;
+    const wB = blueWeight / tot;
+
+    const XR = 0.425, YR = 0.242, ZR = 0.022;
+    const XG = 0.172, YG = 0.468, ZG = 0.076;
+    const XB = 0.132, YB = 0.068, ZB = 0.692;
+
+    const X = wR * XR + wG * XG + wB * XB;
+    const Y = wR * YR + wG * YG + wB * YB;
+    const Z = wR * ZR + wG * ZG + wB * ZB;
+    const denom = Math.max(1e-9, X + Y + Z);
+    const cx = X / denom;
+    const cy = Y / denom;
+
+    const distWhite = Math.hypot(cx - 0.3127, cy - 0.3290);
+    const lumCd = 12.0 + 95.0 * Y;
+    const cffHz = 12.5 + 11.8 * Math.log10(Math.max(1.0, lumCd));
+    const sectorFreqHz = (spinRpm / 60.0) * 2.0;
+    const fusionIndex = Math.min(1.0, sectorFreqHz / cffHz);
+    const fused = sectorFreqHz >= cffHz;
+
+    const rLin = Math.max(0.0, 3.2406 * X - 1.5372 * Y - 0.4986 * Z);
+    const gLin = Math.max(0.0, -0.9689 * X + 1.8758 * Y + 0.0415 * Z);
+    const bLin = Math.max(0.0, 0.0557 * X - 0.2040 * Y + 1.0570 * Z);
+
+    function gammaSrgb(cVal) {
+      const v = cVal <= 0.0031308 ? 12.92 * cVal : 1.055 * Math.pow(cVal, 1.0 / 2.4) - 0.055;
+      return Math.round(Math.max(0.0, Math.min(1.0, v)) * 255);
+    }
+
+    return {
+      fracR: Number(wR.toFixed(4)),
+      fracG: Number(wG.toFixed(4)),
+      fracB: Number(wB.toFixed(4)),
+      cieX: Number(cx.toFixed(4)),
+      cieY: Number(cy.toFixed(4)),
+      luminancePct: Number((Y * 100.0).toFixed(2)),
+      distNeutral: Number(distWhite.toFixed(4)),
+      sectorFreqHz: Number(sectorFreqHz.toFixed(2)),
+      cffHz: Number(cffHz.toFixed(2)),
+      fusionPct: Number((fusionIndex * 100.0).toFixed(1)),
+      isFused: fused,
+      srgb: [gammaSrgb(rLin), gammaSrgb(gLin), gammaSrgb(bLin)]
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slR = document.getElementById('slR');
+  const slG = document.getElementById('slG');
+  const slB = document.getElementById('slB');
+  const slRpm = document.getElementById('slRpm');
+
+  const dom = {
+    valR: document.getElementById('valR'),
+    valG: document.getElementById('valG'),
+    valB: document.getElementById('valB'),
+    valRpm: document.getElementById('valRpm'),
+    mRgb: document.getElementById('mRgb'),
+    mXY: document.getElementById('mXY'),
+    mLum: document.getElementById('mLum'),
+    mFreq: document.getElementById('mFreq'),
+    mCff: document.getElementById('mCff'),
+    mFus: document.getElementById('mFus'),
+    mDist: document.getElementById('mDist'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { r: 37, g: 27, b: 36, rpm: 2400, angle: 0, metrics: null };
+  let lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function updateUI() {
+    state.r = parseFloat(slR.value);
+    state.g = parseFloat(slG.value);
+    state.b = parseFloat(slB.value);
+    state.rpm = parseFloat(slRpm.value);
+    if (state.r + state.g + state.b < 1) { state.r = 1; slR.value = '1'; }
+
+    const m = computePhysics(state.r, state.g, state.b, state.rpm);
+    state.metrics = m;
+
+    dom.valR.textContent = state.r.toFixed(0);
+    dom.valG.textContent = state.g.toFixed(0);
+    dom.valB.textContent = state.b.toFixed(0);
+    dom.valRpm.textContent = state.rpm.toFixed(0) + ' RPM';
+
+    const pR = Math.round(m.fracR * 100);
+    const pG = Math.round(m.fracG * 100);
+    const pB = Math.max(0, 100 - pR - pG);
+    dom.mRgb.textContent = `${pR}:${pG}:${pB}`;
+    dom.mXY.textContent = `${m.cieX.toFixed(3)}, ${m.cieY.toFixed(3)}`;
+    dom.mLum.textContent = m.luminancePct.toFixed(1);
+    dom.mFreq.textContent = m.sectorFreqHz.toFixed(1);
+    dom.mCff.textContent = m.cffHz.toFixed(1);
+    dom.mFus.textContent = m.fusionPct.toFixed(1);
+    dom.mDist.textContent = m.distNeutral.toFixed(3);
+
+    let s1, s2;
+    if (!m.isFused) {
+      s1 = `회전수 ${state.rpm.toFixed(0)}RPM에서는 부채꼴 교차 주파수(${m.sectorFreqHz.toFixed(1)}Hz)가 페리-포터 망막 점멸 융합 임계치(${m.cffHz.toFixed(1)}Hz)에 미달하여 삼원색 색종이 경계가 어른거리며 분리 지각된다.`;
+      s2 = `팽이 속도를 높여 임계 주파수를 넘기면 탈보-플라토 법칙에 의해 세 안료의 반사 광속이 시간 평균으로 가산 혼합되어 내륜의 흑·백 기준 원판과 정량 비교할 수 있게 된다.`;
+    } else if (m.distNeutral < 0.032) {
+      s1 = `맥스웰이 1855년 에든버러 실험에서 규명한 적 37%·녹 27%·청 36% 근방에서는 세 색채 자극이 상쇄되어 색도 좌표 (${m.cieX.toFixed(3)}, ${m.cieY.toFixed(3)})의 무채색 중성 회색으로 융합된다.`;
+      s2 = `이때 반사 안료 팽이의 시간 평균 휘도는 ${m.luminancePct.toFixed(1)}%에 머무르므로 순백색이 아닌 내륜의 ‘백색 24% + 흑색 벨벳 76%’ 회색 원판과 등색을 이루며, 이는 물감 감산혼합과 빛 가산혼합을 구별한 결정적 증거가 되었다.`;
+    } else {
+      s1 = `분당 ${state.rpm.toFixed(0)}회 고속 회전으로 완전 융합된 외륜 색채는 영-헬름홀츠-맥스웰 3원색 수용체 원리에 따라 색삼각형 내 무게중심 좌표 (${m.cieX.toFixed(3)}, ${m.cieY.toFixed(3)})로 정확히 사상된다.`;
+      s2 = `맥스웰은 이 색팽이 방정식을 확장하여 1861년 왕립연구소 강연에서 적·녹·청 액체 필터 3장으로 촬영·투사한 세계 최초의 컬러 사진 ‘타탄 리본’을 실증함으로써 현대 모든 디지털 디스플레이의 RGB 체계를 열었다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.52);
+
+    // --- LEFT PANEL: Maxwell's Spinning Brass Color Top (2-cycle slotted RGB outer disk + B/W inner disk) ---
+    ctx.fillStyle = '#E6E1D6';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const cx = splitX * 0.5;
+    const cy = H * 0.50;
+    const outerR = 168;
+    const innerR = 86;
+
+    // Advance visual angle (capped angular step when fused, blended smoothly by fusionPct!)
+    const omegaVisual = Math.min(26.0, (state.rpm / 60.0) * 2.0 * Math.PI * 0.35);
+    state.angle = (state.angle + omegaVisual * dt) % (Math.PI * 2);
+
+    const blend = Math.pow(m.fusionPct / 100.0, 2.2);
+    const [mr, mg, mb] = m.srgb;
+
+    // Draw 2 symmetric half-cycles of Vermilion / Emerald / Ultramarine sectors
+    if (blend < 0.96) {
+      const cols = ['#A84A37', '#447C55', '#3B5686'];
+      const fracs = [m.fracR, m.fracG, m.fracB];
+      for (let half = 0; half < 2; half++) {
+        let curA = state.angle + half * Math.PI;
+        for (let c = 0; c < 3; c++) {
+          const span = fracs[c] * Math.PI;
+          if (span > 0.001) {
+            ctx.fillStyle = cols[c];
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, outerR, curA, curA + span);
+            ctx.closePath();
+            ctx.fill();
+            curA += span;
+          }
+        }
+      }
+    }
+
+    // Optical retinal persistence overlay proportional to fusion index
+    if (blend > 0.05) {
+      ctx.fillStyle = `rgba(${mr},${mg},${mb},${blend.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Outer brass rim
+    ctx.strokeStyle = '#6B573B';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(cx, cy, outerR, 0, Math.PI * 2); ctx.stroke();
+
+    // Inner Maxwell White + Black matching disk (luminance Y = white fraction!)
+    const whiteFrac = m.luminancePct / 100.0;
+    if (blend < 0.96) {
+      for (let half = 0; half < 2; half++) {
+        const a0 = state.angle + half * Math.PI;
+        const aW = a0 + whiteFrac * Math.PI;
+        ctx.fillStyle = '#F2EFE9';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, innerR, a0, aW); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#211E1B';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, innerR, aW, a0 + Math.PI); ctx.closePath(); ctx.fill();
+      }
+    }
+    if (blend > 0.05) {
+      const grayVal = Math.round(Math.pow(whiteFrac, 1 / 2.2) * 242);
+      ctx.fillStyle = `rgba(${grayVal},${grayVal - 2},${grayVal - 5},${blend.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(cx, cy, innerR, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.strokeStyle = '#5C4A32';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(cx, cy, innerR, 0, Math.PI * 2); ctx.stroke();
+
+    // Brass spindle axle nut at center
+    ctx.fillStyle = '#9C7A44';
+    ctx.strokeStyle = '#3E2F1A';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL: Maxwell's Barycentric Color Triangle + Tartan Swatch Strip ---
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(splitX + 1, 0, W - splitX - 1, H);
+
+    const rx0 = splitX + 1;
+    const rw = W - rx0;
+    const triCx = rx0 + rw * 0.50;
+    const triTopY = 66;
+    const triSide = 286;
+    const triH = triSide * (Math.sqrt(3) / 2);
+
+    // Vertices: Top = Emerald Green (G), Bottom-Left = Ultramarine Blue (B), Bottom-Right = Vermilion Red (R)
+    const vG = [triCx, triTopY];
+    const vB = [triCx - triSide * 0.5, triTopY + triH];
+    const vR = [triCx + triSide * 0.5, triTopY + triH];
+
+    // Subtle barycentric triangle interior fill & gridlines
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#7C7263';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(vG[0], vG[1]);
+    ctx.lineTo(vR[0], vR[1]);
+    ctx.lineTo(vB[0], vB[1]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Barycentric 20% grid lines
+    ctx.strokeStyle = 'rgba(138, 128, 114, 0.28)';
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= 4; k++) {
+      const u = k / 5;
+      ctx.beginPath();
+      ctx.moveTo(vG[0] + (vB[0] - vG[0]) * u, vG[1] + (vB[1] - vG[1]) * u);
+      ctx.lineTo(vG[0] + (vR[0] - vG[0]) * u, vG[1] + (vR[1] - vG[1]) * u);
+      ctx.moveTo(vR[0] + (vG[0] - vR[0]) * u, vR[1] + (vG[1] - vR[1]) * u);
+      ctx.lineTo(vR[0] + (vB[0] - vR[0]) * u, vR[1] + (vB[1] - vR[1]) * u);
+      ctx.moveTo(vB[0] + (vG[0] - vB[0]) * u, vB[1] + (vG[1] - vB[1]) * u);
+      ctx.lineTo(vB[0] + (vR[0] - vB[0]) * u, vB[1] + (vR[1] - vB[1]) * u);
+      ctx.stroke();
+    }
+
+    // Vertex pigment dots
+    ctx.fillStyle = '#447C55'; ctx.beginPath(); ctx.arc(vG[0], vG[1], 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#A84A37'; ctx.beginPath(); ctx.arc(vR[0], vR[1], 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3B5686'; ctx.beginPath(); ctx.arc(vB[0], vB[1], 7, 0, Math.PI * 2); ctx.fill();
+
+    // Maxwell's 1855 Neutral Point W (0.37 R + 0.27 G + 0.36 B)
+    const wx = 0.37 * vR[0] + 0.27 * vG[0] + 0.36 * vB[0];
+    const wy = 0.37 * vR[1] + 0.27 * vG[1] + 0.36 * vB[1];
+    ctx.strokeStyle = '#5C5449';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(wx, wy, 7, 0, Math.PI * 2); ctx.stroke();
+
+    // Current Barycentric Mixture Point P
+    const px = m.fracR * vR[0] + m.fracG * vG[0] + m.fracB * vB[0];
+    const py = m.fracR * vR[1] + m.fracG * vG[1] + m.fracB * vB[1];
+
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = '#8C6230';
+    ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(px, py); ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = `rgb(${mr},${mg},${mb})`;
+    ctx.strokeStyle = '#231F1B';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Bottom Tartan Ribbon additive weave preview bar
+    const barX = rx0 + 46, barY = H - 108, barW = rw - 92, barH = 62;
+    ctx.fillStyle = `rgb(${mr},${mg},${mb})`;
+    ctx.fillRect(barX, barY, barW, barH);
+    // Tartan cross-stripes modulated by R, G, B channels
+    ctx.fillStyle = `rgba(${Math.min(255, mr + 35)}, ${Math.max(20, mg - 25)}, ${Math.max(20, mb - 25)}, 0.42)`;
+    for (let s = 18; s < barW - 12; s += 44) ctx.fillRect(barX + s, barY, 12, barH);
+    ctx.fillStyle = `rgba(${Math.max(20, mr - 25)}, ${Math.min(255, mg + 30)}, ${Math.min(255, mb + 25)}, 0.38)`;
+    ctx.fillRect(barX, barY + 16, barW, 10);
+    ctx.fillRect(barX, barY + 38, barW, 8);
+    ctx.strokeStyle = '#6E6454';
+    ctx.lineWidth = 1.8;
+    ctx.strokeRect(barX, barY, barW, barH);
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slR, slG, slB, slRpm].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'neutral') {
+        slR.value = '37'; slG.value = '27'; slB.value = '36'; slRpm.value = '2400';
+      } else if (p === 'slow') {
+        slR.value = '37'; slG.value = '27'; slB.value = '36'; slRpm.value = '300';
+      } else if (p === 'tartan') {
+        slR.value = '55'; slG.value = '38'; slB.value = '7'; slRpm.value = '2600';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_12',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

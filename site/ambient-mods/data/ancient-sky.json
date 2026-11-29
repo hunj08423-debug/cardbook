@@ -1,0 +1,1075 @@
+{
+  "schema_version": "1.1.0-merged",
+  "dataset_id": "ancient-sky",
+  "render_policy": {
+    "canvas_text_overlay": false,
+    "svg_text_overlay": false,
+    "caption_placement": "bottom_independent_slot",
+    "azimuth_convention": "진북 0°, 정동 90°, 정남 180°, 정서 270° (시계 방향)",
+    "astronomical_epoch_notes": "해시계는 고대 황도경사각(ε=23.69°) 및 유대·로마 계절시(일출~일몰 12등분) 구면삼각법을 적용하고, 별자리는 IAU/Meeus 자전축 세차운동을 역산해 철기시대 II(기원전 750년)와 1세기(기원후 30년) 적경·적위로 산출함."
+  },
+  "astronomical_basis": {
+    "epochs_supported": [
+      "750 BCE",
+      "30 CE"
+    ],
+    "obliquity_deg": 23.69,
+    "timekeeping_system": "고대 근동·지중해 부정시법(Horae Temporariae: 일출~일몰 12등분) 및 로마식 야간 4경법(Vigiliae: 일몰~일출 4등분)",
+    "gnomon_convention": "수평 해시계 수직 영침(길이 1.0) 그림자 배율 = cot(태양고도), 방위각 = (태양방위각 + 180°) mod 360°"
+  },
+  "time_slot_color_temperatures": {
+    "dawn": {
+      "slot_id": "dawn",
+      "ancient_label_ko": "새벽 (여명 박명)",
+      "paper_tone_mode": "basalt_mist",
+      "paper_bg_hex": "#ECEFF3",
+      "ink_text_hex": "#1E242B",
+      "wcag_contrast_ratio": 13.56,
+      "kelvin": 6500,
+      "intent_ko": "박명 청회색 미스트 종이 톤 (쿨 로우크로마)"
+    },
+    "hour_3": {
+      "slot_id": "hour_3",
+      "ancient_label_ko": "제3시 (오전 중반)",
+      "paper_tone_mode": "limestone_ivory",
+      "paper_bg_hex": "#F5F2EA",
+      "ink_text_hex": "#22201C",
+      "wcag_contrast_ratio": 14.54,
+      "kelvin": 4800,
+      "intent_ko": "오전 석회암 아이보리 종이 톤 (웜 뉴트럴)"
+    },
+    "hour_6": {
+      "slot_id": "hour_6",
+      "ancient_label_ko": "제6시 (남중 정오)",
+      "paper_tone_mode": "limestone_ivory",
+      "paper_bg_hex": "#F7F5EF",
+      "ink_text_hex": "#1D1C1A",
+      "wcag_contrast_ratio": 15.62,
+      "kelvin": 5400,
+      "intent_ko": "정오 밝은 파피루스 미백색 톤 (클린 데이라이트)"
+    },
+    "hour_9": {
+      "slot_id": "hour_9",
+      "ancient_label_ko": "제9시 (오후 중반)",
+      "paper_tone_mode": "papyrus_warm",
+      "paper_bg_hex": "#F1EAE0",
+      "ink_text_hex": "#24201B",
+      "wcag_contrast_ratio": 13.55,
+      "kelvin": 4100,
+      "intent_ko": "오후 사암·황토 온백색 톤 (소프트 웜)"
+    },
+    "dusk": {
+      "slot_id": "dusk",
+      "ancient_label_ko": "황혼 (일몰 후 첫 별)",
+      "paper_tone_mode": "obsidian_parchment",
+      "paper_bg_hex": "#E7E8EE",
+      "ink_text_hex": "#1E2028",
+      "wcag_contrast_ratio": 13.29,
+      "kelvin": 6800,
+      "intent_ko": "황혼 라벤더 슬레이트 종이 톤 (트와일라잇 쿨)"
+    },
+    "night_watch_4": {
+      "slot_id": "night_watch_4",
+      "ancient_label_ko": "밤 사경 (동트기 전)",
+      "paper_tone_mode": "obsidian_parchment",
+      "paper_bg_hex": "#E1E6EE",
+      "ink_text_hex": "#19202A",
+      "wcag_contrast_ratio": 13.08,
+      "kelvin": 7500,
+      "intent_ko": "사경 블루그레이 양피지 톤 (순검정 배제 야간 가독성 보호 톤)"
+    }
+  },
+  "reference_sites": {
+    "jerusalem": {
+      "name_ko": "예루살렘 성전산·시온 고원",
+      "latitude_deg_n": 31.78,
+      "longitude_deg_e": 35.23,
+      "elevation_m": 760
+    },
+    "sinai_horeb": {
+      "name_ko": "남부 시나이 산악 지대(호렙 인근)",
+      "latitude_deg_n": 28.54,
+      "longitude_deg_e": 33.97,
+      "elevation_m": 1580
+    },
+    "galilee_capernaum": {
+      "name_ko": "갈릴리 호수 북서안(가버나움·디베랴)",
+      "latitude_deg_n": 32.88,
+      "longitude_deg_e": 35.57,
+      "elevation_m": -210
+    },
+    "babylon": {
+      "name_ko": "바벨론·유프라테스 충적 평원",
+      "latitude_deg_n": 32.54,
+      "longitude_deg_e": 44.42,
+      "elevation_m": 35
+    },
+    "alexandria": {
+      "name_ko": "알렉산드리아 지중해 연안",
+      "latitude_deg_n": 31.2,
+      "longitude_deg_e": 29.91,
+      "elevation_m": 12
+    },
+    "rome": {
+      "name_ko": "로마 티베르 언덕",
+      "latitude_deg_n": 41.89,
+      "longitude_deg_e": 12.49,
+      "elevation_m": 45
+    }
+  },
+  "sundial_profiles": {
+    "jerusalem": {
+      "equinox_passover_sukkot": {
+        "solar_declination_deg": 0.0,
+        "daylight_duration_hours": 12.0,
+        "day_seasonal_hour_minutes": 60.0,
+        "night_seasonal_hour_minutes": 60.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 36.9,
+          "solar_azimuth_deg": 117.8,
+          "shadow_azimuth_deg": 297.8,
+          "shadow_length_ratio_gnomon": 1.33,
+          "shadow_compass_ko": "서북서(WNW)",
+          "biblical_refs": [
+            "MRK 15:25",
+            "ACT 2:15"
+          ]
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 58.2,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.62,
+          "shadow_compass_ko": "정북(N)",
+          "biblical_refs": [
+            "MRK 15:33",
+            "JHN 4:6",
+            "JHN 19:14"
+          ]
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 36.9,
+          "solar_azimuth_deg": 242.2,
+          "shadow_azimuth_deg": 62.2,
+          "shadow_length_ratio_gnomon": 1.33,
+          "shadow_compass_ko": "동북동(ENE)",
+          "biblical_refs": [
+            "MRK 15:34",
+            "ACT 3:1",
+            "ACT 10:3"
+          ]
+        }
+      },
+      "summer_solstice": {
+        "solar_declination_deg": 23.69,
+        "daylight_duration_hours": 14.1,
+        "day_seasonal_hour_minutes": 70.5,
+        "night_seasonal_hour_minutes": 49.5,
+        "hour_3_morning": {
+          "solar_altitude_deg": 42.9,
+          "solar_azimuth_deg": 86.0,
+          "shadow_azimuth_deg": 266.0,
+          "shadow_length_ratio_gnomon": 1.07,
+          "shadow_compass_ko": "정서(W)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 81.9,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.14,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 42.9,
+          "solar_azimuth_deg": 274.0,
+          "shadow_azimuth_deg": 94.0,
+          "shadow_length_ratio_gnomon": 1.07,
+          "shadow_compass_ko": "정동(E)"
+        }
+      },
+      "winter_solstice": {
+        "solar_declination_deg": -23.69,
+        "daylight_duration_hours": 9.9,
+        "day_seasonal_hour_minutes": 49.5,
+        "night_seasonal_hour_minutes": 70.5,
+        "hour_3_morning": {
+          "solar_altitude_deg": 24.2,
+          "solar_azimuth_deg": 142.7,
+          "shadow_azimuth_deg": 322.7,
+          "shadow_length_ratio_gnomon": 2.23,
+          "shadow_compass_ko": "북서(NW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 34.5,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 1.45,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 24.2,
+          "solar_azimuth_deg": 217.3,
+          "shadow_azimuth_deg": 37.3,
+          "shadow_length_ratio_gnomon": 2.23,
+          "shadow_compass_ko": "북동(NE)"
+        }
+      }
+    },
+    "sinai_horeb": {
+      "equinox_passover_sukkot": {
+        "solar_declination_deg": 0.0,
+        "daylight_duration_hours": 12.0,
+        "day_seasonal_hour_minutes": 60.0,
+        "night_seasonal_hour_minutes": 60.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 38.4,
+          "solar_azimuth_deg": 115.5,
+          "shadow_azimuth_deg": 295.5,
+          "shadow_length_ratio_gnomon": 1.26,
+          "shadow_compass_ko": "서북서(WNW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 61.5,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.54,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 38.4,
+          "solar_azimuth_deg": 244.5,
+          "shadow_azimuth_deg": 64.5,
+          "shadow_length_ratio_gnomon": 1.26,
+          "shadow_compass_ko": "동북동(ENE)"
+        }
+      },
+      "summer_solstice": {
+        "solar_declination_deg": 23.69,
+        "daylight_duration_hours": 13.84,
+        "day_seasonal_hour_minutes": 69.2,
+        "night_seasonal_hour_minutes": 50.8,
+        "hour_3_morning": {
+          "solar_altitude_deg": 43.5,
+          "solar_azimuth_deg": 83.4,
+          "shadow_azimuth_deg": 263.4,
+          "shadow_length_ratio_gnomon": 1.05,
+          "shadow_compass_ko": "정서(W)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 85.1,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.08,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 43.5,
+          "solar_azimuth_deg": 276.6,
+          "shadow_azimuth_deg": 96.6,
+          "shadow_length_ratio_gnomon": 1.05,
+          "shadow_compass_ko": "정동(E)"
+        }
+      },
+      "winter_solstice": {
+        "solar_declination_deg": -23.69,
+        "daylight_duration_hours": 10.16,
+        "day_seasonal_hour_minutes": 50.8,
+        "night_seasonal_hour_minutes": 69.2,
+        "hour_3_morning": {
+          "solar_altitude_deg": 26.2,
+          "solar_azimuth_deg": 141.0,
+          "shadow_azimuth_deg": 321.0,
+          "shadow_length_ratio_gnomon": 2.03,
+          "shadow_compass_ko": "북서(NW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 37.8,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 1.29,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 26.2,
+          "solar_azimuth_deg": 219.0,
+          "shadow_azimuth_deg": 39.0,
+          "shadow_length_ratio_gnomon": 2.03,
+          "shadow_compass_ko": "북동(NE)"
+        }
+      }
+    },
+    "galilee_capernaum": {
+      "equinox_passover_sukkot": {
+        "solar_declination_deg": 0.0,
+        "daylight_duration_hours": 12.0,
+        "day_seasonal_hour_minutes": 60.0,
+        "night_seasonal_hour_minutes": 60.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 36.4,
+          "solar_azimuth_deg": 118.5,
+          "shadow_azimuth_deg": 298.5,
+          "shadow_length_ratio_gnomon": 1.35,
+          "shadow_compass_ko": "서북서(WNW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 57.1,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.65,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 36.4,
+          "solar_azimuth_deg": 241.5,
+          "shadow_azimuth_deg": 61.5,
+          "shadow_length_ratio_gnomon": 1.35,
+          "shadow_compass_ko": "동북동(ENE)"
+        }
+      },
+      "summer_solstice": {
+        "solar_declination_deg": 23.69,
+        "daylight_duration_hours": 14.2,
+        "day_seasonal_hour_minutes": 71.0,
+        "night_seasonal_hour_minutes": 49.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 42.7,
+          "solar_azimuth_deg": 86.9,
+          "shadow_azimuth_deg": 266.9,
+          "shadow_length_ratio_gnomon": 1.08,
+          "shadow_compass_ko": "정서(W)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 80.8,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.16,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 42.7,
+          "solar_azimuth_deg": 273.1,
+          "shadow_azimuth_deg": 93.1,
+          "shadow_length_ratio_gnomon": 1.08,
+          "shadow_compass_ko": "정동(E)"
+        }
+      },
+      "winter_solstice": {
+        "solar_declination_deg": -23.69,
+        "daylight_duration_hours": 9.8,
+        "day_seasonal_hour_minutes": 49.0,
+        "night_seasonal_hour_minutes": 71.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 23.5,
+          "solar_azimuth_deg": 143.3,
+          "shadow_azimuth_deg": 323.3,
+          "shadow_length_ratio_gnomon": 2.31,
+          "shadow_compass_ko": "북서(NW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 33.4,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 1.51,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 23.5,
+          "solar_azimuth_deg": 216.7,
+          "shadow_azimuth_deg": 36.7,
+          "shadow_length_ratio_gnomon": 2.31,
+          "shadow_compass_ko": "북동(NE)"
+        }
+      }
+    },
+    "babylon": {
+      "equinox_passover_sukkot": {
+        "solar_declination_deg": 0.0,
+        "daylight_duration_hours": 12.0,
+        "day_seasonal_hour_minutes": 60.0,
+        "night_seasonal_hour_minutes": 60.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 36.6,
+          "solar_azimuth_deg": 118.3,
+          "shadow_azimuth_deg": 298.3,
+          "shadow_length_ratio_gnomon": 1.35,
+          "shadow_compass_ko": "서북서(WNW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 57.5,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.64,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 36.6,
+          "solar_azimuth_deg": 241.7,
+          "shadow_azimuth_deg": 61.7,
+          "shadow_length_ratio_gnomon": 1.35,
+          "shadow_compass_ko": "동북동(ENE)"
+        }
+      },
+      "summer_solstice": {
+        "solar_declination_deg": 23.69,
+        "daylight_duration_hours": 14.17,
+        "day_seasonal_hour_minutes": 70.9,
+        "night_seasonal_hour_minutes": 49.1,
+        "hour_3_morning": {
+          "solar_altitude_deg": 42.8,
+          "solar_azimuth_deg": 86.6,
+          "shadow_azimuth_deg": 266.6,
+          "shadow_length_ratio_gnomon": 1.08,
+          "shadow_compass_ko": "정서(W)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 81.1,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.16,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 42.8,
+          "solar_azimuth_deg": 273.4,
+          "shadow_azimuth_deg": 93.4,
+          "shadow_length_ratio_gnomon": 1.08,
+          "shadow_compass_ko": "정동(E)"
+        }
+      },
+      "winter_solstice": {
+        "solar_declination_deg": -23.69,
+        "daylight_duration_hours": 9.83,
+        "day_seasonal_hour_minutes": 49.1,
+        "night_seasonal_hour_minutes": 70.9,
+        "hour_3_morning": {
+          "solar_altitude_deg": 23.7,
+          "solar_azimuth_deg": 143.1,
+          "shadow_azimuth_deg": 323.1,
+          "shadow_length_ratio_gnomon": 2.28,
+          "shadow_compass_ko": "북서(NW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 33.8,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 1.5,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 23.7,
+          "solar_azimuth_deg": 216.9,
+          "shadow_azimuth_deg": 36.9,
+          "shadow_length_ratio_gnomon": 2.28,
+          "shadow_compass_ko": "북동(NE)"
+        }
+      }
+    },
+    "alexandria": {
+      "equinox_passover_sukkot": {
+        "solar_declination_deg": 0.0,
+        "daylight_duration_hours": 12.0,
+        "day_seasonal_hour_minutes": 60.0,
+        "night_seasonal_hour_minutes": 60.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 37.2,
+          "solar_azimuth_deg": 117.4,
+          "shadow_azimuth_deg": 297.4,
+          "shadow_length_ratio_gnomon": 1.32,
+          "shadow_compass_ko": "서북서(WNW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 58.8,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.61,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 37.2,
+          "solar_azimuth_deg": 242.6,
+          "shadow_azimuth_deg": 62.6,
+          "shadow_length_ratio_gnomon": 1.32,
+          "shadow_compass_ko": "동북동(ENE)"
+        }
+      },
+      "summer_solstice": {
+        "solar_declination_deg": 23.69,
+        "daylight_duration_hours": 14.05,
+        "day_seasonal_hour_minutes": 70.2,
+        "night_seasonal_hour_minutes": 49.8,
+        "hour_3_morning": {
+          "solar_altitude_deg": 43.1,
+          "solar_azimuth_deg": 85.6,
+          "shadow_azimuth_deg": 265.6,
+          "shadow_length_ratio_gnomon": 1.07,
+          "shadow_compass_ko": "정서(W)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 82.5,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.13,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 43.1,
+          "solar_azimuth_deg": 274.4,
+          "shadow_azimuth_deg": 94.4,
+          "shadow_length_ratio_gnomon": 1.07,
+          "shadow_compass_ko": "정동(E)"
+        }
+      },
+      "winter_solstice": {
+        "solar_declination_deg": -23.69,
+        "daylight_duration_hours": 9.95,
+        "day_seasonal_hour_minutes": 49.8,
+        "night_seasonal_hour_minutes": 70.2,
+        "hour_3_morning": {
+          "solar_altitude_deg": 24.5,
+          "solar_azimuth_deg": 142.4,
+          "shadow_azimuth_deg": 322.4,
+          "shadow_length_ratio_gnomon": 2.19,
+          "shadow_compass_ko": "북서(NW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 35.1,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 1.42,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 24.5,
+          "solar_azimuth_deg": 217.6,
+          "shadow_azimuth_deg": 37.6,
+          "shadow_length_ratio_gnomon": 2.19,
+          "shadow_compass_ko": "북동(NE)"
+        }
+      }
+    },
+    "rome": {
+      "equinox_passover_sukkot": {
+        "solar_declination_deg": 0.0,
+        "daylight_duration_hours": 12.0,
+        "day_seasonal_hour_minutes": 60.0,
+        "night_seasonal_hour_minutes": 60.0,
+        "hour_3_morning": {
+          "solar_altitude_deg": 31.8,
+          "solar_azimuth_deg": 123.7,
+          "shadow_azimuth_deg": 303.7,
+          "shadow_length_ratio_gnomon": 1.62,
+          "shadow_compass_ko": "서북서(WNW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 48.1,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.9,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 31.8,
+          "solar_azimuth_deg": 236.3,
+          "shadow_azimuth_deg": 56.3,
+          "shadow_length_ratio_gnomon": 1.62,
+          "shadow_compass_ko": "동북동(ENE)"
+        }
+      },
+      "summer_solstice": {
+        "solar_declination_deg": 23.69,
+        "daylight_duration_hours": 15.09,
+        "day_seasonal_hour_minutes": 75.5,
+        "night_seasonal_hour_minutes": 44.5,
+        "hour_3_morning": {
+          "solar_altitude_deg": 40.1,
+          "solar_azimuth_deg": 92.8,
+          "shadow_azimuth_deg": 272.8,
+          "shadow_length_ratio_gnomon": 1.19,
+          "shadow_compass_ko": "정서(W)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 71.8,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 0.33,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 40.1,
+          "solar_azimuth_deg": 267.2,
+          "shadow_azimuth_deg": 87.2,
+          "shadow_length_ratio_gnomon": 1.19,
+          "shadow_compass_ko": "정동(E)"
+        }
+      },
+      "winter_solstice": {
+        "solar_declination_deg": -23.69,
+        "daylight_duration_hours": 8.91,
+        "day_seasonal_hour_minutes": 44.6,
+        "night_seasonal_hour_minutes": 75.4,
+        "hour_3_morning": {
+          "solar_altitude_deg": 17.5,
+          "solar_azimuth_deg": 148.1,
+          "shadow_azimuth_deg": 328.1,
+          "shadow_length_ratio_gnomon": 3.17,
+          "shadow_compass_ko": "북북서(NNW)"
+        },
+        "hour_6_noon": {
+          "solar_altitude_deg": 24.4,
+          "solar_azimuth_deg": 180.0,
+          "shadow_azimuth_deg": 0.0,
+          "shadow_length_ratio_gnomon": 2.2,
+          "shadow_compass_ko": "정북(N)"
+        },
+        "hour_9_afternoon": {
+          "solar_altitude_deg": 17.5,
+          "solar_azimuth_deg": 211.9,
+          "shadow_azimuth_deg": 31.9,
+          "shadow_length_ratio_gnomon": 3.17,
+          "shadow_compass_ko": "북북동(NNE)"
+        }
+      }
+    }
+  },
+  "constellation_catalog": [
+    {
+      "star_group_id": "kimah_pleiades",
+      "hebrew_script": "כימה",
+      "greek_script": "ΠΛΕΙΑΔΕΣ",
+      "name_ko": "묘성 (키마 · 플레이아데스 성단 M45)",
+      "epoch_750bce": {
+        "ra_deg": 18.7,
+        "dec_deg": 12.1
+      },
+      "epoch_30ce": {
+        "ra_deg": 29.3,
+        "dec_deg": 16.1
+      },
+      "jerusalem_750bce": {
+        "rise_azimuth_deg": 75.7,
+        "rise_compass_ko": "동북동(ENE)",
+        "meridian_transit_altitude_deg": 70.3,
+        "set_azimuth_deg": 284.3
+      },
+      "jerusalem_30ce": {
+        "rise_azimuth_deg": 70.9,
+        "rise_compass_ko": "동북동(ENE)",
+        "meridian_transit_altitude_deg": 74.3,
+        "set_azimuth_deg": 289.1
+      },
+      "sinai_750bce": {
+        "rise_azimuth_deg": 76.2,
+        "meridian_transit_altitude_deg": 73.5,
+        "set_azimuth_deg": 283.8
+      },
+      "seasonal_visibility_ko": "기원전 8세기 기준 4월 말~5월 초 새벽 동북동 지평선에서 신출하여 건기 수확철을 알리고, 11월 저녁 동쪽에서 떠올라 겨울 밤하늘 남중 고도 70° 이상을 지났습니다."
+    },
+    {
+      "star_group_id": "kesil_orion",
+      "hebrew_script": "כסיל",
+      "greek_script": "ΩΡΙΩΝ",
+      "name_ko": "삼성/삼태성 (크실 · 오리온자리 허리띠)",
+      "epoch_750bce": {
+        "ra_deg": 49.9,
+        "dec_deg": -7.2
+      },
+      "epoch_30ce": {
+        "ra_deg": 60.1,
+        "dec_deg": -4.6
+      },
+      "jerusalem_750bce": {
+        "rise_azimuth_deg": 98.5,
+        "rise_compass_ko": "동남동(ESE)",
+        "meridian_transit_altitude_deg": 51.0,
+        "set_azimuth_deg": 261.5
+      },
+      "jerusalem_30ce": {
+        "rise_azimuth_deg": 95.4,
+        "rise_compass_ko": "동남동(ESE)",
+        "meridian_transit_altitude_deg": 53.6,
+        "set_azimuth_deg": 264.6
+      },
+      "sinai_750bce": {
+        "rise_azimuth_deg": 98.2,
+        "meridian_transit_altitude_deg": 54.3,
+        "set_azimuth_deg": 261.8
+      },
+      "seasonal_visibility_ko": "세차운동으로 인해 철기시대에는 삼태성이 천구 적도 남쪽(-7.2°)에 위치하여, 늦가을 저녁 동남동쪽에서 떠올라 겨울 한밤중 정남쪽 고도 약 51°~54°를 가로질렀습니다."
+    },
+    {
+      "star_group_id": "ayish_northern_circumpolar",
+      "hebrew_script": "עיש",
+      "greek_script": "ΑΡΚΤΟΣ",
+      "name_ko": "북방 주극성 (아이쉬 · 큰곰자리 및 고대 북극 지표성 코카브)",
+      "epoch_750bce": {
+        "dubhe_dec_deg": 72.8,
+        "alkaid_dec_deg": 64.2,
+        "kochab_dec_deg": 83.3
+      },
+      "epoch_30ce": {
+        "dubhe_dec_deg": 69.5,
+        "alkaid_dec_deg": 60.4,
+        "kochab_dec_deg": 81.4
+      },
+      "jerusalem_750bce": {
+        "circumpolar": true,
+        "upper_culmination_altitude_deg": 48.9,
+        "lower_culmination_min_altitude_deg": 6.0
+      },
+      "sinai_750bce": {
+        "circumpolar": true,
+        "upper_culmination_altitude_deg": 45.7,
+        "lower_culmination_min_altitude_deg": 2.7
+      },
+      "seasonal_visibility_ko": "기원전 8세기에는 현 북극성보다 작은곰자리 코카브(적위 +83.3°)가 천구 북극에 더 가까웠으며, 북두칠성 일곱 별 전체가 예루살렘과 시나이에서 연중 지지 않는 완전 주극성이었습니다."
+    },
+    {
+      "star_group_id": "sothis_sirius",
+      "hebrew_script": "שחור",
+      "greek_script": "ΣΕΙΡΙΟΣ",
+      "name_ko": "시리우스 (소티스 · 큰개자리 α CMa)",
+      "epoch_750bce": {
+        "ra_deg": 68.4,
+        "dec_deg": -16.9
+      },
+      "epoch_30ce": {
+        "ra_deg": 77.6,
+        "dec_deg": -15.8
+      },
+      "jerusalem_750bce": {
+        "rise_azimuth_deg": 110.1,
+        "meridian_transit_altitude_deg": 41.3,
+        "set_azimuth_deg": 249.9
+      },
+      "seasonal_visibility_ko": "고대 이집트 나일강 범람력과 바빌로니아 천문서(MUL.APIN)의 핵심 기준성으로 겨울 밤 남천에서 가장 밝게 빛났습니다."
+    },
+    {
+      "star_group_id": "stachys_spica",
+      "hebrew_script": "שבלת",
+      "greek_script": "ΣΤΑΧΥΣ",
+      "name_ko": "스피카 (보리 이삭별 · 처녀자리 α Vir)",
+      "epoch_750bce": {
+        "ra_deg": 162.8,
+        "dec_deg": 4.5
+      },
+      "epoch_30ce": {
+        "ra_deg": 172.9,
+        "dec_deg": 0.2
+      },
+      "jerusalem_750bce": {
+        "rise_azimuth_deg": 84.7,
+        "meridian_transit_altitude_deg": 62.7,
+        "set_azimuth_deg": 275.3
+      },
+      "seasonal_visibility_ko": "봄철 보리·밀 추수기 유월절 밤하늘 남중 고도 부근에 떠올라 수확 계절의 시간표를 알려 주던 황도 일등성입니다."
+    }
+  ],
+  "milestone_sky_scenes": [
+    {
+      "id": "sky_canaan_starfield_gen15",
+      "target_chapters": [
+        "GEN 15"
+      ],
+      "site_ref": "jerusalem",
+      "epoch": "750 BCE",
+      "mode": "night_starfield",
+      "default_time_slot": "night_watch_4",
+      "solar_altitude_deg": -24.0,
+      "focus_azimuth_range_deg": [
+        140,
+        230
+      ],
+      "slider_stops": [
+        {
+          "label_ko": "일몰 직후 황혼",
+          "time_slot": "dusk",
+          "sun_alt_deg": -8.0,
+          "star_visibility": 0.38,
+          "caption_ko": "석회암 능선 너머로 해가 진 직후 황혼빛이 남서쪽 하늘에 남아 있고, 일등성들이 하나둘 모습을 드러냅니다. 장막 밖으로 걸어 나온 시선이 어두워지는 남천을 향합니다."
+        },
+        {
+          "label_ko": "한밤중 무광해 성야",
+          "time_slot": "night_watch_4",
+          "sun_alt_deg": -24.0,
+          "star_visibility": 1.0,
+          "caption_ko": "해발 900m 안팎 헤브론·유대 남부 능선의 건조한 밤공기 너머로 남천 은하수와 뭇별이 쏟아집니다. 수증기가 적은 내륙 고원에서는 6등급 언저리의 옅은 별빛까지 지평선 위로 촘촘히 드러납니다."
+        },
+        {
+          "label_ko": "박명 직전 동녘",
+          "time_slot": "dawn",
+          "sun_alt_deg": -10.0,
+          "star_visibility": 0.55,
+          "caption_ko": "동쪽 사해 지구대 너머로 옅은 여명이 트기 시작하며 밤새 빛나던 별무리가 청회색 대기 속으로 천천히 스며듭니다. 언약의 밤을 지나 새 아침의 윤곽이 열립니다."
+        }
+      ],
+      "caption_ko": "해발 900m 안팎의 헤브론·유대 남부 능선에서 건조한 밤공기 너머로 바라본 남천 은하수와 뭇별입니다. 수증기가 적은 내륙 고원에서는 6등급 언저리의 옅은 별빛까지 지평선 위로 촘촘히 드러납니다."
+    },
+    {
+      "id": "sky_pleiades_orion_ursa_job38",
+      "target_chapters": [
+        "JOB 38"
+      ],
+      "site_ref": "sinai_horeb",
+      "epoch": "750 BCE",
+      "mode": "constellation_triad",
+      "default_time_slot": "night_watch_4",
+      "featured_constellations": [
+        "kimah_pleiades",
+        "kesil_orion",
+        "ayish_northern_circumpolar"
+      ],
+      "slider_stops": [
+        {
+          "label_ko": "초저녁 동남동 출현",
+          "time_slot": "dusk",
+          "pleiades_alt_deg": 48.0,
+          "orion_alt_deg": 21.0,
+          "ursa_rot_deg": 25.0,
+          "caption_ko": "동지 무렵 초저녁 동남동 하늘에 묘성이 먼저 솟아오르고 그 아래로 삼성의 세 별이 나란히 뒤따릅니다. 북쪽 하늘에서는 큰곰자리 일곱 별이 지평선 위를 스치듯 회전합니다."
+        },
+        {
+          "label_ko": "자정 남중 천구",
+          "time_slot": "night_watch_4",
+          "pleiades_alt_deg": 73.5,
+          "orion_alt_deg": 54.3,
+          "ursa_rot_deg": 95.0,
+          "caption_ko": "겨울 밤 남쪽 중천에 나란히 걸린 묘성(고도 73.5°)과 삼성(고도 54.3°), 그리고 북쪽 하늘에서 지지 않고 도는 큰곰자리의 대조입니다. 인간이 묶거나 풀 수 없는 계절 천구의 거대한 회전축을 있는 그대로 보여줍니다."
+        },
+        {
+          "label_ko": "새벽 서쪽 몰입 직전",
+          "time_slot": "dawn",
+          "pleiades_alt_deg": 19.0,
+          "orion_alt_deg": 12.0,
+          "ursa_rot_deg": 165.0,
+          "caption_ko": "새벽이 가까워지면 묘성과 삼성은 서북서·서남서 지평선으로 기울고 북방 주극성만 여전히 고원 산봉우리 위를 지킵니다. 밤새 돌아간 천구의 질서가 고요한 여명과 만납니다."
+        }
+      ],
+      "caption_ko": "겨울 밤 남쪽 중천에 나란히 걸린 묘성(고도 73.5°)과 삼성(고도 54.3°), 그리고 북쪽 하늘에서 지지 않고 도는 큰곰자리의 대조입니다. 인간이 묶거나 풀 수 없는 계절 천구의 거대한 회전축을 있는 그대로 보여줍니다."
+    },
+    {
+      "id": "sky_judea_lunar_stars_psa8",
+      "target_chapters": [
+        "PSA 8"
+      ],
+      "site_ref": "jerusalem",
+      "epoch": "750 BCE",
+      "mode": "lunar_star_canopy",
+      "default_time_slot": "dusk",
+      "lunar_altitude_deg": 52.0,
+      "lunar_azimuth_deg": 165.0,
+      "slider_stops": [
+        {
+          "label_ko": "초저녁 초승달과 첫 별",
+          "time_slot": "dusk",
+          "lunar_alt_deg": 34.0,
+          "lunar_az_deg": 235.0,
+          "star_visibility": 0.72,
+          "caption_ko": "해 진 뒤 서남쪽 하늘에 가느다란 초승달이 걸리고 황도 부근 별들이 은은히 켜집니다. 낮의 열기가 식어 가는 석회암 언덕 위로 부드러운 달빛이 스밉니다."
+        },
+        {
+          "label_ko": "상현달 남동 고원 야경",
+          "time_slot": "night_watch_4",
+          "lunar_alt_deg": 52.0,
+          "lunar_az_deg": 165.0,
+          "star_visibility": 0.88,
+          "caption_ko": "초저녁 유대 산지 남동쪽 하늘에 떠 있는 상현 무렵의 달과 그 곁에 드러난 황도 별자리입니다. 석회암 바위 능선이 달빛을 은은하게 반사하며 밤 목초지의 윤곽을 드러냅니다."
+        },
+        {
+          "label_ko": "달 진 뒤 깊은 별밤",
+          "time_slot": "night_watch_4",
+          "lunar_alt_deg": 8.0,
+          "lunar_az_deg": 262.0,
+          "star_visibility": 1.0,
+          "caption_ko": "서쪽 능선 아래로 달이 기울자 가려져 있던 수천 개의 어두운 별빛이 천구 가득 또렷해집니다. 고요한 밤하늘의 넓이와 작은 인간의 숨결이 나란히 마주합니다."
+        }
+      ],
+      "caption_ko": "초저녁 유대 산지 남동쪽 하늘에 떠 있는 초승~상현 무렵의 달과 그 곁에 드러난 황도 별자리입니다. 석회암 바위 능선이 달빛을 은은하게 반사하며 밤 목초지의 윤곽을 드러냅니다."
+    },
+    {
+      "id": "sky_jerusalem_equinox_arc_psa19",
+      "target_chapters": [
+        "PSA 19"
+      ],
+      "site_ref": "jerusalem",
+      "epoch": "750 BCE",
+      "mode": "diurnal_solar_arc",
+      "default_time_slot": "hour_6",
+      "sundial_season_ref": "equinox_passover_sukkot",
+      "sunrise_azimuth_deg": 90.0,
+      "noon_altitude_deg": 58.2,
+      "sunset_azimuth_deg": 270.0,
+      "slider_stops": [
+        {
+          "label_ko": "제3시 (오전 태양 36.9°)",
+          "time_slot": "hour_3",
+          "sun_alt_deg": 36.9,
+          "sun_az_deg": 117.8,
+          "shadow_az_deg": 297.8,
+          "shadow_ratio": 1.33,
+          "caption_ko": "오전 제3시 태양이 동남동 상공 고도 36.9°에 오르며 수직 영침 그림자가 1.33배 길이로 서북서(297.8°)를 가리킵니다. 동쪽 지평선을 박차고 나온 아침 햇살이 석회암 구릉을 비춥니다."
+        },
+        {
+          "label_ko": "제6시 (정오 남중 58.2°)",
+          "time_slot": "hour_6",
+          "sun_alt_deg": 58.2,
+          "sun_az_deg": 180.0,
+          "shadow_az_deg": 0.0,
+          "shadow_ratio": 0.62,
+          "caption_ko": "춘·추분 무렵 정동(90°)에서 떠올라 정남 고도 58.2°에 남중한 제6시 태양입니다. 영침 끝 그림자가 가장 짧은 0.62배 길이로 정확히 정북(0.0°)을 가리킵니다."
+        },
+        {
+          "label_ko": "제9시 (오후 태양 36.9°)",
+          "time_slot": "hour_9",
+          "sun_alt_deg": 36.9,
+          "sun_az_deg": 242.2,
+          "shadow_az_deg": 62.2,
+          "shadow_ratio": 1.33,
+          "caption_ko": "오후 제9시 태양이 서남서쪽 고도 36.9°로 기울며 영침 그림자가 다시 1.33배로 길어져 동북동(62.2°)으로 뻗습니다. 하루의 반원형 궤적이 지평선 끝까지 고요히 이어집니다."
+        }
+      ],
+      "caption_ko": "춘·추분 무렵 정동(90°)에서 떠올라 정남 고도 58.2°를 거쳐 정서(270°)로 저무는 예루살렘의 태양 일주 경로입니다. 영침 끝 그림자가 서쪽에서 동쪽으로 일직선에 가까운 궤적을 그리며 하루를 건너갑니다."
+    },
+    {
+      "id": "sky_pleiades_orion_dawn_amo5",
+      "target_chapters": [
+        "AMO 5"
+      ],
+      "site_ref": "jerusalem",
+      "epoch": "750 BCE",
+      "mode": "heliacal_dawn_transition",
+      "default_time_slot": "dawn",
+      "featured_constellations": [
+        "kimah_pleiades",
+        "kesil_orion"
+      ],
+      "solar_altitude_deg": -11.0,
+      "dawn_azimuth_deg": 76.0,
+      "slider_stops": [
+        {
+          "label_ko": "천문박명 전 암흑 (-18°)",
+          "time_slot": "night_watch_4",
+          "sun_alt_deg": -18.0,
+          "pleiades_alt_deg": 6.5,
+          "orion_alt_deg": 2.0,
+          "caption_ko": "드고아 목자 고원의 가장 어두운 새벽 끝자락, 동북동 지평선 바로 위로 묘성이 막 고개를 내밉니다. 사해 건너 모압 산줄기는 아직 짙은 밤그늘 속에 잠겨 있습니다."
+        },
+        {
+          "label_ko": "항해박명 묘성 신출 (-11°)",
+          "time_slot": "dawn",
+          "sun_alt_deg": -11.0,
+          "pleiades_alt_deg": 14.0,
+          "orion_alt_deg": 8.5,
+          "caption_ko": "늦봄 새벽 박명 무렵 드고아 고원 동북동쪽(방위각 약 76°) 지평선 위로 묘성이 먼저 모습을 드러내는 순간입니다. 짙은 밤의 어둠이 항해박명과 시민박명을 거치며 아침 빛으로 물들어 갑니다."
+        },
+        {
+          "label_ko": "시민박명 여명 전환 (-5°)",
+          "time_slot": "dawn",
+          "sun_alt_deg": -5.0,
+          "pleiades_alt_deg": 21.0,
+          "orion_alt_deg": 14.5,
+          "caption_ko": "태양이 지평선 5° 아래까지 차오르며 동쪽 하늘이 맑은 은회색으로 밝아지고 별빛은 여명 속으로 잦아듭니다. 밤의 그늘이 아침으로 바뀌는 자연의 일주 전환점입니다."
+        }
+      ],
+      "caption_ko": "늦봄 새벽 박명 무렵 드고아 고원 동북동쪽(방위각 약 76°) 지평선 위로 묘성이 먼저 모습을 드러내는 순간입니다. 짙은 밤의 어둠이 항해박명과 시민박명을 거치며 아침 빛으로 물들어 갑니다."
+    },
+    {
+      "id": "sky_jerusalem_hours_3_6_9",
+      "target_chapters": [
+        "MRK 15"
+      ],
+      "secondary_chapters": [
+        "MAT 27",
+        "LUK 23",
+        "JHN 4",
+        "ACT 3"
+      ],
+      "site_ref": "jerusalem",
+      "epoch": "30 CE",
+      "mode": "sundial_hours_sequence",
+      "default_time_slot": "hour_6",
+      "sundial_season_ref": "equinox_passover_sukkot",
+      "hours_included": [
+        "hour_3_morning",
+        "hour_6_noon",
+        "hour_9_afternoon"
+      ],
+      "slider_stops": [
+        {
+          "label_ko": "제3시 (오전 9시경)",
+          "time_slot": "hour_3",
+          "sun_alt_deg": 36.9,
+          "sun_az_deg": 117.8,
+          "shadow_az_deg": 297.8,
+          "shadow_ratio": 1.33,
+          "caption_ko": "유월절 무렵 예루살렘의 제3시, 태양 고도 36.9°에서 석조 해시계 그림자가 서북서쪽(297.8°)으로 영침의 1.33배 길이만큼 드리웁니다. 고대 유대인의 아침 기도 시각과 맞물리는 첫 눈금입니다."
+        },
+        {
+          "label_ko": "제6시 (정오 12시경)",
+          "time_slot": "hour_6",
+          "sun_alt_deg": 58.2,
+          "sun_az_deg": 180.0,
+          "shadow_az_deg": 0.0,
+          "shadow_ratio": 0.62,
+          "caption_ko": "유월절 무렵 예루살렘의 제6시 남중 정오, 태양 고도 58.2°에서 그림자가 정북(0.0°) 방향 0.62배로 가장 짧게 모입니다. 성벽과 안뜰 판석 위로 정오의 수직광이 떨어지는 시각입니다."
+        },
+        {
+          "label_ko": "제9시 (오후 3시경)",
+          "time_slot": "hour_9",
+          "sun_alt_deg": 36.9,
+          "sun_az_deg": 242.2,
+          "shadow_az_deg": 62.2,
+          "shadow_ratio": 1.33,
+          "caption_ko": "오후 제9시(태양 고도 36.9°), 해시계 그림자가 동북동쪽(62.2°)으로 다시 1.33배 길어지며 성전 오후 제사 시각을 알립니다. 오전부터 오후까지 돌아간 그림자 각도로 하루의 세 마디를 가늠합니다."
+        }
+      ],
+      "caption_ko": "유월절 무렵 예루살렘의 제3시(태양 고도 36.9°, 그림자비 1.33), 제6시(고도 58.2°, 정북 그림자비 0.62), 제9시(고도 36.9°, 동북동 그림자비 1.33) 변화입니다. 고대 유대인의 일상 기도와 복음서 수난 서사의 시간 눈금을 그림자 길이로 가늠합니다."
+    },
+    {
+      "id": "sky_fourth_watch_dawn",
+      "target_chapters": [
+        "JHN 21",
+        "ACT 27"
+      ],
+      "secondary_chapters": [
+        "MAT 14",
+        "MRK 6",
+        "MRK 13"
+      ],
+      "site_ref": "galilee_capernaum",
+      "epoch": "30 CE",
+      "mode": "fourth_watch_twilight",
+      "default_time_slot": "dawn",
+      "roman_watch": "밤 사경 (제4경, 일출 전 마지막 1/4야 · 약 03:00~06:00)",
+      "solar_altitude_transition_deg": [
+        -18.0,
+        -12.0,
+        -6.0
+      ],
+      "horizon_glow_azimuth_deg": 82.0,
+      "slider_stops": [
+        {
+          "label_ko": "사경 초입 (-18° 심야)",
+          "time_slot": "night_watch_4",
+          "sun_alt_deg": -18.0,
+          "star_visibility": 0.92,
+          "caption_ko": "로마식 야경법의 마지막 구간인 밤 사경 초입(태양 고도 -18°), 수면과 하늘의 경계가 아직 어둠 속에 잠겨 있습니다. 밤새 노를 젓거나 닻을 내린 선원들이 동쪽 수평선을 주시하던 시간입니다."
+        },
+        {
+          "label_ko": "항해박명 (-12° 수평선 윤곽)",
+          "time_slot": "night_watch_4",
+          "sun_alt_deg": -12.0,
+          "star_visibility": 0.5,
+          "caption_ko": "태양 고도가 -12°로 올라오는 항해박명 무렵, 골란 고원 능선과 바다 수평선의 실루엣이 어렴풋이 분간되기 시작합니다. 항해자들이 별자리 관측과 육지 윤곽을 동시에 가늠하던 경계입니다."
+        },
+        {
+          "label_ko": "시민박명 (-6° 새벽 물안개)",
+          "time_slot": "dawn",
+          "sun_alt_deg": -6.0,
+          "star_visibility": 0.12,
+          "caption_ko": "일출 직전 시민박명(태양 고도 -6°), 동쪽 하늘이 은회색과 옅은 호박빛으로 트이며 물안개 낀 현무암 해변이 드러납니다. 긴 밤의 고단함이 새벽 기슭의 온기와 만나는 시각입니다."
+        }
+      ],
+      "caption_ko": "로마식 야경법의 마지막 구간인 밤 사경, 동쪽 수평선 아래 태양 고도가 -18°에서 -6°로 올라오며 수면의 윤곽이 트이는 시간입니다. 밤새 그물을 내리던 어부와 풍랑 속 항해자가 가장 간절히 살피던 여명의 경계선입니다."
+    }
+  ]
+}

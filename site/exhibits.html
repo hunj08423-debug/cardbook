@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>특집 전시 전체 보기 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="exhibit/explain.css?v=1">
+<!-- 특집 전시 전체 보기 (2026-11-30): data/exhibits.json 의 모든 카드를 성경 순서(창세기 → 요한계시록)로 보여 줘요.
+     성경 밖 이야기(사람관 서재)는 맨 끝에 시대 순으로 모아요. 관·종류로 거르고, 낱말로 찾을 수 있어요.
+     영상은 data/veo-clips.json 에 준비된 것만 '영상 보기'로 열려요. Veo 영상과 첫 장면 그림에는 'AI 상상도'를 붙여요. -->
+<style>
+:root { --people: #4b3f8f; --arch: #a0522d; --rest: #2f6f6a; }
+@media (prefers-color-scheme: dark) { :root { --people: #b2a6ee; --arch: #e39b6c; --rest: #84c9c0; } }
+.page.wide { max-width: 1000px; }
+.bar { position: sticky; top: 0; z-index: 5; margin: 0 -18px 8px; padding: 10px 18px 10px; background: var(--ground); border-bottom: 1px solid var(--rule); }
+.search { display: flex; align-items: center; gap: 8px; }
+.search input { flex: 1 1 auto; min-width: 0; font: 500 16px var(--sans); padding: 10px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--leaf); color: var(--ink); }
+.search input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips .k2 { font: 600 12.5px/30px var(--sans); color: var(--ink3); margin-right: 2px; }
+.chips button { font: 600 13.5px var(--sans); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--leaf); color: var(--ink); cursor: pointer; }
+.chips button small { font-weight: 500; color: var(--ink3); margin-left: 3px; }
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.chips button[aria-pressed="true"] small { color: inherit; opacity: .75; }
+.chips button:focus-visible, .jump a:focus-visible, .row a:focus-visible, .row button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.count { margin: 4px 2px 10px; font-size: 14px; color: var(--ink2); }
+.jumpbox { margin: 0 0 8px; }
+.jumpbox summary { cursor: pointer; font: 600 13.5px var(--sans); color: var(--ink2); padding: 2px 2px 6px; }
+.jump { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; font-size: 13px; }
+.jump a { padding: 2px 8px; border-radius: 6px; background: var(--leaf); border: 1px solid var(--rule); text-decoration: none; color: var(--ink2); }
+.jump a:hover { color: var(--ink); border-color: var(--ink3); }
+.testament { margin: 28px 0 0; font: 700 22px/1.3 var(--serif); }
+.book { margin: 18px 0 8px; font: 700 17px/1.4 var(--serif); color: var(--ink); scroll-margin-top: 150px; }
+.book small { font: 500 12.5px var(--sans); color: var(--ink3); margin-left: 6px; }
+.list { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 168px 1fr; gap: 14px; padding: 12px; border-radius: 14px; background: var(--leaf); border: 1px solid var(--rule); border-left: 4px solid var(--hc, var(--rule)); }
+.row.h-people { --hc: var(--people); } .row.h-arch { --hc: var(--arch); } .row.h-rest { --hc: var(--rest); }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--ground); }
+.thumb img, .thumb video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb.is-contain img { object-fit: contain; }
+.thumb .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12.5px; color: var(--ink3); }
+.thumb .ai, .thumb .fast { position: absolute; padding: 2px 7px; border-radius: 6px; font: 700 11px/1.4 var(--sans); color: #fff; background: rgba(12, 9, 6, .62); pointer-events: none; }
+.thumb .ai { right: 6px; bottom: 6px; }
+.thumb .fast { left: 6px; top: 6px; }
+.thumb .face { position: absolute; left: 6px; bottom: 6px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
+.body { min-width: 0; }
+.where { margin: 0 0 2px; font: 600 12.5px var(--sans); color: var(--gold-lo); }
+.row h3 { margin: 0; font: 700 18px/1.4 var(--serif); }
+.row h3 a { text-decoration: none; }
+.row h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 4px; }
+.tag { font: 600 11.5px/1.5 var(--sans); padding: 0 7px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink2); }
+.tag.hall { color: var(--hc); border-color: color-mix(in srgb, var(--hc) 45%, transparent); }
+.tag.wait { color: var(--acc); border-color: var(--acc); }
+.what { margin: 0 0 4px; font-size: 14.5px; color: var(--ink2); }
+.also { margin: 0 0 4px; font-size: 12.5px; color: var(--ink3); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; }
+.links a, .links button { font: 600 13.5px/1.6 var(--sans); color: var(--hc, var(--ink)); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.links a.sub { color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.links a:hover, .links button:hover { text-decoration: underline; }
+.empty { padding: 26px 14px; text-align: center; color: var(--ink2); background: var(--leaf); border-radius: 14px; border: 1px dashed var(--rule); }
+mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inherit; border-radius: 3px; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 112px 1fr; gap: 10px; padding: 10px; }
+  .thumb { aspect-ratio: 4 / 3; }
+  .row h3 { font-size: 16.5px; }
+  .what { font-size: 14px; }
+  .bar { position: static; margin-bottom: 4px; }
+  .book { scroll-margin-top: 12px; }
+}
+</style>
+</head>
+<body>
+<main class="page wide">
+  <a class="back" href="index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">특집 전시 · 전체 보기</p>
+  <h1>특집 전시 전체 보기</h1>
+  <p class="lead">사람관 · 고고과학관 · 쉼관의 전시를 한곳에 모았어요. 성경 순서(창세기 → 요한계시록)로 줄을 세웠고, 성경 밖 이야기인 사람관 서재는 맨 끝에 시대 순으로 모았어요.</p>
+
+  <div class="bar" id="bar">
+    <label class="search"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">전시 찾기</span>
+      <input type="search" id="q" placeholder="이름이나 낱말로 찾기 (예: 바울, 물, 빛)" autocomplete="off">
+    </label>
+    <div class="chips" role="group" aria-label="관 고르기" id="hallChips"></div>
+    <div class="chips" role="group" aria-label="종류 고르기" id="kindChips"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite">목록을 불러오는 중이에요…</p>
+  <details class="jumpbox" id="jumpbox"><summary id="jumpSum">성경 책으로 건너뛰기</summary><nav class="jump" id="jump" aria-label="성경 책으로 건너뛰기"></nav></details>
+  <div id="list"></div>
+
+  <div class="note">
+    <p>‘AI 상상도’ 표시가 붙은 영상과 그림은 AI(구글 Veo)로 만든 상상도예요. 실제 사진이 아니에요. ‘빨리 감은 장면’은 실제보다 빠르게 보여 줘요.</p>
+    <p>이 목록은 data/exhibits.json 한 파일에서 나와요. 전시마다 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var BOOKS = [['gen','창세기'],['exo','출애굽기'],['lev','레위기'],['num','민수기'],['deu','신명기'],['jos','여호수아'],['jdg','사사기'],['rut','룻기'],['1sa','사무엘상'],['2sa','사무엘하'],['1ki','열왕기상'],['2ki','열왕기하'],['1ch','역대상'],['2ch','역대하'],['ezr','에스라'],['neh','느헤미야'],['est','에스더'],['job','욥기'],['psa','시편'],['pro','잠언'],['ecc','전도서'],['sng','아가'],['isa','이사야'],['jer','예레미야'],['lam','예레미야애가'],['ezk','에스겔'],['dan','다니엘'],['hos','호세아'],['jol','요엘'],['amo','아모스'],['oba','오바댜'],['jnh','요나'],['mic','미가'],['nam','나훔'],['hab','하박국'],['zep','스바냐'],['hag','학개'],['zec','스가랴'],['mal','말라기'],
+    ['mat','마태복음'],['mrk','마가복음'],['luk','누가복음'],['jhn','요한복음'],['act','사도행전'],['rom','로마서'],['1co','고린도전서'],['2co','고린도후서'],['gal','갈라디아서'],['eph','에베소서'],['php','빌립보서'],['col','골로새서'],['1th','데살로니가전서'],['2th','데살로니가후서'],['1ti','디모데전서'],['2ti','디모데후서'],['tit','디도서'],['phm','빌레몬서'],['heb','히브리서'],['jas','야고보서'],['1pe','베드로전서'],['2pe','베드로후서'],['1jn','요한일서'],['2jn','요한이서'],['3jn','요한삼서'],['jud','유다서'],['rev','요한계시록']];
+  var ORDER = {}, NAME = {};
+  BOOKS.forEach(function (b, i) { ORDER[b[0]] = i; NAME[b[0]] = b[1]; });
+  var HALL = { people: '사람관', arch: '고고과학관', rest: '쉼관' };
+  var KIND_ORDER = ['그림 설명', '실험', '영상', '서재', '그림', '여정'];
+  var IMG = 'img/halls/';
+  var imgSrc = function (p) { return p && p.indexOf('/') >= 0 ? p : IMG + p; };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var items = [], clips = {}, state = { q: '', hall: '', kind: '' };
+
+  function primary(it) { return (it.bible || []).filter(function (b) { return b.book && ORDER[b.book] != null; })[0] || null; }
+  function vStart(v) { var m = String(v || '').match(/\d+/); return m ? +m[0] : 0; }
+  function eraYear(it) { var m = String(it.era || it.meta || '').match(/\d{3,4}/); return m ? +m[0] : 9999; }
+  function sortKey(it) {
+    var b = primary(it);
+    return b ? [0, ORDER[b.book], b.ch || 0, vStart(b.v)] : [1, eraYear(it), 0, 0];
+  }
+  function cmp(a, b) { var x = sortKey(a), y = sortKey(b); for (var i = 0; i < 4; i++) { if (x[i] !== y[i]) return x[i] - y[i]; } return 0; }
+  function waiting(it) { return it.status === '준비 중' || (it.group === 'scenes' && !it.always && !clips[it.clip]); }
+  function hay(it) {
+    var parts = [it.title, it.meta, it.era, it.place, it.what, it.story, it.ref, HALL[it.hall], (it.kind || []).join(' ')];
+    (it.bible || []).forEach(function (b) { parts.push(b.label); if (b.book) parts.push(NAME[b.book]); });
+    (it.scenes || []).forEach(function (s) { parts.push(s.t, s.ref); });
+    var s = parts.filter(Boolean).join(' ').toLowerCase();
+    return s + ' ' + s.replace(/\s+/g, '');
+  }
+  function matches(it) {
+    if (state.hall && it.hall !== state.hall) return false;
+    if (state.kind && (it.kind || []).indexOf(state.kind) < 0) return false;
+    if (state.q) {
+      var q = state.q.toLowerCase().trim();
+      if (q && it._hay.indexOf(q) < 0 && it._hay.indexOf(q.replace(/\s+/g, '')) < 0) return false;
+    }
+    return true;
+  }
+  function hl(text) {
+    var t = esc(text), q = state.q.trim();
+    if (!q) return t;
+    var i = String(text).toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return t;
+    var s = String(text);
+    return esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
+  }
+  function thumbHTML(it) {
+    var c = it.clip && clips[it.clip];
+    var src = it.img ? imgSrc(it.img) : (c && c.poster) || (it.scenes && it.scenes[0] && it.scenes[0].img ? imgSrc(it.scenes[0].img) : '');
+    var ai = it.img ? !!it.ai : !!c;
+    var cls = 'thumb' + (it.fit === 'contain' ? ' is-contain' : '');
+    var inner = src
+      ? '<img src="' + esc(src) + '" alt="' + esc(it.alt || '') + '" loading="lazy" decoding="async">'
+      : '<span class="ph">' + (waiting(it) ? '만드는 중' : '그림 없음') + '</span>';
+    inner += (ai ? '<span class="ai">AI 상상도</span>' : '') + (it.face ? '<img class="face" src="' + esc(imgSrc(it.face)) + '" alt="" loading="lazy">' : '');
+    return it.href
+      ? '<a class="' + cls + '" href="' + esc(it.href) + '" tabindex="-1" aria-hidden="true" data-thumb="' + esc(it.id) + '">' + inner + '</a>'
+      : '<div class="' + cls + '" data-thumb="' + esc(it.id) + '">' + inner + '</div>';
+  }
+  function rowHTML(it) {
+    var b = primary(it);
+    var where = b ? b.label : (it.meta || '');
+    var others = [];
+    (it.bible || []).forEach(function (x) { if (x !== b && x.label && others.indexOf(x.label) < 0 && x.label !== where) others.push(x.label); });
+    var tags = '<span class="tag hall">' + esc(HALL[it.hall] || '') + '</span>' +
+      (it.kind || []).map(function (k) { return '<span class="tag">' + esc(k) + '</span>'; }).join('') +
+      (waiting(it) ? '<span class="tag wait">준비 중</span>' : '');
+    var links = [];
+    if (it.href && it.go) links.push('<a href="' + esc(it.href) + '">' + esc(it.go) + ' <span aria-hidden="true">→</span></a>');
+    if (it.tryHref) links.push('<a class="sub" href="' + esc(it.tryHref) + '">' + esc(it.tryLabel || '직접 해 보기') + '</a>');
+    if (it.clip && clips[it.clip]) links.push('<button type="button" data-play="' + esc(it.id) + '">▶ 영상 보기' + (it.fast ? ' (빨리 감은 장면)' : '') + '</button>');
+    var title = it.href ? '<a href="' + esc(it.href) + '">' + hl(it.title) + '</a>' : hl(it.title);
+    var alsoTxt = others.length ? '<p class="also">함께 보는 구절: ' + esc(others.slice(0, 4).join(' · ')) + (others.length > 4 ? ' 외 ' + (others.length - 4) + '곳' : '') + '</p>' : '';
+    if (it.scenes) alsoTxt = '<p class="also">장면: ' + esc(it.scenes.map(function (s) { return s.t + '(' + s.ref + ')'; }).join(' · ')) + '</p>';
+    return '<article class="row h-' + esc(it.hall) + '" id="x-' + esc(it.id) + '">' + thumbHTML(it) +
+      '<div class="body"><p class="where">' + esc(where) + '</p><h3>' + title + '</h3><p class="tags">' + tags + '</p>' +
+      (it.what ? '<p class="what">' + hl(it.what) + '</p>' : '') + alsoTxt +
+      (links.length ? '<p class="links">' + links.join('') + '</p>' : '') + '</div></article>';
+  }
+  function chipsHTML(list, cur, key) {
+    return list.map(function (c) {
+      return '<button type="button" data-' + key + '="' + esc(c.v) + '" aria-pressed="' + (cur === c.v) + '">' + esc(c.t) + (c.n != null ? '<small>' + c.n + '</small>' : '') + '</button>';
+    }).join('');
+  }
+  function drawChips() {
+    var hallList = [{ v: '', t: '모든 관', n: items.length }].concat(['people', 'arch', 'rest'].map(function (h) { return { v: h, t: HALL[h], n: items.filter(function (i) { return i.hall === h; }).length }; }));
+    $('hallChips').innerHTML = '<span class="k2">관</span>' + chipsHTML(hallList, state.hall, 'hall');
+    var pool = items.filter(function (i) { return !state.hall || i.hall === state.hall; });
+    var kinds = [];
+    pool.forEach(function (i) { (i.kind || []).forEach(function (k) { if (kinds.indexOf(k) < 0) kinds.push(k); }); });
+    kinds.sort(function (a, b) { var x = KIND_ORDER.indexOf(a), y = KIND_ORDER.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    if (state.kind && kinds.indexOf(state.kind) < 0) state.kind = '';
+    var kindList = [{ v: '', t: '모든 종류' }].concat(kinds.map(function (k) { return { v: k, t: k, n: pool.filter(function (i) { return (i.kind || []).indexOf(k) >= 0; }).length }; }));
+    $('kindChips').innerHTML = '<span class="k2">종류</span>' + chipsHTML(kindList, state.kind, 'kind');
+  }
+  function draw() {
+    drawChips();
+    var shown = items.filter(matches);
+    var books = {}, html = '', jump = [], lastT = '';
+    shown.forEach(function (it) {
+      var b = primary(it), key = b ? b.book : '_out';
+      if (!books[key]) books[key] = [];
+      books[key].push(it);
+    });
+    var keys = Object.keys(books).sort(function (a, b) { var x = a === '_out' ? 999 : ORDER[a], y = b === '_out' ? 999 : ORDER[b]; return x - y; });
+    keys.forEach(function (k) {
+      var t = k === '_out' ? '' : (ORDER[k] < 39 ? '구약' : '신약');
+      if (t && t !== lastT) { html += '<h2 class="testament">' + t + '</h2>'; lastT = t; }
+      var name = k === '_out' ? '성경 밖 이야기 · 사람관 서재' : NAME[k];
+      if (k === '_out') html += '<h2 class="testament">성경 밖 이야기</h2>';
+      html += '<h3 class="book" id="b-' + esc(k) + '">' + esc(k === '_out' ? '사람관 서재 (시대 순)' : name) + '<small>' + books[k].length + '개</small></h3>';
+      html += '<div class="list">' + books[k].map(rowHTML).join('') + '</div>';
+      jump.push('<a href="#b-' + esc(k) + '">' + esc(k === '_out' ? '성경 밖' : name) + '</a>');
+    });
+    $('list').innerHTML = html || '<p class="empty">맞는 전시가 없어요. 낱말을 줄이거나 다른 칸을 골라 보세요.</p>';
+    $('jump').innerHTML = keys.length > 1 ? jump.join('') : '';
+    $('jumpbox').hidden = keys.length < 2;
+    $('jumpSum').textContent = '성경 책으로 건너뛰기 · ' + keys.length + '묶음';
+    var bookCount = keys.filter(function (k) { return k !== '_out'; }).length;
+    $('count').textContent = shown.length === items.length
+      ? '전시 ' + items.length + '개 · 성경 ' + bookCount + '권에 걸쳐 있어요.'
+      : '전시 ' + items.length + '개 가운데 ' + shown.length + '개가 맞아요.';
+  }
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest('[data-hall]'), k = e.target.closest('[data-kind]'), p = e.target.closest('[data-play]');
+    if (h) { state.hall = h.getAttribute('data-hall'); try { history.replaceState(null, '', state.hall ? '#' + state.hall : location.pathname + location.search); } catch (err) {} draw(); refocus('hall', state.hall); }
+    if (k) { state.kind = k.getAttribute('data-kind'); draw(); refocus('kind', state.kind); }
+    if (p) {
+      var id = p.getAttribute('data-play'), it = items.filter(function (i) { return i.id === id; })[0], c = it && clips[it.clip];
+      var box = document.querySelector('[data-thumb="' + id + '"]');
+      if (!c || !box) return;
+      var v = document.createElement('video');
+      v.src = c.src; if (c.poster) v.poster = c.poster;
+      v.controls = true; v.playsInline = true; v.muted = true; v.autoplay = true; v.loop = true;
+      v.setAttribute('aria-label', (it.title || '') + ' 영상 (AI 상상도)');
+      box.innerHTML = '';
+      box.appendChild(v);
+      box.insertAdjacentHTML('beforeend', '<span class="ai">AI 상상도</span>' + (it.fast ? '<span class="fast">빨리 감은 장면</span>' : ''));
+      if (box.tagName === 'A') { box.removeAttribute('href'); box.removeAttribute('aria-hidden'); }
+      p.disabled = true;
+    }
+  });
+  function refocus(key, v) { var b = document.querySelector('[data-' + key + '="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]'); if (b) b.focus(); }
+  var timer = null;
+  $('q').addEventListener('input', function () { clearTimeout(timer); var v = this.value; timer = setTimeout(function () { state.q = v; draw(); }, 120); });
+  function readHash() { var h0 = (location.hash || '').replace('#', ''); if (HALL[h0]) { state.hall = h0; return true; } return false; }
+  readHash();
+  window.addEventListener('hashchange', function () { if (readHash() && items.length) draw(); });
+  try { if (window.matchMedia('(min-width: 561px)').matches) $('jumpbox').open = true; } catch (e) {}
+  Promise.all([
+    fetch('data/exhibits.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/veo-clips.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (res) {
+    items = (res[0].items || []).slice().sort(cmp);
+    clips = (res[1] && res[1].clips) || {};
+    items.forEach(function (it) { it._hay = hay(it); });
+    draw();
+  }).catch(function () {
+    $('count').textContent = '목록을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.';
+  });
+})();
+</script>
+</body>
+</html>

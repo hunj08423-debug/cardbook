@@ -1,0 +1,84 @@
+{
+  "note": "준비된 Veo 영상만 적어요. 번호(veo-01~veo-20)는 시트 번호와 같아요. 'b'가 붙은 파일은 15초 판에서 잘라 낸 것이고, 붙지 않은 파일은 1차(4초) 판이에요. 10번과 13번은 1차 판을 써요.",
+  "clips": {
+    "veo-01": {
+      "src": "media/veo/veo-01b.mp4",
+      "poster": "media/veo/veo-01b.webp"
+    },
+    "veo-02": {
+      "src": "media/veo/veo-02b.mp4",
+      "poster": "media/veo/veo-02b.webp"
+    },
+    "veo-03": {
+      "src": "media/veo/veo-03b.mp4",
+      "poster": "media/veo/veo-03b.webp"
+    },
+    "veo-04": {
+      "src": "media/veo/veo-04b.mp4",
+      "poster": "media/veo/veo-04b.webp"
+    },
+    "veo-05": {
+      "src": "media/veo/veo-05b.mp4",
+      "poster": "media/veo/veo-05b.webp"
+    },
+    "veo-06": {
+      "src": "media/veo/veo-06b.mp4",
+      "poster": "media/veo/veo-06b.webp"
+    },
+    "veo-07": {
+      "src": "media/veo/veo-07b.mp4",
+      "poster": "media/veo/veo-07b.webp"
+    },
+    "veo-08": {
+      "src": "media/veo/veo-08b.mp4",
+      "poster": "media/veo/veo-08b.webp"
+    },
+    "veo-09": {
+      "src": "media/veo/veo-09b.mp4",
+      "poster": "media/veo/veo-09b.webp"
+    },
+    "veo-10": {
+      "src": "media/veo/veo-10.mp4",
+      "poster": "media/veo/veo-10.webp"
+    },
+    "veo-11": {
+      "src": "media/veo/veo-11b.mp4",
+      "poster": "media/veo/veo-11b.webp"
+    },
+    "veo-12": {
+      "src": "media/veo/veo-12b.mp4",
+      "poster": "media/veo/veo-12b.webp"
+    },
+    "veo-13": {
+      "src": "media/veo/veo-13.mp4",
+      "poster": "media/veo/veo-13.webp"
+    },
+    "veo-14": {
+      "src": "media/veo/veo-14b.mp4",
+      "poster": "media/veo/veo-14b.webp"
+    },
+    "veo-15": {
+      "src": "media/veo/veo-15b.mp4",
+      "poster": "media/veo/veo-15b.webp"
+    },
+    "veo-17": {
+      "src": "media/veo/veo-17b.mp4",
+      "poster": "media/veo/veo-17b.webp"
+    },
+    "veo-18": {
+      "src": "media/veo/veo-18b.mp4",
+      "poster": "media/veo/veo-18b.webp"
+    },
+    "veo-19": {
+      "src": "media/veo/veo-19b.mp4",
+      "poster": "media/veo/veo-19b.webp"
+    },
+    "veo-20": {
+      "src": "media/veo/veo-20b.mp4",
+      "poster": "media/veo/veo-20b.webp"
+    }
+  },
+  "held": {
+    "veo-16": "만들지 않음 — 장부 이음 그림으로 대신 (exhibit/galilee-boat.html)"
+  }
+}

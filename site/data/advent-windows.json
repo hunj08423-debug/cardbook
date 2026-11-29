@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "안내": "찾기 지도(시안)의 '오늘 열리는 창' 날짜표예요. 대림절 첫날부터 주현절(1월 6일)까지 하루에 한 곳씩 창이 열려요. first는 대림절 첫날, fixed는 날짜가 정해진 이야기(월-일), free는 남은 날에 차례대로 들어가는 이야기예요. id는 카드 이름(예: adv-calendar)이고, note는 그날 엽서 위에 나오는 한 줄이에요. 비워 두면 한 줄 없이 열려요. 고치고 싶은 차례나 문구가 있으면 이 파일만 바꾸면 돼요.",
+  "first": {
+    "id": "lig-wreath",
+    "note": "대림절 첫날이에요. 화환에 첫 초를 켜요."
+  },
+  "fixed": [
+    {
+      "date": "12-01",
+      "id": "adv-calendar",
+      "note": "12월 1일, 대림절 달력의 첫 창을 여는 날이에요."
+    },
+    {
+      "date": "12-06",
+      "id": "adv-nicholas",
+      "note": "12월 6일은 성 니콜라오를 기억하는 날이에요."
+    },
+    {
+      "date": "12-13",
+      "id": "lig-lucia",
+      "note": "12월 13일은 성 루치아를 기억하는 날이에요."
+    },
+    {
+      "date": "12-16",
+      "id": "eve-posadas",
+      "note": "라스 포사다스는 오늘부터 성탄 전야까지 아홉 밤 이어져요."
+    },
+    {
+      "date": "12-24",
+      "id": "sil-score",
+      "note": "성탄 전야예요. 1818년 오늘 밤, 이 노래가 처음 불렸어요."
+    },
+    {
+      "date": "12-25",
+      "id": "bet-star",
+      "note": "성탄절이에요."
+    },
+    {
+      "date": "01-01",
+      "id": "tb-vasilopita",
+      "note": "새해 첫날이에요. 그리스 정교회에서는 오늘 성 바실리오를 기억하며 이 빵을 잘라요."
+    },
+    {
+      "date": "01-06",
+      "id": "bet-giotto",
+      "note": "1월 6일은 동방박사를 기억하는 주현절이에요."
+    }
+  ],
+  "free": [
+    "craft-pyramid",
+    "adv-annunciation",
+    "mk-strasbourg",
+    "adv-striezel",
+    "adv-stollen",
+    "craft-lauscha",
+    "mad-chartres",
+    "tb-gingerbread",
+    "mk-nutcracker",
+    "cr-santons",
+    "eve-szopka",
+    "tb-lussekatt",
+    "mk-vienna",
+    "cus-card",
+    "read-carol",
+    "sil-messiah",
+    "lig-parol",
+    "cus-tree",
+    "nat-census",
+    "cus-greccio",
+    "nat-latour",
+    "sil-kings",
+    "read-magi",
+    "nat-mystic",
+    "eve-oplatek",
+    "sil-truce",
+    "read-artaban",
+    "epi-shrine",
+    "epi-chalk",
+    "epi-galette",
+    "oc-alilo",
+    "ee-koleda",
+    "mad-sistine",
+    "cr-pastori",
+    "nat-honthorst",
+    "craft-bombki"
+  ]
+}

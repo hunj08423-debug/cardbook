@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>빗물 저수조 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css?v=1">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_06.html) 앞에서 원리를 네 단계로 보여 줘요.
+     성경 본문: 개역한글 신 11:14, 렘 2:13, 렘 38:6, 창 37:24, 왕하 18:31, 잠 5:15 (bskorea.or.kr) / 킹제임스 역 렘 2:13·왕하 18:31 'cistern'
+     비 오는 서늘한 겨울(10~4월)과 건조한 여름(5~9월), 비가 늦거나 적은 해의 여름 물 부족 — Britannica 'Israel: Climate'
+     바위를 파서 판 벽에 석회·자갈·토기 조각을 섞은 회반죽을 여러 겹 발라 물이 새지 않게, 철기 2기(기원전 8~6세기) 집터의 종 모양 저수조 — Encyclopaedia Judaica 'Cistern'(encyclopedia.com)
+     지붕과 바위의 빗물을 물길로 모으고, 흙을 가라앉히는 웅덩이를 거쳐 맑은 물이 저수조로 — Nazareth Village 연구 자료 'Cisterns'. 전문가 검수 전이에요. -->
+<style>
+:root {
+  --rock: #D7CBB3; --rock-edge: #A8977A; --plaster: #F6F2E8; --water2: #5FA4D8; --mud: #7A5C3E;
+  --rain: #4F94CC; --sun: #E0B24A; --house: #CDB894; --house-edge: #9E8762; --leak: #C4532A; --sky: #EEF3F6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --rock: #4A4560; --rock-edge: #7D7895; --plaster: #CFC8B8; --water2: #85B7EB; --mud: #9A7A58; --rain: #85B7EB; --house: #6E6650; --house-edge: #9E8C6C; --leak: #F0997B; --sky: #1E2440; }
+}
+.drop { fill: var(--rain); }
+#fig[data-step="2"] .fall { animation: fall 1.1s linear infinite; }
+.fall:nth-child(2n) { animation-delay: .35s !important; } .fall:nth-child(3n) { animation-delay: .7s !important; }
+@keyframes fall { from { transform: translateY(-18px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(22px); opacity: 0; } }
+.flow { fill: none; stroke: var(--water2); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 10; }
+#fig[data-step="2"] .flow { animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -18; } }
+#fig[data-step="3"] .leakdrop { animation: leak 1.6s ease-in infinite; }
+.leakdrop:nth-child(2) { animation-delay: .5s !important; } .leakdrop:nth-child(3) { animation-delay: 1s !important; }
+@keyframes leak { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(-26px, 10px); opacity: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>비 없는 여름을 어떻게 버텼을까</h1>
+  <p class="lead">예루살렘이 있는 이스라엘 땅에는 겨울에만 비가 오고, 여름 내내 비가 거의 오지 않아요. 그래서 사람들은 바위를 파서 빗물을 모아 두었어요. 그 방법을 네 단계로 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">빗물 저수조의 네 단계</title>
+      <desc id="svgDesc">비 오는 달과 비 없는 달을 나눈 한 해 달력, 지붕의 빗물이 물길과 웅덩이를 거쳐 바위 저수조로 들어가는 모습, 회반죽을 바른 벽과 금 간 곳으로 새는 물, 여름 동안 줄어드는 물과 진흙만 남은 바닥</desc>
+      <defs>
+        <path id="dropP" d="M0 -9 C 4 -3, 6 1, 0 6 C -6 1, -4 -3, 0 -9 Z"/>
+        <g id="sunG"><circle r="9" fill="var(--sun)"/><g stroke="var(--sun)" stroke-width="2" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="-12"/><line x1="0" y1="12" x2="0" y2="15"/><line x1="-15" y1="0" x2="-12" y2="0"/><line x1="12" y1="0" x2="15" y2="0"/><line x1="-10.6" y1="-10.6" x2="-8.5" y2="-8.5"/><line x1="8.5" y1="8.5" x2="10.6" y2="10.6"/><line x1="-10.6" y1="10.6" x2="-8.5" y2="8.5"/><line x1="8.5" y1="-8.5" x2="10.6" y2="-10.6"/></g></g>
+        <path id="bell" d="M-20 0 L -20 14 C -70 30, -86 90, -80 120 L 80 120 C 86 90, 70 30, 20 14 L 20 0 Z"/>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--water2)"/></marker>
+      </defs>
+
+      <!-- 1단계: 한 해 달력 -->
+      <g data-on="1">
+        <text x="340" y="40" class="lb" text-anchor="middle">한 해 열두 달</text>
+        <g id="months"></g>
+        <path d="M45 182 L 45 192 L 235 192 L 235 182" fill="none" stroke="var(--rain)" stroke-width="2"/>
+        <path d="M245 182 L 245 192 L 485 192 L 485 182" fill="none" stroke="var(--sun)" stroke-width="2"/>
+        <path d="M495 182 L 495 192 L 635 192 L 635 182" fill="none" stroke="var(--rain)" stroke-width="2"/>
+        <text x="140" y="216" class="sm" text-anchor="middle">비 오는 겨울</text>
+        <text x="365" y="216" class="sm" text-anchor="middle">비가 거의 없는 여름</text>
+        <text x="565" y="216" class="sm" text-anchor="middle">비 오는 겨울</text>
+        <text x="340" y="272" class="lb" text-anchor="middle">한 해 쓸 물을 겨울비로 모아 둬야 해요</text>
+      </g>
+
+      <!-- 2~4단계 바탕: 땅과 바위 -->
+      <g data-on="2">
+        <rect x="0" y="0" width="680" height="150" fill="var(--sky)"/>
+        <rect x="0" y="150" width="680" height="170" fill="var(--rock)"/>
+        <line x1="0" y1="150" x2="680" y2="150" stroke="var(--rock-edge)" stroke-width="2"/>
+        <path d="M46 150 L46 86 L196 86 L196 150 Z" fill="var(--house)" stroke="var(--house-edge)" stroke-width="2"/>
+        <path d="M36 86 L206 86 L206 78 L36 78 Z" fill="var(--house-edge)"/>
+        <rect x="104" y="112" width="30" height="38" fill="var(--house-edge)"/>
+        <g>
+          <use href="#dropP" class="drop fall" x="70" y="40"/><use href="#dropP" class="drop fall" x="110" y="30"/><use href="#dropP" class="drop fall" x="150" y="44"/>
+          <use href="#dropP" class="drop fall" x="190" y="32"/><use href="#dropP" class="drop fall" x="250" y="40"/><use href="#dropP" class="drop fall" x="300" y="30"/>
+        </g>
+        <path class="flow" d="M200 82 L 222 82 L 222 146 L 290 146"/>
+        <path d="M282 150 L 290 176 L 330 176 L 338 150 Z" fill="var(--sky)" stroke="var(--rock-edge)" stroke-width="2"/>
+        <path d="M290 172 L 330 172 L 328 176 L 292 176 Z" fill="var(--mud)"/>
+        <path d="M288 160 L 332 160 L 330 172 L 290 172 Z" fill="var(--water2)" opacity=".7"/>
+        <path class="flow" d="M336 158 L 420 158 L 448 168" marker-end="url(#ar)"/>
+        <g transform="translate(470 150)">
+          <use href="#bell" fill="var(--plaster)" stroke="var(--rock-edge)" stroke-width="2"/>
+          <path d="M-80 120 C -84 100, -82 84, -76 70 L 76 70 C 82 84, 84 100, 80 120 Z" fill="var(--water2)"/>
+        </g>
+        <text x="120" y="66" class="sm" text-anchor="middle">지붕의 빗물</text>
+        <text x="310" y="200" class="xs" text-anchor="middle">흙이 가라앉는</text>
+        <text x="310" y="216" class="xs" text-anchor="middle">작은 웅덩이</text>
+        <text x="470" y="300" class="lb" text-anchor="middle">바위를 파서 만든 저수조</text>
+        <text x="610" y="130" class="xs" text-anchor="middle">돌 뚜껑</text>
+        <rect x="446" y="142" width="48" height="8" rx="2" fill="var(--house-edge)"/>
+        <path d="M600 134 L 498 146" stroke="var(--ink3)" stroke-width="1"/>
+      </g>
+
+      <!-- 3단계: 회반죽 벽 -->
+      <g data-on="3">
+        <rect x="0" y="0" width="680" height="320" fill="var(--rock)"/>
+        <g fill="none" stroke="var(--rock-edge)" stroke-width="1.6">
+          <path d="M40 40 l30 24 l-6 30"/><path d="M110 210 l26 18 l10 34"/><path d="M60 150 l40 -6"/><path d="M150 90 l18 30"/><path d="M30 260 l40 10"/>
+        </g>
+        <path d="M220 0 C 230 80, 210 200, 230 320 L 680 320 L 680 0 Z" fill="var(--water2)"/>
+        <path d="M206 0 C 216 80, 196 200, 216 320 L 230 320 C 210 200, 230 80, 220 0 Z" fill="var(--plaster)"/>
+        <path d="M196 0 C 206 80, 186 200, 206 320 L 210 320 C 190 200, 210 80, 200 0 Z" fill="var(--plaster)" stroke="var(--rock-edge)" stroke-width=".8"/>
+        <path d="M200 0 C 210 80, 190 200, 210 320" fill="none" stroke="var(--rock-edge)" stroke-width=".8"/>
+        <path d="M212 0 C 222 80, 202 200, 222 320" fill="none" stroke="var(--rock-edge)" stroke-width=".8"/>
+        <path d="M214 150 l -8 6 l 6 6 l -10 8 l 6 6" fill="none" stroke="var(--leak)" stroke-width="2.4"/>
+        <g fill="var(--water2)"><circle class="leakdrop" cx="200" cy="168" r="4"/><circle class="leakdrop" cx="198" cy="176" r="3.4"/><circle class="leakdrop" cx="202" cy="162" r="3"/></g>
+        <text x="100" y="128" class="lb" text-anchor="middle">바위</text>
+        <text x="100" y="146" class="sm" text-anchor="middle">작은 틈이 많아요</text>
+        <text x="300" y="60" class="lb">회반죽 여러 겹</text>
+        <path d="M296 56 L 222 60" stroke="var(--ink)" stroke-width="1.2"/>
+        <text x="300" y="80" class="sm">석회에 자갈과 토기 조각을 섞었어요</text>
+        <text x="470" y="200" class="lb" text-anchor="middle" style="fill:#0B2236">모아 둔 빗물</text>
+        <text x="130" y="230" class="sm" text-anchor="middle" style="fill:var(--leak)">금이 가면 새요</text>
+        <text x="470" y="296" class="xs" text-anchor="middle" style="fill:#0B2236">저수조 벽을 가까이서 본 모습</text>
+      </g>
+
+      <!-- 4단계: 여름까지 -->
+      <g data-on="4">
+        <rect x="0" y="0" width="680" height="320" fill="var(--rock)"/>
+        <g transform="translate(110 60)">
+          <use href="#bell" fill="var(--plaster)" stroke="var(--rock-edge)" stroke-width="2"/>
+          <path d="M-80 120 C -86 90, -74 52, -50 30 L 50 30 C 74 52, 86 90, 80 120 Z" fill="var(--water2)"/>
+        </g>
+        <g transform="translate(340 60)">
+          <use href="#bell" fill="var(--plaster)" stroke="var(--rock-edge)" stroke-width="2"/>
+          <path d="M-80 120 C -83 106, -82 96, -79 90 L 79 90 C 82 96, 83 106, 80 120 Z" fill="var(--water2)"/>
+        </g>
+        <g transform="translate(570 60)">
+          <use href="#bell" fill="var(--plaster)" stroke="var(--rock-edge)" stroke-width="2"/>
+          <path d="M-80 120 C -82 112, -81 108, -80 106 L 80 106 C 81 108, 82 112, 80 120 Z" fill="var(--mud)"/>
+          <line x1="0" y1="-40" x2="0" y2="96" stroke="var(--rope, #6B5638)" stroke-width="2"/>
+        </g>
+        <text x="110" y="214" class="lb" text-anchor="middle">비가 그칠 때</text>
+        <text x="110" y="232" class="sm" text-anchor="middle">가득</text>
+        <text x="340" y="214" class="lb" text-anchor="middle">한여름</text>
+        <text x="340" y="232" class="sm" text-anchor="middle">아껴 써요</text>
+        <text x="570" y="214" class="lb" text-anchor="middle">다 쓰면</text>
+        <text x="570" y="232" class="sm" text-anchor="middle">진흙만 남아요</text>
+        <path d="M60 268 L 620 268" stroke="var(--ink3)" stroke-width="1.6" marker-end="url(#ar)"/>
+        <text x="340" y="292" class="sm" text-anchor="middle">비가 오지 않는 여러 달</text>
+      </g>
+    </svg>
+    <div class="cap" aria-live="polite">
+      <p data-cap="1">1. 이스라엘 땅에는 비가 오는 서늘한 겨울(10월~4월)과, 비가 거의 오지 않는 더운 여름(5월~9월)이 있어요. 그래서 한 해 동안 쓸 물을 겨울비로 모아 두어야 했어요.</p>
+      <p data-cap="2">2. 지붕과 마당에 떨어진 빗물을 물길로 모아, 바위를 파서 만든 구덩이(저수조)로 흘려보냈어요. 물길 중간의 작은 웅덩이에서 흙이 가라앉으면, 위쪽의 맑은 물이 저수조로 들어가요.</p>
+      <p data-cap="3">3. 바위에는 작은 틈이 많아서 물이 새어 나가요. 그래서 저수조 벽에 석회를 섞은 회반죽을 여러 겹 발라 물이 새지 않게 했어요. 회반죽에 금이 가면 모아 둔 물이 빠져나가요.</p>
+      <p data-cap="4">4. 저수조의 물은 비가 그친 긴 여름 동안 아껴 썼어요. 물을 다 쓰면 바닥에는 진흙만 남아요. 예레미야가 갇혔던 구덩이가 그랬어요. ‘그 구덩이에는 물이 없고 진흙 뿐’이었어요.</p>
+    </div>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 겨울에만 비</button>
+      <button type="button" data-s="2" aria-pressed="false">2 빗물 모으기</button>
+      <button type="button" data-s="3" aria-pressed="false">3 회반죽 바르기</button>
+      <button type="button" data-s="4" aria-pressed="false">4 여름까지 버티기</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>터진 웅덩이</h2>
+  <p>예레미야는 하나님의 백성이 ‘생수의 근원’을 버리고, ‘물을 저축지 못할 터진 웅덩이’를 스스로 팠다고 꾸짖었어요. 이 구절은 흘러나오는 샘물과, 모아 둔 물마저 새어 나가는 웅덩이를 나란히 놓아요.</p>
+  <p>옛 영어 성경(킹제임스 역)은 이 ‘웅덩이’를 ‘저수조(cistern)’로 옮겼어요.</p>
+
+  <h2>집집마다 저수조</h2>
+  <p>기원전 8~6세기 이스라엘 땅의 집터에서는 바위를 파서 만든 종 모양의 저수조가 흔히 나와요. 벽에는 석회에 자갈과 토기 조각을 섞은 회반죽을 여러 겹 발랐어요.</p>
+  <p>앗수르 왕의 신하는 예루살렘 사람들에게, 항복하면 ‘각각 자기의 우물의 물을 마시’게 해 주겠다고 꾀었어요. 킹제임스 역은 이 ‘우물’도 ‘저수조(cistern)’로 옮겼어요.</p>
+
+  <h2>성경에서</h2>
+  <p>모세는 여호와께서 이스라엘 땅에 ‘이른비, 늦은비’를 때맞춰 내려 주실 거라고 했어요. 요셉의 형들이 요셉을 던져 넣은 구덩이도, 예레미야가 갇힌 구덩이도 물이 없었다고 적혀 있어요.</p>
+  <p class="ref">신명기 11:14 · 예레미야 2:13 · 예레미야 38:6 · 창세기 37:24 · 열왕기하 18:31 · 잠언 5:15</p>
+
+  <h2>직접 해 보기</h2>
+  <p>시뮬레이터에서는 한 해 비의 양, 빗물을 모으는 지붕과 마당의 넓이, 회반죽의 두께, 식구 수를 바꿔 볼 수 있어요. 회반죽을 바르지 않으면 물이 얼마나 빨리 줄어드는지도 볼 수 있어요.</p>
+  <a class="try" href="../science-labs/lab_06.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+
+  <div class="note">
+    <p>그림은 원리를 보여 주려고 단순하게 그렸어요. 저수조의 모양과 크기, 물길을 만든 방법은 곳마다 달라요. 달력은 비 오는 철과 마른 철만 나눈 것이고, 달마다 내리는 비의 양은 그리지 않았어요.</p>
+    <p>이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var g = document.getElementById('months');
+  var rainy = { 1: 1, 2: 1, 3: 1, 4: 1, 10: 1, 11: 1, 12: 1 };
+  for (var m = 1; m <= 12; m++) {
+    var x = 40 + (m - 1) * 50 + 25;
+    var box = document.createElementNS(NS, 'rect');
+    box.setAttribute('x', String(x - 22)); box.setAttribute('y', '70'); box.setAttribute('width', '44'); box.setAttribute('height', '100'); box.setAttribute('rx', '8');
+    box.setAttribute('fill', rainy[m] ? 'var(--sky)' : 'var(--ground)'); box.setAttribute('stroke', 'var(--rule)');
+    g.appendChild(box);
+    var icon = document.createElementNS(NS, 'use');
+    icon.setAttribute('href', rainy[m] ? '#dropP' : '#sunG');
+    icon.setAttribute('x', String(x)); icon.setAttribute('y', '112');
+    if (rainy[m]) { icon.setAttribute('class', 'drop'); icon.setAttribute('transform', 'translate(' + x + ' 112) scale(1.6) translate(' + (-x) + ' -112)'); }
+    g.appendChild(icon);
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', String(x)); t.setAttribute('y', '158'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'xs');
+    t.textContent = m + '월'; g.appendChild(t);
+  }
+})();
+</script>
+<script src="explain.js?v=1"></script>
+</body>
+</html>

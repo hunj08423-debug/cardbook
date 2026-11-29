@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 11 — 파스칼의 기계식 계산기 파스칼린(Pascaline) 사이클로이드 치차와 중력 폴 자리올림 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E8E3DA;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_10.html">‹ 이전 도판 (10)</a>
+      <a href="lab_12.html">다음 도판 (12) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 11 · Early Modern Mechanical Computation · Rouen &amp; Paris, 1642–1645</p>
+    <h1 class="plate-title">파스칼의 기계식 계산기 ‘파스칼린(Pascaline)’ 사이클로이드 치차와 중력 폴(Sautoir) 10진 자리올림 역학 시뮬레이터</h1>
+    <p class="plate-subtitle">황동 핀-랜턴 치차 마찰 효율과 중력 위치에너지 축적식 도약 폴(Sautoir)의 연쇄 자리올림(Ripple Carry) 동역학 실험실</p>
+  </header>
+
+  <section class="plate-card" aria-label="파스칼린 중력 자리올림 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="백·십·일 자리 황동 치차 3열과 중력 도약 폴(소투아르)의 상승·낙하 자리올림 메커니즘 단면도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>백·십·일(H-T-U) 10치 황동 랜턴 치차 및 현재 자릿수 기준침</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>중력 위치에너지를 축적·방출하는 도약 폴(Sautoir) 레버</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>9→0 임계각(324°→360°) 리프팅 핀 해제 및 충격 전달 궤적</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>역회전 방지 멈춤쇠(Detent Cliquet) 캠 저항부</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slAccum">초기 누산기 값 (000~999)</label>
+          <span class="control-val" id="valAccum">099</span>
+        </div>
+        <input type="range" id="slAccum" min="0" max="999" step="1" value="99">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slAdd">첨필(Stylus) 일의 자리 입력값</label>
+          <span class="control-val" id="valAdd">+1</span>
+        </div>
+        <input type="range" id="slAdd" min="1" max="9" step="1" value="1">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slMass">중력 폴(Sautoir) 황동 추 질량</label>
+          <span class="control-val" id="valMass">28 g</span>
+        </div>
+        <input type="range" id="slMass" min="8" max="50" step="1" value="28">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slMu">황동 치차 마찰계수 (μ)</label>
+          <span class="control-val" id="valMu">0.15</span>
+        </div>
+        <input type="range" id="slMu" min="0.08" max="0.38" step="0.01" value="0.15">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="c2">099 + 1 → 100 (2단 연쇄 자리올림 표준)</button>
+      <button type="button" class="preset-btn" data-preset="c3">999 + 1 → 000 (3단 도미노 전체 자리올림)</button>
+      <button type="button" class="preset-btn" data-preset="jam">경량 추·건조 마찰 고장 실험 (9g · μ=0.35 → 자리올림 불발)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">연산 결과 레지스터</div>
+          <div class="metric-num"><span id="mRes">100</span><span class="metric-unit">(<span id="mCarry">2</span>회 올림)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">중력 폴 축적 에너지</div>
+          <div class="metric-num"><span id="mPe">5.10</span><span class="metric-unit">mJ</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">자리올림 최소 요구 일</div>
+          <div class="metric-num"><span id="mReq">1.29</span><span class="metric-unit">mJ</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">치차 맞물림 전달 효율</div>
+          <div class="metric-num"><span id="mEff">90.6</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">첨필 최대 조작 토크</div>
+          <div class="metric-num"><span id="mTorq">4.57</span><span class="metric-unit">N·mm</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">연쇄 낙하 지연 시간</div>
+          <div class="metric-num"><span id="mTime">88.0</span><span class="metric-unit">ms</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const G_STD = 9.80665;
+
+  function computePhysics(accumVal, addDigit, sautoirMassG, brassMu) {
+    const accum = Math.round(accumVal);
+    const addD = Math.round(addDigit);
+    const u0 = accum % 10;
+    const t0 = Math.floor(accum / 10) % 10;
+    const h0 = Math.floor(accum / 100) % 10;
+
+    const carry1 = (u0 + addD >= 10) ? 1 : 0;
+    const carry2 = (carry1 === 1 && t0 + 1 >= 10) ? 1 : 0;
+    const carry3 = (carry2 === 1 && h0 + 1 >= 10) ? 1 : 0;
+    const totalCarries = carry1 + carry2 + carry3;
+
+    const gearEff = Math.max(0.40, 1.0 - brassMu * Math.PI * (1.0 / 10.0 + 1.0 / 10.0));
+    const rSM = 0.028;
+    const deltaHM = rSM * (Math.sin((34.0 * Math.PI) / 180.0) - Math.sin((-6.0 * Math.PI) / 180.0));
+    const mKg = sautoirMassG / 1000.0;
+    const sautoirPeMj = mKg * G_STD * deltaHM * 1000.0;
+
+    const reqWorkMj = (0.85 + 2.10 * brassMu) / gearEff;
+    const carryOk = (sautoirPeMj * gearEff) >= reqWorkMj;
+
+    const liftRad = Math.PI;
+    const stylusTorqueNmm = ((mKg * G_STD * deltaHM) / liftRad) * (1.0 / gearEff) * 1000.0 + 1.85 * brassMu * 10.0;
+
+    const rawRes = (carryOk || totalCarries === 0)
+      ? ((accum + addD) % 1000)
+      : ((h0 * 100) + (t0 * 10) + ((u0 + addD) % 10));
+    const cascadeMs = carryOk ? totalCarries * 44.0 : 0.0;
+
+    return {
+      resultVal: rawRes,
+      carryCount: totalCarries,
+      gearEfficiencyPct: Number((gearEff * 100.0).toFixed(2)),
+      sautoirEnergyMj: Number(sautoirPeMj.toFixed(4)),
+      requiredWorkMj: Number(reqWorkMj.toFixed(4)),
+      stylusTorqueNmm: Number(stylusTorqueNmm.toFixed(3)),
+      cascadeTimeMs: Number(cascadeMs.toFixed(1)),
+      carrySuccess: carryOk
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slAccum = document.getElementById('slAccum');
+  const slAdd = document.getElementById('slAdd');
+  const slMass = document.getElementById('slMass');
+  const slMu = document.getElementById('slMu');
+
+  const dom = {
+    valAccum: document.getElementById('valAccum'),
+    valAdd: document.getElementById('valAdd'),
+    valMass: document.getElementById('valMass'),
+    valMu: document.getElementById('valMu'),
+    mRes: document.getElementById('mRes'),
+    mCarry: document.getElementById('mCarry'),
+    mPe: document.getElementById('mPe'),
+    mReq: document.getElementById('mReq'),
+    mEff: document.getElementById('mEff'),
+    mTorq: document.getElementById('mTorq'),
+    mTime: document.getElementById('mTime'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { accum: 99, add: 1, mass: 28, mu: 0.15, animPhase: 0.0, metrics: null };
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function pad3(n) { return String(n).padStart(3, '0'); }
+
+  function updateUI() {
+    state.accum = parseInt(slAccum.value, 10);
+    state.add = parseInt(slAdd.value, 10);
+    state.mass = parseFloat(slMass.value);
+    state.mu = parseFloat(slMu.value);
+    state.animPhase = 0.0;
+
+    const m = computePhysics(state.accum, state.add, state.mass, state.mu);
+    state.metrics = m;
+
+    dom.valAccum.textContent = pad3(state.accum);
+    dom.valAdd.textContent = '+' + state.add;
+    dom.valMass.textContent = state.mass.toFixed(0) + ' g';
+    dom.valMu.textContent = state.mu.toFixed(2);
+
+    dom.mRes.textContent = pad3(m.resultVal);
+    dom.mCarry.textContent = m.carrySuccess ? String(m.carryCount) : '불발';
+    dom.mPe.textContent = m.sautoirEnergyMj.toFixed(2);
+    dom.mReq.textContent = m.requiredWorkMj.toFixed(2);
+    dom.mEff.textContent = m.gearEfficiencyPct.toFixed(1);
+    dom.mTorq.textContent = m.stylusTorqueNmm.toFixed(2);
+    dom.mTime.textContent = m.cascadeTimeMs.toFixed(1);
+
+    let s1, s2;
+    if (!m.carrySuccess && m.carryCount > 0) {
+      s1 = `소투아르 추 질량이 ${state.mass.toFixed(0)}g으로 너무 가볍고 황동 마찰계수가 ${state.mu.toFixed(2)}로 높으면, 유효 낙하 에너지(${(m.sautoirEnergyMj * m.gearEfficiencyPct / 100).toFixed(2)}mJ)가 멈춤쇠 캠 저항(${m.requiredWorkMj.toFixed(2)}mJ)을 넘지 못해 상위 자릿수 올림이 멈춘다.`;
+      s2 = `열아홉 살 파스칼이 50여 대의 시제품을 폐기하며 용수철 대신 묵직한 황동 중력 폴 구조를 확립한 이유가 바로 다중 자리올림 시의 마찰 고착을 원천 해결하기 위함이었다.`;
+    } else if (m.carryCount >= 2) {
+      s1 = `초기값 ${pad3(state.accum)}에 +${state.add}을 더하면 4~9 구간 동안 미리 들어 올려진 중력 폴들이 9→0 통과 순간 도미노처럼 순차 낙하하여 총 ${m.carryCount}회의 연쇄 자리올림을 ${m.cascadeTimeMs.toFixed(0)}ms 안에 완수한다.`;
+      s2 = `각 자릿수 치차가 자기 자신의 소투아르 중력 위치에너지(${m.sautoirEnergyMj.toFixed(2)}mJ)만으로 다음 바퀴를 밀어 주므로, 999+1처럼 여러 자리가 동시에 넘어갈 때도 손끝 첨필 토크는 ${m.stylusTorqueNmm.toFixed(2)}N·mm로 일정하게 유지된다.`;
+    } else {
+      s1 = `황동 핀-랜턴 치차가 ${m.gearEfficiencyPct.toFixed(1)}%의 전달 효율로 맞물려 회전하며, 자릿수가 4에서 9로 진행하는 반바퀴 구간 동안 리프팅 핀이 ${state.mass.toFixed(0)}g의 중력 폴에 ${m.sautoirEnergyMj.toFixed(2)}mJ의 위치에너지를 서서히 저장한다.`;
+      s2 = `역회전을 막는 외팔보 멈춤쇠(Cliquet)가 매 36°(1단위)마다 정확한 각도 분할을 고정하여 현재 누산 레지스터 값을 ${pad3(m.resultVal)}으로 오차 없이 갱신한다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  function drawGearWheel(cx, cy, R, angleRad, highlightCarry) {
+    // 10-tooth brass lantern/spur wheel with 10 radial spokes and a prominent 0-index ruby/terracotta pin
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angleRad);
+
+    // Outer gear teeth
+    const teeth = 10;
+    ctx.fillStyle = '#C9B996';
+    ctx.strokeStyle = highlightCarry ? '#944A35' : '#665236';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i < teeth; i++) {
+      const a0 = (i / teeth) * Math.PI * 2;
+      const a1 = ((i + 0.35) / teeth) * Math.PI * 2;
+      const a2 = ((i + 0.65) / teeth) * Math.PI * 2;
+      const a3 = ((i + 1.0) / teeth) * Math.PI * 2;
+      if (i === 0) ctx.moveTo(Math.cos(a0) * (R - 6), Math.sin(a0) * (R - 6));
+      ctx.lineTo(Math.cos(a1) * (R + 9), Math.sin(a1) * (R + 9));
+      ctx.lineTo(Math.cos(a2) * (R + 9), Math.sin(a2) * (R + 9));
+      ctx.lineTo(Math.cos(a3) * (R - 6), Math.sin(a3) * (R - 6));
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner rim & spokes
+    ctx.fillStyle = '#E8E3DA';
+    ctx.beginPath(); ctx.arc(0, 0, R - 20, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#7C6545';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(-Math.cos(a) * (R - 20), -Math.sin(a) * (R - 20));
+      ctx.lineTo(Math.cos(a) * (R - 20), Math.sin(a) * (R - 20));
+      ctx.stroke();
+    }
+
+    // Two lifting pins (chevilles) near digit 8-9 sector for lifting the gravity sautoir!
+    for (let p = 0; p < 2; p++) {
+      const pa = -Math.PI * 0.5 - (0.32 + p * 0.28);
+      ctx.fillStyle = '#944A35';
+      ctx.beginPath();
+      ctx.arc(Math.cos(pa) * (R - 11), Math.sin(pa) * (R - 11), 4.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Center hub + index pointer arm
+    ctx.fillStyle = '#665236';
+    ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#944A35';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -(R - 4)); ctx.stroke();
+    ctx.restore();
+
+    // Fixed top viewing window marker (12 o'clock reference triangle)
+    ctx.fillStyle = '#231F1B';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - R - 14);
+    ctx.lineTo(cx - 6, cy - R - 24);
+    ctx.lineTo(cx + 6, cy - R - 24);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawSautoir(x1, y1, x2, y2, liftRatio, dropStrike, massScale) {
+    // Pivoted weighted gravity pawl bridging right wheel to left wheel
+    const px = (x1 + x2) * 0.5 + 18;
+    const py = y1 - 88;
+    const tilt = -0.10 + liftRatio * 0.52 - dropStrike * 0.58;
+
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(tilt);
+
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(58, 22);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(-76, 36);
+    ctx.stroke();
+
+    // Heavy brass counterweight head on left end of sautoir
+    const headR = 9 + massScale * 8;
+    ctx.fillStyle = dropStrike > 0.2 ? '#944A35' : '#386961';
+    ctx.strokeStyle = '#231F1B';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(-76, 36, headR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Pawl hook beak engaging next wheel tooth
+    ctx.beginPath();
+    ctx.moveTo(-76, 36 + headR);
+    ctx.lineTo(-82, 54);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FAF7F0';
+    ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#E8E3DA';
+    ctx.fillRect(0, 0, W, H);
+
+    const m = state.metrics;
+
+    // Brass Pascaline casing top & bottom rails
+    ctx.fillStyle = '#D5CBB9';
+    ctx.fillRect(36, 38, W - 72, H - 76);
+    ctx.strokeStyle = '#8F826C';
+    ctx.lineWidth = 2.2;
+    ctx.strokeRect(36, 38, W - 72, H - 76);
+
+    // Periodic 3.2-second demonstration cycle showing input rotation -> sautoir lift -> ripple carry drop!
+    const cyc = (animTime % 3.2) / 3.2;
+    const dialProg = Math.min(1.0, cyc / 0.45);
+    const carry1Prog = (m.carryCount >= 1 && m.carrySuccess) ? Math.max(0.0, Math.min(1.0, (cyc - 0.45) / 0.16)) : 0.0;
+    const carry2Prog = (m.carryCount >= 2 && m.carrySuccess) ? Math.max(0.0, Math.min(1.0, (cyc - 0.62) / 0.16)) : 0.0;
+
+    const u0 = state.accum % 10;
+    const t0 = Math.floor(state.accum / 10) % 10;
+    const h0 = Math.floor(state.accum / 100) % 10;
+
+    const uCur = u0 + state.add * dialProg;
+    const tCur = t0 + carry1Prog;
+    const hCur = h0 + carry2Prog;
+
+    // Wheel centers: Left = Hundreds (H), Center = Tens (T), Right = Units (U)
+    const cy = H * 0.58;
+    const R = 88;
+    const xH = W * 0.22;
+    const xT = W * 0.50;
+    const xU = W * 0.78;
+
+    // Top detent clicks (Cliquets) resting on each wheel
+    [xH, xT, xU].forEach((wx) => {
+      ctx.strokeStyle = '#3C566E';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(wx - 48, cy - R - 34);
+      ctx.lineTo(wx - 12, cy - R - 6);
+      ctx.stroke();
+      ctx.fillStyle = '#3C566E';
+      ctx.beginPath(); ctx.arc(wx - 48, cy - R - 34, 4, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Lift ratio of Sautoir 1 (between Units & Tens) and Sautoir 2 (between Tens & Hundreds)
+    const uMod = uCur % 10;
+    const lift1 = uMod >= 4 ? (uMod - 4) / 5.0 : 0.0;
+    const strike1 = (cyc > 0.44 && cyc < 0.62 && m.carryCount >= 1) ? Math.sin(((cyc - 0.44) / 0.18) * Math.PI) : 0.0;
+
+    const tMod = tCur % 10;
+    const lift2 = tMod >= 4 ? (tMod - 4) / 5.0 : 0.0;
+    const strike2 = (cyc > 0.61 && cyc < 0.79 && m.carryCount >= 2) ? Math.sin(((cyc - 0.61) / 0.18) * Math.PI) : 0.0;
+
+    const massNorm = (state.mass - 8.0) / 42.0;
+
+    drawGearWheel(xH, cy, R, (hCur / 10.0) * Math.PI * 2, strike2 > 0.1);
+    drawGearWheel(xT, cy, R, (tCur / 10.0) * Math.PI * 2, strike1 > 0.1 || strike2 > 0.1);
+    drawGearWheel(xU, cy, R, (uCur / 10.0) * Math.PI * 2, dialProg < 1.0);
+
+    drawSautoir(xU, cy, xT, cy, lift1, m.carrySuccess ? strike1 : 0, massNorm);
+    drawSautoir(xT, cy, xH, cy, lift2, m.carrySuccess ? strike2 : 0, massNorm);
+
+    // Jammed indicator arc if carry fails
+    if (!m.carrySuccess && m.carryCount > 0 && cyc > 0.45) {
+      ctx.strokeStyle = '#944A35';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc((xU + xT) * 0.5 - 24, cy - 52, 22, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slAccum, slAdd, slMass, slMu].forEach((el) => {
+    el.addEventListener('input', () => {
+      animTime = 0;
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'c2') {
+        slAccum.value = '99'; slAdd.value = '1'; slMass.value = '28'; slMu.value = '0.15';
+      } else if (p === 'c3') {
+        slAccum.value = '999'; slAdd.value = '1'; slMass.value = '28'; slMu.value = '0.15';
+      } else if (p === 'jam') {
+        slAccum.value = '99'; slAdd.value = '1'; slMass.value = '9'; slMu.value = '0.35';
+      }
+      animTime = 0;
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_11',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

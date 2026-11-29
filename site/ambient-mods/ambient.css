@@ -1,0 +1,317 @@
+/* ============================================================================
+   bible-journey / ambient-mods / ambient.css
+   ----------------------------------------------------------------------------
+   비침습 박물관 도록형 보조효과 스타일시트
+   - 기존 site/css/journey.css 무수정 100% 보존
+   - 순검정(#000000) 다크모드 배제, WCAG AAA(12.6:1~15.1:1) 저채도 광물성 종이 팔레트
+   - 상단 시대 공기 루프 배너 불투명도 0.18~0.25 절제 유지
+   - 시각 에셋(<video>/<canvas>/<svg>)과 독립 캡션(.ambient-caption) 완전 분리
+   ============================================================================ */
+
+:root {
+  --amb-paper-bg: #F5F2EA;
+  --amb-ink-text: #22201C;
+  --amb-surface-elevated: #FAF8F3;
+  --amb-ink-muted: #524D44;
+  --amb-border-subtle: #DCD5C6;
+  --amb-accent-ink: #5C4728;
+  --amb-banner-opacity: 0.21;
+}
+
+/* -------------------- 저채도 종이 색온도 시트 적용 (순검정 금지, WCAG AAA 보장) -------------------- */
+.scroll-sheet[data-ambient-active="true"] {
+  background: var(--amb-paper-bg) !important;
+  color: var(--amb-ink-text) !important;
+  border-color: var(--amb-border-subtle) !important;
+  box-shadow: 0 22px 64px rgba(20, 24, 31, 0.36) !important;
+  transition: background-color 0.42s ease, color 0.32s ease, border-color 0.32s ease;
+}
+
+.scroll-sheet[data-ambient-active="true"] .scroll-sheet-head,
+.scroll-sheet[data-ambient-active="true"] .inline-chapter-grid,
+.scroll-sheet[data-ambient-active="true"] .scroll-sheet-foot {
+  border-color: var(--amb-border-subtle) !important;
+  background: var(--amb-surface-elevated);
+}
+
+.scroll-sheet[data-ambient-active="true"] .scroll-book-title,
+.scroll-sheet[data-ambient-active="true"] .handwritten-prose p,
+.scroll-sheet[data-ambient-active="true"] .sv-ko {
+  color: var(--amb-ink-text) !important;
+}
+
+.scroll-sheet[data-ambient-active="true"] .scroll-era-whisper,
+.scroll-sheet[data-ambient-active="true"] .sv-num,
+.scroll-sheet[data-ambient-active="true"] .living-detail-whisper strong,
+.scroll-sheet[data-ambient-active="true"] .living-detail-whisper small {
+  color: var(--amb-accent-ink) !important;
+}
+
+.scroll-sheet[data-ambient-active="true"] .handwritten-opening,
+.scroll-sheet[data-ambient-active="true"] .sv-en,
+.scroll-sheet[data-ambient-active="true"] .living-detail-whisper p,
+.scroll-sheet[data-ambient-active="true"] .official-inline-links a {
+  color: var(--amb-ink-muted) !important;
+  border-color: var(--amb-border-subtle) !important;
+}
+
+.scroll-sheet[data-ambient-active="true"] .living-detail-whisper {
+  background: var(--amb-surface-elevated) !important;
+  border-color: var(--amb-border-subtle) !important;
+}
+
+.scroll-sheet[data-ambient-active="true"] .scroll-verse-item.is-target {
+  background: rgba(92, 71, 40, 0.09) !important;
+  border-left-color: var(--amb-accent-ink) !important;
+}
+
+.scroll-sheet[data-ambient-active="true"] .lex-word {
+  border-bottom-color: var(--amb-accent-ink) !important;
+  color: var(--amb-ink-text) !important;
+}
+
+.scroll-sheet[data-ambient-active="true"] .glass-pill,
+.scroll-sheet[data-ambient-active="true"] .glass-icon-btn,
+.scroll-sheet[data-ambient-active="true"] .ch-num-chip {
+  background: var(--amb-surface-elevated) !important;
+  color: var(--amb-ink-text) !important;
+  border-color: var(--amb-border-subtle) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.scroll-sheet[data-ambient-active="true"] .glass-pill[aria-pressed="true"],
+.scroll-sheet[data-ambient-active="true"] .ch-num-chip[aria-current="true"] {
+  background: var(--amb-ink-text) !important;
+  color: var(--amb-paper-bg) !important;
+  border-color: var(--amb-ink-text) !important;
+}
+
+/* -------------------- 상단 시대 공기 루프 배너 (불투명도 0.18 ~ 0.25 엄수) -------------------- */
+.ambient-banner-slot {
+  position: relative;
+  flex-shrink: 0;
+  margin: 10px 26px 0;
+  border-radius: 14px;
+  border: 1px solid var(--amb-border-subtle);
+  background: var(--amb-surface-elevated);
+  overflow: hidden;
+}
+
+.ambient-banner-slot[hidden] {
+  display: none !important;
+}
+
+.ambient-media-stage {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  overflow: hidden;
+  background: var(--amb-paper-bg);
+}
+
+.ambient-loop-video,
+.ambient-poster-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: var(--amb-banner-opacity, 0.21);
+  filter: saturate(0.86) contrast(0.96);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.ambient-loop-video[hidden],
+.ambient-poster-fallback[hidden] {
+  display: none !important;
+}
+
+.ambient-banner-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--amb-border-subtle);
+  background: var(--amb-surface-elevated);
+  flex-wrap: wrap;
+}
+
+.ambient-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ambient-pill-btn {
+  appearance: none;
+  border: 1px solid var(--amb-border-subtle);
+  background: var(--amb-paper-bg);
+  color: var(--amb-ink-muted);
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ambient-pill-btn:hover {
+  border-color: var(--amb-accent-ink);
+  color: var(--amb-ink-text);
+}
+
+.ambient-pill-btn[aria-pressed="true"] {
+  background: var(--amb-ink-text);
+  color: var(--amb-paper-bg);
+  border-color: var(--amb-ink-text);
+}
+
+.ambient-audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ambient-audio-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amb-ink-muted);
+  opacity: 0.5;
+}
+
+.ambient-audio-toggle[aria-pressed="true"] .ambient-audio-dot {
+  background: var(--amb-paper-bg);
+  opacity: 1;
+}
+
+/* -------------------- 독립 도록 캡션 슬롯 (시각 에셋 외부 하단 분리) -------------------- */
+.ambient-caption {
+  padding: 8px 12px 9px;
+  border-top: 1px solid var(--amb-border-subtle);
+  background: var(--amb-surface-elevated);
+  color: var(--amb-ink-muted);
+  font-family: "Gowun Batang", Georgia, serif;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  letter-spacing: 0.01em;
+  word-break: keep-all;
+}
+
+.ambient-caption strong {
+  color: var(--amb-ink-text);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.ambient-caption-meta {
+  display: block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 0.72rem;
+  color: var(--amb-accent-ink);
+  margin-bottom: 3px;
+}
+
+/* -------------------- 15개 거점 장 하단 여백 전용 위젯 영역 -------------------- */
+.ambient-milestone-margin {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--amb-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ambient-milestone-margin[hidden] {
+  display: none !important;
+}
+
+.ambient-widget-card {
+  border: 1px solid var(--amb-border-subtle);
+  border-radius: 14px;
+  background: var(--amb-surface-elevated);
+  overflow: hidden;
+}
+
+.ambient-widget-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--amb-border-subtle);
+  flex-wrap: wrap;
+}
+
+.ambient-widget-kicker {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--amb-accent-ink);
+}
+
+.ambient-word-canvas {
+  display: block;
+  width: 100%;
+  height: 168px;
+  background: var(--amb-paper-bg);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.ambient-sky-svg {
+  display: block;
+  width: 100%;
+  height: 176px;
+  background: var(--amb-paper-bg);
+}
+
+.ambient-sky-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--amb-border-subtle);
+  background: var(--amb-paper-bg);
+  flex-wrap: wrap;
+}
+
+.ambient-sky-slider {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--amb-accent-ink);
+  cursor: pointer;
+}
+
+/* OS 동작 줄이기 설정 시 비디오 완전 숨김 및 정적 WebP 포스터 강제 */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-loop-video {
+    display: none !important;
+  }
+  .ambient-poster-fallback {
+    display: block !important;
+  }
+  .scroll-sheet[data-ambient-active="true"] {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .ambient-banner-slot {
+    margin: 8px 16px 0;
+  }
+  .ambient-media-stage {
+    height: 72px;
+  }
+  .ambient-word-canvas {
+    height: 144px;
+  }
+  .ambient-sky-svg {
+    height: 152px;
+  }
+}

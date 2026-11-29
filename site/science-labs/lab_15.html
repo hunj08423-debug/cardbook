@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 15 — 1386년 솔즈베리 대성당 무쇠 기계식 시계의 돌추 토크와 버지·폴리오트 탈진기 주기 조절기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #E8E3DA;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_14.html">‹ 이전 도판 (14)</a>
+      <a href="lab_16.html">다음 도판 (16) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 15 · Medieval Horology &amp; Rotational Inertia · Salisbury Cathedral, c. 1386 CE</p>
+    <h1 class="plate-title">1386년 솔즈베리 대성당 무쇠 기계식 시계의 돌추 구동 토크와 버지·폴리오트(Verge &amp; Foliot) 탈진기 관성모멘트 주기 조절기</h1>
+    <p class="plate-subtitle">진자 발명 이전 복원력 없는 순수 회전관성 탈진기(I = I_rod + 2mr²)의 왕복 주기와 구동 토크·윤활 점도 민감도 실험실</p>
+  </header>
+
+  <section class="plate-card" aria-label="솔즈베리 기계식 시계 탈진기 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 수평 폴리오트 막대·조절추와 수직 버지 팔레트·왕관바퀴 맞물림도, 우측 삼줄 드럼 구동 돌추 및 위상 속도 파형"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>수평 폴리오트(Foliot) 횡봉 및 좌우 이동식 납 조절추(Regulae)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>수직 버지 축 상·하 팔레트(Pallet) 충돌 반동 구간</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>톱니 왕관바퀴(Crown Wheel) 및 삼줄 목제 권양 드럼·구동 돌추</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>비등시성 삼각파 각변위 φ(t) 궤적</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slRad">폴리오트 조절추 반경 (r)</label>
+          <span class="control-val" id="valRad">29 cm</span>
+        </div>
+        <input type="range" id="slRad" min="14" max="42" step="1" value="29">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slStone">구동 석회암 돌추 질량 (M)</label>
+          <span class="control-val" id="valStone">55 kg</span>
+        </div>
+        <input type="range" id="slStone" min="25" max="95" step="1" value="55">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slBob">양단 납 조절추 개별 질량</label>
+          <span class="control-val" id="valBob">1.2 kg</span>
+        </div>
+        <input type="range" id="slBob" min="0.6" max="2.4" step="0.1" value="1.2">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slLube">수지 윤활 전달 계수 (온도 영향)</label>
+          <span class="control-val" id="valLube">1.00</span>
+        </div>
+        <input type="range" id="slLube" min="0.70" max="1.35" step="0.02" value="1.00">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="nominal">해시계 정오 영점 보정 상태 (r=29cm · 돌추 55kg · 일오차 0분)</button>
+      <button type="button" class="preset-btn" data-preset="outward">조절추 외곽 홈 이동 (r=40cm → 관성모멘트 증가 · 완속 지연)</button>
+      <button type="button" class="preset-btn" data-preset="winter">겨울 한파 우지(牛脂) 윤활유 응고 (효율 0.76 → 하루 약 188분 지연)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">폴리오트 관성모멘트 (I)</div>
+          <div class="metric-num"><span id="mIner">0.259</span><span class="metric-unit">kg·m²</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">버지 축 전달 토크</div>
+          <div class="metric-num"><span id="mTorq">0.846</span><span class="metric-unit">N·m</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">탈진 왕복 주기 (T)</div>
+          <div class="metric-num"><span id="mPer">2.076</span><span class="metric-unit">s</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">분당 타격 박동수</div>
+          <div class="metric-num"><span id="mBpm">57.8</span><span class="metric-unit">타/분</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">왕관바퀴 회전수</div>
+          <div class="metric-num"><span id="mRpm">0.642</span><span class="metric-unit">RPM</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">24시간 누적 시각 오차</div>
+          <div class="metric-num"><span id="mDrift">0.0</span><span class="metric-unit">분/일</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const G_STD = 9.80665;
+
+  function computePhysics(regRadiusCm, driveStoneKg, regMassKg, lubeEfficiencyFactor) {
+    const LHalfM = 0.45;
+    const mRodKg = 0.85;
+    const rM = regRadiusCm / 100.0;
+
+    const IFoliot = (1.0 / 12.0) * mRodKg * Math.pow(2.0 * LHalfM, 2) + 2.0 * regMassKg * (rM * rM);
+    const tauVerge = (driveStoneKg * G_STD * 0.095 * 0.0165) * lubeEfficiencyFactor;
+
+    const deltaPhi = 1.44;
+    const eRecoil = 0.22;
+    const halfPeriodS = Math.sqrt((2.0 * (1.0 + eRecoil) * IFoliot * deltaPhi) / Math.max(tauVerge, 1e-5));
+    const periodS = 2.0 * halfPeriodS;
+
+    const INom = (1.0 / 12.0) * mRodKg * Math.pow(2.0 * LHalfM, 2) + 2.0 * 1.2 * (0.29 * 0.29);
+    const tauNom = 55.0 * G_STD * 0.095 * 0.0165;
+    const periodNom = 2.0 * Math.sqrt((2.0 * (1.0 + eRecoil) * INom * deltaPhi) / tauNom);
+
+    const dailyDriftMin = ((periodNom / periodS) - 1.0) * 1440.0;
+    const crownRpm = 60.0 / (45.0 * periodS);
+
+    return {
+      inertiaKgM2: Number(IFoliot.toFixed(5)),
+      vergeTorqueNm: Number(tauVerge.toFixed(4)),
+      periodS: Number(periodS.toFixed(4)),
+      nominalPeriodS: Number(periodNom.toFixed(4)),
+      beatsPerMin: Number((120.0 / periodS).toFixed(2)),
+      dailyDriftMin: Number(dailyDriftMin.toFixed(2)),
+      crownWheelRpm: Number(crownRpm.toFixed(3))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slRad = document.getElementById('slRad');
+  const slStone = document.getElementById('slStone');
+  const slBob = document.getElementById('slBob');
+  const slLube = document.getElementById('slLube');
+
+  const dom = {
+    valRad: document.getElementById('valRad'),
+    valStone: document.getElementById('valStone'),
+    valBob: document.getElementById('valBob'),
+    valLube: document.getElementById('valLube'),
+    mIner: document.getElementById('mIner'),
+    mTorq: document.getElementById('mTorq'),
+    mPer: document.getElementById('mPer'),
+    mBpm: document.getElementById('mBpm'),
+    mRpm: document.getElementById('mRpm'),
+    mDrift: document.getElementById('mDrift'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { rad: 29, stone: 55, bob: 1.2, lube: 1.00, metrics: null };
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function updateUI() {
+    state.rad = parseFloat(slRad.value);
+    state.stone = parseFloat(slStone.value);
+    state.bob = parseFloat(slBob.value);
+    state.lube = parseFloat(slLube.value);
+
+    const m = computePhysics(state.rad, state.stone, state.bob, state.lube);
+    state.metrics = m;
+
+    dom.valRad.textContent = state.rad.toFixed(0) + ' cm';
+    dom.valStone.textContent = state.stone.toFixed(0) + ' kg';
+    dom.valBob.textContent = state.bob.toFixed(1) + ' kg';
+    dom.valLube.textContent = state.lube.toFixed(2);
+
+    dom.mIner.textContent = m.inertiaKgM2.toFixed(3);
+    dom.mTorq.textContent = m.vergeTorqueNm.toFixed(3);
+    dom.mPer.textContent = m.periodS.toFixed(3);
+    dom.mBpm.textContent = m.beatsPerMin.toFixed(1);
+    dom.mRpm.textContent = m.crownWheelRpm.toFixed(3);
+    dom.mDrift.textContent = (m.dailyDriftMin >= 0 ? '+' : '') + m.dailyDriftMin.toFixed(1);
+
+    let s1, s2;
+    if (Math.abs(state.lube - 1.0) >= 0.08 || Math.abs(state.stone - 55) >= 8) {
+      s1 = `버지·폴리오트 탈진기는 고유 복원력이 없는 순수 관성계이므로, 돌추 하중이나 동물성 기름 점도 변화로 전달 토크가 ${m.vergeTorqueNm.toFixed(3)}N·m로 바뀌면 왕복 주기가 ${m.periodS.toFixed(3)}초로 흔들려 하루 ${Math.abs(m.dailyDriftMin).toFixed(1)}분의 시각 편차가 발생한다.`;
+      s2 = `중세 솔즈베리 대성당 성물관리인이 날마다 정오 해시계와 대조해 폴리오트 톱니 홈의 납추 위치를 다시 옮겨 걸어야 했던 이유가 바로 이 비등시성(T ∝ √(I/τ)) 역학에 있다.`;
+    } else {
+      s1 = `시침·분침 문자판 없이 성무일도 종만 타종하던 1386년 솔즈베리 무쇠 시계는 반경 ${state.rad.toFixed(0)}cm에 매단 한 쌍의 납추로 관성모멘트(${m.inertiaKgM2.toFixed(3)}kg·m²)를 조절하여 ${m.periodS.toFixed(3)}초 주기로 왕관바퀴의 낙하를 붙잡고 풀어 준다.`;
+      s2 = `연속 추락하려는 ${state.stone.toFixed(0)}kg 돌추의 중력을 상·하 두 팔레트의 교대 충돌을 통해 균일한 시간 간격의 ‘똑-딱’ 이산 박동(분당 ${m.beatsPerMin.toFixed(1)}타)으로 분절한 중세 기계공학의 결정판이다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  function evalSawWave(u) {
+    // Non-isochronous parabolic acceleration + sharp pallet recoil reversal!
+    const half = u % 1.0;
+    if (half < 0.5) {
+      const s = half / 0.5;
+      return -1.0 + 2.0 * (0.30 * s + 0.70 * s * s);
+    } else {
+      const s = (half - 0.5) / 0.5;
+      return 1.0 - 2.0 * (0.30 * s + 0.70 * s * s);
+    }
+  }
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+    const splitX = Math.round(W * 0.58);
+
+    // --- LEFT PANEL: Wrought-Iron Birdcage Frame, Foliot Crossbar, Verge Spindle & Crown Wheel ---
+    ctx.fillStyle = '#E6E1D6';
+    ctx.fillRect(0, 0, splitX, H);
+
+    const vx = splitX * 0.44;
+    const foliotY = 104;
+    const crownY = 308;
+
+    // Wrought-iron gothic corner posts & arched top bracket
+    ctx.strokeStyle = '#4B463F';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(58, 52, splitX - 104, H - 96);
+    ctx.beginPath();
+    ctx.moveTo(118, 52);
+    ctx.quadraticCurveTo(vx, 14, splitX - 104, 52);
+    ctx.stroke();
+
+    // Suspension cord from top bracket holding weightless axial load of Verge spindle
+    ctx.strokeStyle = '#7C684B';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(vx, 32); ctx.lineTo(vx, foliotY); ctx.stroke();
+
+    // Vertical Verge Spindle
+    ctx.strokeStyle = '#38342F';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(vx, foliotY - 12); ctx.lineTo(vx, H - 56); ctx.stroke();
+
+    const phaseU = animTime / m.periodS;
+    const swing = evalSawWave(phaseU); // [-1 .. +1]
+
+    // Horizontal Foliot bar foreshortened by rotational oscillation angle!
+    const maxBarHalf = 178;
+    const projCos = Math.cos(swing * 0.72);
+    const projSin = Math.sin(swing * 0.72);
+    const barHalfX = maxBarHalf * projCos;
+    const barSkewY = 22 * projSin;
+
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 6.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(vx - barHalfX, foliotY - barSkewY);
+    ctx.lineTo(vx + barHalfX, foliotY + barSkewY);
+    ctx.stroke();
+
+    // Notches on foliot bar & Two Hanging Lead Regulating Weights (Regulae) at state.rad / 45cm
+    const rFrac = state.rad / 45.0;
+    const bobW = 14 + state.bob * 5;
+    const bobH = 26 + state.bob * 8;
+    [-1, 1].forEach((side) => {
+      const bx = vx + side * barHalfX * rFrac;
+      const by = foliotY + side * barSkewY * rFrac;
+      ctx.strokeStyle = '#231F1B';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + 16); ctx.stroke();
+
+      ctx.fillStyle = '#386961';
+      ctx.fillRect(bx - bobW * 0.5, by + 16, bobW, bobH);
+      ctx.strokeRect(bx - bobW * 0.5, by + 16, bobW, bobH);
+    });
+
+    // Upper & Lower Verge Pallets engaging Crown Wheel teeth alternately!
+    const crownR = 76;
+    const pUpperY = crownY - crownR + 6;
+    const pLowerY = crownY + crownR - 6;
+
+    ctx.fillStyle = '#944A35';
+    ctx.fillRect(vx - 3, pUpperY - 8, 20 * (swing >= 0 ? 1 : 0.45), 14);
+    ctx.fillRect(vx - 3, pLowerY - 6, 20 * (swing < 0 ? 1 : 0.45), 14);
+
+    // Crown Wheel (Contrate escape wheel facing left toward verge spindle!) + Wooden Rope Barrel
+    const crownX = vx + 98;
+    ctx.fillStyle = '#B8965A';
+    ctx.strokeStyle = '#5C4624';
+    ctx.lineWidth = 3;
+    // Side-view crown rim + sawtooth escapement teeth advancing stepwise with recoil
+    ctx.fillRect(crownX - 14, crownY - crownR, 22, crownR * 2);
+    ctx.strokeRect(crownX - 14, crownY - crownR, 22, crownR * 2);
+
+    const stepAdvance = (Math.floor(phaseU * 2) * 14 + swing * 5) % 24;
+    ctx.fillStyle = '#8C6230';
+    for (let ty = -crownR + 8; ty <= crownR - 8; ty += 24) {
+      const yTooth = crownY + ((ty + stepAdvance + crownR) % (crownR * 2)) - crownR;
+      ctx.beginPath();
+      ctx.moveTo(crownX - 14, yTooth - 6);
+      ctx.lineTo(crownX - 32, yTooth);
+      ctx.lineTo(crownX - 14, yTooth + 6);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Horizontal arbor & Hemp Rope Barrel + Hanging Driving Stone Weight
+    const drumX = crownX + 92;
+    ctx.strokeStyle = '#4B463F';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(crownX + 8, crownY); ctx.lineTo(drumX + 38, crownY); ctx.stroke();
+
+    ctx.fillStyle = '#7E5E3D';
+    ctx.strokeStyle = '#3F2E1C';
+    ctx.lineWidth = 2;
+    ctx.fillRect(drumX - 24, crownY - 40, 48, 80);
+    ctx.strokeRect(drumX - 24, crownY - 40, 48, 80);
+
+    // Rope coils on barrel & hanging limestone driving block
+    ctx.strokeStyle = '#9E8B6B';
+    ctx.lineWidth = 2.4;
+    for (let rx = drumX - 18; rx <= drumX + 18; rx += 7) {
+      ctx.beginPath(); ctx.moveTo(rx, crownY - 39); ctx.lineTo(rx, crownY + 39); ctx.stroke();
+    }
+    const stoneDrop = ((animTime * 4) % 36);
+    const ropeEndY = crownY + 86 + stoneDrop;
+    ctx.beginPath(); ctx.moveTo(drumX + 18, crownY + 38); ctx.lineTo(drumX + 18, ropeEndY); ctx.stroke();
+
+    const stW = 34 + (state.stone / 95) * 18;
+    const stH = 44 + (state.stone / 95) * 24;
+    ctx.fillStyle = '#9D9586';
+    ctx.strokeStyle = '#4B463F';
+    ctx.fillRect(drumX + 18 - stW * 0.5, ropeEndY, stW, stH);
+    ctx.strokeRect(drumX + 18 - stW * 0.5, ropeEndY, stW, stH);
+
+    // Divider
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+
+    // --- RIGHT PANEL: Top = Foliot Recoil Angular Trajectory phi(t), Bottom = Period vs Radius Curve ---
+    const rx0 = splitX + 1, rw = W - rx0;
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(rx0, 0, rw, H);
+
+    const gx0 = rx0 + 34, gx1 = W - 26, gw = gx1 - gx0;
+
+    // Top Chart: Angular Displacement phi(t) showing sharp pallet recoil reversals!
+    const ty0 = 42, ty1 = 238, th = ty1 - ty0, tMid = (ty0 + ty1) * 0.5;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(gx0, ty0, gw, th);
+    ctx.strokeRect(gx0, ty0, gw, th);
+
+    ctx.strokeStyle = '#D6CEBE';
+    ctx.beginPath(); ctx.moveTo(gx0, tMid); ctx.lineTo(gx1, tMid); ctx.stroke();
+
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i <= 160; i++) {
+      const tSim = animTime - 6.0 + (i / 160) * 6.0;
+      const val = evalSawWave(Math.max(0, tSim) / m.periodS);
+      const px = gx0 + (i / 160) * gw;
+      const py = tMid - val * (th * 0.38);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Bottom Chart: Escapement Period T(r) vs Regulating Radius r [14..42 cm] + Nominal 2.076s line
+    const by0 = 286, by1 = H - 46, bh = by1 - by0;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.fillRect(gx0, by0, gw, bh);
+    ctx.strokeRect(gx0, by0, gw, bh);
+
+    const mapPeriodY = (pSec) => by1 - ((pSec - 0.8) / 3.4) * (bh - 16) - 8;
+
+    // Nominal sun-calibrated period reference line (dashed)
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = '#8C6230';
+    const yNom = mapPeriodY(m.nominalPeriodS);
+    ctx.beginPath(); ctx.moveTo(gx0, yNom); ctx.lineTo(gx1, yNom); ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 28; s++) {
+      const rTest = 14 + s;
+      const pVal = computePhysics(rTest, state.stone, state.bob, state.lube).periodS;
+      const px = gx0 + ((rTest - 14) / 28) * gw;
+      const py = Math.max(by0 + 6, Math.min(by1 - 6, mapPeriodY(pVal)));
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    const curX = gx0 + ((state.rad - 14) / 28) * gw;
+    const curY = Math.max(by0 + 6, Math.min(by1 - 6, mapPeriodY(m.periodS)));
+    ctx.fillStyle = '#944A35';
+    ctx.beginPath(); ctx.arc(curX, curY, 5.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slRad, slStone, slBob, slLube].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'nominal') {
+        slRad.value = '29'; slStone.value = '55'; slBob.value = '1.2'; slLube.value = '1.00';
+      } else if (p === 'outward') {
+        slRad.value = '40'; slStone.value = '55'; slBob.value = '1.2'; slLube.value = '1.00';
+      } else if (p === 'winter') {
+        slRad.value = '29'; slStone.value = '55'; slBob.value = '1.2'; slLube.value = '0.76';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_15',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

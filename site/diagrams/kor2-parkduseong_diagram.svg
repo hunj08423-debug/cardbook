@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="kor2_parkduseong_v2_t kor2_parkduseong_v2_d">
+<title id="kor2_parkduseong_v2_t">송암 박두성 한글 점자 훈맹정음 6점 대칭·이동·조립 원리</title>
+<desc id="kor2_parkduseong_v2_d">이 안내서가 그린 훈맹정음 6점 배당·대칭 원리 모형 · 한국민족문화대백과사전과 국립한글박물관 점자표를 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="kor2_parkduseong_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="kor2_parkduseong_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="kor2_parkduseong_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="kor2_parkduseong_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="kor2_parkduseong_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="kor2_parkduseong_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="kor2_parkduseong_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="kor2_parkduseong_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="kor2_parkduseong_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#kor2_parkduseong_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<rect x="64" y="52" width="1072" height="756" rx="20" fill="#fbf5e8" stroke="#bfa982" stroke-width="4" filter="url(#kor2_parkduseong_v2_sh)"/>
+<g class="lbl"><rect x="440.6" y="85.0" width="318.7" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="440.6" y="82.0" width="318.7" height="52" rx="28" fill="#fffaf0" stroke="#241911" stroke-width="2.6"/><text x="600.0" y="119.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">① 거울 대칭 모음</text></g>
+<rect x="163" y="186" width="104" height="144" rx="16" fill="#fffdf7" stroke="#b32e1f" stroke-width="3.5"/>
+<circle cx="191" cy="220.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="191" cy="218" r="12" fill="#b32e1f"/>
+<circle cx="187.5" cy="214.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="239" cy="218" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="191" cy="260.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="191" cy="258" r="12" fill="#b32e1f"/>
+<circle cx="187.5" cy="254.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="239" cy="258" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="191" cy="298" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="239" cy="300.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="239" cy="298" r="12" fill="#b32e1f"/>
+<circle cx="235.5" cy="294.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<text x="215" y="364" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#b32e1f">ㅏ</text>
+<line x1="315" y1="180" x2="315" y2="336" stroke="#cf9424" stroke-width="5" stroke-dasharray="10 7"/>
+<rect x="363" y="186" width="104" height="144" rx="16" fill="#fffdf7" stroke="#b32e1f" stroke-width="3.5"/>
+<circle cx="391" cy="218" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="439" cy="220.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="439" cy="218" r="12" fill="#b32e1f"/>
+<circle cx="435.5" cy="214.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="391" cy="260.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="391" cy="258" r="12" fill="#b32e1f"/>
+<circle cx="387.5" cy="254.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="439" cy="258" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="391" cy="300.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="391" cy="298" r="12" fill="#b32e1f"/>
+<circle cx="387.5" cy="294.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="439" cy="298" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="415" y="364" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#b32e1f">ㅓ</text>
+<rect x="733" y="186" width="104" height="144" rx="16" fill="#fffdf7" stroke="#1f4788" stroke-width="3.5"/>
+<circle cx="761" cy="220.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="761" cy="218" r="12" fill="#1f4788"/>
+<circle cx="757.5" cy="214.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="809" cy="218" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="761" cy="258" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="809" cy="258" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="761" cy="300.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="761" cy="298" r="12" fill="#1f4788"/>
+<circle cx="757.5" cy="294.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="809" cy="300.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="809" cy="298" r="12" fill="#1f4788"/>
+<circle cx="805.5" cy="294.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<text x="785" y="364" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#1f4788">ㅗ</text>
+<line x1="885" y1="180" x2="885" y2="336" stroke="#cf9424" stroke-width="5" stroke-dasharray="10 7"/>
+<rect x="933" y="186" width="104" height="144" rx="16" fill="#fffdf7" stroke="#1f4788" stroke-width="3.5"/>
+<circle cx="961" cy="220.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="961" cy="218" r="12" fill="#1f4788"/>
+<circle cx="957.5" cy="214.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="1009" cy="220.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="1009" cy="218" r="12" fill="#1f4788"/>
+<circle cx="1005.5" cy="214.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="961" cy="258" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="1009" cy="258" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="961" cy="300.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="961" cy="298" r="12" fill="#1f4788"/>
+<circle cx="957.5" cy="294.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="1009" cy="298" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="985" y="364" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#1f4788">ㅜ</text>
+<g class="s-layer" data-s="2"><g class="lbl"><rect x="154.7" y="450.5" width="330.6" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="154.7" y="447.5" width="330.6" height="49" rx="28" fill="#1f4788" stroke="#241911" stroke-width="2.6"/><text x="320.0" y="482.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">② 받침은 왼쪽 이동</text></g><rect x="143" y="556" width="104" height="144" rx="16" fill="#fffdf7" stroke="#1f4788" stroke-width="3.5"/>
+<circle cx="171" cy="588" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="219" cy="590.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="219" cy="588" r="12" fill="#1f4788"/>
+<circle cx="215.5" cy="584.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="171" cy="628" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="219" cy="630.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="219" cy="628" r="12" fill="#1f4788"/>
+<circle cx="215.5" cy="624.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="171" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="219" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="195" y="734" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#1f4788">첫소리 ㅂ</text><path d="M 262 628 H 358" stroke="#1f4788" stroke-width="8" stroke-linecap="round" marker-end="url(#kor2_parkduseong_v2_arr_blue)"/><rect x="383" y="556" width="104" height="144" rx="16" fill="#fffdf7" stroke="#241911" stroke-width="3.5"/>
+<circle cx="411" cy="590.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="411" cy="588" r="12" fill="#241911"/>
+<circle cx="407.5" cy="584.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="459" cy="588" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="411" cy="630.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="411" cy="628" r="12" fill="#241911"/>
+<circle cx="407.5" cy="624.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="459" cy="628" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="411" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="459" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="435" y="734" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#241911">받침 ㅂ</text></g>
+<g class="s-layer" data-s="3"><g class="lbl"><rect x="680.3" y="449.0" width="349.4" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="680.3" y="446.0" width="349.4" height="52" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="855.0" y="483.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">③ 모여 ‘빛’ 완성</text></g><rect x="638" y="556" width="104" height="144" rx="16" fill="#fffdf7" stroke="#8f5c0d" stroke-width="3.5"/>
+<circle cx="666" cy="588" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="714" cy="590.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="714" cy="588" r="12" fill="#8f5c0d"/>
+<circle cx="710.5" cy="584.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="666" cy="628" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="714" cy="630.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="714" cy="628" r="12" fill="#8f5c0d"/>
+<circle cx="710.5" cy="624.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="666" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="714" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="690" y="734" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#8f5c0d">ㅂ</text><rect x="803" y="556" width="104" height="144" rx="16" fill="#fffdf7" stroke="#b32e1f" stroke-width="3.5"/>
+<circle cx="831" cy="590.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="831" cy="588" r="12" fill="#b32e1f"/>
+<circle cx="827.5" cy="584.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="879" cy="588" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="831" cy="628" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="879" cy="630.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="879" cy="628" r="12" fill="#b32e1f"/>
+<circle cx="875.5" cy="624.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="831" cy="670.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="831" cy="668" r="12" fill="#b32e1f"/>
+<circle cx="827.5" cy="664.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="879" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="855" y="734" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#b32e1f">ㅣ</text><rect x="968" y="556" width="104" height="144" rx="16" fill="#fffdf7" stroke="#1f4788" stroke-width="3.5"/>
+<circle cx="996" cy="588" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="1044" cy="588" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="996" cy="630.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="996" cy="628" r="12" fill="#1f4788"/>
+<circle cx="992.5" cy="624.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="1044" cy="628" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="996" cy="670.5" r="12" fill="rgba(36,25,17,0.24)"/>
+<circle cx="996" cy="668" r="12" fill="#1f4788"/>
+<circle cx="992.5" cy="664.5" r="3.5" fill="#fffaf0" opacity="0.75"/>
+<circle cx="1044" cy="668" r="6.5" fill="none" stroke="#cbb898" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="1020" y="734" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#1f4788">ㅊ</text></g>
+</svg>

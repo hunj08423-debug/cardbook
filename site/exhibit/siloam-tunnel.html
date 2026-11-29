@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>실로암 터널은 어떻게 팠을까 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_01.html) 앞에서 원리를 네 단계로 보여 줘요.
+     사실 확인: 길이 533m·높이 차이 약 30cm(0.06%) — 위키백과 Siloam tunnel / 곧은 거리 약 320m — Tabletalk(2023), Christianity Today(1994)
+     비문 내용(세 규빗, 곡괭이와 곡괭이, 1,200규빗, 머리 위 바위 100규빗) — W. F. Albright 번역(ANET 321), Bible Odyssey
+     굽은 까닭은 학설이 갈려요 — Biblical Archaeology Society 'Hezekiah's Tunnel Revisited'. 전문가 검수 전이에요. -->
+<style>
+:root {
+  --ground: #EAE5DB; --leaf: #F7F4EE; --ink: #2A231C; --ink2: #62584B; --ink3: #8D8374; --rule: #D8CFC0;
+  --gold: #B38B3D; --gold-lo: #8A6620; --acc: #A0522D;
+  --city: #EFE6D2; --wall: #8B6B44; --valley: #DCD2C0; --rock: #E4D7BF; --rock-edge: #B9A27C;
+  --water: #378ADD; --water-soft: rgba(55, 138, 221, 0.28); --tunnel: #2F6F6A; --digger: #C4532A; --foe: #8D8374;
+  --serif: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", serif;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #11162C; --leaf: #181E38; --ink: #EAE3D3; --ink2: #ABA290; --ink3: #7E7767; --rule: #2B3254;
+    --gold: #D3B067; --gold-lo: #D3B067; --acc: #E39B6C;
+    --city: #232A48; --wall: #C9A271; --valley: #1B2240; --rock: #262C47; --rock-edge: #5B5F7E;
+    --water: #85B7EB; --water-soft: rgba(133, 183, 235, 0.3); --tunnel: #84C9C0; --digger: #F0997B; --foe: #8F8A7E;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.75 var(--sans); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.page { max-width: 780px; margin: 0 auto; padding: 18px 18px 56px; }
+.back { display: inline-block; margin-bottom: 18px; font: 500 14px var(--sans); color: var(--ink2); text-decoration: none; }
+.back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.k { margin: 0 0 4px; font: 600 12.5px var(--sans); letter-spacing: .04em; color: var(--acc); }
+h1 { margin: 0 0 8px; font: 700 clamp(26px, 6vw, 34px)/1.3 var(--serif); }
+.lead { margin: 0 0 22px; font-size: 16.5px; color: var(--ink2); }
+.fig { margin: 0; background: var(--leaf); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 14px 16px; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig text { font-family: var(--sans); fill: var(--ink2); }
+.fig .lb { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.fig .sm { font-size: 11.5px; }
+#plan, #side, #foes, #straight, #tunnelA, #tunnelB, #tunnelFull, #digA, #digB, #waves, #meetLabel { transition: opacity .5s ease; }
+#waves circle { transform-box: fill-box; transform-origin: center; }
+.pulse #waves circle { animation: ring 1.8s ease-out infinite; }
+.pulse #waves circle:nth-child(2) { animation-delay: .6s; }
+.pulse #waves circle:nth-child(3) { animation-delay: 1.2s; }
+@keyframes ring { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+.flow { stroke-dasharray: 6 12; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: 18; } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 2px 0; font-size: 13px; color: var(--ink2); }
+.legend[hidden] { display: none; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 14px; height: 4px; border-radius: 2px; }
+.sw-dash { height: 0; border-top: 2px dashed var(--ink3); border-radius: 0; }
+.sw-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--digger); }
+.cap { margin: 10px 2px 12px; min-height: 5.2em; font-size: 15.5px; }
+@media (max-width: 560px) {
+  .fig { padding: 10px 10px 14px; }
+  .fig .lb { font-size: 21px; }
+  .fig .sm { font-size: 18px; }
+}
+.steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.steps button { font: 600 14px var(--sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--ground); color: var(--ink); cursor: pointer; }
+.steps button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.steps button:focus-visible, .back:focus-visible, .try:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+h2 { margin: 30px 0 6px; font: 700 20px/1.4 var(--serif); }
+p { margin: 0 0 12px; }
+.ref { font: 600 13px var(--sans); color: var(--gold-lo); }
+.try { display: inline-block; margin: 8px 0 4px; padding: 11px 18px; border-radius: 999px; background: var(--acc); color: #fff; font: 700 15px var(--sans); text-decoration: none; }
+.try:hover { filter: brightness(1.08); }
+.try-note { font-size: 13.5px; color: var(--ink3); }
+.note { margin-top: 26px; padding: 12px 14px; border-radius: 12px; background: var(--leaf); border: 1px solid var(--rule); font-size: 13.5px; color: var(--ink2); }
+@media (prefers-reduced-motion: reduce) {
+  #plan, #side, #foes, #straight, #tunnelA, #tunnelB, #tunnelFull, #digA, #digB, #waves, #meetLabel { transition: none; }
+  .pulse #waves circle { animation: none; opacity: .7; }
+  .flow { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>실로암 터널은 어떻게 팠을까</h1>
+  <p class="lead">2,700년쯤 전, 예루살렘 사람들은 바위산 밑으로 533m나 되는 물길을 팠어요. 성 밖의 샘물을 성 안으로 끌어오려고요. 네 단계로 나눠서 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">실로암 터널을 판 네 단계</title>
+      <desc id="svgDesc">성벽 밖의 기혼 샘과 성 안의 실로암 못, 양쪽에서 파 들어간 구불구불한 물길, 그리고 옆에서 본 아주 완만한 물길 바닥</desc>
+
+      <!-- 위에서 본 그림 (1~3단계) -->
+      <g id="plan">
+        <path d="M560 0 C 532 80, 538 200, 500 320 L 600 320 C 628 200, 622 80, 650 0 Z" fill="var(--valley)"/>
+        <text x="604" y="22" class="sm" text-anchor="middle">기드론 골짜기</text>
+        <path d="M250 26 C 345 16, 430 40, 446 112 C 462 180, 432 250, 362 288 C 300 312, 236 296, 220 248 C 200 186, 196 92, 250 26 Z"
+              fill="var(--city)" stroke="var(--wall)" stroke-width="3.5"/>
+        <text x="322" y="78" class="lb" text-anchor="middle">다윗 성</text>
+        <text x="322" y="96" class="sm" text-anchor="middle">(성벽 안)</text>
+        <g aria-hidden="true">
+          <line x1="40" y1="52" x2="40" y2="22" stroke="var(--ink3)" stroke-width="1.6"/>
+          <path d="M34 30 L40 18 L46 30" fill="none" stroke="var(--ink3)" stroke-width="1.6"/>
+          <text x="40" y="68" class="sm" text-anchor="middle">북</text>
+        </g>
+        <circle cx="488" cy="108" r="10" fill="var(--water)"/>
+        <text x="503" y="104" class="lb">기혼 샘</text>
+        <text x="503" y="121" class="sm">(성 밖)</text>
+        <rect x="262" y="222" width="40" height="22" rx="6" fill="var(--water)"/>
+        <text x="282" y="266" class="lb" text-anchor="middle">실로암 못</text>
+        <text x="282" y="284" class="sm" text-anchor="middle">(성 안)</text>
+
+        <g id="foes">
+          <path d="M600 158 l14 -22 l14 22 Z M624 196 l14 -22 l14 22 Z M598 232 l14 -22 l14 22 Z" fill="none" stroke="var(--foe)" stroke-width="1.8" stroke-linejoin="round"/>
+          <text x="626" y="256" class="sm" text-anchor="middle">에워싼 적</text>
+        </g>
+
+        <line id="straight" style="opacity:0" x1="488" y1="108" x2="302" y2="231" stroke="var(--ink3)" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <path id="tunnelFull" d="M488 108 C 440 104, 418 140, 384 138 C 344 136, 356 190, 330 200 C 306 209, 318 228, 302 231"
+              pathLength="100" fill="none" stroke="var(--tunnel)" stroke-width="6" stroke-linecap="round" style="opacity:0"/>
+        <path id="tunnelA" d="M488 108 C 440 104, 418 140, 384 138 C 344 136, 356 190, 330 200 C 306 209, 318 228, 302 231"
+              pathLength="100" stroke-dasharray="44 100" fill="none" stroke="var(--tunnel)" stroke-width="6" stroke-linecap="round" style="opacity:0"/>
+        <path id="tunnelB" d="M302 231 C 318 228, 306 209, 330 200 C 356 190, 344 136, 384 138 C 418 140, 440 104, 488 108"
+              pathLength="100" stroke-dasharray="40 100" fill="none" stroke="var(--tunnel)" stroke-width="6" stroke-linecap="round" style="opacity:0"/>
+        <g id="digA" style="opacity:0"><circle r="7" fill="var(--digger)"/><path d="M-4 -12 L9 -2 M3 -14 l6 4" stroke="var(--digger)" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+        <g id="digB" style="opacity:0"><circle r="7" fill="var(--digger)"/><path d="M4 -12 L-9 -2 M-3 -14 l-6 4" stroke="var(--digger)" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+        <g id="waves" style="opacity:0" fill="none" stroke="var(--digger)" stroke-width="1.6">
+          <circle r="16"/><circle r="16"/><circle r="16"/>
+        </g>
+        <text id="meetLabel" class="sm" style="opacity:0">서로 부르는 소리</text>
+      </g>
+
+      <!-- 옆에서 본 그림 (4단계) -->
+      <g id="side" style="opacity:0">
+        <path d="M20 128 C 150 66, 300 44, 400 52 C 520 62, 600 102, 660 134 L 660 320 L 20 320 Z" fill="var(--rock)" stroke="var(--rock-edge)" stroke-width="1.2"/>
+        <text x="300" y="38" class="sm" text-anchor="middle">땅 위 (다윗 성)</text>
+        <path d="M60 262 L 620 230 L 620 214 L 60 246 Z" fill="var(--water-soft)"/>
+        <line x1="60" y1="262" x2="620" y2="230" stroke="var(--tunnel)" stroke-width="3"/>
+        <line class="flow" x1="610" y1="226" x2="70" y2="257" stroke="var(--water)" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="626" cy="224" r="9" fill="var(--water)"/>
+        <text x="620" y="204" class="lb" text-anchor="middle">기혼 샘</text>
+        <rect x="26" y="248" width="40" height="20" rx="6" fill="var(--water)"/>
+        <text x="22" y="292" class="lb">실로암 못</text>
+        <line x1="330" y1="244" x2="330" y2="62" stroke="var(--ink3)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <text x="340" y="150" class="sm">머리 위 바위 100규빗</text>
+        <text x="340" y="166" class="sm">(약 45m)</text>
+        <path d="M104 230 L 104 259 M98 230 L110 230 M98 259 L110 259" stroke="var(--digger)" stroke-width="1.6" fill="none"/>
+        <text x="116" y="226" class="sm">높이 차이 약 30cm</text>
+        <text x="340" y="286" class="lb" text-anchor="middle">물이 흐르는 길이 533m</text>
+        <text x="340" y="306" class="sm" text-anchor="middle">기울기는 알아보기 쉽게 크게 그렸어요</text>
+      </g>
+    </svg>
+    <div class="legend" id="legend" aria-hidden="true" hidden>
+      <span><i class="sw" style="background:var(--tunnel)"></i>실제 물길 533m</span>
+      <span><i class="sw sw-dash"></i>곧게 갔다면 약 320m</span>
+      <span><i class="sw sw-dot"></i>양쪽에서 파 들어가는 일꾼들</span>
+    </div>
+    <figcaption id="figCap" class="cap" aria-live="polite"></figcaption>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 성 밖의 샘</button>
+      <button type="button" data-s="2" aria-pressed="false">2 양쪽에서 파기</button>
+      <button type="button" data-s="3" aria-pressed="false">3 소리로 만나기</button>
+      <button type="button" data-s="4" aria-pressed="false">4 아주 살짝 기울게</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>터널 벽에 새긴 글</h2>
+  <p>1880년, 터널의 못 쪽 입구에서 조금 들어간 벽에서 옛 히브리 글자로 새긴 글이 발견됐어요. ‘실로암 비문’이라고 불러요. 파 들어가던 일꾼들이 세 규빗(1.5m쯤)을 남겨 두고 서로 부르는 소리를 들었고, 마침내 곡괭이와 곡괭이가 맞부딪쳤다고 적혀 있어요.</p>
+  <p>물이 샘에서 못까지 1,200규빗을 흘렀다는 말도 있어요. 오늘날 잰 길이 533m와 거의 같아요. 비문이 새겨진 돌은 지금 튀르키예 이스탄불 고고학 박물관에 있어요.</p>
+
+  <h2>왜 구불구불할까요</h2>
+  <p>곧게 가면 320m 남짓인데, 실제 물길은 533m예요. 왜 이렇게 굽었는지는 학자들 사이에서도 아직 생각이 갈려요. 바위 속에 원래 있던 틈을 따라가며 넓혔다는 생각도 있고, 서로의 소리를 들으며 방향을 몇 번씩 고치다 보니 굽었다는 생각도 있어요.</p>
+
+  <h2>성경에서</h2>
+  <p>앗시리아 왕 산헤립이 쳐들어오자, 히스기야는 사람들과 함께 성 밖의 물 근원을 막았어요. 그리고 기혼 샘의 윗물줄기를 막아, 그 물을 다윗 성 서쪽으로 곧장 끌어내렸어요. 열왕기하도 히스기야가 못과 물길을 만들어 물을 성 안으로 끌어들였다고 적어요.</p>
+  <p>요한복음 9장에서 예수님은 눈먼 사람에게 실로암 못에 가서 씻으라고 하셨어요. 이 물길로 흘러온 물이 모이던 못이에요.</p>
+  <p class="ref">역대하 32:2–4, 30 · 열왕기하 20:20 · 요한복음 9:7</p>
+
+  <h2>직접 해 보기</h2>
+  <p>원리를 알았다면 시뮬레이터에서 바닥의 기울기와 물 높이를 바꿔 보세요. 기울기를 바꾸면 물이 흐르는 빠르기와 걸리는 시간이 어떻게 달라지는지 볼 수 있어요.</p>
+  <a class="try" href="../science-labs/lab_01.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+
+  <p class="note">그림은 원리를 보여 주려고 단순하게 그렸어요. 터널이 굽은 모양과 샘·못의 자리는 실제 지도와 달라요. 이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var caps = {
+    1: '1. 예루살렘 사람들이 마시던 샘(기혼 샘)은 성벽 밖 골짜기 비탈에 있었어요. 적이 성을 에워싸면 성 안 사람들은 물을 길으러 나갈 수 없어요.',
+    2: '2. 그래서 바위 밑으로 물길을 팠어요. 두 무리가 샘 쪽과 못 쪽, 양 끝에서 바위를 깨며 파 들어갔어요. 앞이 안 보이는 깜깜한 바위 속이에요.',
+    3: '3. 거의 다 왔을 때, 바위 너머로 서로 부르는 소리가 들렸어요. 소리 나는 쪽으로 파 들어가 곡괭이와 곡괭이가 마주쳤어요. 다 이어진 물길은 곧은 길보다 훨씬 긴 533m예요.',
+    4: '4. 옆에서 보면 바닥이 아주 조금씩 낮아져요. 533m를 가는 동안 높이 차이는 30cm쯤이에요. 이 작은 기울기 덕분에 샘물이 멈추지 않고 성 안의 못까지 천천히 흘러가요.'
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var full = $('tunnelFull');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function at(path, k) {
+    try { var L = path.getTotalLength(); var p = path.getPointAtLength(L * k); return { x: p.x, y: p.y }; }
+    catch (e) { return { x: 0, y: 0 }; }
+  }
+  function place(el, p) { el.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')'); }
+  function show(id, on) { $(id).style.opacity = on ? 1 : 0; }
+  var cur = 1;
+  function setStep(n) {
+    cur = n;
+    var plan = n <= 3;
+    show('plan', plan); show('side', !plan);
+    show('foes', n === 1);
+    show('straight', n >= 2 && plan);
+    show('tunnelA', n === 2); show('tunnelB', n === 2); show('tunnelFull', n === 3);
+    show('digA', n === 2 || n === 3); show('digB', n === 2 || n === 3);
+    $('legend').hidden = !(n === 2 || n === 3);
+    show('waves', n === 3); show('meetLabel', n === 3);
+    if (n === 2) { place($('digA'), at(full, 0.44)); place($('digB'), at(full, 0.60)); }
+    if (n === 3) {
+      var m = at(full, 0.52);
+      place($('digA'), { x: m.x + 7, y: m.y - 3 }); place($('digB'), { x: m.x - 7, y: m.y + 3 });
+      place($('waves'), m);
+      var t = $('meetLabel'); t.setAttribute('text-anchor', 'end'); t.setAttribute('x', (m.x - 20).toFixed(0)); t.setAttribute('y', (m.y - 22).toFixed(0));
+    }
+    $('fig').classList.toggle('pulse', n === 3 && !reduce);
+    $('figCap').textContent = caps[n];
+    document.querySelectorAll('.steps button[data-s]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(+b.getAttribute('data-s') === n));
+    });
+  }
+  document.querySelectorAll('.steps button[data-s]').forEach(function (b) {
+    b.addEventListener('click', function () { setStep(+b.getAttribute('data-s')); });
+  });
+  $('next').addEventListener('click', function () { setStep(cur % 4 + 1); });
+  setStep(1);
+})();
+</script>
+</body>
+</html>

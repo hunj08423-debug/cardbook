@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>사해사본을 읽는 빛 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css?v=1">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_03.html) 앞에서 원리를 네 단계로 보여 줘요.
+     사본이 양가죽 등에 쓰였고, 바랜 가죽과 검은 먹이 구별되지 않음 — NASA JPL 보도(1993) 'Infrared Imaging Reveals Details On Dead Sea Scrolls'
+     탄소(그을음) 먹은 적외선에서도 어둡고 가죽·파피루스는 밝아져 대비가 커짐, 900nm에서 글자가 또렷 — Physics Today(AIP, 2005) 'Infrared Illuminates Ancient Scrolls'
+       탄소 먹과 검게 바랜 양피지 — Caltech IPAC Cool Cosmos 'Infrared light unveils the Dead Sea Scrolls'
+     약 930개 사본, 여러 파장(근적외선 포함)으로 촬영, 1950년대 적외선 사진(PAM) — 이스라엘 유물청 리언 레비 사해사본 디지털 도서관
+     1947~1956년 발견 — 미국 국립의학도서관(NLM) 소식지
+     에스더를 뺀 구약 모든 책의 조각 — Britannica; 이사야서 큰 두루마리 66장 모두, 길이 734cm, 책의 전당 — 이스라엘 박물관(Google Arts & Culture, JNS 2026 큐레이터 인터뷰)
+     그림 속 히브리어는 이사야 1:1 첫머리(חזון ישעיהו בן אמוץ). 막대 길이는 원리를 보여 주는 그림이고 잰 값이 아니에요. 전문가 검수 전이에요. -->
+<style>
+:root {
+  --parch: #4E3D2C; --parch-edge: #6B5640; --carbon: #261D15; --parch-ir: #D8D0C2; --carbon-ir: #1C1611;
+  --lamp: #E0B24A; --nir: #A3324A; --bar-p: #B9A27C; --bar-i: #4A3C30; --panel: #EFE8DC;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --nir: #F07C94; --bar-p: #D3B98A; --bar-i: #8A7A6A; --panel: #1E2440; --parch-edge: #8A7258; }
+}
+.he { font-family: "FreeSerif", "Times New Roman", "David", "Noto Serif Hebrew", serif; font-size: 34px; }
+.ray { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.ray.flow { stroke-dasharray: 7 9; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -16; } }
+.bar { transition: width .6s ease; }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>안 보이던 글자가 왜 다른 빛에서는 보일까</h1>
+  <p class="lead">1947년부터 1956년 사이, 사해 북서쪽 기슭의 쿰란 근처 동굴들에서 2,000년이 넘은 두루마리 조각들이 나왔어요. 이것을 ‘사해사본’이라고 불러요. 어떤 조각은 가죽이 까맣게 바래 글자가 보이지 않아요. 그런데 사람 눈에 보이지 않는 빛을 비추면 글자가 다시 나타나요. 네 단계로 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">바랜 양피지의 글자를 근적외선으로 읽는 네 단계</title>
+      <desc id="svgDesc">검게 바랜 양피지 조각에 보통 빛과 근적외선을 비추고, 되돌아오는 빛의 양과 카메라에 찍힌 모습을 견주는 그림. 마지막 단계는 여러 파장으로 여러 번 찍는 모습과 빛의 파장 띠</desc>
+      <defs>
+        <path id="frag" d="M70 130 L120 118 L170 126 L230 114 L300 124 L318 160 L310 210 L326 262 L260 276 L200 268 L130 280 L84 264 L66 220 L78 178 Z"/>
+        <linearGradient id="spec" x1="0" x2="1">
+          <stop offset="0" stop-color="#7B4FD0"/><stop offset=".2" stop-color="#3B6FE0"/><stop offset=".4" stop-color="#2FA35B"/>
+          <stop offset=".6" stop-color="#E4C53A"/><stop offset=".8" stop-color="#E5862E"/><stop offset="1" stop-color="#D23B2E"/>
+        </linearGradient>
+        <pattern id="nirHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--panel)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--nir)" stroke-width="3"/></pattern>
+      </defs>
+
+      <!-- 1~3단계: 양피지 조각 -->
+      <g data-on="1 2 3">
+        <use href="#frag" fill="var(--parch)" stroke="var(--parch-edge)" stroke-width="2"/>
+        <text class="he" x="195" y="190" text-anchor="middle" direction="rtl" style="fill:var(--carbon)">חזון ישעיהו</text>
+        <text class="he" x="195" y="242" text-anchor="middle" direction="rtl" style="fill:var(--carbon)">בן אמוץ</text>
+      </g>
+      <g data-on="1">
+        <text x="196" y="306" class="lb" text-anchor="middle">2,000년이 넘은 양피지 조각</text>
+        <path d="M196 92 L 196 160" stroke="var(--ink3)" stroke-width="1.4" fill="none"/>
+        <text x="196" y="66" class="sm" text-anchor="middle">검은 먹 글자</text>
+        <text x="196" y="84" class="xs wide-only" text-anchor="middle">(바탕과 거의 같은 색)</text>
+        <rect x="440" y="70" width="210" height="170" rx="10" fill="var(--panel)"/>
+        <text x="545" y="100" class="sm" text-anchor="middle">눈으로 보면</text>
+        <g transform="translate(437 64) scale(0.5)"><use href="#frag" fill="var(--parch)"/><text class="he" x="195" y="190" text-anchor="middle" direction="rtl" style="fill:#3A2D21">חזון ישעיהו</text><text class="he" x="195" y="242" text-anchor="middle" direction="rtl" style="fill:#3A2D21">בן אמוץ</text></g>
+      </g>
+
+      <!-- 2단계: 보통 빛 -->
+      <g data-on="2">
+        <circle cx="96" cy="44" r="16" fill="var(--lamp)"/><text x="122" y="40" class="sm">보통 빛</text>
+        <path class="ray flow" d="M108 58 L170 150" stroke="#3B6FE0"/>
+        <path class="ray flow" d="M112 56 L200 150" stroke="#2FA35B"/>
+        <path class="ray flow" d="M116 54 L230 150" stroke="#D23B2E"/>
+        <path class="ray" d="M206 150 L232 108" stroke="var(--ink3)" stroke-dasharray="2 4"/>
+        <text x="240" y="98" class="xs">되돌아오는 빛이</text><text x="240" y="114" class="xs">아주 적어요</text>
+      </g>
+      <!-- 3단계: 근적외선 -->
+      <g data-on="3">
+        <circle cx="96" cy="44" r="16" fill="none" stroke="var(--nir)" stroke-width="3" stroke-dasharray="4 3"/>
+        <text x="122" y="36" class="sm">근적외선</text>
+        <text x="122" y="52" class="xs">(눈에 안 보여요)</text>
+        <path class="ray flow" d="M108 58 L170 150" stroke="var(--nir)"/>
+        <path class="ray flow" d="M112 56 L200 150" stroke="var(--nir)"/>
+        <path class="ray flow" d="M116 54 L230 150" stroke="var(--nir)"/>
+        <path class="ray flow" d="M206 150 L 300 60" stroke="var(--nir)"/>
+        <path class="ray flow" d="M236 150 L 316 66" stroke="var(--nir)"/>
+        <rect x="300" y="36" width="34" height="24" rx="5" fill="var(--ink2)"/><circle cx="317" cy="48" r="7" fill="var(--panel)"/>
+        <text x="317" y="26" class="xs" text-anchor="middle">근적외선 카메라</text>
+      </g>
+      <!-- 2~3단계: 오른쪽 견주기 판 -->
+      <g data-on="2 3">
+        <rect x="430" y="18" width="232" height="286" rx="12" fill="var(--panel)"/>
+        <text x="546" y="44" class="lb" text-anchor="middle">되돌아오는 빛</text>
+        <text x="446" y="78" class="sm">가죽</text>
+        <rect x="490" y="66" width="150" height="14" rx="4" fill="var(--rule)"/>
+        <rect id="barP" class="bar" x="490" y="66" width="24" height="14" rx="4" fill="var(--bar-p)"/>
+        <text x="446" y="106" class="sm">먹</text>
+        <rect x="490" y="94" width="150" height="14" rx="4" fill="var(--rule)"/>
+        <rect id="barI" class="bar" x="490" y="94" width="14" height="14" rx="4" fill="var(--bar-i)"/>
+        <text x="546" y="140" class="sm" text-anchor="middle">카메라에 찍힌 모습</text>
+        <g transform="translate(428 92) scale(0.6)">
+          <use href="#frag" id="camFrag" fill="var(--parch)"/>
+          <text id="camT1" class="he" x="195" y="190" text-anchor="middle" direction="rtl" style="fill:#33281D">חזון ישעיהו</text>
+          <text id="camT2" class="he" x="195" y="242" text-anchor="middle" direction="rtl" style="fill:#33281D">בן אמוץ</text>
+        </g>
+      </g>
+
+      <!-- 4단계: 여러 빛으로 여러 번 -->
+      <g data-on="4">
+        <text x="340" y="34" class="lb" text-anchor="middle">한 조각을 여러 빛으로 여러 번 찍어요</text>
+        <g id="shots"></g>
+        <rect x="60" y="232" width="336" height="18" fill="url(#spec)"/>
+        <rect x="396" y="232" width="224" height="18" fill="url(#nirHatch)"/>
+        <rect x="60" y="232" width="560" height="18" fill="none" stroke="var(--ink3)" stroke-width="1"/>
+        <text x="60" y="270" class="xs">400nm</text>
+        <text x="396" y="270" class="xs" text-anchor="middle">700nm</text>
+        <text x="620" y="270" class="xs" text-anchor="end">1,000nm</text>
+        <text x="228" y="292" class="sm" text-anchor="middle">눈에 보이는 빛</text>
+        <text x="508" y="292" class="sm" text-anchor="middle">근적외선 (눈에 안 보여요)</text>
+      </g>
+    </svg>
+    <div class="cap" aria-live="polite">
+      <p data-cap="1">1. 사해사본의 많은 조각은 양 같은 짐승의 가죽(양피지)에 그을음으로 만든 검은 먹으로 썼어요. 오랜 세월에 가죽이 까맣게 바래서, 이제는 검은 글자와 바탕이 거의 같은 색이 됐어요.</p>
+      <p data-cap="2">2. 보통 빛을 비추면, 바랜 가죽도 검은 먹도 빛을 거의 다 삼켜 버려요. 둘 다 어둡게 보이니 눈으로 보아도, 사진을 찍어도 글자를 가려내기 어려워요.</p>
+      <p data-cap="3">3. 눈에 보이지 않는 빛, 근적외선을 비추면 달라져요. 가죽은 이 빛을 훨씬 많이 되돌려 보내 밝아지는데, 탄소로 된 먹은 여전히 빛을 삼켜요. 근적외선 카메라로 찍으면 검은 글자가 다시 또렷이 드러나요.</p>
+      <p data-cap="4">4. 이스라엘 유물청은 구글과 함께 사해사본 약 930개 사본의 조각들을 여러 파장의 빛으로 찍어 인터넷에 올리고 있어요. 근적외선 사진 덕분에 바래서 안 보이던 글자도 다시 읽을 수 있어요.</p>
+    </div>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 바랜 가죽</button>
+      <button type="button" data-s="2" aria-pressed="false">2 보통 빛</button>
+      <button type="button" data-s="3" aria-pressed="false">3 근적외선</button>
+      <button type="button" data-s="4" aria-pressed="false">4 여러 빛으로 찍기</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>빛에도 색이 있어요</h2>
+  <p>무지개의 여러 색은 빛의 파장이 서로 달라서 생겨요. 빨강보다 파장이 긴 빛은 사람 눈에 보이지 않는데, 이것을 적외선이라고 해요. 그중 빨강 바로 바깥의 빛이 근적외선이에요.</p>
+  <p>같은 물건이라도 빛의 파장에 따라 빛을 되돌려 보내는 정도가 달라요. 그래서 비추는 빛을 바꾸면, 보통 빛에서는 안 보이던 것이 보이기도 해요.</p>
+
+  <h2>1950년대부터 쓴 방법</h2>
+  <p>사해사본 조각들을 처음 맞춰 보던 1950년대 학자들도 적외선 사진을 찍어 남겼어요. 1990년대에는 미국 항공우주국(NASA) 제트추진연구소의 연구자가 인공위성에서 쓰던 ‘다중분광 영상’ 기술을 사해사본에 써 보았어요. 거의 안 보이던 글자가 900nm 빛에서 또렷이 드러났어요.</p>
+
+  <h2>이사야서 큰 두루마리</h2>
+  <p>사해사본에는 에스더서를 뺀 구약 모든 책의 조각이 들어 있어요. 그중 ‘이사야서 큰 두루마리’는 66장이 모두 남아 있는, 지금까지 찾은 가장 온전한 성경 사본이에요. 길이가 7m가 넘고, 지금은 예루살렘 이스라엘 박물관의 ‘책의 전당’에 있어요.</p>
+  <p>그림 속 글자는 이사야서 1장 1절 첫머리, ‘아모스의 아들 이사야의 이상’을 오늘날 쓰는 히브리 글자로 적은 것이에요.</p>
+  <p class="ref">이사야 1:1 (그림 속 글자)</p>
+
+  <h2>직접 해 보기</h2>
+  <p>시뮬레이터에서는 비추는 빛의 파장과 가죽이 바랜 정도를 바꾸고, 돋보기를 움직여 볼 수 있어요. 글자를 긁어내고 그 위에 다시 쓴 양피지(팔림프세스트)를 읽는 실험도 있어요.</p>
+  <a class="try" href="../science-labs/lab_03.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+  <div class="rel"><a href="https://www.deadseascrolls.org.il/" target="_blank" rel="noopener">리언 레비 사해사본 디지털 도서관 ↗</a></div>
+
+  <div class="note">
+    <p>사해사본 사진은 이스라엘 유물청에 권리가 있어서 이 쪽에 싣지 않았어요. 실제 조각과 근적외선 사진은 위의 디지털 도서관에서 볼 수 있어요.</p>
+    <p>그림 속 막대 길이는 원리를 보여 주려고 그린 것이고, 실제로 잰 값이 아니에요. 이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  // 4단계 작은 사진 여섯 장: 파장이 길어질수록 글자가 또렷해져요
+  var g = document.getElementById('shots');
+  var names = ['보라', '파랑', '초록', '빨강', '근적외선', '근적외선'];
+  var bgs = ['#3E3024', '#45362A', '#4A3A2C', '#5E4B39', '#A89C8A', '#D8D0C2'];
+  for (var i = 0; i < 6; i++) {
+    var x = 66 + i * 94;
+    var gg = document.createElementNS(NS, 'g');
+    gg.setAttribute('transform', 'translate(' + x + ' 56)');
+    var r = document.createElementNS(NS, 'rect');
+    r.setAttribute('width', '80'); r.setAttribute('height', '100'); r.setAttribute('rx', '6'); r.setAttribute('fill', 'var(--panel)');
+    gg.appendChild(r);
+    var u = document.createElementNS(NS, 'g');
+    u.setAttribute('transform', 'translate(-14 -18) scale(0.33)');
+    var f = document.createElementNS(NS, 'use'); f.setAttribute('href', '#frag'); f.setAttribute('fill', bgs[i]); u.appendChild(f);
+    ['חזון ישעיהו', 'בן אמוץ'].forEach(function (s, k) {
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'he'); t.setAttribute('x', '195'); t.setAttribute('y', String(190 + k * 52));
+      t.setAttribute('text-anchor', 'middle'); t.setAttribute('direction', 'rtl'); t.style.fill = '#221A13';
+      t.textContent = s; u.appendChild(t);
+    });
+    gg.appendChild(u);
+    var lab = document.createElementNS(NS, 'text');
+    lab.setAttribute('x', '40'); lab.setAttribute('y', '124'); lab.setAttribute('text-anchor', 'middle'); lab.setAttribute('class', 'xs');
+    lab.textContent = names[i]; gg.appendChild(lab);
+    g.appendChild(gg);
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  window.onExplainStep = function (n) {
+    var nir = n === 3;
+    $('barP').setAttribute('width', nir ? '132' : '22');
+    $('barI').setAttribute('width', nir ? '16' : '14');
+    $('camFrag').setAttribute('fill', nir ? 'var(--parch-ir)' : 'var(--parch)');
+    $('camT1').style.fill = nir ? 'var(--carbon-ir)' : '#33281D';
+    $('camT2').style.fill = nir ? 'var(--carbon-ir)' : '#33281D';
+  };
+})();
+</script>
+<script src="explain.js?v=1"></script>
+</body>
+</html>

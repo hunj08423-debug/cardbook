@@ -1,0 +1,1866 @@
+{
+  "schemaVersion": "2.0.0",
+  "title": "고대·중세·근대 자연과학 마이크로 물리 실험실 20종 생태계 비침습 연동 매니페스트",
+  "totalLabs": 20,
+  "siblingRepositories": {
+    "bibleJourney": "../bible-journey",
+    "cardbook": "../cardbook",
+    "hun": "../hun"
+  },
+  "verificationStats": {
+    "verifiedBibleChapterLinks": 88,
+    "verifiedCardbookCardLinks": 52,
+    "verifiedCardbookStudyLinks": 9,
+    "verifiedHunThinkerLinks": 20,
+    "verifiedHunSceneLinks": 29
+  },
+  "labs": [
+    {
+      "labId": "lab_01",
+      "file": "lab_01.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "히스기야 수로(실로암 터널) 533m 양방향 굴착 음향 유도 및 구배(0.06%) 유속 시뮬레이터",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_01.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "열왕기하 20:20·역대하 32:30 기혼 샘 상류 수로 굴착 및 요한복음 9:7 실로암 못 현장 물리 해설",
+          "chapters": [
+            {
+              "ref": "2KI.20",
+              "bookKo": "열왕기하",
+              "chapter": 20,
+              "route": "../bible/index.html#/2KI/20"
+            },
+            {
+              "ref": "2CH.32",
+              "bookKo": "역대하",
+              "chapter": 32,
+              "route": "../bible/index.html#/2CH/32"
+            },
+            {
+              "ref": "ISA.22",
+              "bookKo": "이사야",
+              "chapter": 22,
+              "route": "../bible/index.html#/ISA/22"
+            },
+            {
+              "ref": "JHN.9",
+              "bookKo": "요한복음",
+              "chapter": 9,
+              "route": "../bible/index.html#/JHN/9"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "mon3-fountains",
+              "title": "스켈강 물줄기 위에 지은 파운틴스 시토회 수도원",
+              "chapter": "abbey",
+              "route": "../index.html#c-mon3-fountains"
+            },
+            {
+              "id": "pas3-bethphage",
+              "title": "예루살렘 올리브산 베트파게에서 성안까지 — 종려주일 올리브 가지 행렬",
+              "chapter": "easter",
+              "route": "../index.html#c-pas3-bethphage"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-archaeology-evidence-accordion",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "inerrancy",
+              "topic": "성경 읽기",
+              "route": "../hun/feel.html?scene=inerrancy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_02",
+      "file": "lab_02.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "고대 지중해 곡물선 사각돛 양력·항력 및 가을 북동 돌풍(유라굴로) 표류 벡터 계산기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_02.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "사도행전 27:14–27 유라굴로 광풍과 가우다→몰타 476.6해리 14일 표류 항적 재현",
+          "chapters": [
+            {
+              "ref": "ACT.27",
+              "bookKo": "사도행전",
+              "chapter": 27,
+              "route": "../bible/index.html#/ACT/27"
+            },
+            {
+              "ref": "ACT.28",
+              "bookKo": "사도행전",
+              "chapter": 28,
+              "route": "../bible/index.html#/ACT/28"
+            },
+            {
+              "ref": "JON.1",
+              "bookKo": "요나",
+              "chapter": 1,
+              "route": "../bible/index.html#/JON/1"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "ks-jeju",
+              "title": "제주 김대건 신부 표착기념관",
+              "chapter": "korea",
+              "route": "../index.html#c-ks-jeju"
+            },
+            {
+              "id": "kc-nabawi",
+              "title": "익산 나바위성당",
+              "chapter": "korea",
+              "route": "../index.html#c-kc-nabawi"
+            },
+            {
+              "id": "hymn-well",
+              "title": "내 평생에 가는 길",
+              "chapter": "song",
+              "route": "../index.html#c-hymn-well"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-context-simulator",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "loaves",
+              "topic": "기적과 복음서",
+              "route": "../hun/feel.html?scene=loaves"
+            },
+            {
+              "id": "suffer",
+              "topic": "고난과 하나님",
+              "route": "../hun/feel.html?scene=suffer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_03",
+      "file": "lab_03.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "사해사본·팔림프세스트 양피지 가시광선 vs 940nm 근적외선(NIR) 다중스펙트럼 탄화 먹물 판독 루페",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_03.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "manuscript-loupe-panel",
+          "anchorVerseNote": "쿰란 대이사야서 두루마리 탄화 먹물 판독 및 시나이 팔림프세스트 하층 복음서 광학 복원",
+          "chapters": [
+            {
+              "ref": "ISA.40",
+              "bookKo": "이사야",
+              "chapter": 40,
+              "route": "../bible/index.html#/ISA/40"
+            },
+            {
+              "ref": "ISA.53",
+              "bookKo": "이사야",
+              "chapter": 53,
+              "route": "../bible/index.html#/ISA/53"
+            },
+            {
+              "ref": "JER.36",
+              "bookKo": "예레미야",
+              "chapter": 36,
+              "route": "../bible/index.html#/JER/36"
+            },
+            {
+              "ref": "LUK.4",
+              "bookKo": "누가복음",
+              "chapter": 4,
+              "route": "../bible/index.html#/LUK/4"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "ob-qumran",
+              "title": "사해 사본",
+              "chapter": "word",
+              "route": "../deep/ob-qumran.html"
+            },
+            {
+              "id": "keep-sinai",
+              "title": "시나이의 쌍둥이 자매",
+              "chapter": "word",
+              "route": "../deep/keep-sinai.html"
+            },
+            {
+              "id": "book-sinaiticus",
+              "title": "시나이 사본",
+              "chapter": "word",
+              "route": "../deep/book-sinaiticus.html"
+            },
+            {
+              "id": "bb-stone",
+              "title": "래리 스톤 『성경 번역의 역사』",
+              "chapter": "word",
+              "route": "../deep/bb-stone.html"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-manuscript-loupe",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "inerrancy",
+              "topic": "성경 읽기",
+              "route": "../hun/feel.html?scene=inerrancy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_04",
+      "file": "lab_04.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "고대 근동 양팔 저울과 실물 석제 분동(세겔·미나·달란트) 및 곡물 되(오멜·에바) 체감 비교기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_04.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "lexicon-metrology-widget",
+          "anchorVerseNote": "출애굽기 16:36 오멜·에바, 신명기 25:13–15·아모스 8:5 공정한 저울추와 세겔·달란트 실측 체감",
+          "chapters": [
+            {
+              "ref": "EXO.16",
+              "bookKo": "출애굽기",
+              "chapter": 16,
+              "route": "../bible/index.html#/EXO/16"
+            },
+            {
+              "ref": "EXO.38",
+              "bookKo": "출애굽기",
+              "chapter": 38,
+              "route": "../bible/index.html#/EXO/38"
+            },
+            {
+              "ref": "DEU.25",
+              "bookKo": "신명기",
+              "chapter": 25,
+              "route": "../bible/index.html#/DEU/25"
+            },
+            {
+              "ref": "PRO.11",
+              "bookKo": "잠언",
+              "chapter": 11,
+              "route": "../bible/index.html#/PRO/11"
+            },
+            {
+              "ref": "AMO.8",
+              "bookKo": "아모스",
+              "chapter": 8,
+              "route": "../bible/index.html#/AMO/8"
+            },
+            {
+              "ref": "EZK.45",
+              "bookKo": "에스겔",
+              "chapter": 45,
+              "route": "../bible/index.html#/EZK/45"
+            },
+            {
+              "ref": "MAT.25",
+              "bookKo": "마태복음",
+              "chapter": 25,
+              "route": "../bible/index.html#/MAT/25"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "ren-brancacci",
+              "title": "마사초와 브랑카치 예배당 「성전세」",
+              "chapter": "art",
+              "route": "../index.html#c-ren-brancacci"
+            },
+            {
+              "id": "pas-judas",
+              "title": "유다의 입맞춤",
+              "chapter": "easter",
+              "route": "../deep/pas-judas.html"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-historical-note",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "hypo",
+              "topic": "교회의 잘못",
+              "route": "../hun/feel.html?scene=hypo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_05",
+      "file": "lab_05.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "1세기 로마·유대 올리브 착유기 지렛대(레버리지) 하중 토크 및 추출 압력 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_05.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "출애굽기 27:20 등잔용 순결한 찧은 감람유(셰멘 카티트)와 겟세마네(‘기름틀’) 지렛대 압착 역학",
+          "chapters": [
+            {
+              "ref": "EXO.27",
+              "bookKo": "출애굽기",
+              "chapter": 27,
+              "route": "../bible/index.html#/EXO/27"
+            },
+            {
+              "ref": "MAT.26",
+              "bookKo": "마태복음",
+              "chapter": 26,
+              "route": "../bible/index.html#/MAT/26"
+            },
+            {
+              "ref": "MRK.14",
+              "bookKo": "마가복음",
+              "chapter": 14,
+              "route": "../bible/index.html#/MRK/14"
+            },
+            {
+              "ref": "LUK.22",
+              "bookKo": "누가복음",
+              "chapter": 22,
+              "route": "../bible/index.html#/LUK/22"
+            },
+            {
+              "ref": "ROM.11",
+              "bookKo": "로마서",
+              "chapter": 11,
+              "route": "../bible/index.html#/ROM/11"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "east2-marsaba",
+              "title": "유대 광야 벼랑 1,500년 마르 사바 수도원",
+              "chapter": "east",
+              "route": "../index.html#c-east2-marsaba"
+            },
+            {
+              "id": "pas3-bethphage",
+              "title": "예루살렘 올리브산 베트파게에서 성안까지 — 종려주일 올리브 가지 행렬",
+              "chapter": "easter",
+              "route": "../index.html#c-pas3-bethphage"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-historical-note",
+          "thinkerRooms": [
+            {
+              "slug": "dostoevsky-weil",
+              "roman": "V",
+              "nameKo": "도스토옙스키와 시몬 베유",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/dostoevsky-weil.html",
+              "cardbookStudyRoute": "../study/dostoevsky-weil.html"
+            }
+          ],
+          "newThinkers": [
+            {
+              "id": "thinker-bonhoeffer",
+              "nameKo": "디트리히 본회퍼",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "prayer",
+              "topic": "기도 응답",
+              "route": "../hun/feel.html?scene=prayer"
+            },
+            {
+              "id": "suffer",
+              "topic": "고난과 하나님",
+              "route": "../hun/feel.html?scene=suffer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_06",
+      "file": "lab_06.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "제2성전기 예루살렘 석회암 우수 저수조(시스턴) 강우 집수량 및 회반죽 방수 수지 계산기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_06.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "예레미야 2:13 ‘물을 가두지 못하는 터진 웅덩이’와 예루살렘 석회암 시스턴 수경성 회반죽 방수 수지",
+          "chapters": [
+            {
+              "ref": "JER.2",
+              "bookKo": "예레미야",
+              "chapter": 2,
+              "route": "../bible/index.html#/JER/2"
+            },
+            {
+              "ref": "JER.38",
+              "bookKo": "예레미야",
+              "chapter": 38,
+              "route": "../bible/index.html#/JER/38"
+            },
+            {
+              "ref": "ECC.12",
+              "bookKo": "전도서",
+              "chapter": 12,
+              "route": "../bible/index.html#/ECC/12"
+            },
+            {
+              "ref": "JHN.4",
+              "bookKo": "요한복음",
+              "chapter": 4,
+              "route": "../bible/index.html#/JHN/4"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "east2-marsaba",
+              "title": "유대 광야 벼랑 1,500년 마르 사바 수도원",
+              "chapter": "east",
+              "route": "../index.html#c-east2-marsaba"
+            },
+            {
+              "id": "mon3-fountains",
+              "title": "스켈강 물줄기 위에 지은 파운틴스 시토회 수도원",
+              "chapter": "abbey",
+              "route": "../index.html#c-mon3-fountains"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-metaphor-lab",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "fade",
+              "topic": "믿음이 사라진 것 같아요",
+              "route": "../hun/feel.html?scene=fade"
+            },
+            {
+              "id": "canaan",
+              "topic": "교회 안 가도 믿을 수 있잖아요",
+              "route": "../hun/feel.html?scene=canaan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_07",
+      "file": "lab_07.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "고대 수금(킨노르) 현의 길이·장력 비례와 피타고라스 순정 음정 배음 파형 합성기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_07.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "psalm-acoustics-drawer",
+          "anchorVerseNote": "사무엘상 16:23 다윗의 수금(킨노르)과 시편 찬양 악기의 양창자 현 정수비 협화 배음 합성",
+          "chapters": [
+            {
+              "ref": "1SA.16",
+              "bookKo": "사무엘상",
+              "chapter": 16,
+              "route": "../bible/index.html#/1SA/16"
+            },
+            {
+              "ref": "PSA.33",
+              "bookKo": "시편",
+              "chapter": 33,
+              "route": "../bible/index.html#/PSA/33"
+            },
+            {
+              "ref": "PSA.92",
+              "bookKo": "시편",
+              "chapter": 92,
+              "route": "../bible/index.html#/PSA/92"
+            },
+            {
+              "ref": "PSA.150",
+              "bookKo": "시편",
+              "chapter": 150,
+              "route": "../bible/index.html#/PSA/150"
+            },
+            {
+              "ref": "1CH.25",
+              "bookKo": "역대상",
+              "chapter": 25,
+              "route": "../bible/index.html#/1CH/25"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": "polyphony",
+          "cards": [
+            {
+              "id": "mus-guido",
+              "title": "귀도 다레초와 계이름 도레미",
+              "chapter": "song",
+              "route": "../index.html#c-mus-guido"
+            },
+            {
+              "id": "mus2-sacredharp",
+              "title": "네모·세모 음표로 마주 앉아 부르는 노래, 세이크리드 하프",
+              "chapter": "song",
+              "route": "../index.html#c-mus2-sacredharp"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "study-marginalia-lab",
+          "thinkerRooms": [
+            {
+              "slug": "augustine",
+              "roman": "I",
+              "nameKo": "아우구스티누스",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/augustine.html",
+              "cardbookStudyRoute": "../study/augustine.html"
+            }
+          ],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "depress",
+              "topic": "마음의 병과 믿음",
+              "route": "../hun/feel.html?scene=depress"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_08",
+      "file": "lab_08.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "카이사리아 고대 해안 방파제 포졸란 화산재 수경성 콘크리트 파랑 에너지 감쇠 시뮬레이터",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_08.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "사도행전 10장·25장 총독부 항구 가이사랴(세바스토스) 포졸란 수중 콘크리트 방파제 공학",
+          "chapters": [
+            {
+              "ref": "ACT.10",
+              "bookKo": "사도행전",
+              "chapter": 10,
+              "route": "../bible/index.html#/ACT/10"
+            },
+            {
+              "ref": "ACT.21",
+              "bookKo": "사도행전",
+              "chapter": 21,
+              "route": "../bible/index.html#/ACT/21"
+            },
+            {
+              "ref": "ACT.25",
+              "bookKo": "사도행전",
+              "chapter": 25,
+              "route": "../bible/index.html#/ACT/25"
+            },
+            {
+              "ref": "ACT.27",
+              "bookKo": "사도행전",
+              "chapter": 27,
+              "route": "../bible/index.html#/ACT/27"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "lit-quovadis",
+              "title": "시엔키에비치 「쿠오 바디스」",
+              "chapter": "story",
+              "route": "../index.html#c-lit-quovadis"
+            },
+            {
+              "id": "abb-michel",
+              "title": "몽생미셸",
+              "chapter": "abbey",
+              "route": "../index.html#c-abb-michel"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-historical-note",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "interfaith",
+              "topic": "이웃 종교",
+              "route": "../hun/feel.html?scene=interfaith"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_09",
+      "file": "lab_09.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "알렉산드리아 에라토스테네스 하지 정오 영침 그림자 각도와 지구 둘레 실측 기하 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_09.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "ancient-sky-geodesy-tab",
+          "anchorVerseNote": "칠십인역(LXX) 번역 도시 헬레니즘 알렉산드리아의 자연철학 지평과 지구 자오선 기하 실측",
+          "chapters": [
+            {
+              "ref": "ISA.40",
+              "bookKo": "이사야",
+              "chapter": 40,
+              "route": "../bible/index.html#/ISA/40"
+            },
+            {
+              "ref": "JOB.26",
+              "bookKo": "욥기",
+              "chapter": 26,
+              "route": "../bible/index.html#/JOB/26"
+            },
+            {
+              "ref": "PSA.19",
+              "bookKo": "시편",
+              "chapter": 19,
+              "route": "../bible/index.html#/PSA/19"
+            },
+            {
+              "ref": "ACT.18",
+              "bookKo": "사도행전",
+              "chapter": 18,
+              "route": "../bible/index.html#/ACT/18"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "ob-lxx",
+              "title": "칠십인역",
+              "chapter": "word",
+              "route": "../deep/ob-lxx.html"
+            },
+            {
+              "id": "ob-alexandrinus",
+              "title": "알렉산드리아 사본",
+              "chapter": "word",
+              "route": "../deep/ob-alexandrinus.html"
+            }
+          ],
+          "studyPages": [
+            {
+              "file": "augustine.html",
+              "route": "../study/augustine.html"
+            }
+          ]
+        },
+        "hun": {
+          "mountSlot": "study-marginalia-lab",
+          "thinkerRooms": [
+            {
+              "slug": "augustine",
+              "roman": "I",
+              "nameKo": "아우구스티누스",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/augustine.html",
+              "cardbookStudyRoute": "../study/augustine.html"
+            }
+          ],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "creation",
+              "topic": "창조와 과학",
+              "route": "../hun/feel.html?scene=creation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_10",
+      "file": "lab_10.html",
+      "series": "1탄 · 고대 근동·지중해",
+      "title": "고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_10.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "manuscript-material-panel",
+          "anchorVerseNote": "디모데후서 4:13 ‘가죽 종이에 쓴 것(양피지 코덱스)’과 요한복음 파피루스 P52의 재료역학적 대비",
+          "chapters": [
+            {
+              "ref": "2TI.4",
+              "bookKo": "디모데후서",
+              "chapter": 4,
+              "route": "../bible/index.html#/2TI/4"
+            },
+            {
+              "ref": "2JN.1",
+              "bookKo": "요한이서",
+              "chapter": 1,
+              "route": "../bible/index.html#/2JN/1"
+            },
+            {
+              "ref": "JHN.18",
+              "bookKo": "요한복음",
+              "chapter": 18,
+              "route": "../bible/index.html#/JHN/18"
+            },
+            {
+              "ref": "JER.36",
+              "bookKo": "예레미야",
+              "chapter": 36,
+              "route": "../bible/index.html#/JER/36"
+            },
+            {
+              "ref": "REV.5",
+              "bookKo": "요한계시록",
+              "chapter": 5,
+              "route": "../bible/index.html#/REV/5"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": "p52",
+          "cards": [
+            {
+              "id": "arch-p52",
+              "title": "요한복음 파피루스 조각 P52",
+              "chapter": "word",
+              "route": "../index.html#c-arch-p52"
+            },
+            {
+              "id": "lib-beatty",
+              "title": "체스터 비티 도서관과 성경 파피루스",
+              "chapter": "word",
+              "route": "../deep/lib-beatty.html"
+            },
+            {
+              "id": "book-sinaiticus",
+              "title": "시나이 사본",
+              "chapter": "word",
+              "route": "../deep/book-sinaiticus.html"
+            },
+            {
+              "id": "ob-argenteus",
+              "title": "은 성경",
+              "chapter": "word",
+              "route": "../deep/ob-argenteus.html"
+            },
+            {
+              "id": "keep-cassino",
+              "title": "몬테카시노의 책들",
+              "chapter": "word",
+              "route": "../deep/keep-cassino.html"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-manuscript-loupe",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "inerrancy",
+              "topic": "성경 읽기",
+              "route": "../hun/feel.html?scene=inerrancy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_11",
+      "file": "lab_11.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "파스칼의 기계식 계산기 ‘파스칼린(Pascaline)’ 사이클로이드 치차와 중력 폴(Sautoir) 10진 자리올림 역학 시뮬레이터",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_11.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "thinker-bridge-drawer",
+          "anchorVerseNote": "파스칼의 『메모리알』(출애굽기 3장 아브라함과 이삭과 야곱의 하나님)과 인간의 사유·기계 계산의 한계 성찰",
+          "chapters": [
+            {
+              "ref": "EXO.3",
+              "bookKo": "출애굽기",
+              "chapter": 3,
+              "route": "../bible/index.html#/EXO/3"
+            },
+            {
+              "ref": "PSA.8",
+              "bookKo": "시편",
+              "chapter": 8,
+              "route": "../bible/index.html#/PSA/8"
+            },
+            {
+              "ref": "ECC.7",
+              "bookKo": "전도서",
+              "chapter": 7,
+              "route": "../bible/index.html#/ECC/7"
+            },
+            {
+              "ref": "ROM.5",
+              "bookKo": "로마서",
+              "chapter": 5,
+              "route": "../bible/index.html#/ROM/5"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "study-interactive-plate",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "sci2-pascal",
+              "title": "블레즈 파스칼의 계산기 파스칼린과 외투 안 양피지 메모",
+              "chapter": "word",
+              "route": "../index.html#c-sci2-pascal"
+            }
+          ],
+          "studyPages": [
+            {
+              "file": "pascal.html",
+              "route": "../study/pascal.html"
+            }
+          ]
+        },
+        "hun": {
+          "mountSlot": "thinker-room-primary-lab",
+          "thinkerRooms": [
+            {
+              "slug": "pascal",
+              "roman": "II",
+              "nameKo": "블레즈 파스칼",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/pascal.html",
+              "cardbookStudyRoute": "../study/pascal.html"
+            }
+          ],
+          "newThinkers": [
+            {
+              "id": "thinker-kierkegaard",
+              "nameKo": "쇠렌 키르케고르",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "fade",
+              "topic": "믿음이 사라진 것 같아요",
+              "route": "../hun/feel.html?scene=fade"
+            },
+            {
+              "id": "creation",
+              "topic": "창조와 과학",
+              "route": "../hun/feel.html?scene=creation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_12",
+      "file": "lab_12.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "제임스 클러크 맥스웰의 3원색 회전 색팽이(Color Top) 및 타탄 리본 RGB 가산혼합 색도 좌표 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_12.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "thinker-bridge-drawer",
+          "anchorVerseNote": "빛과 전자기장, 3원색 색각의 수학적 질서를 탐구한 맥스웰과 캐번디시 연구소 시편 111:2 현판의 자연철학",
+          "chapters": [
+            {
+              "ref": "GEN.1",
+              "bookKo": "창세기",
+              "chapter": 1,
+              "route": "../bible/index.html#/GEN/1"
+            },
+            {
+              "ref": "GEN.9",
+              "bookKo": "창세기",
+              "chapter": 9,
+              "route": "../bible/index.html#/GEN/9"
+            },
+            {
+              "ref": "PSA.111",
+              "bookKo": "시편",
+              "chapter": 111,
+              "route": "../bible/index.html#/PSA/111"
+            },
+            {
+              "ref": "JAS.1",
+              "bookKo": "야고보서",
+              "chapter": 1,
+              "route": "../bible/index.html#/JAS/1"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "study-interactive-plate",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "gl-chartres",
+              "title": "샤르트르의 장미창과 셀로판 창",
+              "chapter": "art",
+              "route": "../index.html#c-gl-chartres"
+            }
+          ],
+          "studyPages": [
+            {
+              "file": "maxwell.html",
+              "route": "../study/maxwell.html"
+            }
+          ]
+        },
+        "hun": {
+          "mountSlot": "thinker-room-primary-lab",
+          "thinkerRooms": [
+            {
+              "slug": "maxwell",
+              "roman": "III",
+              "nameKo": "제임스 클러크 맥스웰",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/maxwell.html",
+              "cardbookStudyRoute": "../study/maxwell.html"
+            }
+          ],
+          "newThinkers": [
+            {
+              "id": "thinker-faraday",
+              "nameKo": "마이클 패러데이",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "creation",
+              "topic": "창조와 과학",
+              "route": "../hun/feel.html?scene=creation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_13",
+      "file": "lab_13.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "조르주 르메트르 팽창 우주 방정식과 은하 후퇴 거리별 스펙트럼 적색편이(z)·허블-르메트르 법칙 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_13.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "thinker-bridge-drawer",
+          "anchorVerseNote": "창세기 1장과 이사야의 숨으시는 하나님을 물리학에 혼합하지 않고 ‘진리에 이르는 두 길’을 제시한 르메트르의 팽창 우주 해",
+          "chapters": [
+            {
+              "ref": "GEN.1",
+              "bookKo": "창세기",
+              "chapter": 1,
+              "route": "../bible/index.html#/GEN/1"
+            },
+            {
+              "ref": "ISA.42",
+              "bookKo": "이사야",
+              "chapter": 42,
+              "route": "../bible/index.html#/ISA/42"
+            },
+            {
+              "ref": "ISA.45",
+              "bookKo": "이사야",
+              "chapter": 45,
+              "route": "../bible/index.html#/ISA/45"
+            },
+            {
+              "ref": "JOB.38",
+              "bookKo": "욥기",
+              "chapter": 38,
+              "route": "../bible/index.html#/JOB/38"
+            },
+            {
+              "ref": "PSA.19",
+              "bookKo": "시편",
+              "chapter": 19,
+              "route": "../bible/index.html#/PSA/19"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "study-interactive-plate",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "sci2-specola",
+              "title": "볼로냐 스페콜라 천문대 탑과 교황 베네딕토 14세 과학원",
+              "chapter": "word",
+              "route": "../index.html#c-sci2-specola"
+            }
+          ],
+          "studyPages": [
+            {
+              "file": "lemaitre.html",
+              "route": "../study/lemaitre.html"
+            }
+          ]
+        },
+        "hun": {
+          "mountSlot": "thinker-room-primary-lab",
+          "thinkerRooms": [
+            {
+              "slug": "lemaitre",
+              "roman": "IV",
+              "nameKo": "조르주 르메트르",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/lemaitre.html",
+              "cardbookStudyRoute": "../study/lemaitre.html"
+            }
+          ],
+          "newThinkers": [
+            {
+              "id": "thinker-polkinghorne",
+              "nameKo": "존 폴킹혼",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "creation",
+              "topic": "창조와 과학",
+              "route": "../hun/feel.html?scene=creation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_14",
+      "file": "lab_14.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "산 페트로니오 대성당 67m 바닥 자오선(Meridian Line)과 27m 천장 채광공 바늘구멍 태양 상 계절·춘분 세차 측정기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_14.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "ancient-sky-geodesy-tab",
+          "anchorVerseNote": "절기와 부활절 춘분 계산을 바로잡기 위해 대성당 본당 전체를 바늘구멍 천문대로 설계한 카시니 자오선",
+          "chapters": [
+            {
+              "ref": "GEN.1",
+              "bookKo": "창세기",
+              "chapter": 1,
+              "route": "../bible/index.html#/GEN/1"
+            },
+            {
+              "ref": "LEV.23",
+              "bookKo": "레위기",
+              "chapter": 23,
+              "route": "../bible/index.html#/LEV/23"
+            },
+            {
+              "ref": "PSA.104",
+              "bookKo": "시편",
+              "chapter": 104,
+              "route": "../bible/index.html#/PSA/104"
+            },
+            {
+              "ref": "ECC.3",
+              "bookKo": "전도서",
+              "chapter": 3,
+              "route": "../bible/index.html#/ECC/3"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "beyond-demo-upgrade-slot",
+          "beyondMod": "meridian",
+          "cards": [
+            {
+              "id": "sci-meridian",
+              "title": "볼로냐 산 페트로니오 대성당의 자오선",
+              "chapter": "word",
+              "route": "../index.html#c-sci-meridian"
+            },
+            {
+              "id": "sci2-specola",
+              "title": "볼로냐 스페콜라 천문대 탑과 교황 베네딕토 14세 과학원",
+              "chapter": "word",
+              "route": "../index.html#c-sci2-specola"
+            }
+          ],
+          "studyPages": [
+            {
+              "file": "lemaitre.html",
+              "route": "../study/lemaitre.html"
+            },
+            {
+              "file": "augustine.html",
+              "route": "../study/augustine.html"
+            }
+          ]
+        },
+        "hun": {
+          "mountSlot": "course-easter-astronomy-note",
+          "thinkerRooms": [
+            {
+              "slug": "augustine",
+              "roman": "I",
+              "nameKo": "아우구스티누스",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/augustine.html",
+              "cardbookStudyRoute": "../study/augustine.html"
+            }
+          ],
+          "newThinkers": [
+            {
+              "id": "thinker-kepler",
+              "nameKo": "요하네스 케플러",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "creation",
+              "topic": "창조와 과학",
+              "route": "../hun/feel.html?scene=creation"
+            },
+            {
+              "id": "catholic",
+              "topic": "가톨릭과 개신교",
+              "route": "../hun/feel.html?scene=catholic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_15",
+      "file": "lab_15.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "1386년 솔즈베리 대성당 무쇠 기계식 시계의 돌추 구동 토크와 버지·폴리오트(Verge & Foliot) 탈진기 관성모멘트 주기 조절기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_15.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "하루 일곱 번 성무일도 기도 시각을 알리기 위해 탄생한 중세 수도원·대성당 기계식 탈진기 시계",
+          "chapters": [
+            {
+              "ref": "PSA.119",
+              "bookKo": "시편",
+              "chapter": 119,
+              "route": "../bible/index.html#/PSA/119"
+            },
+            {
+              "ref": "ECC.3",
+              "bookKo": "전도서",
+              "chapter": 3,
+              "route": "../bible/index.html#/ECC/3"
+            },
+            {
+              "ref": "DAN.2",
+              "bookKo": "다니엘",
+              "chapter": 2,
+              "route": "../bible/index.html#/DAN/2"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "sci-salisburyclock",
+              "title": "솔즈베리 대성당의 1386년 기계식 시계",
+              "chapter": "word",
+              "route": "../index.html#c-sci-salisburyclock"
+            },
+            {
+              "id": "sci2-strasbourgclock",
+              "title": "스트라스부르 대성당 1842년 천문시계와 정오의 열두 사도 행진",
+              "chapter": "word",
+              "route": "../index.html#c-sci2-strasbourgclock"
+            },
+            {
+              "id": "abb-gallen",
+              "title": "장크트갈렌 수도원 도서관",
+              "chapter": "abbey",
+              "route": "../index.html#c-abb-gallen"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-historical-note",
+          "thinkerRooms": [],
+          "newThinkers": [
+            {
+              "id": "thinker-boyle",
+              "nameKo": "로버트 보일",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "prayer",
+              "topic": "기도 응답",
+              "route": "../hun/feel.html?scene=prayer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_16",
+      "file": "lab_16.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "고딕 성당 석조 볼트 횡추력선(Line of Thrust)과 플라잉 버트레스·웰스 대성당 X자 가위 아치 하중 분산 구조역학 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_16.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "모퉁이의 머릿돌·산 돌들이 서로 기대어 순수 압축 추력선으로 서는 고딕 석조 아치의 구조역학",
+          "chapters": [
+            {
+              "ref": "1KI.6",
+              "bookKo": "열왕기상",
+              "chapter": 6,
+              "route": "../bible/index.html#/1KI/6"
+            },
+            {
+              "ref": "PSA.118",
+              "bookKo": "시편",
+              "chapter": 118,
+              "route": "../bible/index.html#/PSA/118"
+            },
+            {
+              "ref": "ISA.28",
+              "bookKo": "이사야",
+              "chapter": 28,
+              "route": "../bible/index.html#/ISA/28"
+            },
+            {
+              "ref": "EPH.2",
+              "bookKo": "에베소서",
+              "chapter": 2,
+              "route": "../bible/index.html#/EPH/2"
+            },
+            {
+              "ref": "1PE.2",
+              "bookKo": "베드로전서",
+              "chapter": 2,
+              "route": "../bible/index.html#/1PE/2"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "mon2-wells",
+              "title": "영국 웰스 대성당 가위 아치와 백조 종줄",
+              "chapter": "abbey",
+              "route": "../index.html#c-mon2-wells"
+            },
+            {
+              "id": "house-chapelle",
+              "title": "생트샤펠",
+              "chapter": "abbey",
+              "route": "../deep/house-chapelle.html"
+            },
+            {
+              "id": "abb-michel",
+              "title": "몽생미셸",
+              "chapter": "abbey",
+              "route": "../index.html#c-abb-michel"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-architecture-lab",
+          "thinkerRooms": [],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "catholic",
+              "topic": "가톨릭과 개신교",
+              "route": "../hun/feel.html?scene=catholic"
+            },
+            {
+              "id": "canaan",
+              "topic": "교회 안 가도 믿을 수 있잖아요",
+              "route": "../hun/feel.html?scene=canaan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_17",
+      "file": "lab_17.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "중세 스테인드글라스 코발트·루비 금 나노입자 분광 투과율과 검은 H자 납선(Came)이 역광 번짐을 잡아주는 시각 대비 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_17.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "chapter-docent-drawer",
+          "anchorVerseNote": "청옥과 홍보석 같은 천상 예루살렘의 빛을 구현한 중세 색유리 나노광학과 검은 납선 윤곽의 역설",
+          "chapters": [
+            {
+              "ref": "EXO.24",
+              "bookKo": "출애굽기",
+              "chapter": 24,
+              "route": "../bible/index.html#/EXO/24"
+            },
+            {
+              "ref": "1JN.1",
+              "bookKo": "요한일서",
+              "chapter": 1,
+              "route": "../bible/index.html#/1JN/1"
+            },
+            {
+              "ref": "REV.4",
+              "bookKo": "요한계시록",
+              "chapter": 4,
+              "route": "../bible/index.html#/REV/4"
+            },
+            {
+              "ref": "REV.21",
+              "bookKo": "요한계시록",
+              "chapter": 21,
+              "route": "../bible/index.html#/REV/21"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "beyond-demo-upgrade-slot",
+          "beyondMod": "rouault",
+          "cards": [
+            {
+              "id": "art-rouault",
+              "title": "조르주 루오와 스테인드글라스 같은 검은 윤곽선",
+              "chapter": "art",
+              "route": "../index.html#c-art-rouault"
+            },
+            {
+              "id": "mad-chartres",
+              "title": "아름다운 유리창의 성모",
+              "chapter": "christmas",
+              "route": "../deep/mad-chartres.html"
+            },
+            {
+              "id": "gl-chartres",
+              "title": "샤르트르의 장미창과 셀로판 창",
+              "chapter": "art",
+              "route": "../index.html#c-gl-chartres"
+            },
+            {
+              "id": "house-chapelle",
+              "title": "생트샤펠",
+              "chapter": "abbey",
+              "route": "../deep/house-chapelle.html"
+            },
+            {
+              "id": "aa-leenamgyu",
+              "title": "이남규의 스테인드글라스",
+              "chapter": "art",
+              "route": "../deep/aa-leenamgyu.html"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "course-lent-art-lab",
+          "thinkerRooms": [
+            {
+              "slug": "dostoevsky-weil",
+              "roman": "V",
+              "nameKo": "도스토옙스키와 시몬 베유",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/dostoevsky-weil.html",
+              "cardbookStudyRoute": "../study/dostoevsky-weil.html"
+            }
+          ],
+          "newThinkers": [],
+          "scenes": [
+            {
+              "id": "suffer",
+              "topic": "고난과 하나님",
+              "route": "../hun/feel.html?scene=suffer"
+            },
+            {
+              "id": "catholic",
+              "topic": "가톨릭과 개신교",
+              "route": "../hun/feel.html?scene=catholic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_18",
+      "file": "lab_18.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "요하네스 케플러의 화성 궤도 타원 이심률과 태양-행성 연결선 면적속도 일정(제2법칙) 기하 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_18.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "thinker-bridge-drawer",
+          "anchorVerseNote": "시편 19편 ‘하늘이 하나님의 영광을 선포하고’—8각분의 관측 오차 앞에 정다면체 선입견을 내려놓은 케플러의 정직성",
+          "chapters": [
+            {
+              "ref": "GEN.1",
+              "bookKo": "창세기",
+              "chapter": 1,
+              "route": "../bible/index.html#/GEN/1"
+            },
+            {
+              "ref": "PSA.19",
+              "bookKo": "시편",
+              "chapter": 19,
+              "route": "../bible/index.html#/PSA/19"
+            },
+            {
+              "ref": "PSA.148",
+              "bookKo": "시편",
+              "chapter": 148,
+              "route": "../bible/index.html#/PSA/148"
+            },
+            {
+              "ref": "JOB.38",
+              "bookKo": "욥기",
+              "chapter": 38,
+              "route": "../bible/index.html#/JOB/38"
+            },
+            {
+              "ref": "ROM.1",
+              "bookKo": "로마서",
+              "chapter": 1,
+              "route": "../bible/index.html#/ROM/1"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "study-interactive-plate",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "sci-meridian",
+              "title": "볼로냐 산 페트로니오 대성당의 자오선",
+              "chapter": "word",
+              "route": "../index.html#c-sci-meridian"
+            },
+            {
+              "id": "sci2-strasbourgclock",
+              "title": "스트라스부르 대성당 1842년 천문시계와 정오의 열두 사도 행진",
+              "chapter": "word",
+              "route": "../index.html#c-sci2-strasbourgclock"
+            }
+          ],
+          "studyPages": [
+            {
+              "file": "maxwell.html",
+              "route": "../study/maxwell.html"
+            },
+            {
+              "file": "lemaitre.html",
+              "route": "../study/lemaitre.html"
+            }
+          ]
+        },
+        "hun": {
+          "mountSlot": "thinker-room-primary-lab",
+          "thinkerRooms": [],
+          "newThinkers": [
+            {
+              "id": "thinker-kepler",
+              "nameKo": "요하네스 케플러",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "creation",
+              "topic": "창조와 과학",
+              "route": "../hun/feel.html?scene=creation"
+            },
+            {
+              "id": "inerrancy",
+              "topic": "성경 읽기",
+              "route": "../hun/feel.html?scene=inerrancy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_19",
+      "file": "lab_19.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "로버트 보일의 J자 유리관 수은주 압력-부피 반비례(PV = k) 등온 압축 및 토리첼리 진공 기압 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_19.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "thinker-bridge-drawer",
+          "anchorVerseNote": "욥기 28:25 ‘바람의 무게를 정하시며’—자연이라는 성전에서 실험 사제로 봉사하고자 했던 보일과 파스칼의 기압 실측",
+          "chapters": [
+            {
+              "ref": "JOB.28",
+              "bookKo": "욥기",
+              "chapter": 28,
+              "route": "../bible/index.html#/JOB/28"
+            },
+            {
+              "ref": "PSA.104",
+              "bookKo": "시편",
+              "chapter": 104,
+              "route": "../bible/index.html#/PSA/104"
+            },
+            {
+              "ref": "ECC.1",
+              "bookKo": "전도서",
+              "chapter": 1,
+              "route": "../bible/index.html#/ECC/1"
+            },
+            {
+              "ref": "ROM.1",
+              "bookKo": "로마서",
+              "chapter": 1,
+              "route": "../bible/index.html#/ROM/1"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "study-interactive-plate",
+          "beyondMod": null,
+          "cards": [
+            {
+              "id": "sci2-pascal",
+              "title": "블레즈 파스칼의 계산기 파스칼린과 외투 안 양피지 메모",
+              "chapter": "word",
+              "route": "../index.html#c-sci2-pascal"
+            },
+            {
+              "id": "sci2-santospirito",
+              "title": "로마 산토 스피리토 병원 회전 요람 루오타와 천장 프레스코 약방",
+              "chapter": "word",
+              "route": "../index.html#c-sci2-santospirito"
+            }
+          ],
+          "studyPages": [
+            {
+              "file": "pascal.html",
+              "route": "../study/pascal.html"
+            }
+          ]
+        },
+        "hun": {
+          "mountSlot": "thinker-room-primary-lab",
+          "thinkerRooms": [
+            {
+              "slug": "pascal",
+              "roman": "II",
+              "nameKo": "블레즈 파스칼",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/pascal.html",
+              "cardbookStudyRoute": "../study/pascal.html"
+            }
+          ],
+          "newThinkers": [
+            {
+              "id": "thinker-boyle",
+              "nameKo": "로버트 보일",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            },
+            {
+              "id": "thinker-faraday",
+              "nameKo": "마이클 패러데이",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "creation",
+              "topic": "창조와 과학",
+              "route": "../hun/feel.html?scene=creation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "labId": "lab_20",
+      "file": "lab_20.html",
+      "series": "2탄 · 중세·근대 자연철학·건축·광학",
+      "title": "성당 건축 잔향 시간(Sabine 방정식 RT₆₀ = 0.161V/A)에 따른 그레고리오 단선 성가 공명 vs 다성음악·설교 명료도 실험기",
+      "embedProtocol": {
+        "iframeSrc": "../ancient-science-labs/lab_20.html",
+        "aspectRatio": "16/9",
+        "sandbox": "allow-scripts",
+        "powerPolicy": "IntersectionObserver auto-pause on viewport exit; WebAudio default muted"
+      },
+      "targets": {
+        "bibleJourney": {
+          "mountSlot": "psalm-acoustics-drawer",
+          "anchorVerseNote": "고린도전서 14:9 ‘알아듣기 쉬운 말’과 로마서 10:17 들음의 명료도—중세 수도원 성가 공명에서 종교개혁 설교당 음향으로의 전이",
+          "chapters": [
+            {
+              "ref": "PSA.95",
+              "bookKo": "시편",
+              "chapter": 95,
+              "route": "../bible/index.html#/PSA/95"
+            },
+            {
+              "ref": "PSA.150",
+              "bookKo": "시편",
+              "chapter": 150,
+              "route": "../bible/index.html#/PSA/150"
+            },
+            {
+              "ref": "ROM.10",
+              "bookKo": "로마서",
+              "chapter": 10,
+              "route": "../bible/index.html#/ROM/10"
+            },
+            {
+              "ref": "1CO.14",
+              "bookKo": "고린도전서",
+              "chapter": 14,
+              "route": "../bible/index.html#/1CO/14"
+            },
+            {
+              "ref": "COL.3",
+              "bookKo": "골로새서",
+              "chapter": 3,
+              "route": "../bible/index.html#/COL/3"
+            }
+          ]
+        },
+        "cardbook": {
+          "mountSlot": "card-beyond-science-tab",
+          "beyondMod": "polyphony",
+          "cards": [
+            {
+              "id": "ns-silos",
+              "title": "그레고리오 성가와 앨범 「Chant」",
+              "chapter": "song",
+              "route": "../index.html#c-ns-silos"
+            },
+            {
+              "id": "or-matthew",
+              "title": "바흐 「마태 수난곡」",
+              "chapter": "song",
+              "route": "../index.html#c-or-matthew"
+            },
+            {
+              "id": "mus2-tallis",
+              "title": "마흔 개 목소리로 쌓아 올린 소리의 성당, 스펨 인 알리움",
+              "chapter": "song",
+              "route": "../index.html#c-mus2-tallis"
+            },
+            {
+              "id": "mus2-buxtehude",
+              "title": "스무 살 바흐가 400km 걸어간 뤼베크 저녁 음악회",
+              "chapter": "song",
+              "route": "../index.html#c-mus2-buxtehude"
+            },
+            {
+              "id": "abb-bethlehem",
+              "title": "프라하 베들레헴 예배당",
+              "chapter": "abbey",
+              "route": "../index.html#c-abb-bethlehem"
+            },
+            {
+              "id": "mus3-venisancte",
+              "title": "오순절 황금 부속가 『오소서 성령이여(Veni Sancte Spiritus)』와 네 줄 네우마 악보",
+              "chapter": "song",
+              "route": "../index.html#c-mus3-venisancte"
+            }
+          ],
+          "studyPages": []
+        },
+        "hun": {
+          "mountSlot": "scene-liturgy-acoustics-lab",
+          "thinkerRooms": [
+            {
+              "slug": "augustine",
+              "roman": "I",
+              "nameKo": "아우구스티누스",
+              "hunStudyRoute": "../hun/job2-hun-expansion/study/augustine.html",
+              "cardbookStudyRoute": "../study/augustine.html"
+            }
+          ],
+          "newThinkers": [
+            {
+              "id": "thinker-bonhoeffer",
+              "nameKo": "디트리히 본회퍼",
+              "manifestPath": "../hun/job2-hun-expansion/thinkers/thinkers-6-data.json"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "catholic",
+              "topic": "가톨릭과 개신교",
+              "route": "../hun/feel.html?scene=catholic"
+            },
+            {
+              "id": "tongues",
+              "topic": "성령과 은사",
+              "route": "../hun/feel.html?scene=tongues"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>세겔 분동과 저울 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css?v=1">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_04.html) 앞에서 원리를 네 단계로 보여 줘요.
+     성경 본문: 개역한글 창 23:16, 렘 32:9–10, 신 25:13–15, 레 19:35–36, 잠 11:1, 암 8:4–6, 출 30:13, 38:26, 삼상 13:19–21 / 새번역 삼상 13:21 (bskorea.or.kr)
+     동전 전에는 금속을 저울에 달아 거래, 유다의 돔 모양 석회암 분동(기원전 8세기 끝~6세기 초), 1세겔 약 11.33g, 세겔 표시와 이집트 신관 문자 숫자 — 성전산 체질 프로젝트(바르일란 대학교) tmsifting.org
+     클레터가 모은 분동 434개, 1세겔 11.33g, '핌' 분동으로 삼상 13:21 번역이 풀림 — A. Millard, Themelios 서평(R. Kletter, Economic Keystones, 1998)
+     킹제임스 역은 pym 을 file(줄)로, 분동 발견 뒤 '삯'으로 — Biblical Archaeology Society 도서관; 핌 무게 7.18–8.13g — biblical-archaeology.org, 게제르 발굴(매캘리스터, 1900년대 초)
+     양팔 저울과 돌 분동 쓰는 법, 라기스의 베가 분동 6.1g — Center for Online Judaic Studies(cojs.org)
+     동전이 아직 쓰이지 않던 때 — 이스라엘 유물청 발굴 소식(주영 이스라엘 대사관 게시). 전문가 검수 전이에요. -->
+<style>
+:root {
+  --stone: #D9CBB0; --stone-edge: #A38D68; --silver: #BFC4CC; --silver-edge: #7E848F; --beam: #7A5A3A;
+  --grain: #D8B25A; --grain-edge: #A9822F; --warn: #C4532A; --pan: #B08A4E;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --stone: #CDBE9F; --stone-edge: #8F7A55; --silver: #AEB4BE; --silver-edge: #8A909B; --beam: #C9A271; --warn: #F0997B; --pan: #C9A271; }
+}
+.mark { fill: none; stroke: #6B5638; stroke-width: 2.2; stroke-linecap: round; }
+#fig[data-step="2"] #beam2, #fig[data-step="3"] #beam3 { animation: settle 1.6s ease-out both; transform-box: view-box; }
+#beam2 { transform-origin: 340px 96px; }
+#beam3 { transform-origin: 340px 96px; }
+@keyframes settle { 0% { transform: rotate(-7deg); } 45% { transform: rotate(3deg); } 75% { transform: rotate(-1deg); } 100% { transform: rotate(0); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>‘세겔’은 원래 무게였어요</h1>
+  <p class="lead">동전이 생기기 전, 사람들은 은을 저울에 달아서 값을 치렀어요. 그때 은의 무게를 재던 단위가 ‘세겔’이에요. 유다 왕국 사람들이 쓰던 돌 분동과 양팔 저울을 네 단계로 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">세겔 분동과 양팔 저울 네 단계</title>
+      <desc id="svgDesc">은 조각과 돔 모양 돌 분동, 수평을 이룬 양팔 저울, 무거운 가짜 분동과 작게 만든 되로 속이는 모습, 그리고 세겔·핌·베가 분동의 크기 비교</desc>
+      <defs>
+        <g id="silverPile">
+          <path d="M-30 0 l10 -9 l12 3 l-4 8 Z" /><path d="M-14 -2 l9 -12 l14 4 l-3 10 Z" /><path d="M4 0 l6 -10 l14 2 l2 8 Z"/>
+          <path d="M-22 -10 l12 -8 l9 6 l-8 8 Z"/><path d="M-4 -14 l10 -7 l10 5 l-7 8 Z"/><path d="M14 -8 l10 -6 l8 7 l-6 7 Z"/>
+        </g>
+        <g id="pan"><path d="M-46 0 Q 0 34 46 0 Z" fill="var(--pan)"/><line x1="-46" y1="0" x2="46" y2="0" stroke="var(--beam)" stroke-width="2"/></g>
+        <g id="stand">
+          <rect x="296" y="282" width="88" height="12" rx="3" fill="var(--beam)"/>
+          <line x1="340" y1="282" x2="340" y2="92" stroke="var(--beam)" stroke-width="6"/>
+        </g>
+      </defs>
+
+      <!-- 1단계: 은 조각과 분동 -->
+      <g data-on="1">
+        <g transform="translate(180 250) scale(1.8)" fill="var(--silver)" stroke="var(--silver-edge)" stroke-width="1"><use href="#silverPile"/></g>
+        <text x="180" y="286" class="lb" text-anchor="middle">은 조각</text>
+        <path d="M262 226 L 382 226" stroke="var(--ink3)" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
+        <text x="322" y="214" class="sm" text-anchor="middle">무게를 견주어요</text>
+        <path d="M424 250 A 50 42 0 0 1 524 250 Z" fill="var(--stone)" stroke="var(--stone-edge)" stroke-width="2"/>
+        <path class="mark" d="M462 218 q 12 10 20 0 M 472 226 q 2 10 -4 18"/>
+        <text x="474" y="286" class="lb" text-anchor="middle">돌 분동</text>
+        <text x="474" y="304" class="sm" text-anchor="middle">1세겔 · 11.3g쯤</text>
+        <g transform="translate(560 70)">
+          <circle r="22" fill="none" stroke="var(--ink3)" stroke-width="2"/>
+          <circle r="14" fill="none" stroke="var(--ink3)" stroke-width="1.2"/>
+          <line x1="-18" y1="18" x2="18" y2="-18" stroke="var(--warn)" stroke-width="3"/>
+        </g>
+        <text x="560" y="114" class="sm" text-anchor="middle">동전은 아직 없었어요</text>
+        <text x="180" y="70" class="sm" text-anchor="middle">‘은 사백 세겔을 달아 … 주었더니’</text>
+        <text x="180" y="88" class="xs" text-anchor="middle">창세기 23:16</text>
+      </g>
+
+      <!-- 2단계: 수평을 이룬 저울 -->
+      <g data-on="2">
+        <use href="#stand"/>
+        <g id="beam2">
+          <line x1="190" y1="96" x2="490" y2="96" stroke="var(--beam)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M190 96 L 150 214 M190 96 L 230 214 M490 96 L 450 214 M490 96 L 530 214" stroke="var(--ink3)" stroke-width="1.2"/>
+          <use href="#pan" x="190" y="214"/>
+          <use href="#pan" x="490" y="214"/>
+          <path d="M160 214 A 30 26 0 0 1 220 214 Z" fill="var(--stone)" stroke="var(--stone-edge)" stroke-width="2"/>
+          <g transform="translate(492 214) scale(1.15)" fill="var(--silver)" stroke="var(--silver-edge)" stroke-width="1"><use href="#silverPile"/></g>
+        </g>
+        <circle cx="340" cy="96" r="7" fill="var(--leaf)" stroke="var(--beam)" stroke-width="3"/>
+        <text x="190" y="262" class="lb" text-anchor="middle">분동</text>
+        <text x="490" y="262" class="lb" text-anchor="middle">은</text>
+        <text x="340" y="58" class="sm" text-anchor="middle">저울대가 수평이면 무게가 같아요</text>
+      </g>
+
+      <!-- 3단계: 속이는 장사꾼 -->
+      <g data-on="3">
+        <use href="#stand"/>
+        <g id="beam3">
+          <line x1="190" y1="96" x2="490" y2="96" stroke="var(--beam)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M190 96 L 150 214 M190 96 L 230 214 M490 96 L 450 214 M490 96 L 530 214" stroke="var(--ink3)" stroke-width="1.2"/>
+          <use href="#pan" x="190" y="214"/>
+          <use href="#pan" x="490" y="214"/>
+          <path d="M150 214 A 40 34 0 0 1 230 214 Z" fill="var(--stone)" stroke="var(--warn)" stroke-width="2.4"/>
+          <g transform="translate(492 214) scale(1.6)" fill="var(--silver)" stroke="var(--silver-edge)" stroke-width="1"><use href="#silverPile"/></g>
+        </g>
+        <circle cx="340" cy="96" r="7" fill="var(--leaf)" stroke="var(--beam)" stroke-width="3"/>
+        <text x="190" y="262" class="lb" text-anchor="middle">무거운 가짜 ‘세겔’</text>
+        <text x="490" y="262" class="lb" text-anchor="middle">은을 더 내요</text>
+        <g transform="translate(600 64)">
+          <path d="M-26 -6 L26 -6 L20 40 L-20 40 Z" fill="none" stroke="var(--grain-edge)" stroke-width="2"/>
+          <path d="M-22 16 L22 16 L20 40 L-20 40 Z" fill="var(--grain)"/>
+        </g>
+        <text x="600" y="128" class="sm" text-anchor="middle">작게 만든 에바</text>
+        <text x="600" y="146" class="xs" text-anchor="middle">곡식은 덜 받아요</text>
+        <text x="96" y="58" class="sm" text-anchor="middle">아모스 8:5</text>
+      </g>
+
+      <!-- 4단계: 세겔 · 핌 · 베가 -->
+      <g data-on="4">
+        <text x="340" y="44" class="lb" text-anchor="middle">크기를 견주어 볼까요</text>
+        <path d="M86 230 A 52 44 0 0 1 190 230 Z" fill="var(--stone)" stroke="var(--stone-edge)" stroke-width="2"/>
+        <path class="mark" d="M126 198 q 12 10 20 0 M 136 206 q 2 10 -4 18"/>
+        <text x="138" y="262" class="lb" text-anchor="middle">세겔</text>
+        <text x="138" y="280" class="sm" text-anchor="middle">11.3g쯤</text>
+        <path d="M294 230 A 46 39 0 0 1 386 230 Z" fill="var(--stone)" stroke="var(--warn)" stroke-width="2.4"/>
+        <text x="340" y="262" class="lb" text-anchor="middle">핌 (פים)</text>
+        <text x="340" y="280" class="sm" text-anchor="middle">7~8g쯤 · 세겔의 3분의 2쯤</text>
+        <path d="M499 230 A 42 36 0 0 1 583 230 Z" fill="var(--stone)" stroke="var(--stone-edge)" stroke-width="2"/>
+        <text x="541" y="262" class="lb" text-anchor="middle">베가</text>
+        <text x="541" y="280" class="sm" text-anchor="middle">6g쯤 · 반 세겔</text>
+        <text x="340" y="120" class="sm" text-anchor="middle">‘핌’이라고 새긴 분동이 나와서</text>
+        <text x="340" y="138" class="sm" text-anchor="middle">사무엘상 13:21의 뜻이 풀렸어요</text>
+        <path d="M340 148 L 340 180" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <line x1="70" y1="230" x2="610" y2="230" stroke="var(--ink3)" stroke-width="1"/>
+      </g>
+    </svg>
+    <div class="cap" aria-live="polite">
+      <p data-cap="1">1. 아직 동전이 없던 때에는 은을 저울에 달아서 값을 치렀어요. 아브라함은 밭을 사면서 은 400세겔을 ‘달아’ 주었고, 예레미야도 밭값으로 은 17세겔을 저울에 달아 주었어요. 세겔은 은의 무게를 재는 단위였어요.</p>
+      <p data-cap="2">2. 양팔 저울 한쪽 접시에는 돌로 만든 분동을, 다른 쪽에는 은 조각을 올려요. 저울대가 수평이 되면 은의 무게가 분동과 같아요. 유다 왕국의 분동은 위가 둥글고 바닥이 평평한 석회암 돌이었어요.</p>
+      <p data-cap="3">3. 장사꾼이 속이는 길도 있었어요. 곡식을 담는 되(에바)는 작게, 값을 다는 분동(세겔)은 무겁게 하면, 사는 사람은 곡식을 덜 받고 은을 더 내요. 아모스는 이렇게 가난한 사람을 속이는 장사꾼들을 꾸짖었어요.</p>
+      <p data-cap="4">4. 사무엘상 13:21의 히브리어 원문에는 ‘핌’이라는 낱말이 나와요. 오랫동안 무슨 뜻인지 몰랐는데, 1900년대 초에 ‘핌’이라고 새긴 작은 분동이 땅속에서 나왔어요. 핌은 세겔의 3분의 2쯤 되는 무게였어요. 블레셋 대장장이가 농기구를 벼려 주고 받던 값이었던 거예요.</p>
+    </div>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 은을 달아서</button>
+      <button type="button" data-s="2" aria-pressed="false">2 양팔 저울</button>
+      <button type="button" data-s="3" aria-pressed="false">3 속이는 저울</button>
+      <button type="button" data-s="4" aria-pressed="false">4 핌의 수수께끼</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>분동에 새긴 표시</h2>
+  <p>유다 왕국의 돌 분동은 기원전 8세기 끝 무렵부터 6세기 초까지 쓰였어요. 많은 분동 위에는 ‘세겔’을 뜻하는 표시와 숫자가 새겨져 있어요. 학자 라즈 클레터는 이런 분동 434개를 모아 견주어 보고, 1세겔을 11.33g쯤으로 보았어요.</p>
+  <p>성경은 반 세겔을 ‘베가’라고 부르고, 한 세겔은 20게라라고 해요. 유다의 성읍 라기스에서 나온 베가 분동은 무게가 6.1g이에요.</p>
+
+  <h2>번역에 남은 흔적</h2>
+  <p>‘핌’의 뜻을 몰랐던 때의 번역에는 그 흔적이 남아 있어요. 옛 영어 성경(킹제임스 역)은 이 낱말을 쇠를 가는 ‘줄(file)’로 옮겼어요. 개역한글은 이 값을 옮기지 않았고, 새번역은 ‘삼분의 이 세겔’로 옮겼어요.</p>
+
+  <h2>성경에서</h2>
+  <p>모세의 율법은 주머니에 크고 작은 두 가지 저울추를 넣지 말고, 공정한 저울추와 되를 쓰라고 해요. 잠언은 속이는 저울은 여호와께서 미워하시고, 공평한 추는 기뻐하신다고 말해요. 아모스는 ‘에바를 작게 하고 세겔을 크게 하며 거짓 저울로 속이는’ 사람들을 꾸짖었어요.</p>
+  <p class="ref">신명기 25:13–15 · 레위기 19:35–36 · 잠언 11:1 · 아모스 8:4–6 · 창세기 23:16 · 예레미야 32:9–10 · 출애굽기 30:13, 38:26 · 사무엘상 13:19–21</p>
+
+  <h2>직접 해 보기</h2>
+  <p>시뮬레이터에서는 분동과 곡식의 양을 바꿔 가며 저울을 맞춰 볼 수 있어요. 저울대 한쪽 팔을 조금 길게 하면 어떻게 되는지도 실험해 볼 수 있어요.</p>
+  <a class="try" href="../science-labs/lab_04.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+
+  <div class="note">
+    <p>그림은 원리를 보여 주려고 단순하게 그렸어요. 분동 위의 표시는 실제 새김을 흉내 낸 것이고, 4단계 분동의 크기는 무게에 맞춰 대강 견준 것이에요.</p>
+    <p>핌과 베가의 무게는 나온 분동마다 조금씩 달라요. 이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script src="explain.js?v=1"></script>
+</body>
+</html>

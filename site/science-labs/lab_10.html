@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 10 — 고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #ECE5D5;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_09.html">‹ 이전 도판 (09)</a>
+      <a href="lab_01.html">다음 도판 (01) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 10 · Ancient Writing Media Mechanics &amp; Conservation Science · Egypt &amp; Pergamon, 3rd c. BCE – 4th c. CE</p>
+    <h1 class="plate-title">고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기</h1>
+    <p class="plate-subtitle">고전 적층판 이론(CLT)·차이-힐(Tsai-Hill) 파손 지수와 콜라겐 GAB 흡습 등온선에 기반한 서사 매체 역학 비교</p>
+  </header>
+
+  <section class="plate-card" aria-label="파피루스·양피지 재료 역학 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="좌측 파피루스 2겹 직교 적층 인장 시편, 중앙 양피지 습도 수축·코클링 굴곡 시편, 우측 습도별 변형·강성 특성 곡선"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>파피루스 속대 유관속 적층 섬유망(Recto/Verso) 및 유효 탄성률 곡선</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>양피지 진피 콜라겐 시트 및 상대습도(RH) 흡습 팽창·수축 변형 곡선</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>인장 응력 하중 벡터 및 파피루스 횡방향 균열 / 양피지 수축 장력</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slRh">주변 상대 습도 (RH)</label>
+          <span class="control-val" id="valRh">42 %</span>
+        </div>
+        <input type="range" id="slRh" min="15" max="90" step="1" value="42">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slLoad">시편 인장 하중 (단면적 6mm²)</label>
+          <span class="control-val" id="valLoad">48 N</span>
+        </div>
+        <input type="range" id="slLoad" min="2" max="180" step="2" value="48">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slAngle">파피루스 상·하층 적층 교차각</label>
+          <span class="control-val" id="valAngle">90 °</span>
+        </div>
+        <input type="range" id="slAngle" min="0" max="90" step="5" value="90">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="desert">이집트·쿰란 건조 동굴 보존 환경 (RH 42% · 90° 직교 적층)</button>
+      <button type="button" class="preset-btn" data-preset="unidir">단방향 평행 적층 결함 실험 (교차각 0° → 횡인장 즉시 파열)</button>
+      <button type="button" class="preset-btn" data-preset="humid">다습 해안·유럽 기후 노출 (RH 85% → 양피지 물결 코클링 변형)</button>
+      <button type="button" class="preset-btn" data-preset="arid">극건조 사막 열풍 노출 (RH 18% → 양피지 강한 수축 내응력)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">작용 인장 응력</div>
+          <div class="metric-num"><span id="mSig">8.00</span><span class="metric-unit">MPa</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">파피루스 유효 탄성률</div>
+          <div class="metric-num"><span id="mPapE">1.65</span><span class="metric-unit">GPa</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">파피루스 파단 강도 (지수)</div>
+          <div class="metric-num"><span id="mPapUlt">28.3</span><span class="metric-unit">MPa (FI <span id="mFi">0.08</span>)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">양피지 평형 함수율 (EMC)</div>
+          <div class="metric-num"><span id="mEmc">11.0</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">양피지 습도 신축 변형률</div>
+          <div class="metric-num"><span id="mHyg">-0.38</span><span class="metric-unit">%</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">수축 내응력 / 코클링 파고</div>
+          <div class="metric-num"><span id="mShr">9.45</span><span class="metric-unit">MPa (<span id="mCockle">1.40</span>mm)</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(rhPct, tensileLoadN, plyAngleDeg) {
+    const ACrossMm2 = 6.0;
+    const sigmaAppliedMpa = tensileLoadN / ACrossMm2;
+    const aw = rhPct / 100.0;
+
+    const moistModFactor = (1.0 / (1.0 + Math.exp((rhPct - 76.0) / 8.5))) * 0.65 + 0.35;
+    const dryStrengthPen = 0.82 + 0.18 / (1.0 + Math.exp(-(rhPct - 24.0) / 4.0));
+    const pFactor = moistModFactor * dryStrengthPen;
+
+    const E1 = 3200.0 * moistModFactor;
+    const E2 = 140.0 * moistModFactor;
+    const G12 = 220.0 * moistModFactor;
+    const nu12 = 0.18;
+    const nu21 = nu12 * (E2 / E1);
+    const denom = 1.0 - nu12 * nu21;
+
+    const Q11 = E1 / denom;
+    const Q22 = E2 / denom;
+    const Q12 = (nu12 * E2) / denom;
+    const Q66 = G12;
+
+    function qbarMatrix(thetaDeg) {
+      const th = (thetaDeg * Math.PI) / 180.0;
+      const c = Math.cos(th), s = Math.sin(th);
+      const c2 = c * c, s2 = s * s;
+      const c4 = c2 * c2, s4 = s2 * s2;
+      const c2s2 = c2 * s2;
+      const qb11 = Q11 * c4 + 2.0 * (Q12 + 2.0 * Q66) * c2s2 + Q22 * s4;
+      const qb22 = Q11 * s4 + 2.0 * (Q12 + 2.0 * Q66) * c2s2 + Q22 * c4;
+      const qb12 = (Q11 + Q22 - 4.0 * Q66) * c2s2 + Q12 * (c4 + s4);
+      const qb16 = (Q11 - Q12 - 2.0 * Q66) * c2 * c * s + (Q12 - Q22 + 2.0 * Q66) * c * s2 * s;
+      const qb26 = (Q11 - Q12 - 2.0 * Q66) * c * s2 * s + (Q12 - Q22 + 2.0 * Q66) * c2 * c * s;
+      const qb66 = (Q11 + Q22 - 2.0 * Q12 - 2.0 * Q66) * c2s2 + Q66 * (c4 + s4);
+      return [[qb11, qb12, qb16], [qb12, qb22, qb26], [qb16, qb26, qb66]];
+    }
+
+    const qa = qbarMatrix(0.0);
+    const qb = qbarMatrix(plyAngleDeg);
+    const AAvg = [
+      [0.5 * (qa[0][0] + qb[0][0]), 0.5 * (qa[0][1] + qb[0][1]), 0.5 * (qa[0][2] + qb[0][2])],
+      [0.5 * (qa[1][0] + qb[1][0]), 0.5 * (qa[1][1] + qb[1][1]), 0.5 * (qa[1][2] + qb[1][2])],
+      [0.5 * (qa[2][0] + qb[2][0]), 0.5 * (qa[2][1] + qb[2][1]), 0.5 * (qa[2][2] + qb[2][2])]
+    ];
+
+    const det = (
+      AAvg[0][0] * (AAvg[1][1] * AAvg[2][2] - AAvg[1][2] * AAvg[2][1]) -
+      AAvg[0][1] * (AAvg[1][0] * AAvg[2][2] - AAvg[1][2] * AAvg[2][0]) +
+      AAvg[0][2] * (AAvg[1][0] * AAvg[2][1] - AAvg[1][1] * AAvg[2][0])
+    );
+
+    const c01 = -(AAvg[1][0] * AAvg[2][2] - AAvg[1][2] * AAvg[2][0]);
+    const c11 = (AAvg[0][0] * AAvg[2][2] - AAvg[0][2] * AAvg[2][0]);
+    const c21 = -(AAvg[0][0] * AAvg[1][2] - AAvg[0][2] * AAvg[1][0]);
+
+    const epsX = (c01 / det) * sigmaAppliedMpa;
+    const epsY = (c11 / det) * sigmaAppliedMpa;
+    const gammaXy = (c21 / det) * sigmaAppliedMpa;
+    const ETransEffGpa = (1.0 / (c11 / det)) / 1000.0;
+
+    const XT = 42.0 * pFactor;
+    const YT = 2.4 * pFactor;
+    const S12 = 4.8 * pFactor;
+
+    function plyTsaiHill(thetaDeg) {
+      const th = (thetaDeg * Math.PI) / 180.0;
+      const c = Math.cos(th), s = Math.sin(th);
+      const eps1 = epsX * c * c + epsY * s * s + gammaXy * c * s;
+      const eps2 = epsX * s * s + epsY * c * c - gammaXy * c * s;
+      const gam12 = -2.0 * epsX * c * s + 2.0 * epsY * c * s + gammaXy * (c * c - s * s);
+      const sig1 = Math.max(0.0, Q11 * eps1 + Q12 * eps2);
+      const sig2 = Math.max(0.0, Q12 * eps1 + Q22 * eps2);
+      const tau12 = Math.abs(Q66 * gam12);
+      return Math.pow(sig1 / XT, 2) - (sig1 * sig2) / (XT * XT) + Math.pow(sig2 / YT, 2) + Math.pow(tau12 / S12, 2);
+    }
+
+    const fiPly0 = plyTsaiHill(0.0);
+    const fiPlyB = plyTsaiHill(plyAngleDeg);
+    const fiUltimate = Math.min(fiPly0, Math.max(fiPlyB, 0.55 * Math.sqrt(fiPly0 * fiPlyB)));
+    const papyrusUltMpa = sigmaAppliedMpa > 0 ? sigmaAppliedMpa / Math.sqrt(Math.max(fiUltimate, 1e-8)) : 0.0;
+
+    function gabEmc(aVal) {
+      const M0 = 8.2, Cg = 14.0, Kg = 0.82;
+      return (M0 * Cg * Kg * aVal) / ((1.0 - Kg * aVal) * (1.0 - Kg * aVal + Cg * Kg * aVal));
+    }
+
+    const emcPct = gabEmc(aw);
+    const emcRef = gabEmc(0.50);
+    const hygroStrainPct = 0.24 * (emcPct - emcRef);
+
+    const EParchMpa = 2400.0 / (1.0 + Math.exp((rhPct - 68.0) / 11.0)) + 280.0;
+    const shrinkStressMpa = EParchMpa * Math.max(0.0, -hygroStrainPct / 100.0);
+    const anisoStrain = Math.abs(hygroStrainPct / 100.0) * 0.35;
+    const cockleAmpMm = Math.abs(rhPct - 50.0) > 2.0 ? ((2.0 * 60.0) / Math.PI) * Math.sqrt(anisoStrain) : 0.0;
+
+    return {
+      appliedStressMpa: Number(sigmaAppliedMpa.toFixed(3)),
+      papyrusEffModulusGpa: Number(ETransEffGpa.toFixed(4)),
+      papyrusStrainPct: Number((epsY * 100.0).toFixed(4)),
+      papyrusUltStrengthMpa: Number(papyrusUltMpa.toFixed(3)),
+      papyrusFailureIndex: Number(fiUltimate.toFixed(4)),
+      parchmentEmcPct: Number(emcPct.toFixed(3)),
+      parchmentHygroStrainPct: Number(hygroStrainPct.toFixed(4)),
+      parchmentModulusGpa: Number((EParchMpa / 1000.0).toFixed(4)),
+      parchmentShrinkStressMpa: Number(shrinkStressMpa.toFixed(3)),
+      parchmentCockleMm: Number(cockleAmpMm.toFixed(3))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slRh = document.getElementById('slRh');
+  const slLoad = document.getElementById('slLoad');
+  const slAngle = document.getElementById('slAngle');
+
+  const dom = {
+    valRh: document.getElementById('valRh'),
+    valLoad: document.getElementById('valLoad'),
+    valAngle: document.getElementById('valAngle'),
+    mSig: document.getElementById('mSig'),
+    mPapE: document.getElementById('mPapE'),
+    mPapUlt: document.getElementById('mPapUlt'),
+    mFi: document.getElementById('mFi'),
+    mEmc: document.getElementById('mEmc'),
+    mHyg: document.getElementById('mHyg'),
+    mShr: document.getElementById('mShr'),
+    mCockle: document.getElementById('mCockle'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { rh: 42, load: 48, angle: 90, metrics: null };
+  let frameCount = 0;
+
+  function drawScene() {
+    frameCount++;
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+
+    const col1W = Math.round(W * 0.31);
+    const col2W = Math.round(W * 0.33);
+    const x1 = col1W;
+    const x2 = col1W + col2W;
+
+    // --- PANEL 1 (Left): Cross-Laminated Papyrus Sheet Tensile Test ---
+    ctx.fillStyle = '#E8E3DA';
+    ctx.fillRect(0, 0, x1, H);
+
+    const pCx = x1 * 0.5;
+    const baseLen = 248;
+    const stretchPx = Math.min(46, m.papyrusStrainPct * 12);
+    const pTop = 128 - stretchPx * 0.5;
+    const pBot = pTop + baseLen + stretchPx;
+    const pW = 148;
+
+    // Top & bottom bronze testing clamps
+    ctx.fillStyle = '#6E5A44';
+    ctx.fillRect(pCx - pW * 0.56, pTop - 22, pW * 1.12, 22);
+    ctx.fillRect(pCx - pW * 0.56, pBot, pW * 1.12, 22);
+
+    // Tensile load arrows
+    const arrowLen = 14 + (state.load / 180) * 34;
+    ctx.strokeStyle = '#944A35';
+    ctx.fillStyle = '#944A35';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(pCx, pTop - 22); ctx.lineTo(pCx, pTop - 22 - arrowLen);
+    ctx.moveTo(pCx, pBot + 22); ctx.lineTo(pCx, pBot + 22 + arrowLen);
+    ctx.stroke();
+
+    // Papyrus laminate body
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pCx - pW * 0.5, pTop, pW, pBot - pTop);
+    ctx.fillStyle = state.rh > 75 ? '#BFB49E' : '#D2C4A8';
+    ctx.fill();
+    ctx.strokeStyle = '#8C6230';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.clip();
+
+    // Ply A (0 deg horizontal recto pith strips & vascular bundles)
+    ctx.strokeStyle = 'rgba(140, 98, 48, 0.45)';
+    ctx.lineWidth = 1.2;
+    for (let y = pTop + 8; y < pBot; y += 11) {
+      ctx.beginPath(); ctx.moveTo(pCx - pW, y); ctx.lineTo(pCx + pW, y); ctx.stroke();
+    }
+
+    // Ply B (rotated by state.angle deg verso pith vascular bundles!)
+    ctx.save();
+    ctx.translate(pCx, (pTop + pBot) * 0.5);
+    ctx.rotate((state.angle * Math.PI) / 180.0);
+    ctx.strokeStyle = 'rgba(110, 74, 32, 0.52)';
+    ctx.lineWidth = 1.3;
+    for (let v = -180; v <= 180; v += 11) {
+      ctx.beginPath(); ctx.moveTo(-180, v); ctx.lineTo(180, v); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Tear fracture crack across sheet if Tsai-Hill Failure Index >= 1.0!
+    if (m.papyrusFailureIndex >= 1.0) {
+      const midY = (pTop + pBot) * 0.5;
+      ctx.fillStyle = '#EAE2D0';
+      ctx.strokeStyle = '#944A35';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(pCx - pW * 0.5, midY - 6);
+      for (let s = 1; s <= 8; s++) {
+        const sx = pCx - pW * 0.5 + (s / 8) * pW;
+        const sy = midY - 6 + ((s % 2) * 9 - 4);
+        ctx.lineTo(sx, sy);
+      }
+      for (let s = 8; s >= 0; s--) {
+        const sx = pCx - pW * 0.5 + (s / 8) * pW;
+        const sy = midY + 8 + ((s % 2) * 9 - 4);
+        ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // --- PANEL 2 (Center): Parchment Collagen Sheet Hygroscopic Shrinkage & Cockling ---
+    ctx.fillStyle = '#E4DFD5';
+    ctx.fillRect(x1 + 1, 0, col2W - 1, H);
+
+    const vCx = x1 + col2W * 0.5;
+    const vCy = H * 0.50;
+    const frameW = 204, frameH = 276;
+
+    // Wooden stretching / codex binding frame (herse)
+    ctx.strokeStyle = '#6B4E33';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(vCx - frameW * 0.5, vCy - frameH * 0.5, frameW, frameH);
+
+    // Parchment sheet geometry deformed by hygroStrainPct & cockling waves
+    const strainScale = m.parchmentHygroStrainPct * 4.5; // visual scale in px
+    const shW = 148 + strainScale;
+    const shH = 212 + strainScale * 1.2;
+    const wavePx = m.parchmentCockleMm * 3.2;
+
+    // Taut corner lacing cords (pulling intensely when RH < 45%!)
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    ctx.strokeStyle = m.parchmentShrinkStressMpa > 5 ? '#944A35' : '#8F826C';
+    ctx.lineWidth = m.parchmentShrinkStressMpa > 5 ? 2.4 : 1.5;
+    corners.forEach(([sx, sy]) => {
+      ctx.beginPath();
+      ctx.moveTo(vCx + sx * frameW * 0.48, vCy + sy * frameH * 0.48);
+      ctx.lineTo(vCx + sx * shW * 0.5, vCy + sy * shH * 0.5);
+      ctx.stroke();
+    });
+
+    // Deformed parchment folio with 3D cockling shading bands when humid!
+    ctx.fillStyle = '#F2EFE9';
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    const segs = 28;
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const x = vCx - shW * 0.5 + u * shW;
+      const y = vCy - shH * 0.5 + (state.rh > 52 ? Math.sin(u * Math.PI * 3) * wavePx : Math.sin(u * Math.PI) * (-strainScale * 0.4));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const y = vCy - shH * 0.5 + u * shH;
+      const x = vCx + shW * 0.5 + (state.rh > 52 ? Math.cos(u * Math.PI * 4) * wavePx * 0.8 : -Math.sin(u * Math.PI) * (-strainScale * 0.5));
+      ctx.lineTo(x, y);
+    }
+    for (let i = segs; i >= 0; i--) {
+      const u = i / segs;
+      const x = vCx - shW * 0.5 + u * shW;
+      const y = vCy + shH * 0.5 + (state.rh > 52 ? Math.sin(u * Math.PI * 3) * wavePx : -Math.sin(u * Math.PI) * (-strainScale * 0.4));
+      ctx.lineTo(x, y);
+    }
+    for (let i = segs; i >= 0; i--) {
+      const u = i / segs;
+      const y = vCy - shH * 0.5 + u * shH;
+      const x = vCx - shW * 0.5 + (state.rh > 52 ? Math.cos(u * Math.PI * 4) * wavePx * 0.8 : Math.sin(u * Math.PI) * (-strainScale * 0.5));
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Cockling ripple contour lines across folio surface
+    if (m.parchmentCockleMm > 0.3) {
+      ctx.strokeStyle = state.rh > 50 ? 'rgba(56, 105, 97, 0.35)' : 'rgba(148, 74, 53, 0.28)';
+      ctx.lineWidth = 1.5;
+      for (let r = 1; r <= 5; r++) {
+        const ry = vCy - shH * 0.42 + (r / 6) * shH * 0.84;
+        ctx.beginPath();
+        for (let i = 0; i <= 24; i++) {
+          const u = i / 24;
+          const rx = vCx - shW * 0.42 + u * shW * 0.84;
+          const dy = Math.sin(u * Math.PI * 3 + r) * wavePx * 0.75;
+          if (i === 0) ctx.moveTo(rx, ry + dy); else ctx.lineTo(rx, ry + dy);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // Dividers
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x1, 0); ctx.lineTo(x1, H);
+    ctx.moveTo(x2, 0); ctx.lineTo(x2, H);
+    ctx.stroke();
+
+    // --- PANEL 3 (Right): Hygro-Mechanical Characteristic Curves across RH [15%..90%] ---
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(x2 + 1, 0, W - x2 - 1, H);
+
+    const gx0 = x2 + 34, gx1 = W - 24;
+    const gw = gx1 - gx0;
+
+    // Top sub-chart: Papyrus Effective Transverse Modulus vs RH (with current plyAngleDeg)
+    const ty0 = 44, ty1 = 236, th = ty1 - ty0;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.fillRect(gx0, ty0, gw, th);
+    ctx.strokeRect(gx0, ty0, gw, th);
+
+    ctx.strokeStyle = '#8C6230';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 30; s++) {
+      const rhVal = 15 + (s / 30) * 75;
+      const p = computePhysics(rhVal, state.load, state.angle);
+      const px = gx0 + ((rhVal - 15) / 75) * gw;
+      const py = ty1 - (p.papyrusEffModulusGpa / 2.0) * (th - 16) - 8;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    const curX = gx0 + ((state.rh - 15) / 75) * gw;
+    const curPapY = ty1 - (m.papyrusEffModulusGpa / 2.0) * (th - 16) - 8;
+    ctx.fillStyle = '#8C6230';
+    ctx.beginPath(); ctx.arc(curX, curPapY, 5, 0, Math.PI * 2); ctx.fill();
+
+    // Bottom sub-chart: Parchment GAB Hygroscopic Strain % across RH [15%..90%]
+    const by0 = 284, by1 = H - 46, bh = by1 - by0;
+    const zeroY = by0 + bh * 0.62;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.fillRect(gx0, by0, gw, bh);
+    ctx.strokeRect(gx0, by0, gw, bh);
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#9E9484';
+    ctx.beginPath(); ctx.moveTo(gx0, zeroY); ctx.lineTo(gx1, zeroY); ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 30; s++) {
+      const rhVal = 15 + (s / 30) * 75;
+      const p = computePhysics(rhVal, state.load, state.angle);
+      const px = gx0 + ((rhVal - 15) / 75) * gw;
+      const py = zeroY - (p.parchmentHygroStrainPct / 4.2) * (bh * 0.54);
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    const curParchY = zeroY - (m.parchmentHygroStrainPct / 4.2) * (bh * 0.54);
+    ctx.fillStyle = '#386961';
+    ctx.beginPath(); ctx.arc(curX, curParchY, 5, 0, Math.PI * 2); ctx.fill();
+
+    // Vertical RH cursor spanning both plots
+    ctx.strokeStyle = 'rgba(148, 74, 53, 0.40)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(curX, ty0); ctx.lineTo(curX, ty1);
+    ctx.moveTo(curX, by0); ctx.lineTo(curX, by1);
+    ctx.stroke();
+  }
+
+  function updateUI() {
+    state.rh = parseFloat(slRh.value);
+    state.load = parseFloat(slLoad.value);
+    state.angle = parseFloat(slAngle.value);
+
+    const m = computePhysics(state.rh, state.load, state.angle);
+    state.metrics = m;
+
+    dom.valRh.textContent = state.rh.toFixed(0) + ' %';
+    dom.valLoad.textContent = state.load.toFixed(0) + ' N';
+    dom.valAngle.textContent = state.angle.toFixed(0) + ' °';
+
+    dom.mSig.textContent = m.appliedStressMpa.toFixed(2);
+    dom.mPapE.textContent = m.papyrusEffModulusGpa.toFixed(2);
+    dom.mPapUlt.textContent = m.papyrusUltStrengthMpa.toFixed(1);
+    dom.mFi.textContent = m.papyrusFailureIndex.toFixed(2);
+    dom.mEmc.textContent = m.parchmentEmcPct.toFixed(1);
+    dom.mHyg.textContent = (m.parchmentHygroStrainPct >= 0 ? '+' : '') + m.parchmentHygroStrainPct.toFixed(2);
+    dom.mShr.textContent = m.parchmentShrinkStressMpa.toFixed(2);
+    dom.mCockle.textContent = m.parchmentCockleMm.toFixed(2);
+
+    let s1, s2;
+    if (state.angle < 25) {
+      const ref90 = computePhysics(state.rh, state.load, 90.0);
+      s1 = `플리니우스(『박물지』 13.77)의 기록과 달리 파피루스 상·하층 속대를 ${state.angle.toFixed(0)}°에 가깝게 나란히 붙이면 횡방향 유효 탄성률이 ${m.papyrusEffModulusGpa.toFixed(2)}GPa(파단강도 ${m.papyrusUltStrengthMpa.toFixed(1)}MPa)로 급락하여 작은 인장 응력(${m.appliedStressMpa.toFixed(2)}MPa)에도 유조직이 결을 따라 찢어진다.`;
+      s2 = `반면 이집트 장인들처럼 90° 직교 적층 구조를 적용하면 배면(Verso) 유관속 섬유가 두루마리 횡인장력을 직접 분담하여 횡파단 강도를 ${ref90.papyrusUltStrengthMpa.toFixed(1)}MPa까지 끌어올리는 복합재료 공학의 정수를 보여준다.`;
+    } else if (state.rh >= 72) {
+      s1 = `상대습도 ${state.rh.toFixed(0)}%의 다습 환경에서는 파피루스 세포벽 헤미셀룰로오스 결합이 연화되어 탄성률이 ${m.papyrusEffModulusGpa.toFixed(2)}GPa로 저하되며, 양피지는 콜라겐 함수율이 ${m.parchmentEmcPct.toFixed(1)}%까지 급증해 +${m.parchmentHygroStrainPct.toFixed(2)}% 팽창한다.`;
+      s2 = `이때 진피 섬유의 방향별 이방성 팽창차로 인해 양피지 지면에 ${m.parchmentCockleMm.toFixed(2)}mm 진폭의 물결형 코클링(Cockling) 굴곡이 발생하므로, 중세 코덱스 양피지 사본에는 반드시 두꺼운 목제 표지와 금속 잠금쇠(Clasp)가 필요했다.`;
+    } else {
+      s1 = `상대습도 ${state.rh.toFixed(0)}% 조건에서 90° 직교 적층 파피루스는 치수 변형 없이 ${m.papyrusEffModulusGpa.toFixed(2)}GPa의 높은 면내 강성과 ${m.papyrusUltStrengthMpa.toFixed(1)}MPa의 인장 파단 저항(파손지수 ${m.papyrusFailureIndex.toFixed(2)})을 안정적으로 유지한다.`;
+      s2 = `반면 장력 건조된 양피지 콜라겐 망은 건조 시 ${m.parchmentHygroStrainPct.toFixed(2)}% 수축하며 구속 테두리에 ${m.parchmentShrinkStressMpa.toFixed(2)}MPa의 내부 인장 응력을 축적하여, 고대 이집트 사막의 파피루스 두루마리와 지중해권 양피지 코덱스의 물성 차이를 선명히 대조한다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+    drawScene();
+  }
+
+  [slRh, slLoad, slAngle].forEach((el) => el.addEventListener('input', updateUI));
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'desert') {
+        slRh.value = '42'; slLoad.value = '48'; slAngle.value = '90';
+      } else if (p === 'unidir') {
+        slRh.value = '42'; slLoad.value = '48'; slAngle.value = '0';
+      } else if (p === 'humid') {
+        slRh.value = '85'; slLoad.value = '48'; slAngle.value = '90';
+      } else if (p === 'arid') {
+        slRh.value = '18'; slLoad.value = '72'; slAngle.value = '90';
+      }
+      updateUI();
+    });
+  });
+
+  let inViewport = true;
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) drawScene();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  updateUI();
+
+  window.__labTelemetry = {
+    labId: 'lab_10',
+    computePhysics: computePhysics,
+    get isRunning() { return false; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: function () {},
+    ensureRunning: function () { if (inViewport) drawScene(); }
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

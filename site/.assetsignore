@@ -1,0 +1,23 @@
+# 공개 주소에 올리지 않을 파일 목록 (클라우드플레어가 배포할 때 여기 적힌 건 올리지 않아요) · 2026-11-30
+.assetsignore
+
+# 시안 (이 컴퓨터의 미리보기에서는 그대로 열려요)
+/drafts.html
+/exhibit-draft.html
+/home-v3-draft.html
+/chapter-ruth2-draft.html
+/chapter-ruth2-v2-draft.html
+/assets/exhibit/
+
+# 출처·라이선스를 확인하기 전인 소리 파일
+/exhibit/audio/
+/bible/assets/audio/
+
+# 원본 영상 (한 파일이 25MiB를 넘어 그대로 두면 배포가 실패해요. 화면에는 media 폴더의 줄인 영상을 써요)
+/ambient-mods/raw/
+
+# 작업·검사 기록
+/science-labs/qa-logs/
+
+# 쓰지 않는 자료 시안
+/data/story-links-draft.json

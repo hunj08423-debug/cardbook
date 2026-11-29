@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-11-26T10:37:25+0900",
+  "depthModel": "depth-anything/Depth-Anything-V2-Small-hf",
+  "starCatalog": "assets/astronomy/bright_stars.json",
+  "art": {
+    "lobby_desert": {
+      "scene": "lobby",
+      "color": "assets/art/lobby_desert.jpg",
+      "depth": "assets/art/lobby_desert_depth.png",
+      "normal": "assets/art/lobby_desert_normal.png",
+      "glow": "assets/art/lobby_desert_glow.png",
+      "width": 1600,
+      "height": 1184,
+      "aspect": 1.3514,
+      "sourceTitle": "Flight into Egypt, 1916, Henry Ossawa Tanner.jpg",
+      "artist": "Henry Ossawa Tanner"
+    },
+    "mamre_oaks": {
+      "scene": "gen-18",
+      "color": "assets/art/mamre_oaks.jpg",
+      "depth": "assets/art/mamre_oaks_depth.png",
+      "normal": "assets/art/mamre_oaks_normal.png",
+      "glow": "assets/art/mamre_oaks_glow.png",
+      "width": 1600,
+      "height": 1124,
+      "aspect": 1.4235,
+      "sourceTitle": "File:Abraham et les trois Anges (Genesis 18 2) • invenit James Tissot • pinxit James Tissot • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst..jpg",
+      "artist": "James Tissot"
+    },
+    "rublev_trinity": {
+      "scene": "gen-18-icon",
+      "color": "assets/art/rublev_trinity.jpg",
+      "depth": "assets/art/rublev_trinity_depth.png",
+      "normal": "assets/art/rublev_trinity_normal.png",
+      "glow": "assets/art/rublev_trinity_glow.png",
+      "width": 1292,
+      "height": 1600,
+      "aspect": 0.8075,
+      "sourceTitle": "Andrey Rublev - Св. Троица - Google Art Project.jpg",
+      "artist": "Andrei Rublev"
+    },
+    "ruth_harvest": {
+      "scene": "ruth-1-2",
+      "color": "assets/art/ruth_harvest.jpg",
+      "depth": "assets/art/ruth_harvest_depth.png",
+      "normal": "assets/art/ruth_harvest_normal.png",
+      "glow": "assets/art/ruth_harvest_glow.png",
+      "width": 1600,
+      "height": 1196,
+      "aspect": 1.3378,
+      "sourceTitle": "Jean-François Millet - Des glaneuses.jpg",
+      "artist": "Jean-François Millet"
+    },
+    "night_sky_tanner": {
+      "scene": "night-sky",
+      "color": "assets/art/night_sky_tanner.jpg",
+      "depth": "assets/art/night_sky_tanner_depth.png",
+      "normal": "assets/art/night_sky_tanner_normal.png",
+      "glow": "assets/art/night_sky_tanner_glow.png",
+      "width": 1228,
+      "height": 884,
+      "aspect": 1.3891,
+      "sourceTitle": "Christ and his disciples on the road to Bethany, by Henry Ossawa Tanner.jpg",
+      "artist": "Henry Ossawa Tanner"
+    },
+    "luke_shepherds": {
+      "scene": "luke-1-2",
+      "color": "assets/art/luke_shepherds.jpg",
+      "depth": "assets/art/luke_shepherds_depth.png",
+      "normal": "assets/art/luke_shepherds_normal.png",
+      "glow": "assets/art/luke_shepherds_glow.png",
+      "width": 1600,
+      "height": 1284,
+      "aspect": 1.2461,
+      "sourceTitle": "Angels Appearing before the Shepherds, Henry Ossawa Tanner.png",
+      "artist": "Henry Ossawa Tanner"
+    },
+    "luke_annunciation": {
+      "scene": "luke-1",
+      "color": "assets/art/luke_annunciation.jpg",
+      "depth": "assets/art/luke_annunciation_depth.png",
+      "normal": "assets/art/luke_annunciation_normal.png",
+      "glow": "assets/art/luke_annunciation_glow.png",
+      "width": 1600,
+      "height": 1292,
+      "aspect": 1.2384,
+      "sourceTitle": "Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg",
+      "artist": "Henry Ossawa Tanner"
+    },
+    "galilee_dawn": {
+      "scene": "john-21",
+      "color": "assets/art/galilee_dawn.jpg",
+      "depth": "assets/art/galilee_dawn_depth.png",
+      "normal": "assets/art/galilee_dawn_normal.png",
+      "glow": "assets/art/galilee_dawn_glow.png",
+      "width": 1280,
+      "height": 1600,
+      "aspect": 0.8,
+      "sourceTitle": "The Disciples See Christ Walking on the Water, by Henry Ossawa Tanner.jpg",
+      "artist": "Henry Ossawa Tanner"
+    },
+    "papyrus_p46": {
+      "scene": "epistle-study",
+      "color": "assets/art/papyrus_p46.jpg",
+      "depth": "assets/art/papyrus_p46_depth.png",
+      "normal": "assets/art/papyrus_p46_normal.png",
+      "glow": "assets/art/papyrus_p46_glow.png",
+      "width": 1008,
+      "height": 1600,
+      "aspect": 0.63,
+      "sourceTitle": "Ann Arbor, University of Michigan P.Mich.inv. 6238 (Papyrus 46) fol. 142r - 2 Corinthians 11,33-12,9.jpg",
+      "artist": "Unknown authorUnknown author"
+    }
+  },
+  "audio": {
+    "fire_crackle": {
+      "file": "assets/audio/fire_crackle.ogg",
+      "desc": "장작·숯불 타닥거리는 실제 야영지 녹음",
+      "sourceTitle": "Campfire sound ambience.ogg",
+      "size": 554608
+    },
+    "desert_wind": {
+      "file": "assets/audio/desert_wind.ogg",
+      "desc": "바람과 나뭇잎 흔들리는 실제 야외 녹음",
+      "sourceTitle": "Gentle breeze and birds singing.ogg",
+      "size": 422735
+    },
+    "lake_waves": {
+      "file": "assets/audio/lake_waves.ogg",
+      "desc": "잔잔한 호숫가 자갈 물결 실제 녹음",
+      "size": 1202713
+    },
+    "night_crickets": {
+      "file": "assets/audio/night_crickets.ogg",
+      "desc": "밤 귀뚜라미 풀벌레 실제 녹음",
+      "size": 433322
+    },
+    "water_pour": {
+      "file": "assets/audio/water_pour.ogg",
+      "desc": "그릇에 물 따르는 실제 녹음",
+      "size": 252347
+    },
+    "harp_pluck": {
+      "file": "assets/audio/harp_pluck.ogg",
+      "desc": "실제 콘서트 하프 현 뜯는 어쿠스틱 녹음",
+      "sourceTitle": "AsGliss.ogg",
+      "size": 86902
+    },
+    "lute_chord": {
+      "file": "assets/audio/lute_chord.ogg",
+      "desc": "실제 어쿠스틱 나일론 현악기 아르페지오 화음 녹음",
+      "sourceTitle": "Arpegio DoM Guitarra.ogg",
+      "size": 52761
+    }
+  }
+}

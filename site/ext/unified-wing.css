@@ -1,0 +1,553 @@
+/* -*- coding: utf-8 -*-
+ * 통합 특별전 & 손끝 실험실·직관 도해·별밤 서가 비침투 확장 스타일 (ext/unified-wing.css)
+ * - Rijksmuseum 아카이브 양피지·먹빛 톤 · 다크모드 호환 · 390px 모바일 무넘침 · 컬러 이모지 0건
+ */
+
+.uw-sec {
+  margin-top: 28px;
+  margin-bottom: 18px;
+}
+
+.uw-shell {
+  background: var(--pas-paper, #F6F1E6);
+  border: 1px solid var(--pas-rule, #D6CCB9);
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 34px);
+  box-shadow: 0 16px 38px -28px var(--pas-shadow, rgba(28, 22, 14, 0.16));
+}
+
+.uw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--pas-rule, #D6CCB9);
+  margin-bottom: 22px;
+}
+
+.uw-head-copy {
+  max-width: 680px;
+}
+
+.uw-eyebrow {
+  margin: 0 0 6px;
+  font: 700 12px/1.3 var(--sans, sans-serif);
+  letter-spacing: 0.06em;
+  color: var(--pas-verm, #9E3426);
+  text-transform: uppercase;
+}
+
+.uw-title {
+  margin: 0 0 8px;
+  font: 700 clamp(21px, 2.7vw, 27px)/1.34 var(--serif, serif);
+  color: var(--pas-ink, #23201C);
+  letter-spacing: -0.01em;
+}
+
+.uw-sub {
+  margin: 0;
+  font: 400 14.5px/1.68 var(--sans, sans-serif);
+  color: var(--pas-muted, #5C5347);
+}
+
+.uw-head-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.uw-qpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--pas-rule-strong, #BFB29A);
+  background: var(--pas-card, #FCF9F3);
+  color: var(--pas-ink, #23201C);
+  font: 600 12.5px/1 var(--sans, sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+}
+
+.uw-qpill:hover {
+  background: var(--pas-cta-bg, #231F1B);
+  border-color: var(--pas-cta-bg, #231F1B);
+  color: var(--pas-cta-fg, #F8F4EC);
+  transform: translateY(-1px);
+}
+
+/* 1열: 별과 모닥불 사이 & 시나이 4K 밤하늘 2대 야경 주전시 판 */
+.uw-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.uw-hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 286px;
+  padding: 24px 24px 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0D111E;
+  color: #F6F0E2;
+  isolation: isolate;
+  border: 1px solid rgba(214, 180, 108, 0.28);
+  box-shadow: 0 16px 34px -22px rgba(8, 10, 18, 0.65);
+}
+
+.uw-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.uw-hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.uw-hero-art img.uw-fg-matte {
+  position: absolute;
+  inset: 0;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.uw-hero-card:hover .uw-hero-art img:first-child {
+  transform: scale(1.045);
+}
+
+.uw-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 11, 20, 0.16) 0%, rgba(8, 11, 20, 0.64) 48%, rgba(8, 11, 20, 0.93) 100%);
+}
+
+.uw-hero-kicker {
+  margin: 0 0 6px;
+  font: 600 12px/1.3 var(--sans, sans-serif);
+  letter-spacing: 0.05em;
+  color: #E5C680;
+}
+
+.uw-hero-t {
+  margin: 0 0 8px;
+  font: 700 clamp(20px, 2.2vw, 24px)/1.32 var(--serif, serif);
+  color: #FBF7EE;
+}
+
+.uw-hero-t a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.uw-hero-desc {
+  margin: 0 0 14px;
+  font: 400 13.8px/1.62 var(--sans, sans-serif);
+  color: rgba(246, 240, 226, 0.86);
+  max-width: 40em;
+}
+
+.uw-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uw-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #F6EFE0;
+  color: #1A1612;
+  font: 600 13px/1 var(--sans, sans-serif);
+  text-decoration: none;
+  transition: transform 0.18s, background-color 0.18s;
+}
+
+.uw-btn-primary:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.uw-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 239, 224, 0.34);
+  background: rgba(15, 19, 32, 0.52);
+  color: #EFE6D2;
+  font: 500 12.2px/1 var(--sans, sans-serif);
+  text-decoration: none;
+  backdrop-filter: blur(4px);
+}
+
+.uw-btn-ghost:hover {
+  border-color: #E5C680;
+  color: #FFF9EC;
+}
+
+/* 2열: 7대 손끝 실험실·직관 도해·물리 도판 카탈로그 그리드 */
+.uw-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.uw-cat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--pas-card, #FCF9F3);
+  border: 1px solid var(--pas-rule, #D6CCB9);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.uw-cat-card:hover {
+  border-color: var(--pas-rule-strong, #BFB29A);
+  box-shadow: 0 12px 26px -20px var(--pas-shadow, rgba(28, 22, 14, 0.22));
+  transform: translateY(-2px);
+}
+
+.uw-cat-card.uw-span-2 {
+  grid-column: span 2;
+}
+
+.uw-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.uw-cat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 11.5px/1.2 var(--sans, sans-serif);
+  letter-spacing: 0.04em;
+  color: var(--pas-gold, #9A742C);
+}
+
+.uw-cat-tag svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.uw-cat-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pas-ink, #23201C) 6%, transparent);
+  color: var(--pas-muted, #5C5347);
+  font: 600 11px/1.2 var(--sans, sans-serif);
+  white-space: nowrap;
+}
+
+.uw-cat-t {
+  margin: 0 0 6px;
+  font: 700 17.5px/1.38 var(--serif, serif);
+  color: var(--pas-ink, #23201C);
+}
+
+.uw-cat-t a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.uw-cat-t a:hover {
+  color: var(--pas-verm, #9E3426);
+}
+
+.uw-cat-desc {
+  margin: 0 0 13px;
+  font: 400 13.5px/1.64 var(--sans, sans-serif);
+  color: var(--pas-body, #3B342C);
+}
+
+.uw-subchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.uw-subchip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--pas-rule, #D6CCB9);
+  background: var(--pas-paper, #F6F1E6);
+  color: var(--pas-body, #3B342C);
+  font: 500 11.8px/1.3 var(--sans, sans-serif);
+  text-decoration: none;
+  transition: border-color 0.16s, color 0.16s;
+}
+
+.uw-subchip:hover {
+  border-color: var(--pas-verm, #9E3426);
+  color: var(--pas-verm, #9E3426);
+}
+
+.uw-cat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--pas-rule, #D6CCB9);
+  margin-top: auto;
+}
+
+.uw-go-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 13px/1.2 var(--sans, sans-serif);
+  color: var(--pas-ink, #23201C);
+  text-decoration: none;
+}
+
+.uw-go-link:hover {
+  color: var(--pas-verm, #9E3426);
+}
+
+.uw-alt-link {
+  font: 500 12.2px/1.2 var(--sans, sans-serif);
+  color: var(--pas-muted, #5C5347);
+  text-decoration: none;
+}
+
+.uw-alt-link:hover {
+  color: var(--pas-ink, #23201C);
+  text-decoration: underline;
+}
+
+/* 탐색 허브(#hub) 하단 통합 실험실·별밤 서가 바로가기 바 */
+.uw-hub-strip {
+  margin: 20px 0 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--pas-rule, #D6CCB9);
+  background: var(--pas-card, #FCF9F3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.uw-hub-strip-k {
+  font: 700 12.5px/1.2 var(--serif, serif);
+  color: var(--pas-verm, #9E3426);
+  margin-right: 4px;
+}
+
+/* 개별 카드(deep/*.html 및 #panel 앞면 시트) 맞춤형 도해·실험실·천구 연동 박스 */
+.uw-card-wing {
+  margin: 22px 0;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--pas-rule-strong, #BFB29A);
+  background: var(--pas-paper, #F6F1E6);
+  color: var(--pas-ink, #23201C);
+}
+
+.uw-card-wing-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.uw-card-wing-k {
+  margin: 0;
+  font: 700 12px/1.2 var(--sans, sans-serif);
+  letter-spacing: 0.04em;
+  color: var(--pas-verm, #9E3426);
+}
+
+.uw-card-wing-t {
+  margin: 3px 0 0;
+  font: 700 18px/1.38 var(--serif, serif);
+  color: var(--pas-ink, #23201C);
+}
+
+.uw-diag-stage {
+  background: var(--pas-card, #FCF9F3);
+  border: 1px solid var(--pas-rule, #D6CCB9);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.uw-step-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.uw-step-btn {
+  flex: 1 1 auto;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--pas-rule-strong, #BFB29A);
+  background: var(--pas-paper, #F6F1E6);
+  color: var(--pas-body, #3B342C);
+  font: 600 12.5px/1.2 var(--sans, sans-serif);
+  cursor: pointer;
+  text-align: center;
+}
+
+.uw-step-btn.is-on {
+  background: var(--pas-verm, #9E3426);
+  border-color: var(--pas-verm, #9E3426);
+  color: #FFFBF2;
+}
+
+.uw-svg-mount svg,
+.uw-svg-mount img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.uw-step-cap {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--pas-paper, #F6F1E6);
+  border-left: 3px solid var(--pas-verm, #9E3426);
+  font: 400 13.2px/1.58 var(--sans, sans-serif);
+  color: var(--pas-body, #3B342C);
+}
+
+.uw-step-cap b {
+  display: block;
+  margin-bottom: 2px;
+  font: 700 14px/1.4 var(--serif, serif);
+  color: var(--pas-ink, #23201C);
+}
+
+.uw-linked-list {
+  display: grid;
+  gap: 8px;
+}
+
+.uw-linked-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--pas-rule, #D6CCB9);
+  background: var(--pas-card, #FCF9F3);
+  text-decoration: none;
+  color: inherit;
+}
+
+.uw-linked-item:hover {
+  border-color: var(--pas-gold, #9A742C);
+}
+
+.uw-linked-tx {
+  min-width: 0;
+  flex: 1 1 210px;
+}
+
+.uw-linked-tx small {
+  display: block;
+  font: 600 11.2px/1.3 var(--sans, sans-serif);
+  color: var(--pas-gold, #9A742C);
+  margin-bottom: 2px;
+}
+
+.uw-linked-tx b {
+  display: block;
+  font: 700 14.5px/1.4 var(--serif, serif);
+  color: var(--pas-ink, #23201C);
+}
+
+.uw-linked-tx span {
+  display: block;
+  margin-top: 2px;
+  font: 400 12.6px/1.5 var(--sans, sans-serif);
+  color: var(--pas-muted, #5C5347);
+}
+
+.uw-linked-cta {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--pas-cta-bg, #231F1B);
+  color: var(--pas-cta-fg, #F8F4EC);
+  font: 600 12px/1 var(--sans, sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .uw-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .uw-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .uw-cat-card.uw-span-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .uw-shell {
+    padding: 18px 15px;
+    border-radius: 14px;
+  }
+  .uw-hero-card {
+    min-height: 250px;
+    padding: 18px 16px;
+  }
+  .uw-cat-grid {
+    grid-template-columns: 1fr;
+  }
+  .uw-cat-card.uw-span-2 {
+    grid-column: span 1;
+  }
+  .uw-head-pills {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .uw-head-pills::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>건축과 빛 실험실 — 롱샹 · 빛의 교회 · 금산교회</title>
+<style>
+  :root {
+    --bg: #f4ecdc;
+    --panel: #fffaf0;
+    --ink: #241911;
+    --muted: #655240;
+    --border: #cbb692;
+    --accent: #9c6518;
+    --accent-soft: #ffefbe;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    word-break: keep-all;
+    line-height: 1.55;
+    padding: 16px 12px 36px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  header {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  header h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 0.88rem; color: var(--muted); }
+  .audio-btn {
+    background: #2c241d; color: #fffaf0; border: none; border-radius: 999px;
+    padding: 8px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .audio-btn[aria-pressed="true"] { background: var(--accent); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tab-btn {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 8px; font-size: 0.9rem; font-weight: 800; color: var(--muted);
+    cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .tab-btn.active { background: var(--ink); color: #fffaf0; border-color: var(--ink); }
+
+  /* Interactive Canvas Stage — ZERO internal text labels! Pure geometry, light & touch physics */
+  .stage-card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 8px 24px rgba(36, 25, 17, 0.08);
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 760;
+    display: block;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: grab;
+    background: #1d1814;
+  }
+  canvas:active { cursor: grabbing; }
+
+  /* External Controls & Separated Caption Dock */
+  .controls {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+  .ctrl-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; }
+  .ctrl-val { color: var(--accent); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 26px; cursor: pointer; }
+
+  .caption-dock {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; font-weight: 700; }
+  .swatch { display: inline-flex; align-items: center; gap: 6px; background: #f6efe0; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .cap-title { font-size: 1.04rem; font-weight: 800; color: var(--ink); }
+  .cap-body { font-size: 0.93rem; color: #3a2b1e; }
+  .cap-meta { font-size: 0.8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill" href="proto_stained_glass.html">스테인드글라스 광학</a><a class="cb-pill on" href="proto_arch_light.html">건축과 빛 (롱샹·빛의교회·금산)</a><a class="cb-pill" href="proto_astronomy_meridian.html">성당 자오선·탈진기</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a></div></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>건축과 빛 실험실</h1>
+      <p>화면 위 해·설교자 위치를 직접 드래그하거나 아래 슬라이더를 움직여 보세요 (캔버스 내부 텍스트 0건)</p>
+    </div>
+    <button id="audioToggle" class="audio-btn" type="button" aria-pressed="false">공간 공기음 켜기</button>
+  </header>
+
+  <nav class="tabs" aria-label="건축 모형 선택">
+    <button class="tab-btn active" data-mode="ronchamp" type="button">롱샹 나팔형 빛의 벽</button>
+    <button class="tab-btn" data-mode="ando" type="button">오사카 빛의 교회</button>
+    <button class="tab-btn" data-mode="geumsan" type="button">김제 금산교회 ㄱ자</button>
+  </nav>
+
+  <div class="stage-card">
+    <canvas id="stage" width="1200" height="760" aria-label="건축과 빛 물리 시뮬레이션 캔버스"></canvas>
+  </div>
+
+  <section class="controls" aria-label="조작 슬라이더">
+    <div class="ctrl-group">
+      <div class="ctrl-head"><span id="lblA">바깥 해 높이(고도)</span><span id="valA" class="ctrl-val">42°</span></div>
+      <input id="sliderA" type="range" min="12" max="72" value="42" step="1">
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-head"><span id="lblB">남쪽 벽 두께(나팔 깊이)</span><span id="valB" class="ctrl-val">2.8 m</span></div>
+      <input id="sliderB" type="range" min="4" max="32" value="28" step="1">
+    </div>
+  </section>
+
+  <section class="caption-dock" aria-live="polite">
+    <div class="legend-row" id="legendRow"></div>
+    <h2 class="cap-title" id="capTitle"></h2>
+    <p class="cap-body" id="capBody"></p>
+    <p class="cap-meta" id="capMeta"></p>
+  </section>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const sliderA = document.getElementById('sliderA');
+  const sliderB = document.getElementById('sliderB');
+  const lblA = document.getElementById('lblA');
+  const lblB = document.getElementById('lblB');
+  const valA = document.getElementById('valA');
+  const valB = document.getElementById('valB');
+  const capTitle = document.getElementById('capTitle');
+  const capBody = document.getElementById('capBody');
+  const capMeta = document.getElementById('capMeta');
+  const legendRow = document.getElementById('legendRow');
+  const audioBtn = document.getElementById('audioToggle');
+
+  let mode = 'ronchamp';
+  let dragging = false;
+
+  // Web Audio API non-invasive procedural concrete/pine room air loop
+  let audioCtx = null, gainNode = null, filterNode = null;
+  function toggleAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      const bufSize = audioCtx.sampleRate * 2;
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < bufSize; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.025 * w) / 1.025;
+        data[i] = last * 2.6;
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      noise.loop = true;
+      filterNode = audioCtx.createBiquadFilter();
+      filterNode.type = 'bandpass';
+      filterNode.frequency.value = 140;
+      filterNode.Q.value = 2.8;
+      gainNode = audioCtx.createGain();
+      gainNode.gain.value = 0.0;
+      noise.connect(filterNode).connect(gainNode).connect(audioCtx.destination);
+      noise.start();
+    }
+    const next = audioBtn.getAttribute('aria-pressed') !== 'true';
+    audioBtn.setAttribute('aria-pressed', String(next));
+    audioBtn.textContent = next ? '공간 공기음 끄기' : '공간 공기음 켜기';
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    updateAudioProfile(next);
+  }
+
+  function updateAudioProfile(active = audioBtn.getAttribute('aria-pressed') === 'true') {
+    if (!audioCtx || !gainNode || !filterNode) return;
+    const now = audioCtx.currentTime;
+    if (!active) {
+      gainNode.gain.setTargetAtTime(0.0, now, 0.12);
+      return;
+    }
+    if (mode === 'geumsan') {
+      filterNode.frequency.setTargetAtTime(480, now, 0.2);
+      filterNode.Q.setTargetAtTime(2.1, now, 0.2);
+      gainNode.gain.setTargetAtTime(0.11, now, 0.2);
+    } else {
+      filterNode.frequency.setTargetAtTime(118, now, 0.2);
+      filterNode.Q.setTargetAtTime(3.6, now, 0.2);
+      gainNode.gain.setTargetAtTime(0.13, now, 0.2);
+    }
+  }
+  audioBtn.addEventListener('click', toggleAudio);
+
+  const MODES = {
+    ronchamp: {
+      a: { label: '남쪽 햇빛 고도', min: 14, max: 68, val: 38, fmt: v => `${v}°` },
+      b: { label: '빛의 벽 두께(나팔 경사)', min: 5, max: 30, val: 28, fmt: v => `${(v / 10).toFixed(1)} m` },
+      legends: [
+        ['#ffd966', '바깥 직사광선과 10cm 지붕 빛 틈'],
+        ['#f5efe0', '빛을 여러 번 튕겨 퍼뜨리는 나팔형 흰 벽'],
+        ['#4a90e2', '깊숙이 끼운 색유리 조각']
+      ],
+      meta: '관련 카드: modch-ronchamp · 실측 기준: 남쪽 벽 두께 0.5~3.0m, 지붕-벽 사이 빛 틈 10cm (유네스코 세계유산 #1321)'
+    },
+    ando: {
+      a: { label: '아침 햇빛 각도(동남향)', min: 10, max: 62, val: 28, fmt: v => `${v}°` },
+      b: { label: '15° 사선 가벽 차폐율', min: 0, max: 100, val: 100, fmt: v => `${v}%` },
+      legends: [
+        ['#fff7bf', '유리 없이 뚫린 십자가 빛 줄기'],
+        ['#57504a', '바깥 소음·직사광을 걸러 내는 15° 사선 콘크리트 벽'],
+        ['#d9b25f', '계단식으로 낮아지는 어두운 나무 바닥 반사광']
+      ],
+      meta: '관련 카드: modch-ando · 실측 기준: 콘크리트 상자 폭 5.9m × 길이 18m × 높이 7.28m, 15도 사선 자립벽 (1989 오사카 이바라키)'
+    },
+    geumsan: {
+      a: { label: '설교자 시선·음성 방향', min: 0, max: 90, val: 45, fmt: v => `양쪽 균형 (${v}°)` },
+      b: { label: '중앙 광목천 가림막 길이', min: 0, max: 100, val: 100, fmt: v => `${v}% 펼침` },
+      legends: [
+        ['#ffe074', '모서리 강단에서 두 날개로 퍼지는 설교 시야·소리'],
+        ['#ffffff', '남녀 좌석 시선을 가리는 불투명 흰 광목 가림막'],
+        ['#35537a', '남쪽 날개 남자석 · 동쪽 날개 여자석']
+      ],
+      meta: '관련 카드: kch-geumsan, kch-dudong · 실측 기준: 1908년 김제 금산교회 직각 ㄱ자 한옥 평면 (국가등록문화유산)'
+    }
+  };
+
+  function syncModeUI() {
+    const cfg = MODES[mode];
+    lblA.textContent = cfg.a.label;
+    sliderA.min = cfg.a.min; sliderA.max = cfg.a.max; sliderA.value = cfg.a.val;
+    lblB.textContent = cfg.b.label;
+    sliderB.min = cfg.b.min; sliderB.max = cfg.b.max; sliderB.value = cfg.b.val;
+    legendRow.innerHTML = cfg.legends
+      .map(([c, t]) => `<span class="swatch"><span class="dot" style="background:${c};border:1px solid #241911"></span>${t}</span>`)
+      .join('');
+    capMeta.textContent = cfg.meta;
+    updateAudioProfile();
+    render();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.mode;
+      syncModeUI();
+    });
+  });
+
+  function drawSilhouetteSide(x, y, scale = 1, col = '#dfd3be') {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(0, -48, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-14, 0);
+    ctx.quadraticCurveTo(-15, -34, 0, -35);
+    ctx.quadraticCurveTo(15, -34, 14, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTopDownPerson(x, y, rotDeg, col) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((rotDeg * Math.PI) / 180);
+    ctx.fillStyle = col;
+    ctx.strokeStyle = '#241911';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 12, 22, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3a281c';
+    ctx.beginPath();
+    ctx.arc(3, 0, 10, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderRonchamp(altDeg, wallDm) {
+    const wallW = 52 + (wallDm / 30) * 210; // 0.5m..3.0m -> 87..262px
+    const xInTop = 665, xInBot = 560;
+    const xOutTop = xInTop + wallW * 0.68, xOutBot = xInBot + wallW;
+    const rad = (altDeg * Math.PI) / 180;
+
+    // Sky & Dark Chapel
+    const sky = ctx.createLinearGradient(0, 0, 0, 760);
+    sky.addColorStop(0, '#cfe5ff'); sky.addColorStop(1, '#f8eed8');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, 1200, 760);
+
+    ctx.fillStyle = '#1f1915';
+    ctx.beginPath();
+    ctx.moveTo(40, 180); ctx.lineTo(xInTop + 10, 198); ctx.lineTo(xInBot, 690); ctx.lineTo(40, 690);
+    ctx.closePath(); ctx.fill();
+
+    // Sun position (draggable!)
+    const sunX = 1075, sunY = 580 - ((altDeg - 14) / 54) * 440;
+    const sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 85);
+    sunGlow.addColorStop(0, 'rgba(255,238,140,0.95)');
+    sunGlow.addColorStop(1, 'rgba(255,215,90,0)');
+    ctx.fillStyle = sunGlow; ctx.beginPath(); ctx.arc(sunX, sunY, 85, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f6b92b'; ctx.strokeStyle = '#9c5d0b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(sunX, sunY, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // 10cm Roof Light Slit Beam
+    const slitGrad = ctx.createLinearGradient(xOutTop, 196, 140, 235);
+    slitGrad.addColorStop(0, 'rgba(255,250,205,0.92)');
+    slitGrad.addColorStop(1, 'rgba(255,230,130,0)');
+    ctx.fillStyle = slitGrad;
+    ctx.beginPath();
+    ctx.moveTo(xOutTop, 186); ctx.lineTo(xOutTop, 206);
+    ctx.lineTo(120, 245 + Math.sin(rad) * 35); ctx.lineTo(120, 188);
+    ctx.closePath(); ctx.fill();
+
+    const embrasures = [
+      { yo: 285, ho: 22, yi0: 245, yi1: 325, col: '#3a86e8', glow: 'rgba(135,196,255,' },
+      { yo: 405, ho: 24, yi0: 355, yi1: 452, col: '#f5b829', glow: 'rgba(255,222,120,' },
+      { yo: 530, ho: 26, yi0: 482, yi1: 582, col: '#d9412e', glow: 'rgba(255,142,120,' },
+      { yo: 642, ho: 26, yi0: 604, yi1: 676, col: '#f5b829', glow: 'rgba(255,222,120,' }
+    ];
+    const xIn = y => xInTop + ((y - 206) / (690 - 206)) * (xInBot - xInTop);
+    const xOut = y => xOutTop + ((y - 206) / (690 - 206)) * (xOutBot - xOutTop);
+
+    // Diffused vs Harsh Interior Light Cones (wider & softer as wallDm grows!)
+    const spreadFactor = 0.25 + (wallDm / 30) * 0.85;
+    embrasures.forEach(w => {
+      const xit = xIn(w.yi0 * spreadFactor + w.yo * (1 - spreadFactor));
+      const xib = xIn(w.yi1 * spreadFactor + w.yo * (1 - spreadFactor));
+      const yit = w.yo - (w.yo - w.yi0) * spreadFactor;
+      const yib = w.yo + (w.yi1 - w.yo) * spreadFactor;
+      const xot = xOut(w.yo - w.ho / 2), xob = xOut(w.yo + w.ho / 2);
+
+      // Exterior sun ray
+      ctx.strokeStyle = 'rgba(235,152,30,0.68)'; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(sunX - 34, sunY + 8); ctx.lineTo(xot + 4, w.yo); ctx.stroke();
+
+      const dyShift = Math.tan(rad) * 190;
+      const g = ctx.createLinearGradient(xot, w.yo, 90, w.yo + dyShift);
+      const peakAlpha = wallDm < 12 ? 0.88 : 0.62;
+      g.addColorStop(0, w.glow + peakAlpha + ')');
+      g.addColorStop(0.55, w.glow + (0.28 * spreadFactor + 0.08).toFixed(2) + ')');
+      g.addColorStop(1, w.glow + '0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(xot, w.yo - w.ho / 2);
+      ctx.lineTo(xob, w.yo + w.ho / 2);
+      ctx.lineTo(xib, yib);
+      ctx.lineTo(80, Math.min(690, yib + dyShift + 95 * spreadFactor));
+      ctx.lineTo(80, Math.min(690, yit + dyShift - 35 * spreadFactor));
+      ctx.lineTo(xit, yit);
+      ctx.closePath(); ctx.fill();
+
+      // Whitewashed splayed tunnel + colored glass pane
+      ctx.fillStyle = '#fcf7eb'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(xit, yit); ctx.lineTo(xot, w.yo - w.ho / 2);
+      ctx.lineTo(xob, w.yo + w.ho / 2); ctx.lineTo(xib, yib);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = w.col;
+      ctx.fillRect(xot - 12, w.yo - w.ho / 2, 8, w.ho);
+    });
+
+    // Solid Masonry Segments between Trumpet Windows
+    let prevIn = 206, prevOut = 206;
+    embrasures.concat([{ yo: 690, ho: 0, yi0: 690, yi1: 690 }]).forEach((w, idx) => {
+      const yit = idx < embrasures.length ? w.yo - (w.yo - w.yi0) * spreadFactor : 690;
+      const yoTop = idx < embrasures.length ? w.yo - w.ho / 2 : 690;
+      ctx.fillStyle = '#e5d8bf'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(xIn(prevIn), prevIn);
+      ctx.lineTo(xOut(prevOut), prevOut);
+      ctx.lineTo(xOut(yoTop), yoTop);
+      ctx.lineTo(xIn(yit), yit);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (idx < embrasures.length) {
+        prevIn = w.yo + (w.yi1 - w.yo) * spreadFactor;
+        prevOut = w.yo + w.ho / 2;
+      }
+    });
+
+    // Crab-shell Concrete Roof floating 10cm above wall
+    const roofG = ctx.createLinearGradient(0, 65, 0, 195);
+    roofG.addColorStop(0, '#62594e'); roofG.addColorStop(1, '#322d27');
+    ctx.fillStyle = roofG; ctx.strokeStyle = '#241911'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(40, 148);
+    ctx.quadraticCurveTo(380, 188, xOutTop - 16, 182);
+    ctx.quadraticCurveTo(xOutTop + 88, 168, xOutTop + 128, 98);
+    ctx.quadraticCurveTo(xOutTop - 20, 56, 440, 72);
+    ctx.quadraticCurveTo(190, 86, 40, 114);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Worshippers & Floor Slab
+    [195, 305, 415].forEach(px => drawSilhouetteSide(px, 690, 1.08));
+    ctx.fillStyle = '#c8b38d'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 3.5;
+    ctx.fillRect(40, 690, 1120, 44); ctx.strokeRect(40, 690, 1120, 44);
+
+    capTitle.textContent = wallDm < 11
+      ? `벽이 얇을 때 (${(wallDm / 10).toFixed(1)}m): 햇빛이 날카로운 줄기로 꽂혀 눈이 부셔요`
+      : `나팔형 두꺼운 벽 (${(wallDm / 10).toFixed(1)}m · 고도 ${altDeg}°): 거친 흰 사면에 부딪힌 빛이 안개처럼 부드럽게 번져요`;
+    capBody.textContent =
+      '르코르뷔지에는 폭격으로 무너진 옛 성당 돌을 품어 아래쪽 두께가 최대 3m에 이르는 남쪽 벽을 세우고, 바깥은 손바닥만 하게 좁히고 안쪽은 나팔처럼 넓게 깎았어요. 벽 두께 슬라이더를 줄였다 늘려 보면, 왜 얇은 유리벽 대신 깊은 나팔형 창벽이 눈부심 없는 고요한 색빛을 만드는지 바로 비교할 수 있어요.';
+  }
+
+  function renderAndo(sunDeg, wallPct) {
+    ctx.fillStyle = '#dfefff'; ctx.fillRect(0, 0, 1200, 760);
+    // Concrete Box Interior
+    ctx.fillStyle = '#1b1816'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 5;
+    ctx.fillRect(88, 86, 780, 590); ctx.strokeRect(88, 86, 780, 590);
+
+    // 15° Angled Freestanding Concrete Wall inside/outside threshold
+    const wallH = (wallPct / 100) * 510;
+    if (wallH > 8) {
+      ctx.fillStyle = '#4f4943'; ctx.strokeStyle = '#14110f'; ctx.lineWidth = 3.5;
+      ctx.fillRect(468, 676 - wallH, 34, wallH);
+      ctx.strokeRect(468, 676 - wallH, 34, wallH);
+    }
+
+    // East Wall Cruciform Slit (x=868)
+    const cxSlit = 868, vTop = 128, vBot = 656, hY = 285;
+    const beamLen = 680;
+    const dy = Math.tan((sunDeg * Math.PI) / 180) * 260;
+    const glarePenalty = (100 - wallPct) / 100;
+
+    // Ambient stray glare when angled wall is lowered
+    if (glarePenalty > 0.05) {
+      ctx.fillStyle = `rgba(255,244,200,${(glarePenalty * 0.38).toFixed(2)})`;
+      ctx.fillRect(92, 90, 772, 582);
+    }
+
+    // Sharp Cruciform Light Projection across dark concrete & stepped timber pews
+    const g = ctx.createLinearGradient(cxSlit, hY, cxSlit - beamLen, hY + dy);
+    g.addColorStop(0, 'rgba(255,252,215,0.98)');
+    g.addColorStop(0.45, 'rgba(255,226,125,0.56)');
+    g.addColorStop(1, 'rgba(255,215,100,0.02)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(cxSlit, vTop);
+    ctx.lineTo(cxSlit, vBot);
+    ctx.lineTo(175, Math.min(674, vBot + dy * 0.45));
+    ctx.lineTo(175, Math.min(674, vTop + dy));
+    ctx.closePath(); ctx.fill();
+
+    // Glowing Cross Slit itself (zero glass!)
+    ctx.strokeStyle = '#fffef0'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(cxSlit, vTop); ctx.lineTo(cxSlit, vBot); ctx.stroke();
+    ctx.fillStyle = '#fffef0';
+    ctx.fillRect(cxSlit - 26, hY - 9, 52, 18);
+
+    // Sun on far right
+    const sunX = 1085, sunY = 540 - ((sunDeg - 10) / 52) * 390;
+    ctx.fillStyle = '#f6b92b'; ctx.strokeStyle = '#9c5d0b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(sunX, sunY, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(240,165,35,0.72)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(sunX - 36, sunY + 8); ctx.lineTo(cxSlit + 12, hY); ctx.stroke();
+
+    // Downward-sloping scaffold-plank pews facing the lower altar
+    [225, 335, 575, 685].forEach((px, i) => {
+      const py = 640 + i * 9;
+      ctx.fillStyle = '#5c4128'; ctx.fillRect(px - 22, py, 44, 34);
+      drawSilhouetteSide(px, py, 0.96, '#d9ccb6');
+    });
+
+    capTitle.textContent = wallPct < 50
+      ? `15° 사선 가벽을 낮췄을 때 (${wallPct}%): 바깥 산란광이 들어와 콘크리트 어둠과 빛 십자가 대비가 흐려져요`
+      : `어둠이 깊을수록 선명해지는 무유리 빛 십자가 (아침 고도 ${sunDeg}° · 사선 가벽 ${wallPct}%)`;
+    capBody.textContent =
+      '오사카 이바라키 주택가의 『빛의 교회』는 가로·세로 거푸집 구멍 자국이 남은 노출 콘크리트 상자 안으로 15도 비스듬한 가벽을 찔러 넣어 바깥 소음과 잡광을 먼저 걸러 내요. 덕분에 정면 벽을 좌우 끝까지 가른 폭 15cm 십자가 틈으로 들어온 햇빛과 바람이 계단식 검은 삼나무 바닥 위에 또렷한 빛의 선을 그립니다.';
+  }
+
+  function renderGeumsan(aimDeg, curtainPct) {
+    ctx.fillStyle = '#efe2c6'; ctx.fillRect(0, 0, 1200, 760);
+    // L-shaped Pine Floor (Corner Pulpit at top-left [130..450, 70..380], East Women's Wing [450..1090, 70..380], South Men's Wing [130..450, 380..700])
+    ctx.fillStyle = '#e7c996'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(130, 68); ctx.lineTo(1090, 68); ctx.lineTo(1090, 382);
+    ctx.lineTo(454, 382); ctx.lineTo(454, 702); ctx.lineTo(130, 702);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Subtle pine plank lines
+    ctx.strokeStyle = '#cfa971'; ctx.lineWidth = 1.5;
+    for (let x = 490; x < 1085; x += 42) { ctx.beginPath(); ctx.moveTo(x, 72); ctx.lineTo(x, 378); ctx.stroke(); }
+    for (let y = 416; y < 698; y += 42) { ctx.beginPath(); ctx.moveTo(134, y); ctx.lineTo(450, y); ctx.stroke(); }
+
+    // Corner Pulpit Dais
+    ctx.fillStyle = '#bf8649'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 3;
+    ctx.fillRect(148, 86, 186, 184); ctx.strokeRect(148, 86, 186, 184);
+
+    const px = 248, py = 192;
+    const eastWeight = 1 - Math.abs(aimDeg - 20) / 95;
+    const southWeight = 1 - Math.abs(aimDeg - 70) / 95;
+
+    // Dual Golden Sight/Sound Cones down BOTH wings simultaneously!
+    const ge = ctx.createLinearGradient(px, py, 1080, 225);
+    ge.addColorStop(0, `rgba(255,228,110,${(0.45 + 0.45 * eastWeight).toFixed(2)})`);
+    ge.addColorStop(1, 'rgba(245,184,46,0.06)');
+    ctx.fillStyle = ge;
+    ctx.beginPath();
+    ctx.moveTo(px, py); ctx.lineTo(340, 74); ctx.lineTo(1084, 74); ctx.lineTo(1084, 376); ctx.lineTo(454, 376);
+    ctx.closePath(); ctx.fill();
+
+    const gs = ctx.createLinearGradient(px, py, 290, 695);
+    gs.addColorStop(0, `rgba(255,228,110,${(0.45 + 0.45 * southWeight).toFixed(2)})`);
+    gs.addColorStop(1, 'rgba(245,184,46,0.06)');
+    ctx.fillStyle = gs;
+    ctx.beginPath();
+    ctx.moveTo(px, py); ctx.lineTo(136, 290); ctx.lineTo(136, 696); ctx.lineTo(448, 696); ctx.lineTo(448, 382);
+    ctx.closePath(); ctx.fill();
+
+    // Diagonal White Cotton Curtain (`광목 휘장`) from Pulpit Corner (316,256) to Inner Corner (454,382)
+    if (curtainPct > 3) {
+      const t = curtainPct / 100;
+      const x2 = 316 + (458 - 316) * t;
+      const y2 = 256 + (386 - 256) * t;
+      ctx.strokeStyle = '#5c3614'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(312, 252); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 18;
+      ctx.beginPath(); ctx.moveTo(316, 256); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = '#241911'; ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    // Blocked mutual sightline indicator when curtain is < 75%
+    if (curtainPct < 75) {
+      ctx.save();
+      ctx.setLineDash([10, 8]);
+      ctx.strokeStyle = '#b83224'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(372, 485); ctx.lineTo(590, 310); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Preacher & Congregation Silhouettes
+    drawTopDownPerson(px, py, aimDeg, '#d49826');
+    [450, 548, 642].forEach(ry => [204, 374].forEach(mx => drawTopDownPerson(mx, ry, -90, '#35537a')));
+    [590, 735, 880, 1010].forEach(fx => [145, 310].forEach(fy => drawTopDownPerson(fx, fy, 180, '#b54c3d')));
+
+    // Traditional Round Wooden Columns
+    [[130,68],[454,68],[772,68],[1090,68],[1090,382],[772,382],[454,382],[130,382],[130,542],[454,542],[130,702],[454,702]].forEach(([cx,cy]) => {
+      ctx.fillStyle = '#4f3018'; ctx.strokeStyle = '#fff5df'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+
+    capTitle.textContent = curtainPct < 75
+      ? `가림막을 걷었을 때 (${curtainPct}%): 남녀석 대각선 시선이 마주쳐 1900년대 초 유교 마을 사람들이 함께 모이기 어려웠어요`
+      : `모서리 강단 + 대각선 광목 가림막 (${curtainPct}%): 남녀 시선은 가리면서 설교자는 양쪽 날개를 한눈에 마주 봐요`;
+    capBody.textContent =
+      '1908년 김제 금산교회는 ‘남녀칠세부동석’ 관습이 엄격하던 시절 남자와 여자가 한 지붕 아래 예배드리도록 두 채의 복도를 직각(ㄱ자)으로 붙였어요. 가림막 슬라이더를 움직여 보면, 대각선 광목천 하나가 어떻게 남녀 좌석끼리의 시선만 막고 모서리 강단 설교자의 목소리와 시선은 양쪽 모두에 활짝 열어 주는지 확인할 수 있어요.';
+  }
+
+  function render() {
+    const a = Number(sliderA.value);
+    const b = Number(sliderB.value);
+    valA.textContent = MODES[mode].a.fmt(a);
+    valB.textContent = MODES[mode].b.fmt(b);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (mode === 'ronchamp') renderRonchamp(a, b);
+    else if (mode === 'ando') renderAndo(a, b);
+    else renderGeumsan(a, b);
+  }
+
+  sliderA.addEventListener('input', render);
+  sliderB.addEventListener('input', render);
+
+  // Direct pointer/touch drag on the canvas adjusts sun altitude / preacher angle!
+  function handlePointer(e) {
+    const rect = canvas.getBoundingClientRect();
+    const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    const cfg = MODES[mode];
+    if (mode === 'geumsan') {
+      const deg = Math.round((1 - ny) * 90);
+      sliderA.value = Math.max(cfg.a.min, Math.min(cfg.a.max, deg));
+    } else {
+      const alt = Math.round(cfg.a.max - ny * (cfg.a.max - cfg.a.min));
+      sliderA.value = Math.max(cfg.a.min, Math.min(cfg.a.max, alt));
+      if (nx > 0.35 && nx < 0.85 && mode === 'ronchamp') {
+        const w = Math.round(cfg.b.min + (nx - 0.35) / 0.5 * (cfg.b.max - cfg.b.min));
+        sliderB.value = Math.max(cfg.b.min, Math.min(cfg.b.max, w));
+      }
+    }
+    render();
+  }
+  canvas.addEventListener('pointerdown', e => { dragging = true; canvas.setPointerCapture(e.pointerId); handlePointer(e); });
+  canvas.addEventListener('pointermove', e => { if (dragging) handlePointer(e); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+
+  syncModeUI();
+})();
+</script>
+</body>
+</html>

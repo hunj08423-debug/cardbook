@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고대·중세·근대 자연과학 마이크로 물리 실험실 전집 (Plates 01–20) — 박물관 특별전 도록</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #ECE5D5;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .catalog-shell {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  .exhibition-masthead {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 26px 0 24px;
+    margin-bottom: 22px;
+  }
+  .masthead-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .masthead-title {
+    font-size: clamp(1.55rem, 3.3vw, 2.32rem);
+    font-weight: 700;
+    line-height: 1.28;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .masthead-lead {
+    margin: 0;
+    max-width: 920px;
+    font-size: 0.96rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+  .filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .filter-btn {
+    background: var(--bg-plate);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    padding: 6px 13px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .filter-btn:hover { background: var(--bg-stage); }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg-plate);
+    border-color: var(--ink);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+  }
+  .plate-entry {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-plate);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .plate-entry:hover {
+    transform: translateY(-2px);
+    border-color: var(--ochre);
+  }
+  .plate-entry[hidden] { display: none; }
+  .emblem-stage {
+    background: var(--bg-stage);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 18px;
+  }
+  .emblem-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 8.5;
+  }
+  .entry-body {
+    padding: 15px 17px 17px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .entry-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.75rem;
+    color: var(--ochre);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .entry-era { color: var(--ink-muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .entry-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.42;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .entry-spec {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.77rem;
+    color: var(--ink-muted);
+    background: var(--bg-slot);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 6px 9px;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .entry-caption {
+    margin: 0 0 14px;
+    font-size: 0.87rem;
+    color: var(--ink-muted);
+    line-height: 1.66;
+    flex: 1;
+  }
+  .entry-cta {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: var(--verdigris);
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .colophon {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-strong);
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.81rem;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img { max-width: 100%; }
+  .plate-entry, .entry-body, .entry-meta > *, .colophon > * { min-width: 0; }
+  .entry-meta { flex-wrap: wrap; }
+  .masthead-kicker, .masthead-title, .masthead-lead, .entry-title, .entry-spec, .entry-caption, .colophon {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 14px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 20px 14px 48px; }
+    .emblem-stage { padding: 12px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <header class="exhibition-masthead">
+    <p class="masthead-kicker">Interactive Archaeological &amp; Natural Philosophy Monograph · Plates 01 – 20</p>
+    <h1 class="masthead-title">고대·중세·근대 자연과학 마이크로 물리 실험실 전집</h1>
+    <p class="masthead-lead">기원전 8세기 예루살렘 실로암 암반 수로부터 중세 고딕 대성당의 가위 아치·잔향 음향학, 그리고 파스칼·케플러·보일·맥스웰·르메트르의 제1원리 실험까지 고고학 사료와 정밀 물리·기하 방정식으로 복원한 20종의 손끝 실험 도판입니다. 시대별·학문 주제별 필터로 원하는 도판을 선택하여 직접 슬라이더를 조작해 보십시오.</p>
+  </header>
+
+  <section class="filter-section" aria-label="시대 및 주제별 도판 분류">
+    <nav class="filter-bar" aria-label="시대별 필터">
+      <button type="button" class="filter-btn active" data-era="all">전 시대 도판 (20)</button>
+      <button type="button" class="filter-btn" data-era="ancient">제1부 · 고대 근동·지중해 과학사 (01–10)</button>
+      <button type="button" class="filter-btn" data-era="modern">제2부 · 중세·근대 자연철학·건축·광학 (11–20)</button>
+    </nav>
+    <nav class="filter-bar" aria-label="주제별 필터">
+      <button type="button" class="filter-btn active" data-cat="all">전체 주제 (20)</button>
+      <button type="button" class="filter-btn" data-cat="civil">수리·건축·구조공학 (5)</button>
+      <button type="button" class="filter-btn" data-cat="astro">항해·천문·우주론 (4)</button>
+      <button type="button" class="filter-btn" data-cat="optics">광학·색채·음향학 (5)</button>
+      <button type="button" class="filter-btn" data-cat="mech">도량형·기계·재료역학 (6)</button>
+    </nav>
+  </section>
+
+  <section class="gallery-grid" id="galleryGrid" aria-label="20대 과학사 마이크로 물리 실험실 목록">
+    <!-- PLATE 01 -->
+    <a class="plate-entry" href="lab_01.html" data-era="ancient" data-cat="civil">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <line x1="48" y1="128" x2="274" y2="38" stroke="#9E9484" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <path d="M274,38 C236,42 190,62 198,94 C206,122 142,112 114,88 C86,66 66,104 48,128" fill="none" stroke="#386961" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="156" cy="102" r="14" fill="none" stroke="#944A35" stroke-width="1.6"/>
+          <circle cx="156" cy="102" r="28" fill="none" stroke="#944A35" stroke-width="1.2" opacity="0.55"/>
+          <circle cx="274" cy="38" r="5.5" fill="#3C566E"/>
+          <circle cx="48" cy="128" r="6" fill="#386961"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 01 · 수리 토목</span><span class="entry-era">기원전 701년 · 예루살렘</span></div>
+        <h2 class="entry-title">히스기야 수로(실로암 터널) 533m 양방향 굴착 음향 유도 및 구배(0.06%) 유속 실험기</h2>
+        <div class="entry-spec">매닝 개수로식 V = (1/n)R_h^(2/3)S^(1/2) · 석회암 P파 감쇠</div>
+        <p class="entry-caption">직선 320m 구간을 533m S자 곡선으로 관통한 남·북 굴착조의 철제 곡괭이 탄성파 신호대잡음비를 계산한다. 총낙차 0.32m(구배 0.06%)가 만드는 프루드 수 0.15의 비침식 상류 유속을 직접 검증할 수 있다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 02 -->
+    <a class="plate-entry" href="lab_02.html" data-era="ancient" data-cat="astro">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <circle cx="110" cy="88" r="56" fill="none" stroke="#C5BBA8" stroke-width="1.2"/>
+          <path d="M110,46 C128,64 128,110 118,128 L102,128 C92,110 92,64 110,46 Z" fill="#C8B698" stroke="#5C4632" stroke-width="2"/>
+          <line x1="78" y1="68" x2="142" y2="108" stroke="#6C5345" stroke-width="3.2"/>
+          <path d="M78,68 Q92,102 142,108" fill="none" stroke="#FAF7F0" stroke-width="4"/>
+          <line x1="110" y1="88" x2="72" y2="48" stroke="#386961" stroke-width="2.6"/>
+          <line x1="196" y1="108" x2="282" y2="74" stroke="#8C6230" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="282" cy="74" r="5" fill="#386961"/>
+          <circle cx="196" cy="108" r="4.5" fill="#8C6230"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 02 · 고대 항해술</span><span class="entry-era">기원후 1세기 · 중앙 지중해</span></div>
+        <h2 class="entry-title">고대 지중해 곡물선 사각돛 양력·항력 및 유라굴로 표류 벡터 계산기</h2>
+        <div class="entry-spec">사각돛 공력(C_L, C_D) + 선체 횡류(Leeway) 평형 방정식</div>
+        <p class="entry-caption">배수량 650톤급 알렉산드리아 곡물선의 활대 조임각과 범장 축범율에 따른 양력·항력 평형 선속을 도출한다. 북동 폭풍 유라굴로(40kt) 하에서 시르티스 모래톱을 피해 몰타까지 476해리를 14일에 표류한 항적을 재현한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 03 -->
+    <a class="plate-entry" href="lab_03.html" data-era="ancient" data-cat="optics">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="28" y="26" width="144" height="118" rx="4" fill="#3D3126" stroke="#6E5D4F" stroke-width="1.5"/>
+          <circle cx="104" cy="85" r="42" fill="#DBD3C1" stroke="#B88B4A" stroke-width="4"/>
+          <path d="M84,72 L102,96 M100,72 L86,88 M112,72 L126,72 L124,96" fill="none" stroke="#231F1B" stroke-width="3" stroke-linecap="round"/>
+          <polyline points="196,132 218,128 242,116 268,74 294,52" fill="none" stroke="#8C6230" stroke-width="2.6"/>
+          <line x1="196" y1="138" x2="294" y2="136" stroke="#386961" stroke-width="2.6"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 03 · 다중스펙트럼 광학</span><span class="entry-era">기원전 2세기~기원후 5세기 · 쿰란</span></div>
+        <h2 class="entry-title">사해사본·팔림프세스트 양피지 가시광선 vs 940nm 근적외선 다중스펙트럼 판독 루페</h2>
+        <div class="entry-spec">파장별 분광 반사율 R(λ) 및 마이컬슨 광학 대비도</div>
+        <p class="entry-caption">암갈색으로 젤라틴화된 사해사본 가죽에서 940nm 근적외선이 기질 반사율만 선택적으로 회복시켜 탄화 먹물 필적을 5.7배 증폭하는 원리를 실험한다. 팔림프세스트의 긁어낸 몰식자 하층 필적을 395nm 단파장으로 분리 판독할 수 있다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 04 -->
+    <a class="plate-entry" href="lab_04.html" data-era="ancient" data-cat="mech">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <line x1="160" y1="32" x2="160" y2="146" stroke="#6E5236" stroke-width="6"/>
+          <line x1="68" y1="54" x2="252" y2="48" stroke="#8C6230" stroke-width="5" stroke-linecap="round"/>
+          <path d="M46,116 Q68,128 90,116 Z" fill="#A8824A" stroke="#5C4632" stroke-width="1.6"/>
+          <path d="M58,115 C58,98 78,98 78,115 Z" fill="#9D9382" stroke="#4B443B" stroke-width="1.5"/>
+          <path d="M230,110 Q252,122 274,110 Z" fill="#A8824A" stroke="#5C4632" stroke-width="1.6"/>
+          <path d="M240,109 L243,86 L261,86 L264,109 Z" fill="#B36A4C" stroke="#5E3423" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 04 · 고대 도량형학</span><span class="entry-era">기원전 8~6세기 · 유다 왕국</span></div>
+        <h2 class="entry-title">고대 근동 양팔 저울과 실물 석제 분동(세겔·미나·달란트) 및 곡물 되 비교기</h2>
+        <div class="entry-spec">1세겔=11.33g · 1오멜=2.20L · 감쇠 회전 진동 방정식</div>
+        <p class="entry-caption">라기스·예루살렘 출토 돔형 석회암 분동과 왕실 에바(22.0L) 곡물 용기를 양팔 저울에 올려 일일 양식 1오멜(밀 약 150세겔=3미나)과 1달란트(밀 2에바=34kg)의 도량형 호환 체계를 검증한다. 저울팔 길이를 미세 변조한 불공정 거래의 토크 왜곡도 실험한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 05 -->
+    <a class="plate-entry" href="lab_05.html" data-era="ancient" data-cat="mech">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="24" y="24" width="32" height="122" fill="#BFB29B" stroke="#6E6454" stroke-width="1.6"/>
+          <line x1="44" y1="62" x2="288" y2="76" stroke="#6E4E32" stroke-width="9" stroke-linecap="round"/>
+          <rect x="92" y="72" width="38" height="58" rx="4" fill="#8E7549" stroke="#4A3B22" stroke-width="1.6"/>
+          <rect x="86" y="130" width="50" height="14" fill="#ABA08C" stroke="#5C5449" stroke-width="1.5"/>
+          <rect x="228" y="112" width="28" height="32" fill="#9C9484" stroke="#4F493F" stroke-width="1.6"/>
+          <rect x="258" y="112" width="28" height="32" fill="#9C9484" stroke="#4F493F" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 05 · 농업 기계공학</span><span class="entry-era">기원후 1세기 · 갈릴리 감라·마레샤</span></div>
+        <h2 class="entry-title">1세기 로마·유대 올리브 착유기 지렛대 하중 토크 및 추출 압력 실험기</h2>
+        <div class="entry-spec">제2종 지레 토크 τ = g(m_w d₂ + m_b L/2) · 과육 압착 수율</div>
+        <p class="entry-caption">7.2m 참나무 압착보와 역T자 천공 석회암 추(1,350kg)가 만드는 4.7배의 지레 이득과 258kPa의 추출 압력을 정밀 계산한다. 성전 등잔용 저압 초벌 정결유와 씨앗 내과피 파쇄 임계치(310kPa)를 넘는 공업용 3차 착유유의 물리적 경계를 확인한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 06 -->
+    <a class="plate-entry" href="lab_06.html" data-era="ancient" data-cat="civil">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path d="M78,34 L78,56 C44,68 44,132 58,142 L118,142 C132,132 132,68 98,56 L98,34 Z" fill="#EFE9DC" stroke="#C27D60" stroke-width="5"/>
+          <path d="M52,102 L124,102 L120,139 L56,139 Z" fill="#386961" opacity="0.65"/>
+          <rect x="190" y="72" width="10" height="68" fill="#3C566E" opacity="0.55"/>
+          <rect x="206" y="58" width="10" height="82" fill="#3C566E" opacity="0.55"/>
+          <polyline points="172,126 196,104 224,64 252,78 292,108" fill="none" stroke="#386961" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 06 · 도시 수문·방수공학</span><span class="entry-era">제2성전기 · 예루살렘 상부도시</span></div>
+        <h2 class="entry-title">제2성전기 예루살렘 석회암 우수 저수조(시스턴) 강우 집수량 및 회반죽 방수 수지 계산기</h2>
+        <div class="entry-spec">365일 일별 연속 수지 + 샤모트 수경성 회반죽 다르시 누수식</div>
+        <p class="entry-caption">5월~9월 완전 무강우 건기가 이어지는 예루살렘에서 겨울 우기 집수량과 가구원 소비량·누수량의 연간 평형을 시뮬레이션한다. 파쇄 토기분을 섞은 18mm 수경성 회반죽 유무에 따라 단수일 0일의 안전 저수조와 175일 고갈되는 ‘터진 웅덩이’의 차이가 갈린다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 07 -->
+    <a class="plate-entry" href="lab_07.html" data-era="ancient" data-cat="optics">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path d="M52,114 L124,114 L114,146 L62,146 Z" fill="#7D634B" stroke="#47301A" stroke-width="2"/>
+          <path d="M58,114 Q38,72 52,36 M118,114 Q138,72 124,36" fill="none" stroke="#68523E" stroke-width="5" stroke-linecap="round"/>
+          <line x1="42" y1="40" x2="134" y2="40" stroke="#47301A" stroke-width="5" stroke-linecap="round"/>
+          <path d="M78,40 Q86,77 78,114" fill="none" stroke="#3C566E" stroke-width="2.2"/>
+          <path d="M98,64 Q106,89 98,114" fill="none" stroke="#944A35" stroke-width="2.4"/>
+          <path d="M188,86 C188,42 242,42 242,86 C242,130 292,130 292,86 C292,42 242,42 242,86 C242,130 188,130 188,86 Z" fill="none" stroke="#386961" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 07 · 고대 음향·수리음악</span><span class="entry-era">철기~헬레니즘 · 레반트·지중해</span></div>
+        <h2 class="entry-title">고대 수금(킨노르) 현의 길이·장력 비례와 피타고라스 순정 음정 배음 파형 합성기</h2>
+        <div class="entry-spec">메르센 파동식 f = √(T/μ)/2L · 푸리에 배음 · 기본 음소거</div>
+        <p class="entry-caption">양창자(Gut) 현의 유효 길이비(2:3 완전5도, 3:4 완전4도)와 조율 장력, 탄현 위치에 따른 1~8차 배음 진폭과 리사주 위상 도형을 합성한다. 순정 장3도(5:4)와 피타고라스 장3도(81:64) 사이의 신토닉 콤마(21.5센트) 맥놀이를 시각·청각으로 대조한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 08 -->
+    <a class="plate-entry" href="lab_08.html" data-era="ancient" data-cat="civil">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path d="M16,84 Q38,54 60,84 T104,84 T144,84" fill="none" stroke="#3C566E" stroke-width="3"/>
+          <polygon points="124,144 140,120 202,120 218,144" fill="#B5A892" stroke="#6E6454" stroke-width="1.5"/>
+          <rect x="144" y="66" width="54" height="54" fill="#8D7A68" stroke="#4A3F35" stroke-width="2"/>
+          <path d="M198,84 Q220,79 242,84 T286,84 T308,84" fill="none" stroke="#386961" stroke-width="2.6"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 08 · 해안 항만·재료공학</span><span class="entry-era">기원전 22~15년 · 카이사리아</span></div>
+        <h2 class="entry-title">카이사리아 고대 해안 방파제 포졸란 화산재 수경성 콘크리트 파랑 에너지 감쇠 시뮬레이터</h2>
+        <div class="entry-spec">분산 관계식 ω² = gk tanh(kd) · 투과계수 K_t · 알루미늄-토버모라이트</div>
+        <p class="entry-caption">나폴리만 화산재 65% 배합 수중 콘크리트 케이슨이 수심 8.5m의 지중해 폭풍파 에너지를 96% 이상 소산시켜 세바스토스 내항을 보호하는 메커니즘을 해석한다. 해저 지진 침강(-4.2m) 상태와 비수경성 석회 모르타르 유실 현상을 비교 실험할 수 있다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 09 -->
+    <a class="plate-entry" href="lab_09.html" data-era="ancient" data-cat="astro">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path d="M54,146 A96,96 0 0,1 182,48" fill="none" stroke="#6E6454" stroke-width="2.5"/>
+          <line x1="82" y1="138" x2="188" y2="42" stroke="#944A35" stroke-width="2.4"/>
+          <line x1="82" y1="138" x2="204" y2="92" stroke="#386961" stroke-width="2"/>
+          <line x1="296" y1="42" x2="164" y2="42" stroke="#C2922E" stroke-width="2"/>
+          <line x1="296" y1="92" x2="188" y2="92" stroke="#C2922E" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 09 · 수리천문·측지학</span><span class="entry-era">기원전 240년경 · 알렉산드리아·시에네</span></div>
+        <h2 class="entry-title">알렉산드리아 에라토스테네스 하지 정오 영침 그림자 각도와 지구 둘레 실측 기하 실험기</h2>
+        <div class="entry-spec">천정각 ζ = |φ - δ| · C = (360°/Δθ)·D · 스타디온 환산 오차 분해</div>
+        <p class="entry-caption">기원전 240년 하지 정오(적위 +23.72°) 시에네 심정의 수직 채광 조건과 알렉산드리아 청동 영침의 그림자 천정각·반영(Penumbra) 흐림을 기하학적으로 재구성한다. 이집트 스타디온(157.5m)과 아티카 스타디온(185.0m) 적용에 따른 지구 둘레 오차를 비교한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 10 -->
+    <a class="plate-entry" href="lab_10.html" data-era="ancient" data-cat="mech">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="44" y="34" width="82" height="102" fill="#D2C4A8" stroke="#8C6230" stroke-width="2"/>
+          <line x1="44" y1="56" x2="126" y2="56" stroke="#8C6230" stroke-width="1.2" opacity="0.6"/>
+          <line x1="44" y1="84" x2="126" y2="84" stroke="#8C6230" stroke-width="1.2" opacity="0.6"/>
+          <line x1="66" y1="34" x2="66" y2="136" stroke="#6E4A20" stroke-width="1.2" opacity="0.6"/>
+          <line x1="96" y1="34" x2="96" y2="136" stroke="#6E4A20" stroke-width="1.2" opacity="0.6"/>
+          <path d="M184,40 Q206,30 228,40 T272,40 L272,130 Q250,140 228,130 T184,130 Z" fill="#F2EFE9" stroke="#386961" stroke-width="2.2"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 10 · 서사 매체 재료역학</span><span class="entry-era">기원전 3세기~기원후 4세기 · 이집트·페르가몬</span></div>
+        <h2 class="entry-title">고대 파피루스 교차 적층 인장 강도 vs 양피지 습도 수축 변형 비교 실험기</h2>
+        <div class="entry-spec">고전 적층판 이론(CLT)·Tsai-Hill 파손지수 · GAB 콜라겐 흡습 변형</div>
+        <p class="entry-caption">파피루스 속대를 90° 직교 적층했을 때 횡방향 인장 강성이 단방향 대비 약 12배 상승하는 복합재료 역학을 계산한다. 건조 사막의 수축 내응력과 다습 해안 기후의 물결형 코클링(Cockling) 굴곡을 겪는 양피지 콜라겐과 직접 비교한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 11 -->
+    <a class="plate-entry" href="lab_11.html" data-era="modern" data-cat="mech">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <circle cx="96" cy="96" r="38" fill="#C9B996" stroke="#665236" stroke-width="3" stroke-dasharray="9 5"/>
+          <circle cx="224" cy="96" r="38" fill="#C9B996" stroke="#665236" stroke-width="3" stroke-dasharray="9 5"/>
+          <line x1="204" y1="48" x2="118" y2="68" stroke="#386961" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="118" cy="68" r="9" fill="#944A35" stroke="#231F1B" stroke-width="1.5"/>
+          <line x1="96" y1="96" x2="96" y2="62" stroke="#944A35" stroke-width="2.5"/>
+          <line x1="224" y1="96" x2="224" y2="62" stroke="#944A35" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 11 · 근대 기계식 연산</span><span class="entry-era">1642~1645년 · 루앙·파리 (파스칼)</span></div>
+        <h2 class="entry-title">파스칼의 기계식 계산기 ‘파스칼린(Pascaline)’ 사이클로이드 치차와 중력 폴 자리올림 실험기</h2>
+        <div class="entry-spec">중력 폴 위치에너지 E_p = m_s g Δh · 도미노 연쇄 자리올림</div>
+        <p class="entry-caption">자릿수 바퀴가 4~9를 지날 때 중력 도약 폴(소투아르)을 서서히 들어 올렸다가 9→0 전환 순간 낙하시켜 연쇄 자리올림을 수행하는 동역학을 시뮬레이션한다. 다중 자리올림 시에도 첨필 조작 토크가 일정하게 유지되는 원리와 마찰 고착 조건을 확인한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 12 -->
+    <a class="plate-entry" href="lab_12.html" data-era="modern" data-cat="optics">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <circle cx="96" cy="86" r="52" fill="#8E828A" stroke="#6B573B" stroke-width="3"/>
+          <path d="M96,86 L96,34 A52,52 0 0,1 144,106 Z" fill="#A84A37"/>
+          <path d="M96,86 L144,106 A52,52 0 0,1 52,114 Z" fill="#447C55"/>
+          <path d="M96,86 L52,114 A52,52 0 0,1 96,34 Z" fill="#3B5686"/>
+          <circle cx="96" cy="86" r="24" fill="#827F7A" stroke="#473828" stroke-width="2"/>
+          <polygon points="236,34 288,132 184,132" fill="#F7F5F0" stroke="#7C7263" stroke-width="2"/>
+          <circle cx="236" cy="98" r="6" fill="#8E828A" stroke="#231F1B" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 12 · 삼원색 색채광학</span><span class="entry-era">1855~1861년 · 에든버러·런던 (맥스웰)</span></div>
+        <h2 class="entry-title">제임스 클러크 맥스웰의 3원색 회전 색팽이(Color Top) 및 타탄 리본 색도 좌표 실험기</h2>
+        <div class="entry-spec">탈보-플라토 시간 가산혼합 · 점멸 융합 주파수(CFF) · CIE 색도</div>
+        <p class="entry-caption">적·녹·청 부채꼴 면적비(37:27:36)와 분당 회전수에 따른 망막 잔상 융합 및 중성 회색 등색 실험을 재현한다. 물감 감산혼합과 빛 가산혼합을 구별하고 1861년 세계 최초 컬러 사진 ‘타탄 리본’을 탄생시킨 삼원색 좌표를 계산한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 13 -->
+    <a class="plate-entry" href="lab_13.html" data-era="modern" data-cat="astro">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="20" y="24" width="280" height="72" rx="3" fill="#262320"/>
+          <path d="M44,60 Q52,42 60,60 T78,60 Q90,42 102,60 T128,60 Q145,42 162,60 T200,60 Q222,42 244,60 T288,60" fill="none" stroke="#C28D4E" stroke-width="2.6"/>
+          <rect x="20" y="112" width="280" height="16" fill="#6E7358"/>
+          <rect x="20" y="136" width="280" height="16" fill="#8C6248"/>
+          <line x1="78" y1="112" x2="78" y2="128" stroke="#141210" stroke-width="3"/>
+          <line x1="112" y1="136" x2="112" y2="152" stroke="#141210" stroke-width="3"/>
+          <line x1="78" y1="128" x2="112" y2="136" stroke="#944A35" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 13 · 상대론적 우주론</span><span class="entry-era">1927~1931년 · 루뱅 (르메트르)</span></div>
+        <h2 class="entry-title">조르주 르메트르 팽창 우주 방정식과 은하 후퇴 거리별 스펙트럼 적색편이(z) 실험기</h2>
+        <div class="entry-spec">프리드만-르메트르 적분 d_C(z) · 척도인자 a = 1/(1+z)</div>
+        <p class="entry-caption">팽창하는 시공간 격자를 통과하며 파장이 (1+z)배 신장되는 광자와 칼슘·수소 프라운호퍼 흡수선의 적색편이를 정밀 계산한다. 르메트르의 1927년 초기 상수(H₀=625)와 현대 표준 우주론 모형(H₀=70)을 교차 실험할 수 있다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 14 -->
+    <a class="plate-entry" href="lab_14.html" data-era="modern" data-cat="astro">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="24" y="24" width="176" height="122" fill="#2B2622"/>
+          <polygon points="52,26 58,26 178,138 158,138" fill="#E8BE5B" opacity="0.55"/>
+          <line x1="42" y1="138" x2="192" y2="138" stroke="#B88B3B" stroke-width="4"/>
+          <rect x="218" y="24" width="78" height="122" fill="#F7F5F0" stroke="#A99E8B" stroke-width="1.6"/>
+          <line x1="257" y1="24" x2="257" y2="146" stroke="#BA9246" stroke-width="5"/>
+          <ellipse cx="257" cy="85" rx="16" ry="36" fill="#DEAE48" opacity="0.6" stroke="#944A35" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 14 · 대성당 자오선 천문학</span><span class="entry-era">1576 · 1655년 · 볼로냐 산 페트로니오</span></div>
+        <h2 class="entry-title">산 페트로니오 대성당 67m 바닥 자오선과 27m 천장 바늘구멍 태양 상 측정기</h2>
+        <div class="entry-spec">채광공 H=27.07m · 황동선 66.8m · 그레고리력 춘분 편차</div>
+        <p class="entry-caption">카시니가 성당 지붕 27.07m 높이에 뚫은 27mm 채광공이 바닥 황동선 위에 맺는 계절별 정오 태양 타원상 크기를 계산한다. 태양 시직경 변화로 지구의 타원 공전을 입증하고 율리우스력의 춘분 누적 오차를 검증한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 15 -->
+    <a class="plate-entry" href="lab_15.html" data-era="modern" data-cat="mech">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <line x1="112" y1="26" x2="112" y2="146" stroke="#38342F" stroke-width="4"/>
+          <line x1="44" y1="48" x2="180" y2="48" stroke="#386961" stroke-width="5" stroke-linecap="round"/>
+          <rect x="54" y="54" width="14" height="22" fill="#386961" stroke="#231F1B" stroke-width="1.5"/>
+          <rect x="156" y="54" width="14" height="22" fill="#386961" stroke="#231F1B" stroke-width="1.5"/>
+          <rect x="148" y="76" width="16" height="56" fill="#B8965A" stroke="#5C4624" stroke-width="2"/>
+          <line x1="238" y1="98" x2="238" y2="128" stroke="#9E8B6B" stroke-width="2.5"/>
+          <rect x="224" y="128" width="28" height="24" fill="#9D9586" stroke="#4B463F" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 15 · 중세 시계 탈진기</span><span class="entry-era">1386년 · 영국 솔즈베리 대성당</span></div>
+        <h2 class="entry-title">1386년 솔즈베리 대성당 무쇠 기계식 시계의 돌추 토크와 버지·폴리오트 탈진기 주기 조절기</h2>
+        <div class="entry-spec">관성모멘트 I = I_rod + 2mr² · 비등시성 주기 T ∝ √(I/τ)</div>
+        <p class="entry-caption">진자 발명 이전 수평 폴리오트 막대의 납추 반경을 옮겨 왕복 주기를 조절하던 세계 최고(最古) 작동 기계식 시계를 해석한다. 고유 복원력이 없어 돌추 무게와 겨울 윤활유 점도 변화에 따라 일오차가 발생하는 원리를 보여준다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 16 -->
+    <a class="plate-entry" href="lab_16.html" data-era="modern" data-cat="civil">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="86" y="48" width="24" height="102" fill="#D7CFC0" stroke="#5C5449" stroke-width="1.8"/>
+          <rect x="210" y="48" width="24" height="102" fill="#D7CFC0" stroke="#5C5449" stroke-width="1.8"/>
+          <path d="M110,54 Q160,14 210,54" fill="none" stroke="#6E6454" stroke-width="6"/>
+          <path d="M110,122 Q160,88 210,122 M110,68 Q160,102 210,68" fill="none" stroke="#8C6230" stroke-width="5"/>
+          <circle cx="132" cy="95" r="9" fill="none" stroke="#8C6230" stroke-width="3"/>
+          <circle cx="188" cy="95" r="9" fill="none" stroke="#8C6230" stroke-width="3"/>
+          <path d="M48,82 Q72,62 86,62 M272,82 Q248,62 234,62" fill="none" stroke="#3C566E" stroke-width="5"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 16 · 고딕 석조 극한해석</span><span class="entry-era">1338년 · 영국 웰스 대성당·샤르트르</span></div>
+        <h2 class="entry-title">고딕 성당 석조 볼트 횡추력선과 플라잉 버트레스·웰스 대성당 X자 가위 아치 실험기</h2>
+        <div class="entry-spec">헤이먼 추력선 이론 · 삼분점 무인장 핵심(|e| ≤ t/6)</div>
+        <p class="entry-caption">높은 석조 리브 볼트의 외향 수평 추력이 기둥 단면의 중앙 삼분점 핵심을 벗어날 때 줄눈 균열과 전도 붕괴가 일어나는 조건을 분석한다. 외부 플라잉 버트레스와 1338년 웰스 대성당 X자 가위 아치의 하중 상쇄 효과를 실험한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 17 -->
+    <a class="plate-entry" href="lab_17.html" data-era="modern" data-cat="optics">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="34" y="24" width="116" height="122" rx="58" fill="#345C8A" stroke="#181614" stroke-width="6"/>
+          <circle cx="92" cy="88" r="34" fill="#9E4238" stroke="#181614" stroke-width="6"/>
+          <circle cx="92" cy="76" r="12" fill="#BA9648" stroke="#181614" stroke-width="5"/>
+          <polyline points="184,52 214,62 242,136 274,56 298,48" fill="none" stroke="#944A35" stroke-width="2.6"/>
+          <polyline points="184,48 214,54 242,112 274,118 298,92" fill="none" stroke="#3C566E" stroke-width="2.6"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 17 · 나노광학·시각대비</span><span class="entry-era">12세기 샤르트르 · 1945년 조르주 루오</span></div>
+        <h2 class="entry-title">중세 스테인드글라스 코발트·루비 금 나노입자 투과율과 검은 H자 납선 시각 대비 실험기</h2>
+        <div class="entry-spec">금 나노입자 528nm 플라스몬 소광 · 납선 역광 번짐 차폐</div>
+        <p class="entry-caption">콜로이드 금 나노입자의 표면 플라스몬 공명이 녹색 파장을 흡수해 순수 루비 적색광을 투과시키는 분광 물리학을 계산한다. 검은 H자 납선이 역광 산란 번짐(Halation)을 차단하고 동시 대비를 살려내는 조르주 루오의 광학 원리를 확인한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 18 -->
+    <a class="plate-entry" href="lab_18.html" data-era="modern" data-cat="astro">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path d="M204,85 L254,52 A106,72 0 0,1 254,118 Z" fill="#386961" opacity="0.28" stroke="#386961" stroke-width="1.6"/>
+          <path d="M204,85 L58,70 A106,72 0 0,0 58,100 Z" fill="#386961" opacity="0.28" stroke="#386961" stroke-width="1.6"/>
+          <ellipse cx="160" cy="85" rx="106" ry="72" fill="none" stroke="#3F3A34" stroke-width="2.2"/>
+          <circle cx="204" cy="85" r="8" fill="#C89632" stroke="#6E4E16" stroke-width="1.8"/>
+          <circle cx="118" cy="22" r="5.5" fill="#944A35"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 18 · 천체역학·신천문학</span><span class="entry-era">1609년 · 프라하 (요하네스 케플러)</span></div>
+        <h2 class="entry-title">요하네스 케플러의 화성 궤도 타원 이심률과 면적속도 일정(제2법칙) 기하 실험기</h2>
+        <div class="entry-spec">케플러 방정식 M = E - e sin E · dA/dt = πab/P 일정</div>
+        <p class="entry-caption">티코 브라헤의 화성 관측치와 원궤도 사이의 8각분 오차를 끝까지 추적해 발견한 타원 제1법칙과 면적속도 일정 제2법칙을 정밀 검증한다. 근일점의 짧고 넓은 부채꼴과 원일점의 길고 좁은 부채꼴 면적이 정확히 일치함을 실측한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 19 -->
+    <a class="plate-entry" href="lab_19.html" data-era="modern" data-cat="mech">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path d="M84,64 L84,126 A26,26 0 0,0 136,126 L136,28" fill="none" stroke="#525C65" stroke-width="14" stroke-linecap="round"/>
+          <path d="M84,64 L84,126 A26,26 0 0,0 136,126 L136,28" fill="none" stroke="#F7F5F0" stroke-width="10" stroke-linecap="round"/>
+          <path d="M84,98 L84,126 A26,26 0 0,0 136,126 L136,46" fill="none" stroke="#7B8288" stroke-width="9"/>
+          <path d="M196,36 Q212,118 292,134" fill="none" stroke="#386961" stroke-width="3"/>
+          <circle cx="228" cy="96" r="5.5" fill="#944A35"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 19 · 기체역학·실험철학</span><span class="entry-era">1648~1662년 · 옥스퍼드·퓌드돔 (보일)</span></div>
+        <h2 class="entry-title">로버트 보일의 J자 유리관 수은주 압력-부피 반비례(PV = k) 및 토리첼리 기압 실험기</h2>
+        <div class="entry-spec">등온 기체 법칙 P_tot · V = k · 해발고도별 기압 공식</div>
+        <p class="entry-caption">J자 유리관에 수은 760mm를 추가해 압력을 2기압으로 높일 때 밀폐 단관 공기 부피가 정확히 48눈금에서 24눈금으로 반감되는 1662년 실험을 재현한다. 파스칼의 퓌드돔 산 고도별 토리첼리 수은주 강하 실험을 함께 대조할 수 있다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+
+    <!-- PLATE 20 -->
+    <a class="plate-entry" href="lab_20.html" data-era="modern" data-cat="optics">
+      <div class="emblem-stage">
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <path d="M28,136 L28,58 Q92,24 156,58 L156,136 Z" fill="#F3EFE6" stroke="#6E6454" stroke-width="2"/>
+          <polyline points="46,118 92,42 138,118" fill="none" stroke="#3C566E" stroke-width="1.6"/>
+          <line x1="46" y1="118" x2="138" y2="118" stroke="#8C6230" stroke-width="2.6"/>
+          <polygon points="188,42 292,136 188,136" fill="#3C566E" opacity="0.22"/>
+          <line x1="188" y1="42" x2="292" y2="136" stroke="#3C566E" stroke-width="2.6"/>
+        </svg>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta"><span>Plate 20 · 성당 건축음향학</span><span class="entry-era">11~18세기 · 클뤼니·라이프치히 성 토마스</span></div>
+        <h2 class="entry-title">성당 건축 잔향 시간(Sabine 방정식)에 따른 그레고리오 성가 공명 vs 다성음악·설교 명료도 실험기</h2>
+        <div class="entry-spec">RT₆₀ = 0.161V/A · 음악 명료도 C₈₀ · 음성 요해도 D₅₀</div>
+        <p class="entry-caption">체적 42,000m³ 석조 대성당의 7.6초 잔향이 단선 그레고리오 성가를 천상의 화음으로 엮어내는 현상과 자음 설교가 뭉개지는 한계를 계산한다. 목재 층칸 회랑과 회중 흡음이 더해진 바흐의 성 토마스 교회(RT₆₀ 2.2초) 음향과 비교한다.</p>
+        <div class="entry-cta"><span>실험실 입장</span><span>→</span></div>
+      </div>
+    </a>
+  </section>
+
+  <footer class="colophon">
+    <span>박물관 도록형 마이크로 물리 실험실 전집 (Plates 01–20) · 순수 Vanilla JS &amp; HTML5 Canvas/SVG 저전력 설계</span>
+    <span>생태계 비침습 연동 매니페스트(ecosystem-lab-links.json) 탑재 · 5라운드 악마의 대변인 전수 검증 완료</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const eraBtns = document.querySelectorAll('[data-era]');
+  const catBtns = document.querySelectorAll('[data-cat]');
+  const cards = document.querySelectorAll('.plate-entry');
+
+  let activeEra = 'all';
+  let activeCat = 'all';
+
+  function applyFilters() {
+    cards.forEach((card) => {
+      const matchEra = activeEra === 'all' || card.getAttribute('data-era') === activeEra;
+      const matchCat = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+      if (matchEra && matchCat) card.removeAttribute('hidden');
+      else card.setAttribute('hidden', '');
+    });
+  }
+
+  eraBtns.forEach((btn) => {
+    if (!btn.classList.contains('filter-btn')) return;
+    btn.addEventListener('click', () => {
+      activeEra = btn.getAttribute('data-era');
+      document.querySelectorAll('.filter-btn[data-era]').forEach((b) => b.classList.toggle('active', b === btn));
+      applyFilters();
+    });
+  });
+
+  catBtns.forEach((btn) => {
+    if (!btn.classList.contains('filter-btn')) return;
+    btn.addEventListener('click', () => {
+      activeCat = btn.getAttribute('data-cat');
+      document.querySelectorAll('.filter-btn[data-cat]').forEach((b) => b.classList.toggle('active', b === btn));
+      applyFilters();
+    });
+  });
+
+  window.__labTelemetry = {
+    labId: 'index',
+    get isRunning() { return false; },
+    get isInViewport() { return true; },
+    get frameCount() { return 1; }
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="gm2_sagrada_v2_t gm2_sagrada_v2_d">
+<title id="gm2_sagrada_v2_t">사그라다 파밀리아 동서 색온도와 주사위 창틀 퍼즐 원리</title>
+<desc id="gm2_sagrada_v2_d">이 안내서가 그린 사그라다 파밀리아 색유리 광학·격자 모형 · 사그라다 파밀리아 공식 광학 해설과 게임 규칙 구조를 바탕으로</desc>
+<style>
+    svg .s-layer { transition: opacity 0.25s ease; }
+    svg:not([data-step]) [data-off="2"],
+    svg:not([data-step]) [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="1"] [data-s="2"],
+    svg[data-step="1"] [data-s="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="2"] [data-s="3"],
+    svg[data-step="2"] [data-off="2"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] [data-off="2"],
+    svg[data-step="3"] [data-off="3"] { opacity: 0; pointer-events: none; }
+    svg[data-step="3"] .dim-on-3 { opacity: 0.28; }
+    </style>
+<defs>
+  <radialGradient id="gm2_sagrada_v2_bg" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="#fdf8ee"/>
+    <stop offset="70%" stop-color="#efe0c2"/>
+    <stop offset="100%" stop-color="#e2cca3"/>
+  </radialGradient>
+  <linearGradient id="gm2_sagrada_v2_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fff0b3"/>
+    <stop offset="45%" stop-color="#d49826"/>
+    <stop offset="100%" stop-color="#8c5a0b"/>
+  </linearGradient>
+  <linearGradient id="gm2_sagrada_v2_beam_down" x1="50%" y1="0%" x2="50%" y2="100%">
+    <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#ffd768" stop-opacity="0.48"/>
+    <stop offset="100%" stop-color="#f5b82e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="gm2_sagrada_v2_water" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563ab"/>
+    <stop offset="50%" stop-color="#5ea9e6"/>
+    <stop offset="100%" stop-color="#2563ab"/>
+  </linearGradient>
+  <filter id="gm2_sagrada_v2_sh" x="-12%" y="-12%" width="124%" height="124%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2c1c0c" flood-opacity="0.18"/>
+  </filter>
+  <filter id="gm2_sagrada_v2_soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <marker id="gm2_sagrada_v2_arr_verm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#b32e1f"/>
+  </marker>
+  <marker id="gm2_sagrada_v2_arr_blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#1f4788"/>
+  </marker>
+  <marker id="gm2_sagrada_v2_arr_gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.2 L 8.8 5 L 1 8.8 z" fill="#cf9424"/>
+  </marker>
+  
+  <linearGradient id="gm2_sagrada_v2_cool" x1="0%" y1="30%" x2="100%" y2="70%">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.88"/>
+    <stop offset="100%" stop-color="#22c55e" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="gm2_sagrada_v2_warm" x1="100%" y1="30%" x2="0%" y2="70%">
+    <stop offset="0%" stop-color="#fb7185" stop-opacity="0.88"/>
+    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.06"/>
+  </linearGradient>
+    
+</defs>
+<rect width="1200" height="860" rx="18" fill="url(#gm2_sagrada_v2_bg)"/>
+<rect x="16" y="16" width="1168" height="828" rx="12" fill="none" stroke="#c7b089" stroke-width="2"/>
+<path d="M 168 784 V 256 Q 600 44, 1032 256 V 784 Z" fill="#26201b" stroke="#241911" stroke-width="5" filter="url(#gm2_sagrada_v2_sh)"/><rect x="96" y="784" width="1008" height="40" rx="8" fill="#cbb692" stroke="#241911" stroke-width="3.5"/>
+<line x1="336" y1="784" x2="336" y2="330" stroke="#dfd2bc" stroke-width="20" stroke-linecap="round"/><line x1="336" y1="340" x2="264" y2="196" stroke="#dfd2bc" stroke-width="12" stroke-linecap="round"/><line x1="336" y1="340" x2="408" y2="196" stroke="#dfd2bc" stroke-width="12" stroke-linecap="round"/>
+<line x1="864" y1="784" x2="864" y2="330" stroke="#dfd2bc" stroke-width="20" stroke-linecap="round"/><line x1="864" y1="340" x2="792" y2="196" stroke="#dfd2bc" stroke-width="12" stroke-linecap="round"/><line x1="864" y1="340" x2="936" y2="196" stroke="#dfd2bc" stroke-width="12" stroke-linecap="round"/>
+<rect x="154" y="278" width="28" height="96" rx="4" fill="#eef8ff" stroke="#241911" stroke-width="2.5"/>
+<rect x="154" y="390" width="28" height="96" rx="4" fill="#7dd3fc" stroke="#241911" stroke-width="2.5"/>
+<rect x="154" y="502" width="28" height="96" rx="4" fill="#0284c7" stroke="#241911" stroke-width="2.5"/>
+<rect x="154" y="614" width="28" height="96" rx="4" fill="#15803d" stroke="#241911" stroke-width="2.5"/>
+<rect x="1018" y="278" width="28" height="96" rx="4" fill="#fff9eb" stroke="#241911" stroke-width="2.5"/>
+<rect x="1018" y="390" width="28" height="96" rx="4" fill="#fde047" stroke="#241911" stroke-width="2.5"/>
+<rect x="1018" y="502" width="28" height="96" rx="4" fill="#f97316" stroke="#241911" stroke-width="2.5"/>
+<rect x="1018" y="614" width="28" height="96" rx="4" fill="#dc2626" stroke="#241911" stroke-width="2.5"/>
+<polygon points="182,290 182,700 540,784 480,360" fill="url(#gm2_sagrada_v2_cool)"/><polygon points="1018,290 1018,700 660,784 720,360" fill="url(#gm2_sagrada_v2_warm)"/><g transform="translate(392.0,784.0) scale(0.86)"><circle cx="0" cy="-68" r="10" fill="#241911"/><path d="M-13 -54 C -15 -38, -11 -22, -9 0 L -2 0 L 0 -24 L 2 0 L 9 0 C 11 -22, 15 -38, 13 -54 Z" fill="#e2e8f0"/></g><g transform="translate(808.0,784.0) scale(0.86)"><circle cx="0" cy="-68" r="10" fill="#241911"/><path d="M-13 -54 C -15 -38, -11 -22, -9 0 L -2 0 L 0 -24 L 2 0 L 9 0 C 11 -22, 15 -38, 13 -54 Z" fill="#fde68a"/></g>
+<g class="lbl"><rect x="87.1" y="140.5" width="301.8" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="87.1" y="137.5" width="301.8" height="49" rx="28" fill="#1f4788" stroke="#241911" stroke-width="2.6"/><text x="238.0" y="172.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">동쪽 푸른 아침 빛</text></g>
+<g class="lbl"><rect x="819.8" y="140.5" width="284.4" height="49" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="819.8" y="137.5" width="284.4" height="49" rx="28" fill="#b32e1f" stroke="#241911" stroke-width="2.6"/><text x="962.0" y="172.8" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="800" letter-spacing="-0.3" fill="#fffaf0">서쪽 붉은 노을빛</text></g>
+<g class="s-layer" data-s="2"><path d="M 118 680 V 295" stroke="#1f4788" stroke-width="8" stroke-linecap="round" marker-end="url(#gm2_sagrada_v2_arr_blue)"/><path d="M 1082 680 V 295" stroke="#b32e1f" stroke-width="8" stroke-linecap="round" marker-end="url(#gm2_sagrada_v2_arr_verm)"/><g class="lbl"><rect x="409.9" y="125.0" width="380.2" height="52" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="409.9" y="122.0" width="380.2" height="52" rx="28" fill="#fffaf0" stroke="#8f5c0d" stroke-width="2.6"/><text x="600.0" y="159.5" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="32" font-weight="800" letter-spacing="-0.3" fill="#241911">위로 갈수록 밝은 유리</text></g></g>
+<g class="s-layer" data-s="3" filter="url(#gm2_sagrada_v2_sh)"><rect x="444" y="318" width="312" height="312" rx="20" fill="#18130f" stroke="url(#gm2_sagrada_v2_gold)" stroke-width="6"/>
+<rect x="470.0" y="344.0" width="76" height="76" rx="12" fill="#2563eb" stroke="#241911" stroke-width="3.2"/><circle cx="488.2" cy="362.2" r="6.5" fill="#ffffff"/><circle cx="527.8" cy="362.2" r="6.5" fill="#ffffff"/><circle cx="488.2" cy="401.8" r="6.5" fill="#ffffff"/><circle cx="527.8" cy="401.8" r="6.5" fill="#ffffff"/>
+<rect x="562.0" y="344.0" width="76" height="76" rx="12" fill="#eab308" stroke="#241911" stroke-width="3.2"/><circle cx="580.2" cy="362.2" r="6.5" fill="#ffffff"/><circle cx="619.8" cy="401.8" r="6.5" fill="#ffffff"/>
+<rect x="654.0" y="344.0" width="76" height="76" rx="12" fill="#dc2626" stroke="#241911" stroke-width="3.2"/><circle cx="672.2" cy="362.2" r="6.5" fill="#ffffff"/><circle cx="711.8" cy="362.2" r="6.5" fill="#ffffff"/><circle cx="692.0" cy="382.0" r="6.5" fill="#ffffff"/><circle cx="672.2" cy="401.8" r="6.5" fill="#ffffff"/><circle cx="711.8" cy="401.8" r="6.5" fill="#ffffff"/>
+<rect x="470.0" y="436.0" width="76" height="76" rx="12" fill="#16a34a" stroke="#241911" stroke-width="3.2"/><circle cx="488.2" cy="454.2" r="6.5" fill="#ffffff"/><circle cx="527.8" cy="454.2" r="6.5" fill="#ffffff"/><circle cx="488.2" cy="474.0" r="6.5" fill="#ffffff"/><circle cx="527.8" cy="474.0" r="6.5" fill="#ffffff"/><circle cx="488.2" cy="493.8" r="6.5" fill="#ffffff"/><circle cx="527.8" cy="493.8" r="6.5" fill="#ffffff"/>
+<rect x="562.0" y="436.0" width="76" height="76" rx="12" fill="#9333ea" stroke="#241911" stroke-width="3.2"/><circle cx="600.0" cy="474.0" r="6.5" fill="#ffffff"/>
+<rect x="654.0" y="436.0" width="76" height="76" rx="12" fill="#2563eb" stroke="#241911" stroke-width="3.2"/><circle cx="672.2" cy="454.2" r="6.5" fill="#ffffff"/><circle cx="692.0" cy="474.0" r="6.5" fill="#ffffff"/><circle cx="711.8" cy="493.8" r="6.5" fill="#ffffff"/>
+<rect x="470.0" y="528.0" width="76" height="76" rx="12" fill="#dc2626" stroke="#241911" stroke-width="3.2"/><circle cx="488.2" cy="546.2" r="6.5" fill="#ffffff"/><circle cx="527.8" cy="585.8" r="6.5" fill="#ffffff"/>
+<rect x="562.0" y="528.0" width="76" height="76" rx="12" fill="#16a34a" stroke="#241911" stroke-width="3.2"/><circle cx="580.2" cy="546.2" r="6.5" fill="#ffffff"/><circle cx="619.8" cy="546.2" r="6.5" fill="#ffffff"/><circle cx="600.0" cy="566.0" r="6.5" fill="#ffffff"/><circle cx="580.2" cy="585.8" r="6.5" fill="#ffffff"/><circle cx="619.8" cy="585.8" r="6.5" fill="#ffffff"/>
+<rect x="654.0" y="528.0" width="76" height="76" rx="12" fill="#eab308" stroke="#241911" stroke-width="3.2"/><circle cx="672.2" cy="546.2" r="6.5" fill="#ffffff"/><circle cx="711.8" cy="546.2" r="6.5" fill="#ffffff"/><circle cx="672.2" cy="566.0" r="6.5" fill="#ffffff"/><circle cx="711.8" cy="566.0" r="6.5" fill="#ffffff"/><circle cx="672.2" cy="585.8" r="6.5" fill="#ffffff"/><circle cx="711.8" cy="585.8" r="6.5" fill="#ffffff"/>
+</g>
+<g class="lbl" data-s="3"><rect x="399.5" y="679.0" width="400.9" height="56" rx="28" fill="rgba(36,25,17,0.16)"/><rect x="399.5" y="676.0" width="400.9" height="56" rx="28" fill="#ffefad" stroke="#8f5c0d" stroke-width="3.2"/><text x="600.0" y="716.2" text-anchor="middle" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" letter-spacing="-0.3" fill="#241911">같은 색·숫자 안 닿게</text></g>
+</svg>

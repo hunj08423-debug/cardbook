@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 13 — 조르주 르메트르 팽창 우주 방정식과 스펙트럼 적색편이·허블-르메트르 법칙 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #201E1C;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page); color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .catalog-shell { max-width: 1040px; margin: 0 auto; padding: 20px 18px 44px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted); text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--bg-plate);
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header { margin-bottom: 18px; }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 6px; font-weight: 600;
+  }
+  .plate-title { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .plate-subtitle { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+  .plate-card { background: var(--bg-plate); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 16px; }
+  .stage-wrap { width: 100%; background: var(--bg-stage); border: 1px solid var(--rule-strong); border-radius: 3px; overflow: hidden; }
+  #stageCanvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; margin-top: 10px;
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-line { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 0.83rem; }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val { font-variant-numeric: tabular-nums; color: var(--ochre); font-weight: 700; }
+  input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--ochre); cursor: pointer; height: 24px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+  .preset-btn {
+    background: var(--bg-plate); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover { background: #E8E3DA; }
+  .caption-slot {
+    margin-top: 16px; padding: 15px 16px; background: var(--bg-slot);
+    border: 1px solid var(--rule-strong); border-radius: 3px;
+  }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric-cell { background: var(--bg-plate); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 11px; min-width: 0; }
+  .metric-name { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 3px; }
+  .metric-num { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .metric-unit { font-size: 0.78rem; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+  .catalog-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.94rem; line-height: 1.72; }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_12.html">‹ 이전 도판 (12)</a>
+      <a href="lab_14.html">다음 도판 (14) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 13 · Relativistic Cosmology &amp; Spectral Redshift · Louvain &amp; Mount Wilson, 1927–1931</p>
+    <h1 class="plate-title">조르주 르메트르 팽창 우주 방정식과 은하 후퇴 거리별 스펙트럼 적색편이(z)·허블-르메트르 법칙 실험기</h1>
+    <p class="plate-subtitle">프리드만-르메트르 시공간 척도인자 a(t) = 1/(1+z)에 의한 광자 파장 신장과 칼슘·수소 프라운호퍼 흡수선 이동 계산기</p>
+  </header>
+
+  <section class="plate-card" aria-label="르메트르 팽창 우주 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="상단 팽창 시공간 격자 내 전파 광자 파장 신장도와 하단 정지 실험실 스펙트럼 대 은하 적색편이 흡수선 비교도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#C28D4E"></span>팽창 시공간 척도인자 a(t)를 따라 파장이 (1+z)배 늘어나는 이동 광자</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>하단 상열: 정지계 기준 흡수선(Ca II K·H, Hδ, Hγ, Hβ, Hα)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#944A35"></span>하단 하열: 은하 거리(d)에 따라 장파장 쪽으로 이동한 관측 흡수선</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#3C566E"></span>허블-르메트르 속도-거리 관계 곡선 및 현재 관측 은하 좌표</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDist">외부 은하 공변 거리 (d)</label>
+          <span class="control-val" id="valDist">150 Mpc</span>
+        </div>
+        <input type="range" id="slDist" min="5" max="1200" step="5" value="150">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slH0">허블-르메트르 상수 (H₀)</label>
+          <span class="control-val" id="valH0">70 km/s/Mpc</span>
+        </div>
+        <input type="range" id="slH0" min="50" max="625" step="1" value="70">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slOm">물질 밀도 매개변수 (Ω_m)</label>
+          <span class="control-val" id="valOm">0.31</span>
+        </div>
+        <input type="range" id="slOm" min="0.05" max="1.00" step="0.01" value="0.31">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="coma">머리털자리 은하단 근방 (150Mpc · 현대 표준 H₀=70)</button>
+      <button type="button" class="preset-btn" data-preset="lemaitre1927">르메트르 1927년 논문 초기 거리척도 복원 (20Mpc · H₀=625)</button>
+      <button type="button" class="preset-btn" data-preset="deep">심우주 원시 은하 관측 (1,000Mpc · H₀=67.4 · 적외선 대역 진입)</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">우주론적 적색편이 (z)</div>
+          <div class="metric-num"><span id="mZ">0.0353</span><span class="metric-unit"></span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">방출 당시 우주 척도 (a)</div>
+          <div class="metric-num"><span id="mScale">0.9659</span><span class="metric-unit">(현재=1)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">시공간 후퇴 속도 (H₀d)</div>
+          <div class="metric-num"><span id="mVel">10500</span><span class="metric-unit">km/s</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">광행 회고 시간</div>
+          <div class="metric-num"><span id="mLook">0.481</span><span class="metric-unit">Gyr(십억 년)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">칼슘 K선 관측 파장</div>
+          <div class="metric-num"><span id="mCa">407.3</span><span class="metric-unit">nm (기준 393.4)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">수소 Hα선 관측 파장</div>
+          <div class="metric-num"><span id="mHa">679.5</span><span class="metric-unit">nm (기준 656.3)</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function computePhysics(distanceMpc, hubbleH0, omegaM) {
+    const CKms = 299792.458;
+    const omegaL = 1.0 - omegaM;
+
+    function eInv(zp) {
+      return 1.0 / Math.sqrt(Math.max(1e-9, omegaM * Math.pow(1.0 + zp, 3) + omegaL));
+    }
+
+    function comovingMpc(zVal) {
+      if (zVal <= 0.0) return 0.0;
+      const n = 32;
+      const h = zVal / n;
+      let s = eInv(0.0) + eInv(zVal);
+      for (let i = 1; i < n; i++) {
+        s += (i % 2 === 1 ? 4.0 : 2.0) * eInv(i * h);
+      }
+      return (CKms / hubbleH0) * (h / 3.0) * s;
+    }
+
+    let z = Math.max(0.0001, (hubbleH0 * distanceMpc) / CKms);
+    for (let iter = 0; iter < 12; iter++) {
+      const fVal = comovingMpc(z) - distanceMpc;
+      const dfVal = (CKms / hubbleH0) * eInv(z);
+      z = Math.max(1e-6, z - fVal / dfVal);
+    }
+
+    const nT = 32;
+    const ht = z / nT;
+    let st = 1.0 / Math.sqrt(omegaM + omegaL) + 1.0 / ((1.0 + z) * Math.sqrt(omegaM * Math.pow(1.0 + z, 3) + omegaL));
+    for (let i = 1; i < nT; i++) {
+      const zi = i * ht;
+      st += (i % 2 === 1 ? 4.0 : 2.0) / ((1.0 + zi) * Math.sqrt(omegaM * Math.pow(1.0 + zi, 3) + omegaL));
+    }
+    const lookbackGyr = (977.792 / hubbleH0) * (ht / 3.0) * st;
+
+    const scaleEmit = 1.0 / (1.0 + z);
+    const vHubbleKms = hubbleH0 * distanceMpc;
+    const caKObsNm = 393.37 * (1.0 + z);
+    const hAlphaObsNm = 656.28 * (1.0 + z);
+
+    return {
+      redshiftZ: Number(z.toFixed(5)),
+      scaleFactorEmit: Number(scaleEmit.toFixed(5)),
+      recessionKms: Number(vHubbleKms.toFixed(1)),
+      lookbackGyr: Number(lookbackGyr.toFixed(3)),
+      caKLineNm: Number(caKObsNm.toFixed(2)),
+      hAlphaLineNm: Number(hAlphaObsNm.toFixed(2))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+  const slDist = document.getElementById('slDist');
+  const slH0 = document.getElementById('slH0');
+  const slOm = document.getElementById('slOm');
+
+  const dom = {
+    valDist: document.getElementById('valDist'),
+    valH0: document.getElementById('valH0'),
+    valOm: document.getElementById('valOm'),
+    mZ: document.getElementById('mZ'),
+    mScale: document.getElementById('mScale'),
+    mVel: document.getElementById('mVel'),
+    mLook: document.getElementById('mLook'),
+    mCa: document.getElementById('mCa'),
+    mHa: document.getElementById('mHa'),
+    note: document.getElementById('catalogNote')
+  };
+
+  let state = { dist: 150, h0: 70, om: 0.31, metrics: null };
+  let animTime = 0, lastTs = 0, rafId = 0, frameCount = 0;
+  let inViewport = true, docVisible = !document.hidden;
+
+  function updateUI() {
+    state.dist = parseFloat(slDist.value);
+    state.h0 = parseFloat(slH0.value);
+    state.om = parseFloat(slOm.value);
+
+    const m = computePhysics(state.dist, state.h0, state.om);
+    state.metrics = m;
+
+    dom.valDist.textContent = state.dist.toFixed(0) + ' Mpc';
+    dom.valH0.textContent = state.h0.toFixed(0) + ' km/s/Mpc';
+    dom.valOm.textContent = state.om.toFixed(2);
+
+    dom.mZ.textContent = m.redshiftZ.toFixed(4);
+    dom.mScale.textContent = m.scaleFactorEmit.toFixed(4);
+    dom.mVel.textContent = m.recessionKms.toFixed(0);
+    dom.mLook.textContent = m.lookbackGyr.toFixed(3);
+    dom.mCa.textContent = m.caKLineNm.toFixed(1);
+    dom.mHa.textContent = m.hAlphaLineNm.toFixed(1);
+
+    let s1, s2;
+    if (state.h0 >= 500) {
+      s1 = `르메트르가 1927년 프랑스어 논문에서 일반상대성이론 장방정식으로부터 세계 최초로 유도한 팽창률(H₀≈${state.h0.toFixed(0)}km/s/Mpc)은 당시 세페이드 변광성의 영점 보정 한계로 현대값보다 약 9배 크게 산정되었다.`;
+      s2 = `비록 초기 거리 척도는 달랐으나, 은하가 정지 공간을 날아가는 도플러 효과가 아니라 시공간 자체의 반경 a(t)가 팽창하며 빛의 파장을 (1+z)배 늘린다는 물리적 본질은 그대로 확증되어 오늘날 ‘허블-르메트르 법칙’으로 공인되었다.`;
+    } else if (m.hAlphaLineNm > 700.0) {
+      s1 = `거리 ${state.dist.toFixed(0)}Mpc의 심우주 은하에서 ${m.lookbackGyr.toFixed(2)}십억 년 전(우주 크기가 현재의 ${(m.scaleFactorEmit * 100).toFixed(1)}%이던 시절) 출발한 빛은 적색편이 z=${m.redshiftZ.toFixed(4)}만큼 늘어나 수소 Hα선이 ${m.hAlphaLineNm.toFixed(1)}nm 적외선 영역으로 넘어간다.`;
+      s2 = `우주 시간을 거꾸로 적분하면 모든 물질과 시공간이 유한한 과거의 한 시작점(‘원시 원자’)으로 수렴한다는 르메트르의 수학적 통찰이 이 적색편이 곡선에서 직접 확인된다.`;
+    } else {
+      s1 = `거리 ${state.dist.toFixed(0)}Mpc 은하에서 방출된 광자는 ${m.lookbackGyr.toFixed(3)}십억 년 동안 팽창하는 우주 격자를 통과하며 파장이 ${(1.0 + m.redshiftZ).toFixed(4)}배 신장되어 칼슘 K선을 ${m.caKLineNm.toFixed(1)}nm로, 수소 Hα선을 ${m.hAlphaLineNm.toFixed(1)}nm로 이동시킨다.`;
+      s2 = `아인슈타인이 처음에 거부했던 동적 우주 해를 관측 스펙트럼과 결합한 르메트르는 과학과 신앙이 서로의 고유 방법론을 침범하지 않고 진리를 탐구한다는 ‘두 길’의 철학을 평생 견지했다.`;
+    }
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  // Muted archival spectral gradient helper (low-chroma museum-toned spectrum 380..750 nm)
+  function fillMutedSpectrum(x, y, w, h) {
+    const grad = ctx.createLinearGradient(x, 0, x + w, 0);
+    grad.addColorStop(0.00, '#463E59'); // 380nm muted violet
+    grad.addColorStop(0.18, '#3D536E'); // 445nm muted indigo-blue
+    grad.addColorStop(0.36, '#3B6862'); // 510nm muted cyan-green
+    grad.addColorStop(0.55, '#6D7345'); // 580nm muted olive-yellow
+    grad.addColorStop(0.76, '#965A3E'); // 655nm muted terracotta-red
+    grad.addColorStop(0.92, '#69372C'); // 715nm deep dark red
+    grad.addColorStop(1.00, '#2B211E'); // >740nm near-IR roll-off
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  const REST_LINES = [393.37, 396.85, 410.17, 434.05, 486.13, 656.28];
+
+  function drawFrame(dt) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const m = state.metrics;
+
+    const splitY = Math.round(H * 0.56);
+    const rightPlotX = Math.round(W * 0.64);
+
+    // --- TOP-LEFT: Expanding FLRW Metric Grid & Stretching Photon Wave ---
+    ctx.fillStyle = '#221F1D';
+    ctx.fillRect(0, 0, rightPlotX, splitY);
+
+    // Expanding spacetime metric grid lines
+    const gridScale = 1.0 + 0.14 * Math.sin(animTime * 0.9);
+    ctx.strokeStyle = 'rgba(180, 168, 148, 0.16)';
+    ctx.lineWidth = 1;
+    for (let gx = -5; gx <= 5; gx++) {
+      const px = rightPlotX * 0.5 + gx * 48 * gridScale;
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, splitY); ctx.stroke();
+    }
+    for (let gy = -3; gy <= 3; gy++) {
+      const py = splitY * 0.5 + gy * 44 * gridScale;
+      ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(rightPlotX, py); ctx.stroke();
+    }
+
+    const galEmitX = 88;
+    const obsHomeX = rightPlotX - 76;
+    const waveY = splitY * 0.52;
+
+    // Distant Spiral Galaxy (Left, emitting at t_emit) & Milky Way Observer (Right)
+    ctx.save();
+    ctx.translate(galEmitX, waveY);
+    ctx.rotate(-0.35);
+    ctx.fillStyle = 'rgba(216, 198, 164, 0.82)';
+    ctx.beginPath(); ctx.ellipse(0, 0, 26, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F2ECE0';
+    ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Observer telescope aperture icon (Right)
+    ctx.strokeStyle = '#C9B99A';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(obsHomeX, waveY, 16, 0.65 * Math.PI, 1.35 * Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = '#386961';
+    ctx.beginPath(); ctx.arc(obsHomeX + 4, waveY, 5, 0, Math.PI * 2); ctx.fill();
+
+    // Photon wave train whose spatial wavelength stretches continuously by (1 + z * u) from source to observer!
+    const stretchTotal = Math.min(2.6, 1.0 + m.redshiftZ * 2.2);
+    ctx.lineWidth = 2.6;
+    const segs = 180;
+    let phaseAcc = -animTime * 7.5;
+    for (let i = 0; i < segs; i++) {
+      const u0 = i / segs;
+      const u1 = (i + 1) / segs;
+      const x0 = galEmitX + 30 + u0 * (obsHomeX - galEmitX - 52);
+      const x1 = galEmitX + 30 + u1 * (obsHomeX - galEmitX - 52);
+      const localLam = 14.0 * (1.0 + (stretchTotal - 1.0) * u0);
+      const p0 = phaseAcc;
+      phaseAcc += ((x1 - x0) / localLam) * Math.PI * 2;
+      const y0 = waveY + Math.sin(p0) * 24;
+      const y1 = waveY + Math.sin(phaseAcc) * 24;
+
+      // Color shifts subtly from slate-blue (short wave) toward warm ochre/terracotta (redshifted)
+      const rCol = Math.round(92 + 98 * Math.min(1, u0 * m.redshiftZ * 4.5 + u0 * 0.45));
+      const gCol = Math.round(126 - 32 * u0);
+      const bCol = Math.round(156 - 78 * Math.min(1, u0 * m.redshiftZ * 4.5 + u0 * 0.45));
+      ctx.strokeStyle = `rgb(${rCol},${gCol},${bCol})`;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    }
+
+    // --- TOP-RIGHT: Hubble-Lemaitre Diagram (Distance d vs Redshift Velocity cz) ---
+    ctx.fillStyle = '#EFECE5';
+    ctx.fillRect(rightPlotX + 1, 0, W - rightPlotX - 1, splitY);
+
+    const px0 = rightPlotX + 32, px1 = W - 24;
+    const py0 = 32, py1 = splitY - 32;
+    const pw = px1 - px0, ph = py1 - py0;
+
+    ctx.fillStyle = '#F7F5F0';
+    ctx.strokeStyle = '#BFB8AC';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(px0, py0, pw, ph);
+    ctx.strokeRect(px0, py0, pw, ph);
+
+    // Plot z(d) curve for current H0 & Omega_m across d = 0..1200 Mpc
+    ctx.strokeStyle = '#3C566E';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    const zCeil = Math.max(0.36, m.redshiftZ * 1.15);
+    for (let s = 0; s <= 24; s++) {
+      const dTest = (s / 24) * 1200.0;
+      const zTest = dTest === 0 ? 0 : computePhysics(dTest, state.h0, state.om).redshiftZ;
+      const gx = px0 + (dTest / 1200.0) * pw;
+      const gy = py1 - Math.min(1.0, zTest / zCeil) * ph;
+      if (s === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+    }
+    ctx.stroke();
+
+    const curGx = px0 + (state.dist / 1200.0) * pw;
+    const curGy = py1 - Math.min(1.0, m.redshiftZ / zCeil) * ph;
+    ctx.fillStyle = '#944A35';
+    ctx.beginPath(); ctx.arc(curGx, curGy, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    // Dividers
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(rightPlotX, 0); ctx.lineTo(rightPlotX, splitY);
+    ctx.moveTo(0, splitY); ctx.lineTo(W, splitY);
+    ctx.stroke();
+
+    // --- BOTTOM PANEL: Laboratory Rest Spectrum (Top Bar) vs Redshifted Galaxy Spectrum (Bottom Bar) ---
+    ctx.fillStyle = '#EAE4D8';
+    ctx.fillRect(0, splitY + 1, W, H - splitY - 1);
+
+    const sx0 = 48, sx1 = W - 48;
+    const sw = sx1 - sx0;
+    const lamMin = 380.0, lamMax = 780.0;
+    const mapLam = (nm) => sx0 + ((nm - lamMin) / (lamMax - lamMin)) * sw;
+
+    const barH = 54;
+    const topBarY = splitY + 34;
+    const botBarY = splitY + 132;
+
+    fillMutedSpectrum(sx0, topBarY, sw, barH);
+    fillMutedSpectrum(sx0, botBarY, sw, barH);
+
+    ctx.strokeStyle = '#5C5449';
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(sx0, topBarY, sw, barH);
+    ctx.strokeRect(sx0, botBarY, sw, barH);
+
+    // Draw Fraunhofer dark absorption lines + connecting redshift arrows!
+    REST_LINES.forEach((lam0, idx) => {
+      const xRest = mapLam(lam0);
+      const lamObs = lam0 * (1.0 + m.redshiftZ);
+      const xObs = mapLam(lamObs);
+
+      // Rest line in top bar
+      if (xRest >= sx0 && xRest <= sx1) {
+        ctx.strokeStyle = '#141210';
+        ctx.lineWidth = idx === 0 || idx === 5 ? 3.2 : 2.2;
+        ctx.beginPath(); ctx.moveTo(xRest, topBarY); ctx.lineTo(xRest, topBarY + barH); ctx.stroke();
+
+        ctx.fillStyle = '#386961';
+        ctx.beginPath(); ctx.arc(xRest, topBarY - 7, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Shifted line in bottom bar (clamped visually if beyond 780nm NIR border)
+      const xObsClamped = Math.min(sx1, xObs);
+      if (xObs >= sx0 && xObs <= sx1) {
+        ctx.strokeStyle = '#141210';
+        ctx.lineWidth = idx === 0 || idx === 5 ? 3.2 : 2.2;
+        ctx.beginPath(); ctx.moveTo(xObs, botBarY); ctx.lineTo(xObs, botBarY + barH); ctx.stroke();
+      }
+      ctx.fillStyle = '#944A35';
+      ctx.beginPath(); ctx.arc(xObsClamped, botBarY + barH + 8, 3.8, 0, Math.PI * 2); ctx.fill();
+
+      // Diagonal shift connector between Rest & Observed absorption lines
+      ctx.strokeStyle = idx === 0 || idx === 5 ? '#944A35' : 'rgba(148, 74, 53, 0.55)';
+      ctx.lineWidth = idx === 0 || idx === 5 ? 2.0 : 1.3;
+      ctx.beginPath();
+      ctx.moveTo(xRest, topBarY + barH + 2);
+      ctx.lineTo(xObsClamped, botBarY - 2);
+      ctx.stroke();
+    });
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) { rafId = 0; return; }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  }
+  function pauseLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slDist, slH0, slOm].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'coma') {
+        slDist.value = '150'; slH0.value = '70'; slOm.value = '0.31';
+      } else if (p === 'lemaitre1927') {
+        slDist.value = '20'; slH0.value = '625'; slOm.value = '0.31';
+      } else if (p === 'deep') {
+        slDist.value = '1000'; slH0.value = '67'; slOm.value = '0.31';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_13',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>

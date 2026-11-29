@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>가이사랴 바다 항구 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css?v=1">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_08.html) 앞에서 원리를 네 단계로 보여 줘요.
+     성경 본문: 개역한글 행 8:40, 9:30, 10:1, 13:4, 18:22, 21:8, 23:23–33, 24:27, 28:13 (bskorea.or.kr)
+     자연 지형이 없는 모래 해안에 세운 항구 '세바스토스', 로마 수경성 콘크리트 = 석회 + 포졸라나(화산재) + 물 + 돌 조각, 잘 남은 나무 거푸집, 지금은 물에 잠김
+       — J. P. Oleson 외, ROMACONS 2005 조사 보고(빅토리아 대학교), CAHEP 발굴(1980년대)
+     방파제 둘, 바다 쪽으로 약 1,600피트(약 490m), 너비 150·200피트, 입구 틈 약 60피트(약 18m), 바다 밑에 큰 콘크리트 덩어리를 줄지어 놓음, 세바스토스 = 아우구스투스
+       — Biblical Archaeology Society 'Caesarea's Mighty Harbor'(BAS 도서관); 물속 콘크리트 붓는 방법은 '그럴듯한 복원'이라는 BAS 각주
+     짓는 데 12년 — 칼턴 대학교 후퍼 박물관 Caesarea 자료(요세푸스 기록)
+     화산재 약 17,000㎥(푸테올리)와 나무 11,000~14,000㎥(셀레우키아 피에리아) 수입, 요세푸스 기록과 맞음 — International Journal of Nautical Archaeology(2007) 'Imported Building Materials of Sebastos Harbour'
+     바닷물이 스며들며 알루미늄 토버모라이트·필립사이트가 자라 단단해짐 — M. Jackson 외, American Mineralogist(2017), 유타 대학교·로렌스 버클리 연구소 발표. 조사 대상은 이탈리아의 옛 항구들
+     실루기아(행 13:4) = 안디옥의 항구 셀레우키아 피에리아 — Britannica. 전문가 검수 전이에요. -->
+<style>
+:root {
+  --sea2: #CFE0EA; --deep: #B5CEDD; --sand: #EADDBF; --land2: #E6DCC6; --coast2: #B9A27C; --conc: #A4A49C; --conc-edge: #6F6F6A;
+  --form: #9C6B3C; --wave2: #3F78A8; --cryst: #3E9C8E; --pore: #E9F2F6; --lime: #F1EEE6; --ash: #8C8579;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --sea2: #1A2342; --deep: #222C52; --sand: #4A4560; --land2: #2A3050; --coast2: #6F6A8A; --conc: #6E6E78; --conc-edge: #A8A8B2; --form: #C9A271; --wave2: #85B7EB; --cryst: #84C9C0; --pore: #2E3A60; --lime: #D8D4CA; --ash: #9A938A; }
+}
+.wv { fill: none; stroke: var(--wave2); stroke-width: 2.2; stroke-linecap: round; }
+#fig[data-step="1"] .wv { animation: surf 2s ease-in-out infinite; }
+.wv:nth-child(2) { animation-delay: .4s !important; } .wv:nth-child(3) { animation-delay: .8s !important; }
+@keyframes surf { from { transform: translateX(-10px); opacity: .3; } 50% { opacity: 1; } to { transform: translateX(14px); opacity: .2; } }
+#fig[data-step="4"] .cr { animation: grow 2.4s ease-out both; transform-box: fill-box; transform-origin: center; }
+@keyframes grow { from { transform: scale(.1); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.seep { fill: none; stroke: var(--wave2); stroke-width: 2; stroke-dasharray: 4 6; }
+#fig[data-step="4"] .seep { animation: seep 1.2s linear infinite; }
+@keyframes seep { to { stroke-dashoffset: -20; } }
+#fig[data-step="3"] #pour { animation: pour 2.4s ease-in-out infinite; }
+@keyframes pour { 0% { transform: translateY(-16px); } 50% { transform: translateY(0); } 100% { transform: translateY(-16px); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>모래 바닷가에 항구를 어떻게 지었을까</h1>
+  <p class="lead">기원전 1세기 끝 무렵, 헤롯 왕은 배를 대기 어려운 곧은 모래 바닷가에 큰 항구를 지었어요. 짓는 데 12년쯤 걸렸어요. 바닷속에 돌처럼 단단한 둑을 쌓은 방법을 네 단계로 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">가이사랴 항구를 지은 네 단계</title>
+      <desc id="svgDesc">곧은 모래 해안과 새로 쌓은 두 방파제를 위에서 본 그림, 바닷속에 놓은 나무 거푸집, 거푸집에 붓는 화산재 콘크리트, 그리고 콘크리트 빈틈 속에서 자라는 새 광물 결정을 크게 본 그림</desc>
+      <defs>
+        <pattern id="aggr" width="22" height="18" patternUnits="userSpaceOnUse">
+          <rect width="22" height="18" fill="var(--conc)"/>
+          <path d="M3 4 l5 -2 l3 4 l-4 3 Z" fill="var(--conc-edge)" opacity=".55"/><path d="M13 11 l6 -1 l1 5 l-6 1 Z" fill="var(--conc-edge)" opacity=".45"/>
+          <circle cx="16" cy="4" r="1.4" fill="var(--ash)"/><circle cx="6" cy="14" r="1.2" fill="var(--ash)"/>
+        </pattern>
+        <marker id="ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink3)"/></marker>
+      </defs>
+
+      <!-- 1단계: 위에서 본 바닷가 -->
+      <g data-on="1">
+        <rect width="680" height="320" fill="var(--sea2)"/>
+        <path d="M470 0 C 466 80, 476 160, 468 240 C 464 280, 470 300, 468 320 L 680 320 L 680 0 Z" fill="var(--land2)" stroke="var(--coast2)" stroke-width="2"/>
+        <path d="M470 0 C 466 80, 476 160, 468 240 C 464 280, 470 300, 468 320 L 482 320 C 484 300, 478 280, 482 240 C 490 160, 480 80, 484 0 Z" fill="var(--sand)"/>
+        <g><path class="wv" d="M120 70 q 12 30 0 60"/><path class="wv" d="M150 150 q 12 30 0 60"/><path class="wv" d="M110 230 q 12 30 0 60"/></g>
+        <text x="90" y="40" class="sm">파도</text>
+        <path d="M468 104 L 344 104" stroke="var(--conc-edge)" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 0" opacity=".55"/>
+        <path d="M468 262 L 316 262 C 288 262, 282 236, 286 200 C 290 160, 300 132, 322 118" fill="none" stroke="var(--conc-edge)" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+        <text x="330" y="90" class="xs">입구</text>
+        <text x="390" y="200" class="sm" text-anchor="middle">잔잔한 물</text>
+        <text x="380" y="300" class="lb" text-anchor="middle">새로 쌓은 방파제 둘</text>
+        <text x="580" y="150" class="lb" text-anchor="middle">곧은</text>
+        <text x="580" y="170" class="lb" text-anchor="middle">모래 해안</text>
+        <text x="580" y="232" class="sm wide-only" text-anchor="middle">가이사랴 시내</text>
+        <text x="34" y="300" class="xs">서쪽 · 지중해</text>
+      </g>
+
+      <!-- 2~3단계: 옆에서 본 바닷속 -->
+      <g data-on="2 3">
+        <rect width="680" height="320" fill="var(--sea2)"/>
+        <rect y="0" width="680" height="64" fill="var(--leaf)"/>
+        <line x1="0" y1="64" x2="680" y2="64" stroke="var(--wave2)" stroke-width="2"/>
+        <path d="M0 264 C 160 256, 400 270, 680 262 L 680 320 L 0 320 Z" fill="var(--sand)"/>
+        <text x="20" y="54" class="xs">바다 위</text>
+        <text x="20" y="300" class="xs">모래 바닥</text>
+      </g>
+      <g data-on="2">
+        <g fill="var(--form)">
+          <rect x="250" y="156" width="10" height="108"/><rect x="420" y="156" width="10" height="108"/>
+          <rect x="250" y="156" width="180" height="8"/>
+        </g>
+        <g stroke="var(--form)" stroke-width="2"><line x1="270" y1="164" x2="270" y2="262"/><line x1="290" y1="164" x2="290" y2="262"/><line x1="390" y1="164" x2="390" y2="262"/><line x1="410" y1="164" x2="410" y2="262"/></g>
+        <path d="M340 96 L 340 140" stroke="var(--ink3)" stroke-width="2" marker-end="url(#ca)"/>
+        <text x="340" y="88" class="sm" text-anchor="middle">제자리에 내려놓아요</text>
+        <text x="470" y="200" class="lb">나무로 짠 큰 틀</text>
+        <text x="470" y="218" class="sm">(거푸집)</text>
+      </g>
+      <g data-on="3">
+        <rect x="260" y="164" width="160" height="98" fill="url(#aggr)"/>
+        <g fill="var(--form)" opacity=".85"><rect x="250" y="156" width="10" height="108"/><rect x="420" y="156" width="10" height="108"/></g>
+        <g id="pour">
+          <path d="M318 30 L 362 30 L 356 60 L 324 60 Z" fill="var(--form)"/>
+          <path d="M330 60 L 350 60 L 346 150 L 334 150 Z" fill="var(--conc)" opacity=".9"/>
+        </g>
+        <g transform="translate(470 104)">
+          <rect x="0" y="0" width="190" height="104" rx="10" fill="var(--leaf)" stroke="var(--rule)"/>
+          <circle cx="30" cy="34" r="14" fill="var(--lime)" stroke="var(--conc-edge)"/>
+          <circle cx="95" cy="34" r="14" fill="var(--ash)"/>
+          <path d="M148 26 l10 -6 l10 6 l-4 12 l-12 0 Z" fill="var(--conc-edge)"/>
+          <text x="30" y="68" class="xs" text-anchor="middle">석회</text>
+          <text x="95" y="68" class="xs" text-anchor="middle">화산재</text>
+          <text x="158" y="68" class="xs" text-anchor="middle">돌 조각</text>
+          <text x="95" y="92" class="xs" text-anchor="middle">물속에서도 굳어요</text>
+        </g>
+        <text x="200" y="120" class="sm" text-anchor="end">콘크리트를</text>
+        <text x="200" y="138" class="sm" text-anchor="end">부어 넣어요</text>
+      </g>
+
+      <!-- 4단계: 크게 본 콘크리트 -->
+      <g data-on="4">
+        <rect x="40" y="200" width="110" height="80" fill="url(#aggr)" stroke="var(--conc-edge)" stroke-width="2"/>
+        <circle cx="118" cy="222" r="14" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M130 214 L 268 112" stroke="var(--ink3)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path d="M130 232 L 268 252" stroke="var(--ink3)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="390" cy="176" r="130" fill="var(--conc)" stroke="var(--ink)" stroke-width="3"/>
+        <g fill="var(--pore)" stroke="var(--conc-edge)" stroke-width="1.5">
+          <path d="M330 110 q 30 -18 52 4 q 14 22 -10 36 q -34 10 -42 -40 Z"/>
+          <path d="M420 200 q 26 -14 44 6 q 10 26 -18 32 q -30 0 -26 -38 Z"/>
+          <path d="M310 220 q 20 -10 34 6 q 8 22 -14 26 q -24 0 -20 -32 Z"/>
+          <path d="M430 100 q 16 -6 26 6 q 4 14 -10 16 q -18 0 -16 -22 Z"/>
+        </g>
+        <g fill="var(--cryst)">
+          <path class="cr" d="M346 118 l6 -14 l3 15 Z"/><path class="cr" d="M362 116 l2 -16 l6 14 Z"/><path class="cr" d="M354 132 l12 -6 l-4 10 Z"/><path class="cr" d="M340 128 l-4 -12 l10 6 Z"/>
+          <path class="cr" d="M436 210 l5 -14 l4 14 Z"/><path class="cr" d="M450 214 l8 -10 l0 12 Z"/><path class="cr" d="M440 226 l12 -2 l-6 10 Z"/>
+          <path class="cr" d="M322 234 l4 -12 l4 12 Z"/><path class="cr" d="M334 238 l8 -8 l0 10 Z"/>
+          <path class="cr" d="M440 108 l3 -10 l4 10 Z"/>
+        </g>
+        <path class="seep" d="M560 60 C 520 80, 470 70, 446 104"/>
+        <path class="seep" d="M570 140 C 530 150, 500 170, 466 204"/>
+        <path class="seep" d="M560 290 C 470 300, 400 280, 346 246"/>
+        <text x="575" y="52" class="sm" text-anchor="middle">바닷물이</text>
+        <text x="575" y="70" class="sm" text-anchor="middle">스며들어요</text>
+        <text x="600" y="210" class="lb" text-anchor="middle">새 결정이</text>
+        <text x="600" y="228" class="lb" text-anchor="middle">자라요</text>
+        <text x="96" y="300" class="xs" text-anchor="middle">콘크리트 덩어리</text>
+        <text x="96" y="60" class="sm wide-only" text-anchor="middle">알루미늄 토버모라이트,</text>
+        <text x="96" y="78" class="sm wide-only" text-anchor="middle">필립사이트 같은 광물</text>
+      </g>
+    </svg>
+    <div class="cap" aria-live="polite">
+      <p data-cap="1">1. 가이사랴의 바닷가는 곧게 뻗은 모래 해안이에요. 배가 파도를 피해 숨을 만이나 곶이 없어요. 그래서 헤롯 왕은 바다 쪽으로 긴 방파제 둘을 쌓아, 배가 쉴 수 있는 잔잔한 물을 만들었어요.</p>
+      <p data-cap="2">2. 방파제는 바다 밑에 큰 콘크리트 덩어리를 줄지어 놓아 쌓았어요. 먼저 나무로 큰 틀(거푸집)을 짜서 바닷속 제자리에 놓았어요. 바닷속을 발굴한 학자들이 그때의 나무 틀을 찾아냈어요.</p>
+      <p data-cap="3">3. 틀 안에는 석회와 화산재, 돌 조각을 섞은 콘크리트를 부어 넣었어요. 화산재를 섞은 이 콘크리트는 물속에서도 굳어요. 화산재는 이탈리아 나폴리 근처의 푸테올리에서 배로 실어 왔어요.</p>
+      <p data-cap="4">4. 로마 사람들이 바닷속에 지은 콘크리트를 조사한 학자들은, 바닷물이 작은 빈틈으로 스며들면서 새 광물 결정이 자라 콘크리트를 더 단단히 엮어 준다는 것을 알아냈어요. 이 연구는 이탈리아의 옛 항구들을 조사한 것이에요.</p>
+    </div>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 곧은 모래 해안</button>
+      <button type="button" data-s="2" aria-pressed="false">2 나무 틀</button>
+      <button type="button" data-s="3" aria-pressed="false">3 화산재 콘크리트</button>
+      <button type="button" data-s="4" aria-pressed="false">4 자라는 결정</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>항구의 크기</h2>
+  <p>두 방파제는 바다 쪽으로 500m 가까이 뻗었고, 그 위에 창고를 지을 만큼 넓었어요. 두 방파제 사이의 18m쯤 되는 틈이 항구 입구였어요. 헤롯은 이 항구를 ‘세바스토스’라고 불렀어요. 로마 황제 아우구스투스를 그리스 말로 부른 이름이에요. 지금은 방파제 대부분이 바닷속에 잠겨 있어요.</p>
+
+  <h2>바다 건너 실어 온 재료</h2>
+  <p>바닷속 유적을 조사한 학자들은, 이 항구를 짓는 데 화산재 17,000㎥쯤과 나무 11,000~14,000㎥쯤이 바다 건너에서 들어왔다고 보았어요. 화산재는 이탈리아의 푸테올리에서, 나무는 안디옥의 항구 셀레우키아에서 왔어요. 유대 역사가 요세푸스가 남긴 기록과도 맞아요.</p>
+  <p>푸테올리는 사도행전의 ‘보디올’이에요. 바울은 로마로 가는 길에 이 항구에 내렸어요. 셀레우키아는 바울과 바나바가 첫 선교 여행 때 배를 탄 ‘실루기아’예요.</p>
+
+  <h2>성경에서</h2>
+  <p>가이사랴는 사도행전에 자주 나와요. 백부장 고넬료가 이곳에 살았고, 전도자 빌립의 집도 이곳에 있었어요. 바울은 가이사랴 항구에 배를 대고 내렸고, 나중에는 이곳에 2년 동안 갇혀 있었어요.</p>
+  <p class="ref">사도행전 8:40 · 9:30 · 10:1 · 13:4 · 18:22 · 21:8 · 23:23–33 · 24:27 · 28:13</p>
+
+  <h2>직접 해 보기</h2>
+  <p>시뮬레이터에서는 파도의 높이와 주기, 방파제의 높이, 화산재를 섞는 양을 바꿔 볼 수 있어요. 화산재 없이 석회만 쓰면 물속에서 어떻게 되는지도 볼 수 있어요.</p>
+  <a class="try" href="../science-labs/lab_08.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+
+  <div class="note">
+    <p>그림은 원리를 보여 주려고 단순하게 그렸어요. 방파제의 모양은 실제 배치와 다르고, 바닷속에서 틀을 놓고 콘크리트를 부은 순서도 학자들이 발굴한 나무 틀을 바탕으로 다시 그려 본 것이에요.</p>
+    <p>4단계의 결정 연구는 이탈리아의 로마 시대 항구 콘크리트를 조사한 것이에요. 가이사랴의 콘크리트도 같은 이탈리아 화산재로 만들었지만, 이 연구가 가이사랴를 직접 조사한 것은 아니에요. 이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script src="explain.js?v=1"></script>
+</body>
+</html>

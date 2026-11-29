@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>파피루스와 양피지 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css?v=1">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_10.html) 앞에서 원리를 네 단계로 보여 줘요.
+     성경 본문: 개역한글 딤후 4:13, 1:16–17, 요이 1:12, 요삼 1:13, 렘 36:23, 계 2:12 (bskorea.or.kr)
+     파피루스는 나일강 삼각주에서 기른 풀, 줄기 속살을 얇게 잘라 눌러 말림 — Britannica 'papyrus (writing material)'
+     겉껍질을 벗기고 속살을 잘라 한 겹은 세로, 한 겹은 가로로 놓음, 따로 풀은 쓰지 않았다고 봄, 마를 때까지 누름 — 메트로폴리탄 미술관 'Papyrus-Making in Egypt', UCLA 이집트학 백과(B. Leach 2009)
+     파피루스는 사초과 식물(Cyperus papyrus), 여러 장을 풀로 이어 두루마리 — Britannica(학생용); 줄기 단면은 세모꼴 — Scora & Scora, Journal of Ethnobiology 11(2) 1991
+     2세기 사본의 약 95%가 두루마리, 초기 그리스도교 사본은 대부분 코덱스 — L. Hurtado, Biblical Archaeology Review 2018; 첫 그리스도교 코덱스는 작은 파피루스 책 — M. Wallraff(뮌헨 대학교), Encyclopedia of the Bible and Its Reception
+     양피지 = 가죽을 석회물에 담그고 틀에 펴서 긁어 낸 뒤 팽팽한 채로 말림, 무두질하지 않음 — 코넬 대학교 도서관 보존실, R. Fuchs(쾰른 응용과학대학)
+     '양피지'라는 이름은 페르가몬에서, 가죽에 쓴 것은 그보다 앞섬 — Britannica 'parchment'; 플리니우스의 이야기 — K. Houston, The Book(2016)
+     멤브라나 = 양피지(딤후 4:13) — Thayer, Abbott-Smith, Moulton·Milligan 사전; 카르테스 = 파피루스 종이(요이 1:12) — LSJ, Abbott-Smith 사전. 전문가 검수 전이에요. -->
+<style>
+:root {
+  --papy: #6E8B3D; --pith: #F3ECD6; --pith-edge: #B9A77A; --strip: #EADFC0; --strip2: #DCCB9C; --skin: #E9D7B9; --skin-edge: #A98B5E;
+  --limew: #DCE6E3; --frame: #8B5E34; --cord: #6B5638; --thread: #A0522D;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --papy: #9DB868; --pith: #D8D0BC; --pith-edge: #9E8C6C; --strip: #CFC4A6; --strip2: #B8AA84; --skin: #CDBB9C; --skin-edge: #E0BE8E; --limew: #2E3A52; --frame: #C9A271; --cord: #B59A72; --thread: #E39B6C; }
+}
+#fig[data-step="2"] #press { animation: down 2.4s ease-in-out infinite alternate; }
+@keyframes down { from { transform: translateY(-14px); } to { transform: translateY(0); } }
+#fig[data-step="4"] #knife { animation: scrape 1.8s ease-in-out infinite alternate; }
+@keyframes scrape { from { transform: translateY(-16px); } to { transform: translateY(16px); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>파피루스와 양피지는 어떻게 만들었을까</h1>
+  <p class="lead">종이가 널리 쓰이기 전, 성경은 파피루스나 양피지에 적혔어요. 파피루스는 물가에 자라는 풀의 줄기로, 양피지는 짐승의 가죽으로 만들어요. 네 단계로 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">파피루스와 양피지를 만드는 네 단계</title>
+      <desc id="svgDesc">파피루스 줄기의 속살을 얇게 자르고, 세로와 가로 두 겹으로 놓아 눌러 말리고, 여러 장을 이어 두루마리나 접어서 책(코덱스)으로 만드는 모습, 그리고 가죽을 석회물에 담그고 틀에 펴서 긁어 말리는 양피지 만들기</desc>
+      <defs>
+        <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink3)"/></marker>
+      </defs>
+
+      <!-- 1단계: 줄기와 속살 -->
+      <g data-on="1">
+        <line x1="96" y1="300" x2="96" y2="96" stroke="var(--papy)" stroke-width="7"/>
+        <g stroke="var(--papy)" stroke-width="2" fill="none">
+          <path d="M96 96 L 56 40"/><path d="M96 96 L 70 32"/><path d="M96 96 L 86 28"/><path d="M96 96 L 104 28"/><path d="M96 96 L 122 32"/><path d="M96 96 L 136 40"/><path d="M96 96 L 60 60"/><path d="M96 96 L 132 60"/>
+        </g>
+        <line x1="40" y1="300" x2="152" y2="300" stroke="var(--pith-edge)" stroke-width="2"/>
+        <text x="96" y="318" class="xs" text-anchor="middle">물가</text>
+        <path d="M150 170 L 206 170" stroke="var(--ink3)" stroke-width="1.6" marker-end="url(#pa)"/>
+        <g transform="translate(290 170)">
+          <path d="M0 -70 L 66 44 L -66 44 Z" fill="var(--papy)"/>
+          <path d="M0 -58 L 55 38 L -55 38 Z" fill="var(--pith)"/>
+          <g stroke="var(--pith-edge)" stroke-width="1"><line x1="-30" y1="20" x2="30" y2="20"/><line x1="-20" y1="0" x2="20" y2="0"/><line x1="-10" y1="-20" x2="10" y2="-20"/></g>
+        </g>
+        <text x="290" y="240" class="sm" text-anchor="middle">줄기를 자른 면 (세모꼴)</text>
+        <text x="372" y="112" class="xs">겉껍질</text><path d="M368 108 L 318 132" stroke="var(--ink3)" stroke-width="1"/>
+        <text x="372" y="150" class="xs">하얀 속살</text><path d="M368 146 L 308 166" stroke="var(--ink3)" stroke-width="1"/>
+        <path d="M428 190 L 470 190" stroke="var(--ink3)" stroke-width="1.6" marker-end="url(#pa)"/>
+        <g fill="var(--strip)" stroke="var(--pith-edge)" stroke-width="1.2">
+          <rect x="486" y="86" width="22" height="196" rx="3"/><rect x="514" y="86" width="22" height="196" rx="3"/><rect x="542" y="86" width="22" height="196" rx="3"/><rect x="570" y="86" width="22" height="196" rx="3"/><rect x="598" y="86" width="22" height="196" rx="3"/>
+        </g>
+        <text x="553" y="70" class="sm" text-anchor="middle">얇고 긴 띠</text>
+      </g>
+
+      <!-- 2단계: 두 겹, 눌러 말리기 -->
+      <g data-on="2">
+        <g fill="var(--strip)" stroke="var(--pith-edge)" stroke-width="1">
+          <rect x="60" y="96" width="24" height="176"/><rect x="84" y="96" width="24" height="176"/><rect x="108" y="96" width="24" height="176"/><rect x="132" y="96" width="24" height="176"/><rect x="156" y="96" width="24" height="176"/><rect x="180" y="96" width="24" height="176"/><rect x="204" y="96" width="24" height="176"/>
+        </g>
+        <g fill="var(--strip2)" stroke="var(--pith-edge)" stroke-width="1" opacity=".82">
+          <rect x="60" y="100" width="168" height="24"/><rect x="60" y="124" width="168" height="24"/><rect x="60" y="148" width="168" height="24"/><rect x="60" y="172" width="168" height="24"/><rect x="60" y="196" width="168" height="24"/><rect x="60" y="220" width="168" height="24"/><rect x="60" y="244" width="168" height="24"/>
+        </g>
+        <text x="144" y="80" class="sm" text-anchor="middle">세로 한 겹 + 가로 한 겹</text>
+        <path d="M250 184 L 300 184" stroke="var(--ink3)" stroke-width="1.6" marker-end="url(#pa)"/>
+        <rect x="320" y="200" width="150" height="10" fill="var(--strip)" stroke="var(--pith-edge)"/>
+        <rect x="310" y="210" width="170" height="16" rx="3" fill="var(--pith-edge)"/>
+        <g id="press"><rect x="322" y="150" width="146" height="44" rx="6" fill="var(--frame)"/><text x="395" y="178" class="sm" text-anchor="middle" style="fill:#fff">무거운 것</text></g>
+        <text x="395" y="252" class="sm" text-anchor="middle">눌러서 말려요</text>
+        <path d="M490 184 L 530 184" stroke="var(--ink3)" stroke-width="1.6" marker-end="url(#pa)"/>
+        <rect x="546" y="110" width="110" height="150" fill="var(--pith)" stroke="var(--pith-edge)" stroke-width="1.5"/>
+        <g stroke="var(--strip2)" stroke-width="1"><line x1="560" y1="110" x2="560" y2="260"/><line x1="582" y1="110" x2="582" y2="260"/><line x1="604" y1="110" x2="604" y2="260"/><line x1="626" y1="110" x2="626" y2="260"/><line x1="546" y1="140" x2="656" y2="140"/><line x1="546" y1="170" x2="656" y2="170"/><line x1="546" y1="200" x2="656" y2="200"/><line x1="546" y1="230" x2="656" y2="230"/></g>
+        <text x="601" y="286" class="sm" text-anchor="middle">한 장 완성</text>
+      </g>
+
+      <!-- 3단계: 두루마리와 코덱스 -->
+      <g data-on="3">
+        <g fill="var(--pith)" stroke="var(--pith-edge)" stroke-width="1.5">
+          <rect x="40" y="96" width="70" height="110"/><rect x="108" y="96" width="70" height="110"/><rect x="176" y="96" width="70" height="110"/>
+        </g>
+        <g stroke="var(--thread)" stroke-width="2"><line x1="109" y1="96" x2="109" y2="206"/><line x1="177" y1="96" x2="177" y2="206"/></g>
+        <path d="M246 96 Q 268 96 268 118 L 268 206 Q 268 224 252 224 Q 236 224 236 206 L 246 206" fill="var(--strip)" stroke="var(--pith-edge)" stroke-width="1.5"/>
+        <ellipse cx="258" cy="96" rx="12" ry="8" fill="var(--strip2)" stroke="var(--pith-edge)"/>
+        <text x="150" y="80" class="sm" text-anchor="middle">이어 붙이고(빨간 선) 말아요</text>
+        <text x="150" y="246" class="lb" text-anchor="middle">두루마리</text>
+        <g transform="translate(440 96)">
+          <path d="M0 0 L 90 -10 L 90 110 L 0 120 Z" fill="var(--pith)" stroke="var(--pith-edge)" stroke-width="1.5"/>
+          <path d="M0 0 L -90 -10 L -90 110 L 0 120 Z" fill="var(--pith)" stroke="var(--pith-edge)" stroke-width="1.5"/>
+          <path d="M4 4 L 86 -4 M4 24 L 86 16 M4 44 L 86 36 M4 64 L 86 56 M4 84 L 86 76" stroke="var(--strip2)" stroke-width="1"/>
+          <path d="M-4 4 L -86 -4 M-4 24 L -86 16 M-4 44 L -86 36 M-4 64 L -86 56 M-4 84 L -86 76" stroke="var(--strip2)" stroke-width="1"/>
+          <path d="M0 10 L 0 110" stroke="var(--thread)" stroke-width="2.4" stroke-dasharray="6 6"/>
+        </g>
+        <text x="440" y="80" class="sm" text-anchor="middle">겹쳐 접고 실로 묶어요</text>
+        <text x="440" y="246" class="lb" text-anchor="middle">코덱스 (책)</text>
+        <text x="340" y="292" class="sm" text-anchor="middle">2세기 책은 대부분 두루마리, 그리스도인의 책은 대부분 코덱스</text>
+      </g>
+
+      <!-- 4단계: 양피지 -->
+      <g data-on="4">
+        <g transform="translate(90 150)">
+          <path d="M-62 -10 L 62 -10 L 56 60 L -56 60 Z" fill="var(--limew)" stroke="var(--pith-edge)" stroke-width="2"/>
+          <path d="M-40 4 C -20 -8, 20 14, 40 2 L 36 40 C 16 50, -16 32, -36 44 Z" fill="var(--skin)" stroke="var(--skin-edge)"/>
+          <text x="0" y="86" class="sm" text-anchor="middle">석회물에 담가</text>
+          <text x="0" y="104" class="sm" text-anchor="middle">털을 뽑아요</text>
+        </g>
+        <g transform="translate(250 150)">
+          <rect x="-60" y="-66" width="120" height="132" rx="4" fill="none" stroke="var(--frame)" stroke-width="6"/>
+          <path d="M-40 -46 L 40 -46 L 44 46 L -44 46 Z" fill="var(--skin)" stroke="var(--skin-edge)"/>
+          <g stroke="var(--cord)" stroke-width="1.2"><line x1="-57" y1="-46" x2="-40" y2="-40"/><line x1="-57" y1="0" x2="-42" y2="0"/><line x1="-57" y1="40" x2="-43" y2="40"/><line x1="57" y1="-46" x2="40" y2="-40"/><line x1="57" y1="0" x2="42" y2="0"/><line x1="57" y1="40" x2="43" y2="40"/><line x1="0" y1="-63" x2="0" y2="-46"/><line x1="0" y1="63" x2="0" y2="46"/></g>
+          <text x="0" y="96" class="sm" text-anchor="middle">틀에 팽팽하게</text>
+          <text x="0" y="114" class="sm" text-anchor="middle">펴요</text>
+        </g>
+        <g transform="translate(420 150)">
+          <rect x="-60" y="-66" width="120" height="132" rx="4" fill="none" stroke="var(--frame)" stroke-width="6"/>
+          <path d="M-40 -46 L 40 -46 L 44 46 L -44 46 Z" fill="var(--skin)" stroke="var(--skin-edge)"/>
+          <g id="knife"><path d="M-30 -8 Q 0 -22 30 -8 L 26 -2 Q 0 -14 -26 -2 Z" fill="var(--ink3)"/><line x1="0" y1="-14" x2="0" y2="-34" stroke="var(--frame)" stroke-width="5" stroke-linecap="round"/></g>
+          <text x="0" y="96" class="sm" text-anchor="middle">긁어서</text>
+          <text x="0" y="114" class="sm" text-anchor="middle">얇고 매끈하게</text>
+        </g>
+        <g transform="translate(584 150)">
+          <rect x="-58" y="-56" width="116" height="112" rx="3" fill="#F4EBDA" stroke="var(--skin-edge)" stroke-width="1.5"/>
+          <g stroke="var(--skin-edge)" stroke-width="1" opacity=".6"><line x1="-44" y1="-30" x2="44" y2="-30"/><line x1="-44" y1="-12" x2="44" y2="-12"/><line x1="-44" y1="6" x2="44" y2="6"/><line x1="-44" y1="24" x2="30" y2="24"/></g>
+          <text x="0" y="86" class="sm" text-anchor="middle">팽팽한 채로 말리면</text>
+          <text x="0" y="104" class="sm" text-anchor="middle">양피지</text>
+        </g>
+        <g stroke="var(--ink3)" stroke-width="1.4" marker-end="url(#pa)"><path d="M156 150 L 178 150"/><path d="M316 150 L 344 150"/><path d="M486 150 L 514 150"/></g>
+        <text x="340" y="44" class="lb" text-anchor="middle">무두질하지 않은 가죽</text>
+      </g>
+    </svg>
+    <div class="cap" aria-live="polite">
+      <p data-cap="1">1. 파피루스는 이집트 나일강 가에 자라는 키 큰 풀이에요. 줄기를 알맞은 길이로 잘라 단단한 겉껍질을 벗기고, 안에 든 하얀 속살을 얇고 길게 잘라요.</p>
+      <p data-cap="2">2. 자른 띠를 나란히 한 겹 깔고, 그 위에 반대 방향으로 한 겹 더 놓아요. 그다음 눌러서 말리면 한 장의 종이가 돼요. 풀을 따로 바르지 않아도 붙는다고 봐요.</p>
+      <p data-cap="3">3. 여러 장을 옆으로 이어 붙여 말면 두루마리가 돼요. 종이를 겹쳐 반으로 접고 실로 묶으면 오늘날 책 같은 ‘코덱스’가 돼요. 2세기 무렵에는 책이 대부분 두루마리였는데, 그리스도인들은 유난히 코덱스를 많이 썼어요.</p>
+      <p data-cap="4">4. 양피지는 양이나 염소, 송아지의 가죽으로 만들어요. 가죽을 석회물에 담가 털을 뽑고, 나무틀에 팽팽하게 편 다음 긁어서 얇게 하고, 팽팽한 채로 말려요. 보통 가죽과 달리 무두질은 하지 않아요.</p>
+    </div>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 줄기 속살</button>
+      <button type="button" data-s="2" aria-pressed="false">2 두 겹으로 눌러</button>
+      <button type="button" data-s="3" aria-pressed="false">3 두루마리와 책</button>
+      <button type="button" data-s="4" aria-pressed="false">4 양피지</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>양피지는 페르가몬에서 처음 만들었을까</h2>
+  <p>‘양피지(parchment)’라는 이름은 지금의 튀르키예 서쪽에 있던 옛 도시 페르가몬에서 왔다고 해요. 요한계시록의 ‘버가모’가 바로 이 도시예요.</p>
+  <p><span class="label">전해 오는 이야기</span>로마의 플리니우스는, 이집트 왕이 파피루스를 내보내지 않자 페르가몬 사람들이 양피지를 만들어 냈다는 이야기를 전해요. 하지만 짐승 가죽에 글을 쓴 것은 그보다 앞서부터였어요. 그래서 이 이야기는 그대로 믿기보다, 전해 오는 이야기로 읽는 게 좋아요.</p>
+
+  <h2>성경에서</h2>
+  <p>감옥에 갇힌 바울은 디모데에게 겉옷과 책, ‘특별히 가죽 종이에 쓴 것’을 가져오라고 부탁했어요. 그리스어로는 ‘멤브라나’, 곧 양피지예요.</p>
+  <p>요한은 ‘종이와 먹’으로 쓰기보다 직접 만나 말하고 싶다고 했어요. 이 ‘종이’는 그리스어로 ‘카르테스’, 파피루스로 만든 종이를 가리켜요. 예레미야 때 여호야김 왕은 말씀을 적은 두루마리를 칼로 베어 화로에 태웠어요.</p>
+  <p class="ref">디모데후서 4:13 · 요한이서 1:12 · 요한삼서 1:13 · 예레미야 36:23 · 요한계시록 2:12</p>
+
+  <h2>직접 해 보기</h2>
+  <p>시뮬레이터에서는 습도와 당기는 힘, 두 겹이 엇갈린 각도를 바꿔 볼 수 있어요. 엇갈린 각도를 0°로 하면 어떻게 되는지, 습한 날 양피지는 어떻게 되는지 확인해 보세요.</p>
+  <a class="try" href="../science-labs/lab_10.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+
+  <div class="note">
+    <p>그림은 원리를 보여 주려고 단순하게 그렸어요. 파피루스 띠의 너비와 장 수, 양피지를 만드는 틀과 칼의 모양은 곳과 때에 따라 달라요.</p>
+    <p>이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script src="explain.js?v=1"></script>
+</body>
+</html>

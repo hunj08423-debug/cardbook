@@ -1,0 +1,679 @@
+/* -*- coding: utf-8 -*-
+ * 특집 전시 시안 — 사람관 · 고고과학관 · 쉼관 (exhibit-halls.js, 2026-11-29)
+ *
+ * 둘러보기(#hub) 전시 화면에서 주소에 ?hall=new 를 붙였을 때만 나와요.
+ * ?hall=old 로 돌아가면 예전 화면(여섯 전시관 + 아홉 전시)이 그대로 나와요.
+ *
+ * 영상(Veo)은 data/veo-clips.json 에 이름이 올라간 것만 나와요. 없으면 그림을 보여 줘요.
+ * 영상과 AI로 그린 그림에는 언제나 작은 'AI 상상도' 표시를 붙여요 (그림을 가리지 않게 작고 옅게).
+ * 영상 번호(veo-01 ~ veo-20)는 'Veo 장면' 시트의 번호와 같아요.
+ * 오래 걸리는 일을 몇 초로 줄인 영상에는 fast 에 실제 걸리는 시간을 적어요. 그러면 '빨리 감은 장면' 표시가 붙어요.
+ *
+ * 영상은 처음엔 멈춰 있어요. 마우스를 올리거나 키보드로 고른 장면 하나만 움직이고, 떠나면 첫 장면으로 돌아가요.
+ * 휴대폰·태블릿처럼 마우스가 없거나 '움직임 줄이기'를 켠 화면에는 ▶ 단추가 나와요.
+ * 장면이나 그림을 누르면 '크게 보기' 화면이 열려요. 영상·그림을 자르지 않고 통째로, 원래 크기보다 크게 늘리지 않고 보여 줘요.
+ * 맨 위 배너(BANNER)는 전시관 세 곳을 8초마다 넘겨 보여 줘요. 마우스를 올리면 멈추고 그 장면이 움직여요.
+ * 배너 그림(img/halls/banner-*.webp, 큰 화면은 -2560)은 배너 영상(media/veo/banner-*-1080.mp4)의 첫 장면이에요.
+ * 셋 다 Flow 4K 업스케일 원본에서 뽑았어요 (2026-11-29).
+ */
+(function () {
+  'use strict';
+
+  const IMG = 'img/halls/';
+  const CLIPS_URL = 'data/veo-clips.json';
+  // 카드 목록은 data/exhibits.json 한 곳에 모아 두었어요 (2026-11-30).
+  // explore-hub.js 가 이 파일보다 먼저 목록 파일을 읽어 window.EXHIBIT_DATA 에 넣어 둬요.
+  // 카드를 고치거나 더할 때는 data/exhibits.json 만 고치면 돼요.
+  const DATA = (window.EXHIBIT_DATA && Array.isArray(window.EXHIBIT_DATA.items)) ? window.EXHIBIT_DATA.items : [];
+  const pick = (hall, group) => DATA.filter(it => it.hall === hall && it.group === group);
+  const PEOPLE_OPEN = pick('people', 'open');   // 사람관: 열린 서재
+  const PEOPLE_SOON = pick('people', 'soon');   // 사람관: 곧 열릴 서재
+  const ARCH_LABS = pick('arch', 'labs');       // 고고과학관: 손으로 움직여 보기
+  const ARCH_SCENES = pick('arch', 'scenes');   // 고고과학관: 장면과 그림 (영상은 준비된 것만, always 는 늘)
+  const REST = pick('rest', 'rest');            // 쉼관
+
+  // 첫 화면에는 묶음마다 몇 개만 보여요 (2026-11-30). 나머지는 '전체 보기'(exhibits.html)에 성경 순서로 모두 나와요.
+  // 고르는 법: 목록 파일에서 카드에 hub: 1, 2, 3… 을 적으면 그 순서로 먼저 나오고, 남는 자리는 목록 순서대로 채워요.
+  const LIMIT = Object.assign({ open: 6, soon: 3, labs: 6, scenes: 6, rest: 6 }, (window.EXHIBIT_DATA && window.EXHIBIT_DATA.hubLimit) || {});
+  function hubPick(list, group) {
+    const pinned = list.filter(it => it.hub).sort((a, b) => a.hub - b.hub);
+    return pinned.concat(list.filter(it => !it.hub)).slice(0, LIMIT[group] || 6);
+  }
+  const hallCount = hall => DATA.filter(it => it.hall === hall).length;
+
+  // ── 맨 위 배너: 전시관 세 곳 ──
+  const KO_NUM = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'];
+  const places = n => (KO_NUM[n] ? KO_NUM[n] + ' 곳' : n + '곳');
+  const BANNER = [
+    {
+      hall: 'people', name: '사람관', img: 'banner-people.webp', big: 'banner-people-2560.webp', clip: 'media/veo/banner-people-1080.mp4',
+      alt: '촛불 하나를 켜 둔 옛 서재의 책상. 봉인한 편지와 깃펜, 톱니바퀴가 든 상자가 놓여 있어요.',
+      cap: '밤늦도록 촛불이 꺼지지 않던 서재. 그들은 무엇을 고민했을까요?',
+      chip: `사람관 · 서재 ${places(PEOPLE_OPEN.length)}이 열려 있어요`,
+      title: '질문을 멈추지 않은 그리스도인들'
+    },
+    {
+      hall: 'arch', name: '고고과학관', img: 'banner-arch.webp', big: 'banner-arch-2560.webp', clip: 'media/veo/banner-arch-1080.mp4',
+      alt: '돌 분향단의 숯불 위에서 유향이 녹으며 하얀 연기가 피어올라요.',
+      cap: '숯불 위에서 녹는 유향. 동방 박사들이 가져온 바로 그 향이에요.',
+      chip: '고고과학관 · 꾸미는 중',
+      title: '성경 속 물건이 움직이던 모습'
+    },
+    {
+      hall: 'rest', name: '쉼관', img: 'banner-rest.webp', big: 'banner-rest-2560.webp', clip: 'media/veo/banner-rest-1080.mp4', pos: '50% 72%',
+      alt: '안개 낀 새벽 호숫가. 조약돌 위 숯불 곁에 생선 두 마리와 둥근 빵이 놓여 있어요.',
+      cap: '새벽 호숫가의 숯불과 생선. 설명 없이 바라만 봐도 좋아요.',
+      chip: '쉼관 · 그림, 밤하늘, 다섯 장면',
+      title: '잠시 쉬어 가는 그림과 풍경'
+    }
+  ];
+
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8L18.6 12z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 5.5h3.6v13H7zm6.4 0H17v13h-3.6z" fill="currentColor"/></svg>';
+  const ICON_ZOOM = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const ICON_PREV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_NEXT = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const imgSrc = p => (p && p.indexOf('/') >= 0 ? p : IMG + p);
+
+  function mediaHTML(it, badge, small) {
+    const cls = 'xh-media' + (it.fit === 'contain' ? ' is-contain' : '') + (it.dark ? ' is-dark' : '') + (small ? ' is-small' : '');
+    const clip = (it.clip ? ` data-clip="${esc(it.clip)}"` : '') + (it.clip && it.fast ? ` data-fast="${esc(it.fast)}"` : '') +
+      (it.big ? ` data-big="${esc(imgSrc(it.big))}" data-big-w="${esc(it.bigW || '')}" data-big-h="${esc(it.bigH || '')}"` : '');
+    const img = it.img
+      ? `<img src="${esc(imgSrc(it.img))}" alt="${esc(it.alt || '')}" loading="lazy" decoding="async" width="${esc(it.iw || 640)}" height="${esc(it.ih || 360)}">`
+      : `<span class="xh-media-ph" aria-hidden="true"></span>`;
+    const tags = (badge ? `<span class="xh-badge">${esc(badge)}</span>` : '') +
+      (it.ai ? '<span class="xh-ai">AI 상상도</span>' : '') +
+      (it.face ? `<img class="xh-face" src="${esc(imgSrc(it.face))}" alt="" loading="lazy" decoding="async" width="128" height="128">` : '');
+    return it.href
+      ? `<a class="${cls}" href="${esc(it.href)}" tabindex="-1" aria-hidden="true"${clip}>${img}${tags}</a>`
+      : `<div class="${cls}"${clip}>${img}${tags}</div>`;
+  }
+
+  function scenesHTML(list) {
+    return `<ul class="xh-scenes" aria-label="다섯 장면">${list.map(s => `
+      <li><a class="xh-scene" href="${esc(s.href)}">
+        ${mediaHTML({ img: s.img, alt: s.alt, clip: s.clip }, '', true)}
+        <span class="xh-scene-t">${esc(s.t)}</span>
+        <span class="xh-scene-r">${esc(s.ref)}</span>
+      </a></li>`).join('')}
+    </ul>`;
+  }
+
+  function cardHTML(it, opt) {
+    opt = opt || {};
+    const title = it.href ? `<a href="${esc(it.href)}">${esc(it.title)}</a>` : esc(it.title);
+    const links = [];
+    if (it.href && it.go) links.push(`<a class="xh-go" href="${esc(it.href)}">${esc(it.go)} <span aria-hidden="true">→</span></a>`);
+    if (it.tryHref) links.push(`<a class="xh-try" href="${esc(it.tryHref)}">${esc(it.tryLabel || '직접 해 보기')}</a>`);
+    const cls = 'xh-card' + (opt.compact ? ' is-compact' : '') + (it.wide ? ' is-wide' : '');
+    return `<article class="${cls}" data-id="${esc(it.id || '')}">
+      ${it.scenes ? '' : mediaHTML(it, opt.badge)}
+      <div class="xh-body">
+        <h5 class="xh-title">${title}</h5>
+        ${it.meta ? `<p class="xh-meta">${esc(it.meta)}</p>` : ''}
+        ${it.what ? `<p class="xh-what">${esc(it.what)}</p>` : ''}
+        ${it.story ? `<p class="xh-story">${esc(it.story)}</p>` : ''}
+        ${it.ref ? `<p class="xh-ref">${esc(it.ref)}</p>` : ''}
+        ${links.length ? `<p class="xh-links">${links.join('')}</p>` : ''}
+      </div>
+      ${it.scenes ? scenesHTML(it.scenes) : ''}
+    </article>`;
+  }
+
+  function groupHTML(title, note) {
+    return `<h4 class="xh-group">${esc(title)}${note ? `<span class="xh-note">${esc(note)}</span>` : ''}</h4>`;
+  }
+
+  // 관마다 맨 끝의 '전체 보기' 단추 (2026-11-30)
+  function moreHTML(hall, name) {
+    const n = hallCount(hall);
+    return n ? `<p class="xh-more"><a href="exhibits.html#${hall}">${esc(name)} 전체 보기 <small>${n}개</small> <span aria-hidden="true">→</span></a></p>` : '';
+  }
+
+  function hallHTML(key, name, tag, intro, body, badge) {
+    return `<section class="xh-hall xh-${key}" id="xh-${key}" aria-labelledby="xh-${key}-t">
+      <header class="xh-hall-head">
+        <h3 class="xh-hall-name" id="xh-${key}-t">${esc(name)}${badge ? ` <span class="xh-hall-badge">${esc(badge)}</span>` : ''}</h3>
+        <p class="xh-hall-tag">${esc(tag)}</p>
+        <p class="xh-hall-intro">${esc(intro)}</p>
+      </header>
+      ${body}
+    </section>`;
+  }
+
+  function sceneCardsHTML(ready) {
+    return hubPick(ARCH_SCENES.filter(s => s.always || ready[s.clip]), 'scenes').map(s => cardHTML(Object.assign({ ai: false }, s), { compact: true })).join('');
+  }
+
+  function makingHTML(ready) {
+    const left = ARCH_SCENES.filter(s => !s.always && !ready[s.clip]);
+    if (!left.length) return '';
+    return `<p class="xh-making"><span class="xh-making-k">만들고 있어요</span>${left.map(s => `<span class="xh-chip">${esc(s.title)}</span>`).join('')}</p>`;
+  }
+
+  function bannerHTML() {
+    const n = BANNER.length;
+    const slides = BANNER.map((b, i) => `
+        <div class="xh-bn-slide xh-${b.hall}${i ? '' : ' is-on'}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${n} · ${esc(b.name)}"${b.pos ? ` style="--bn-pos:${esc(b.pos)}"` : ''}>
+          <div class="xh-bn-media" data-bn-clip="${esc(b.clip)}">
+            <img src="${esc(imgSrc(b.img))}"${b.big ? ` srcset="${esc(imgSrc(b.img))} 1280w, ${esc(imgSrc(b.big))} 2560w" sizes="(min-width: 1360px) 1300px, 100vw"` : ''} alt="${esc(b.alt)}" width="1280" height="720" decoding="async"${i ? '' : ' fetchpriority="high"'}>
+            <span class="xh-ai">AI 상상도</span>
+            <p class="xh-bn-cap">${esc(b.cap)}</p>
+          </div>
+          <div class="xh-bn-info">
+            <div class="xh-bn-txt">
+              <span class="xh-bn-chip">${esc(b.chip)}</span>
+              <p class="xh-bn-title">${esc(b.title)}</p>
+            </div>
+            <button type="button" class="xh-bn-go" data-xh-jump="xh-${b.hall}">${esc(b.name)} 둘러보기 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>`).join('');
+    const bars = BANNER.map((b, i) => `<button type="button" class="xh-bn-bar${i ? '' : ' is-on'}" data-bn-go="${i}" aria-label="${esc(b.name)} 보기" aria-current="${i ? 'false' : 'true'}"><span class="xh-bn-track"><i></i></span></button>`).join('');
+    return `<section class="xh-bn" data-xh-banner aria-roledescription="넘겨 보는 배너" aria-label="특집 전시관 ${places(n)}">
+        <div class="xh-bn-ctrl">
+          <button type="button" class="xh-bn-pause" data-bn-pause hidden></button>
+          <div class="xh-bn-bars" role="group" aria-label="전시관 고르기">${bars}</div>
+          <button type="button" class="xh-bn-nav is-prev" data-bn-prev aria-label="이전 전시관">${ICON_PREV}</button>
+          <button type="button" class="xh-bn-nav is-next" data-bn-next aria-label="다음 전시관">${ICON_NEXT}</button>
+        </div>
+        <div class="xh-bn-stack" aria-live="off">${slides}
+        </div>
+      </section>`;
+  }
+
+  function renderHTML() {
+    const people = hallHTML('people', '사람관', '믿으면서도 묻고 따진 사람들',
+      '과학자이자 철학자였던 그리스도인들의 서재예요. 무엇을 알아냈는지와 함께, 무엇 때문에 밤새 고민했는지도 만나 봐요.',
+      groupHTML('열린 서재') +
+      `<div class="xh-grid">${hubPick(PEOPLE_OPEN, 'open').map(it => cardHTML(it)).join('')}</div>` +
+      groupHTML('곧 열릴 서재', '‘미리 해 보기’ 실험은 화면 속 설명이 아직 어려워요.') +
+      `<div class="xh-grid is-compact">${hubPick(PEOPLE_SOON, 'soon').map(it => cardHTML(it, { compact: true, badge: '준비 중' })).join('')}</div>` +
+      moreHTML('people', '사람관'));
+
+    const arch = hallHTML('arch', '고고과학관', '성경 속 물건은 어떻게 움직였을까',
+      '가죽 부대, 기름틀, 맷돌, 배… 성경에 나오는 물건과 기술을 눈으로 보고 손으로 움직여 봐요.',
+      groupHTML('손으로 움직여 보기', '실험 화면 속 설명은 아직 어른 말투예요. 쉬운 말로 고치고 숫자도 다시 확인하는 중이에요.') +
+      `<div class="xh-grid">${hubPick(ARCH_LABS, 'labs').map(it => cardHTML(it, { compact: true })).join('')}</div>` +
+      groupHTML('장면과 그림') +
+      `<div class="xh-grid is-compact is-scenes" data-xh-scenes>${sceneCardsHTML({})}</div>` +
+      `<div data-xh-making>${makingHTML({})}</div>` +
+      moreHTML('arch', '고고과학관'), '꾸미는 중');
+
+    const rest = hallHTML('rest', '쉼관', '천천히 보고 쉬어 가는 곳',
+      '그림 한 점, 광야의 밤하늘, 성경 속 풍경. 설명을 다 읽지 않아도 괜찮아요.',
+      `<div class="xh-grid is-two">${hubPick(REST, 'rest').map(it => cardHTML(it)).join('')}</div>` +
+      moreHTML('rest', '쉼관'));
+
+    return `<div class="xh" data-xh-root>
+      <header class="xh-head">
+        <p class="xh-kicker">특집 전시 <span class="xh-draft">시안</span></p>
+        <h2 class="xh-h">사람 · 옛 기술 · 쉼</h2>
+        <p class="xh-all"><a href="exhibits.html">전시 전체 보기 <small>${DATA.length}개 · 성경 순서</small> <span aria-hidden="true">→</span></a></p>
+      </header>
+      ${bannerHTML()}
+      <p class="xh-hint" data-xh-hint hidden></p>
+      ${people}
+      ${arch}
+      ${rest}
+      <footer class="xh-foot">
+        <p>체험과 그림 해설 47가지는 전시관 대신, 그 이야기가 담긴 카드 안에서 만나도록 옮기는 중이에요.</p>
+        <p class="xh-foot-ai">‘AI 상상도’ 표시가 붙은 영상과 그림은 AI(구글 Veo)로 만든 상상도예요. 실제 사진이 아니에요.</p>
+      </footer>
+    </div>`;
+  }
+
+  // ── 영상: 처음엔 멈춰 있고, 마우스를 올린 장면 하나만 움직여요 ──
+  function loadClips() {
+    return fetch(CLIPS_URL, { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : {}))
+      .then(j => (j && j.clips && typeof j.clips === 'object' ? j.clips : {}))
+      .catch(() => ({}));
+  }
+
+  function media(q) {
+    try { return window.matchMedia(q).matches; } catch (e) { return false; }
+  }
+  const reduceMotion = () => media('(prefers-reduced-motion: reduce)');
+
+  function playSafe(v) {
+    try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
+
+  function newVideo(src, poster, cls) {
+    const v = document.createElement('video');
+    v.className = cls;
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.disablePictureInPicture = true;
+    if (poster) v.poster = poster;
+    v.src = src;
+    return v;
+  }
+
+  // 한 번에 한 장면만 움직여요.
+  // 마우스: 올리면(0.14초 뒤) 움직이고, 떠나면 멈춘 뒤 첫 장면으로 돌아가요. 키보드로 고를 때도 같아요.
+  // 마우스가 없는 화면과 '움직임 줄이기': 제자리에서는 움직이지 않고, 누르면 열리는 '크게 보기'에서 봐요.
+  function makePlayer(root) {
+    const tap = reduceMotion() || media('(hover: none)');
+    root.classList.toggle('is-tap', tap);
+    let cur = null, wait = 0;
+    const io = ('IntersectionObserver' in window)
+      ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && e.target === cur) stop(e.target, false); }))
+      : null;
+
+    function play(v) {
+      if (!v || !v.isConnected) return;
+      if (cur && cur !== v) stop(cur, true);
+      cur = v;
+      playSafe(v);
+    }
+    function stop(v, rewind) {
+      if (!v) return;
+      try { v.pause(); } catch (e) {}
+      v.classList.remove('is-playing');
+      if (rewind) {
+        const back = () => { if (v.paused) { try { v.currentTime = 0; } catch (e) {} } };
+        if (v.classList.contains('xh-bn-video')) setTimeout(back, 380); else back();
+      }
+      if (cur === v) cur = null;
+    }
+    function track(v) {
+      v.addEventListener('playing', () => { if (v === cur) v.classList.add('is-playing'); });
+      if (io) io.observe(v);
+    }
+    function hoverable(target, getV) {
+      if (tap) return;
+      target.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'touch') return;
+        clearTimeout(wait);
+        wait = setTimeout(() => play(getV()), 140);
+      });
+      target.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'touch') return;
+        clearTimeout(wait);
+        const v = getV();
+        if (v && v === cur) stop(v, true);
+      });
+      target.addEventListener('focusin', e => {
+        let kb = true;
+        try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+        if (kb) play(getV());
+      });
+      target.addEventListener('focusout', e => {
+        if (target.contains(e.relatedTarget)) return;
+        const v = getV();
+        if (v && v === cur) stop(v, true);
+      });
+    }
+    function halt() { clearTimeout(wait); if (cur) stop(cur, true); }
+    return { tap, play, stop, track, hoverable, halt };
+  }
+
+  function mountClip(mediaEl, clip, player) {
+    if (!clip || !clip.src || mediaEl.querySelector('video')) return null;
+    const v = newVideo(clip.src, clip.poster, 'xh-video');
+    v.addEventListener('error', () => { v.remove(); mediaEl.classList.remove('has-clip'); });
+    mediaEl.insertBefore(v, mediaEl.querySelector('.xh-badge, .xh-ai'));
+    mediaEl.classList.add('has-clip');
+    if (!mediaEl.querySelector('.xh-ai')) {
+      const tag = document.createElement('span');
+      tag.className = 'xh-ai'; tag.textContent = 'AI 상상도';
+      mediaEl.appendChild(tag);
+    }
+    const fast = mediaEl.getAttribute('data-fast');
+    if (fast) {
+      const ff = document.createElement('span');
+      ff.className = 'xh-ff'; ff.textContent = '빨리 감은 장면';
+      mediaEl.appendChild(ff);
+      const card = mediaEl.closest('.xh-card');
+      const body = card && card.querySelector('.xh-body');
+      if (body && !body.querySelector('.xh-fast')) {
+        const p = document.createElement('p');
+        p.className = 'xh-fast'; p.textContent = '빨리 감은 장면이에요. ' + fast;
+        const after = body.querySelector('.xh-what') || body.querySelector('.xh-title');
+        after.insertAdjacentElement('afterend', p);
+      }
+    }
+    player.track(v);
+    // 장면 줄(쉼관)은 그 칸, 나머지는 카드 전체가 마우스를 올리는 자리예요
+    const li = mediaEl.closest('.xh-scenes > li');
+    const host = li || mediaEl.closest('.xh-card');
+    if (host) player.hoverable(host, () => v);
+    return v;
+  }
+
+  function applyClips(root, clips, player) {
+    const scenesGrid = root.querySelector('[data-xh-scenes]');
+    const making = root.querySelector('[data-xh-making]');
+    if (scenesGrid) {
+      const html = sceneCardsHTML(clips);
+      scenesGrid.innerHTML = html;
+      scenesGrid.hidden = !html;
+    }
+    if (making) making.innerHTML = makingHTML(clips);
+    let count = 0;
+    root.querySelectorAll('[data-clip]').forEach(m => {
+      if (mountClip(m, clips[m.getAttribute('data-clip')], player)) count++;
+    });
+    wireZoom(root, clips, player);
+    const hint = root.querySelector('[data-xh-hint]');
+    if (hint && count) {
+      hint.textContent = player.tap
+        ? '장면과 그림을 누르면 큰 화면에서 움직여요.'
+        : '장면에 마우스를 올리면 그 자리에서 움직이고, 누르면 큰 화면으로 볼 수 있어요.';
+      hint.hidden = false;
+    }
+  }
+
+  // ── 크게 보기: 장면이나 그림을 누르면 큰 화면으로 열려요 ──
+  // 영상·그림은 자르지 않고 통째로 보여 주고, 원래 크기(영상은 가로 960, 원화는 그 그림의 크기)보다 크게 늘리지 않아요.
+  // 같은 묶음(장면과 그림, 다섯 장면, 열린 서재…) 안에서 ‹ › 나 화살표 키로 넘겨 볼 수 있어요.
+  function wireZoom(root, clips, player) {
+    const viewer = getViewer(player);
+    root.querySelectorAll('.xh-media').forEach(m => {
+      if (m.hasAttribute('data-zoom')) return;
+      const key = m.getAttribute('data-clip');
+      const clip = key && m.classList.contains('has-clip') ? clips[key] : null;
+      if (!clip && !m.hasAttribute('data-big')) return;
+      m.setAttribute('data-zoom', '');
+      m._xhClip = clip || null;
+      m.addEventListener('click', e => { e.preventDefault(); viewer.open(m); });
+      const li = m.closest('.xh-scenes > li');
+      const host = li || m.closest('.xh-card');
+      if (!host) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'xh-zoom';
+      b.setAttribute('aria-label', '크게 보기');
+      b.innerHTML = ICON_ZOOM;
+      b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); viewer.open(m, b); });
+      host.insertBefore(b, li ? null : m.nextSibling);
+    });
+  }
+
+  let VIEWER = null;
+  function getViewer(p0) {
+    if (VIEWER) { VIEWER.use(p0); return VIEWER; }
+    const dlg = document.createElement('dialog');
+    dlg.className = 'xh-lb';
+    dlg.setAttribute('aria-labelledby', 'xhLbTitle');
+    dlg.innerHTML = `
+      <div class="xh-lb-in" data-lb-in>
+        <figure class="xh-lb-fig">
+          <div class="xh-lb-stage" data-lb-stage></div>
+          <figcaption class="xh-lb-cap">
+            <p class="xh-lb-k" data-lb-k></p>
+            <h3 class="xh-lb-t" id="xhLbTitle" data-lb-t></h3>
+            <p class="xh-lb-meta" data-lb-meta></p>
+            <p class="xh-lb-what" data-lb-what></p>
+            <p class="xh-lb-fast" data-lb-fast></p>
+            <p class="xh-lb-foot"><a class="xh-lb-go" data-lb-go href="#"></a><span class="xh-lb-n" data-lb-n></span></p>
+          </figcaption>
+        </figure>
+      </div>
+      <button type="button" class="xh-lb-x" data-lb-x aria-label="닫기">${ICON_CLOSE}</button>
+      <button type="button" class="xh-lb-nav is-prev" data-lb-prev aria-label="앞 장면">${ICON_PREV}</button>
+      <button type="button" class="xh-lb-nav is-next" data-lb-next aria-label="다음 장면">${ICON_NEXT}</button>`;
+    document.body.appendChild(dlg);
+    const $ = s => dlg.querySelector(s);
+    const fig = $('.xh-lb-fig'), stage = $('[data-lb-stage]');
+    let player = null, list = [], idx = 0, opener = null, vid = null;
+
+    const txt = el => (el ? el.textContent.replace(/\s*→\s*$/, '').trim() : '');
+    const firstText = el => {
+      if (!el) return '';
+      for (const nd of el.childNodes) if (nd.nodeType === 3 && nd.textContent.trim()) return nd.textContent.trim();
+      return txt(el);
+    };
+    function infoOf(m) {
+      const hall = m.closest('.xh-hall');
+      const hallName = hall ? firstText(hall.querySelector('.xh-hall-name')) : '';
+      const card = m.closest('.xh-card');
+      const li = m.closest('.xh-scenes > li');
+      if (li) {
+        const a = li.querySelector('a.xh-scene');
+        return {
+          k: [hallName, card && txt(card.querySelector('.xh-title'))].filter(Boolean).join(' · '),
+          t: txt(li.querySelector('.xh-scene-t')), meta: txt(li.querySelector('.xh-scene-r')), what: '',
+          go: a ? { href: a.getAttribute('href'), label: '이 장면 속으로 걸어 들어가기' } : null
+        };
+      }
+      const grid = m.closest('.xh-grid');
+      const grp = grid && grid.previousElementSibling && grid.previousElementSibling.classList.contains('xh-group')
+        ? firstText(grid.previousElementSibling) : '';
+      const goEl = card && card.querySelector('.xh-go');
+      return {
+        k: [hallName, grp].filter(Boolean).join(' · '),
+        t: card ? txt(card.querySelector('.xh-title')) : '',
+        meta: card ? [txt(card.querySelector('.xh-meta')), txt(card.querySelector('.xh-ref'))].filter(Boolean).join(' · ') : '',
+        what: card ? txt(card.querySelector('.xh-what')) : '',
+        go: goEl ? { href: goEl.getAttribute('href'), label: txt(goEl) } : null
+      };
+    }
+    function clearStage() {
+      if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) {} vid = null; }
+      stage.innerHTML = '';
+    }
+    function setSize(w, h) {
+      fig.style.setProperty('--lb-w', Math.round(w) + 'px');
+      fig.style.setProperty('--lb-ar', String(w / h));
+    }
+    function show(i) {
+      if (!list.length) return;
+      idx = (i + list.length) % list.length;
+      const m = list[idx];
+      const info = infoOf(m);
+      clearStage();
+      const clip = m._xhClip;
+      if (clip) {
+        setSize(960, 540);
+        const v = newVideo(clip.src, clip.poster, 'xh-lb-video');
+        v.preload = 'auto';
+        if (reduceMotion()) v.controls = true;
+        v.addEventListener('loadedmetadata', () => { if (v.videoWidth && v.videoHeight) setSize(v.videoWidth, v.videoHeight); });
+        v.addEventListener('click', () => { if (v.paused) playSafe(v); else v.pause(); });
+        stage.appendChild(v);
+        vid = v;
+        if (!reduceMotion()) playSafe(v);
+      } else {
+        const w = +m.getAttribute('data-big-w') || 1280, h = +m.getAttribute('data-big-h') || 720;
+        setSize(w, h);
+        const im = document.createElement('img');
+        im.className = 'xh-lb-img';
+        im.decoding = 'async';
+        const small = m.querySelector('img:not(.xh-face)');
+        im.alt = small ? small.alt : '';
+        im.src = m.getAttribute('data-big');
+        stage.appendChild(im);
+      }
+      if (m.querySelector('.xh-ai')) stage.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
+      const fast = m.getAttribute('data-fast');
+      if (fast) stage.insertAdjacentHTML('beforeend', '<span class="xh-ff">빨리 감은 장면</span>');
+      $('[data-lb-k]').textContent = info.k;
+      $('[data-lb-t]').textContent = info.t;
+      const put = (sel, s) => { const el = $(sel); el.textContent = s || ''; el.hidden = !s; };
+      put('[data-lb-meta]', info.meta);
+      put('[data-lb-what]', info.what);
+      put('[data-lb-fast]', fast ? '빨리 감은 장면이에요. ' + fast : '');
+      const go = $('[data-lb-go]');
+      if (info.go && info.go.href) {
+        go.setAttribute('href', info.go.href);
+        go.innerHTML = `${esc(info.go.label)} <span aria-hidden="true">→</span>`;
+        go.hidden = false;
+      } else go.hidden = true;
+      $('[data-lb-n]').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
+      $('[data-lb-prev]').hidden = $('[data-lb-next]').hidden = list.length < 2;
+    }
+    function open(m, from) {
+      const scope = m.closest('.xh-scenes') || m.closest('.xh-grid') || m.parentNode;
+      list = Array.from(scope.querySelectorAll('.xh-media[data-zoom]'));
+      if (list.indexOf(m) < 0) list = [m];
+      const host = m.closest('.xh-card, .xh-scenes > li');
+      opener = from || (host && host.querySelector('.xh-zoom')) || null;
+      if (player) player.halt();
+      show(list.indexOf(m));
+      document.documentElement.classList.add('xh-lb-open');
+      try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+      try { $('[data-lb-x]').focus({ preventScroll: true }); } catch (e) {}
+    }
+    function close() {
+      if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+      else { dlg.removeAttribute('open'); cleanup(); }
+    }
+    function cleanup() {
+      clearStage();
+      document.documentElement.classList.remove('xh-lb-open');
+      if (opener && opener.isConnected) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
+      opener = null;
+    }
+    dlg.addEventListener('close', cleanup);
+    dlg.addEventListener('click', e => { if (e.target === dlg || (e.target.hasAttribute && e.target.hasAttribute('data-lb-in'))) close(); });
+    $('[data-lb-x]').addEventListener('click', close);
+    $('[data-lb-prev]').addEventListener('click', () => show(idx - 1));
+    $('[data-lb-next]').addEventListener('click', () => show(idx + 1));
+    $('[data-lb-go]').addEventListener('click', () => { setTimeout(close, 0); });
+    dlg.addEventListener('keydown', e => {
+      if (list.length < 2) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    });
+    VIEWER = { open, close, use: p => { player = p; } };
+    VIEWER.use(p0);
+    return VIEWER;
+  }
+
+  function jumpTo(root, id) {
+    const t = id && root.querySelector('#' + id);
+    if (t) t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  // 배너: 8초마다 다음 전시관으로 넘어가요(진행 막대가 다 차면).
+  // 마우스를 올리거나 키보드로 들어오면 잠시 멈추고, 화살표·막대·손가락으로 직접 넘기면 자동 넘김은 꺼져요.
+  // 왼쪽 위 멈춤 단추로 다시 켤 수 있어요. '움직임 줄이기'를 켠 화면에서는 저절로 넘어가지 않아요.
+  function wireBanner(root, player) {
+    const bn = root.querySelector('[data-xh-banner]');
+    if (!bn) return;
+    const slides = Array.from(bn.querySelectorAll('.xh-bn-slide'));
+    const bars = Array.from(bn.querySelectorAll('[data-bn-go]'));
+    const stack = bn.querySelector('.xh-bn-stack');
+    const pauseBtn = bn.querySelector('[data-bn-pause]');
+    const n = slides.length;
+    const still = reduceMotion();
+    let cur = 0, auto = !still && n > 1, hovering = false, focused = false, away = false, wait = 0, swiped = false;
+
+    function clipOf(i) {
+      const m = slides[i].querySelector('.xh-bn-media');
+      let v = m.querySelector('video');
+      if (!v && !player.tap && m.getAttribute('data-bn-clip')) {
+        v = newVideo(m.getAttribute('data-bn-clip'), '', 'xh-bn-video');
+        v.addEventListener('error', () => v.remove());
+        m.insertBefore(v, m.querySelector('.xh-ai'));
+        player.track(v);
+      }
+      return v;
+    }
+    function paint() {
+      bn.classList.toggle('is-auto', auto);
+      bn.classList.toggle('is-held', hovering || focused || away);
+      stack.setAttribute('aria-live', auto ? 'off' : 'polite');
+      if (pauseBtn) {
+        pauseBtn.hidden = still || n < 2;
+        pauseBtn.setAttribute('aria-label', auto ? '자동으로 넘기기 멈추기' : '자동으로 넘기기');
+        pauseBtn.innerHTML = auto ? ICON_PAUSE : ICON_PLAY;
+      }
+    }
+    function go(i, byUser) {
+      i = (i + n) % n;
+      if (byUser) auto = false;
+      if (i !== cur) {
+        const old = slides[cur].querySelector('video');
+        if (old) player.stop(old, true);
+        slides[cur].classList.remove('is-on');
+        cur = i;
+        slides[cur].classList.add('is-on');
+        bars.forEach((b, k) => {
+          b.classList.toggle('is-done', k < cur);
+          b.classList.toggle('is-on', k === cur);
+          b.setAttribute('aria-current', k === cur ? 'true' : 'false');
+        });
+        if (hovering) player.play(clipOf(cur));
+      }
+      paint();
+    }
+    bars.forEach((b, k) => {
+      const fill = b.querySelector('i');
+      if (fill) fill.addEventListener('animationend', () => { if (auto && k === cur) go(cur + 1, false); });
+      b.addEventListener('click', () => go(k, true));
+    });
+    const prev = bn.querySelector('[data-bn-prev]'), next = bn.querySelector('[data-bn-next]');
+    if (prev) prev.addEventListener('click', () => go(cur - 1, true));
+    if (next) next.addEventListener('click', () => go(cur + 1, true));
+    if (pauseBtn) pauseBtn.addEventListener('click', () => { auto = !auto; paint(); });
+    bn.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      go(cur + (e.key === 'ArrowRight' ? 1 : -1), true);
+    });
+    // 마우스를 올리면 자동 넘김을 멈추고 지금 그림을 움직여요
+    bn.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      hovering = true; paint();
+      clearTimeout(wait);
+      if (!player.tap) wait = setTimeout(() => { if (hovering) player.play(clipOf(cur)); }, 140);
+    });
+    bn.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      hovering = false; clearTimeout(wait);
+      const v = slides[cur].querySelector('video');
+      if (v) player.stop(v, true);
+      paint();
+    });
+    // 키보드로 들어왔을 때만 멈춰요 (마우스로 단추를 누른 뒤에 멈춘 채 남지 않게)
+    bn.addEventListener('focusin', e => {
+      let kb = true;
+      try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+      if (kb) { focused = true; paint(); }
+    });
+    bn.addEventListener('focusout', e => { if (!bn.contains(e.relatedTarget)) { focused = false; paint(); } });
+    // 배너가 화면 밖에 있으면 진행 막대도 멈춰요
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { away = es[0].intersectionRatio < 0.3; paint(); }, { threshold: [0, 0.3, 0.6] }).observe(bn);
+    }
+    // 손가락으로 옆으로 밀어 넘기기
+    let sx = null, sy = 0;
+    stack.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    stack.addEventListener('pointerup', e => {
+      if (sx == null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        swiped = true; setTimeout(() => { swiped = false; }, 350);
+        go(cur + (dx < 0 ? 1 : -1), true);
+      }
+    });
+    stack.addEventListener('pointercancel', () => { sx = null; });
+    // 그림을 누르면 그 전시관으로 내려가요
+    slides.forEach((s, k) => {
+      const m = s.querySelector('.xh-bn-media');
+      if (m) m.addEventListener('click', () => { if (!swiped) jumpTo(root, 'xh-' + BANNER[k].hall); });
+    });
+    paint();
+  }
+
+  function wire(root, opt) {
+    opt = opt || {};
+    if (!root) return;
+    root.querySelectorAll('[data-xh-jump]').forEach(b => b.addEventListener('click', () => jumpTo(root, b.getAttribute('data-xh-jump'))));
+    const old = root.querySelector('[data-xh-old]');
+    if (old) old.addEventListener('click', () => { if (opt.toOld) opt.toOld(); });
+    const player = makePlayer(root);
+    wireBanner(root, player);
+    loadClips().then(clips => { if (root.isConnected) applyClips(root, clips, player); });
+  }
+
+  window.ExhibitHalls = { renderHTML, wire, _data: { PEOPLE_OPEN, PEOPLE_SOON, ARCH_LABS, ARCH_SCENES, REST, BANNER } };
+})();

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="5" y1="42" x2="43" y2="42" />
+  <line x1="5.5" y1="26" x2="42.5" y2="26" />
+  <line x1="6.5" y1="26" x2="6.5" y2="42" />
+  <line x1="41.5" y1="26" x2="41.5" y2="42" />
+  <path d="M 10.5 42 V 35 A 4.5 4.5 0 0 1 19.5 35 A 4.5 4.5 0 0 1 28.5 35 A 4.5 4.5 0 0 1 37.5 35 V 42" />
+  <line x1="19.5" y1="35" x2="19.5" y2="42" />
+  <line x1="28.5" y1="35" x2="28.5" y2="42" />
+  <line x1="11" y1="13" x2="11" y2="26" />
+  <line x1="21" y1="13" x2="21" y2="26" />
+  <path d="M 9.5 13 L 16 7.5 L 22.5 13 Z" />
+  <line x1="16" y1="17.5" x2="16" y2="21.5" />
+  <path d="M 21 17 H 35 L 38.5 26" />
+</svg>

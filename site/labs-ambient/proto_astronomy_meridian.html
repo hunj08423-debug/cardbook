@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성당 천문·시계 실험실 — 볼로냐 자오선 해시계와 솔즈베리 무쇠 탈진기</title>
+<style>
+  :root {
+    --bg: #f4ecdc;
+    --panel: #fffaf0;
+    --ink: #241911;
+    --muted: #655240;
+    --border: #cbb692;
+    --accent: #8f4f12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    word-break: keep-all;
+    line-height: 1.55;
+    padding: 16px 12px 36px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  header {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  header h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 0.88rem; color: var(--muted); }
+  .sound-btn {
+    background: var(--ink); color: #fffaf0; border: none; border-radius: 999px;
+    padding: 8px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .sound-btn[aria-pressed="true"] { background: var(--accent); }
+
+  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tab-btn {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 8px; font-size: 0.9rem; font-weight: 800; color: var(--muted); cursor: pointer;
+  }
+  .tab-btn.active { background: var(--ink); color: #fffaf0; border-color: var(--ink); }
+
+  /* Stage: Strictly ZERO internal text labels inside canvas */
+  .stage-card {
+    background: var(--panel); border: 2px solid var(--border); border-radius: 18px;
+    padding: 10px; box-shadow: 0 8px 24px rgba(36, 25, 17, 0.08);
+  }
+  canvas {
+    width: 100%; height: auto; aspect-ratio: 1200 / 740; display: block;
+    border-radius: 12px; touch-action: none; cursor: grab; background: #1d1712;
+  }
+  canvas:active { cursor: grabbing; }
+
+  .metrics-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .metric-box {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 10px 12px; text-align: center;
+  }
+  .metric-k { font-size: 0.78rem; color: var(--muted); font-weight: 700; display: block; }
+  .metric-v { font-size: 1.05rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .controls {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  }
+  .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+  .ctrl-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; }
+  .ctrl-val { color: var(--accent); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 26px; cursor: pointer; }
+
+  .caption-dock {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; font-weight: 700; }
+  .swatch { display: inline-flex; align-items: center; gap: 6px; background: #f6efe0; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .cap-title { font-size: 1.04rem; font-weight: 800; }
+  .cap-body { font-size: 0.93rem; color: #3a2b1e; }
+  .cap-meta { font-size: 0.8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill" href="proto_stained_glass.html">스테인드글라스 광학</a><a class="cb-pill" href="proto_arch_light.html">건축과 빛 (롱샹·빛의교회·금산)</a><a class="cb-pill on" href="proto_astronomy_meridian.html">성당 자오선·탈진기</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a></div></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>성당 자오선 해시계 · 중세 탈진기 실험실</h1>
+      <p>절기 날짜와 흔들 막대(폴리오트) 추 위치를 손끝으로 옮기며 성당 안 천문·기계 원리를 체감해 보세요</p>
+    </div>
+    <button id="soundToggle" class="sound-btn" type="button" aria-pressed="false">철컥·종소리 켜기</button>
+  </header>
+
+  <nav class="tabs" aria-label="과학 장치 선택">
+    <button class="tab-btn active" data-mode="meridian" type="button">볼로냐 대성당 67m 자오선 해시계</button>
+    <button class="tab-btn" data-mode="clock" type="button">솔즈베리 1386 무쇠 탈진기 시계</button>
+  </nav>
+
+  <div class="stage-card">
+    <canvas id="stage" width="1200" height="740" aria-label="천문 자오선 및 기계식 시계 시뮬레이션 캔버스"></canvas>
+  </div>
+
+  <div class="metrics-bar" aria-live="polite">
+    <div class="metric-box"><span class="metric-k" id="mk1">정오 태양 남중 고도</span><span class="metric-v" id="mv1">69.0°</span></div>
+    <div class="metric-box"><span class="metric-k" id="mk2">바닥 황동선 도달 거리</span><span class="metric-v" id="mv2">10.40 m</span></div>
+    <div class="metric-box"><span class="metric-k" id="mk3">바닥 빛원반 긴지름</span><span class="metric-v" id="mv3">26.9 cm</span></div>
+  </div>
+
+  <section class="controls" aria-label="조작 슬라이더">
+    <div class="ctrl-group">
+      <div class="ctrl-head"><span id="lblA">절기 흐름 (1월 1일 ~ 12월 31일)</span><span id="valA" class="ctrl-val">6월 21일 (하지)</span></div>
+      <input id="sliderA" type="range" min="1" max="365" value="172" step="1">
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-head"><span id="lblB">천장 바늘구멍 지름</span><span id="valB" class="ctrl-val">2.7 cm</span></div>
+      <input id="sliderB" type="range" min="15" max="60" value="27" step="1">
+    </div>
+  </section>
+
+  <section class="caption-dock" aria-live="polite">
+    <div class="legend-row" id="legendRow"></div>
+    <h2 class="cap-title" id="capTitle"></h2>
+    <p class="cap-body" id="capBody"></p>
+    <p class="cap-meta" id="capMeta"></p>
+  </section>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const sliderA = document.getElementById('sliderA');
+  const sliderB = document.getElementById('sliderB');
+  const lblA = document.getElementById('lblA');
+  const lblB = document.getElementById('lblB');
+  const valA = document.getElementById('valA');
+  const valB = document.getElementById('valB');
+  const mk1 = document.getElementById('mk1'), mv1 = document.getElementById('mv1');
+  const mk2 = document.getElementById('mk2'), mv2 = document.getElementById('mv2');
+  const mk3 = document.getElementById('mk3'), mv3 = document.getElementById('mv3');
+  const capTitle = document.getElementById('capTitle');
+  const capBody = document.getElementById('capBody');
+  const capMeta = document.getElementById('capMeta');
+  const legendRow = document.getElementById('legendRow');
+  const soundBtn = document.getElementById('soundToggle');
+
+  let mode = 'meridian';
+  let soundOn = false;
+  let audioCtx = null;
+  let dragging = false;
+
+  // Clock state for live animation
+  let clockPhase = 0;
+  let wheelAngle = 0;
+  let beatCount = 0;
+  let bellFlash = 0;
+  let lastTs = performance.now();
+
+  function playClick(isBell = false) {
+    if (!soundOn) return;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    if (isBell) {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      g.gain.setValueAtTime(0.18, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.95);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.96);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(65, now + 0.045);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.055);
+    }
+  }
+
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.textContent = soundOn ? '철컥·종소리 끄기' : '철컥·종소리 켜기';
+    if (soundOn) playClick(false);
+  });
+
+  function dayToLabel(doy) {
+    const md = [31,28,31,30,31,30,31,31,30,31,30,31];
+    let rem = doy, m = 1;
+    while (m <= 12 && rem > md[m - 1]) { rem -= md[m - 1]; m++; }
+    let tag = '';
+    if (Math.abs(doy - 80) <= 3) tag = ' · 춘분 무렵';
+    else if (Math.abs(doy - 172) <= 3) tag = ' · 하지 무렵';
+    else if (Math.abs(doy - 266) <= 3) tag = ' · 추분 무렵';
+    else if (doy >= 353 || doy <= 3) tag = ' · 동지 무렵';
+    return `${m}월 ${rem}일${tag}`;
+  }
+
+  function syncModeUI() {
+    if (mode === 'meridian') {
+      lblA.textContent = '절기 날짜 (1월 1일 ~ 12월 31일)';
+      sliderA.min = 1; sliderA.max = 365; sliderA.step = 1; sliderA.value = 172;
+      lblB.textContent = '27.07m 천장 바늘구멍 지름';
+      sliderB.min = 15; sliderB.max = 60; sliderB.step = 1; sliderB.value = 27;
+      mk1.textContent = '정오 태양 남중 고도';
+      mk2.textContent = '바닥 황동선 도달 거리';
+      mk3.textContent = '바닥 태양 타원 긴지름';
+      legendRow.innerHTML = [
+        ['#ffd95e', '27.07m 천장 구멍을 통과한 정오 태양 광속'],
+        ['#d49b28', '바닥 대리석에 박은 66.81m 황동 자오선'],
+        ['#8e7860', '빛줄기가 아슬아슬하게 비켜 가는 성당 돌기둥']
+      ].map(([c, t]) => `<span class="swatch"><span class="dot" style="background:${c};border:1px solid #241911"></span>${t}</span>`).join('');
+      capMeta.textContent = '관련 카드: sci-meridian, wd-calendar · 실측 제원: 볼로냐 산 페트로니오 대성당(북위 44.49°), 천장 구멍 높이 27.07m, 황동선 길이 66.81m (카시니 1655)';
+    } else {
+      lblA.textContent = '양쪽 작은 추 위치 (안쪽 빠름 ↔ 바깥쪽 느림)';
+      sliderA.min = 20; sliderA.max = 100; sliderA.step = 1; sliderA.value = 65;
+      lblB.textContent = '밧줄에 매단 무거운 돌추 무게';
+      sliderB.min = 40; sliderB.max = 120; sliderB.step = 1; sliderB.value = 80;
+      mk1.textContent = '폴리오트 왕복 주기';
+      mk2.textContent = '회전 관성 비율';
+      mk3.textContent = '종 타격 누적 횟수';
+      legendRow.innerHTML = [
+        ['#d49b28', '왕관 톱니바퀴(Crown Wheel)와 청동 종'],
+        ['#b83224', '위아래 갈고리가 번갈아 걸리는 흔들 막대(Foliot)와 조절 추'],
+        ['#5b4c3e', '바늘 대신 밧줄을 당겨 동력을 주는 무거운 돌추']
+      ].map(([c, t]) => `<span class="swatch"><span class="dot" style="background:${c};border:1px solid #241911"></span>${t}</span>`).join('');
+      capMeta.textContent = '관련 카드: sci-salisburyclock, sci2-strasbourgclock · 실측 제원: 1386년 영국 솔즈베리 대성당 무쇠 버지-폴리오트(Verge-and-Foliot) 시계';
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.mode;
+      syncModeUI();
+    });
+  });
+
+  function renderMeridian() {
+    const doy = Number(sliderA.value);
+    const holeMm = Number(sliderB.value);
+    valA.textContent = dayToLabel(doy);
+    valB.textContent = `${(holeMm / 10).toFixed(1)} cm`;
+
+    // Bologna latitude = 44.49°, axial tilt = 23.44°
+    const decl = 23.44 * Math.sin(((2 * Math.PI) / 365) * (doy - 81));
+    const altDeg = 90 - 44.49 + decl; // ~22.07° (winter solstice) .. ~68.95° (summer solstice)
+    const altRad = (altDeg * Math.PI) / 180;
+    const H = 27.07; // meters
+    const distM = H / Math.tan(altRad); // ~10.4m (summer) .. ~66.7m (winter)
+    // Apparent solar angular diameter ~0.533° (slightly larger in Jan perihelion!)
+    const sunAngRad = ((0.533 * (1 + 0.0167 * Math.cos(((2 * Math.PI) / 365) * (doy - 3)))) * Math.PI) / 180;
+    const majorAxisCm = ((H / Math.tan(altRad - sunAngRad / 2) - H / Math.tan(altRad + sunAngRad / 2)) * 100) + (holeMm / 10);
+
+    mv1.textContent = `${altDeg.toFixed(1)}°`;
+    mv2.textContent = `${distM.toFixed(2)} m`;
+    mv3.textContent = `${majorAxisCm.toFixed(1)} cm`;
+
+    // Draw Cathedral Cross-Section (Sky top-left, Vault Roof y=155, Floor y=645, Pinhole x=215, y=155)
+    ctx.fillStyle = '#dcecff'; ctx.fillRect(0, 0, 1200, 160);
+    ctx.fillStyle = '#1e1915'; ctx.fillRect(140, 160, 1010, 485);
+
+    // Nave Stone Pillars (spaced so the diagonal meridian beam threads right between them!)
+    [455, 760].forEach(px => {
+      ctx.fillStyle = '#3c3229';
+      ctx.fillRect(px - 22, 165, 44, 480);
+    });
+
+    // Vault Roof & Left South Wall
+    ctx.fillStyle = '#5c4b3c'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 4;
+    ctx.fillRect(90, 142, 1060, 26); ctx.strokeRect(90, 142, 1060, 26);
+    ctx.fillRect(90, 142, 54, 540); ctx.strokeRect(90, 142, 54, 540);
+
+    // Floor Slab + inlaid 66.81m Golden Brass Meridian Line (x=215 -> x=1095 maps 0m -> 68m)
+    ctx.fillStyle = '#dfd1b8'; ctx.fillRect(90, 645, 1060, 58);
+    const scalePxPerM = (1095 - 215) / 68.0;
+    ctx.fillStyle = '#d49b28'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 2;
+    ctx.fillRect(215, 662, 66.81 * scalePxPerM, 14);
+    ctx.strokeRect(215, 662, 66.81 * scalePxPerM, 14);
+
+    // Tick marks at Summer Solstice (~10.4m), Equinox (~27.8m), Winter Solstice (~66.7m)
+    [10.4, 27.8, 66.7].forEach(m => {
+      const tx = 215 + m * scalePxPerM;
+      ctx.fillStyle = '#8c2d19';
+      ctx.fillRect(tx - 2, 654, 4, 30);
+    });
+
+    // Exterior Sun & Pinhole Ray!
+    const holeX = 215, holeY = 155;
+    const hitX = holeX + distM * scalePxPerM;
+    const hitY = 669;
+    const dx = hitX - holeX, dy = hitY - holeY;
+    const sunX = holeX - dx * 0.21, sunY = Math.max(36, holeY - dy * 0.21);
+
+    ctx.fillStyle = '#f5b829'; ctx.strokeStyle = '#9c5d0b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(sunX, sunY, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Solar Beam Cone inside Dark Cathedral
+    const spreadPx = Math.max(8, majorAxisCm * 0.42);
+    const beamG = ctx.createLinearGradient(holeX, holeY, hitX, hitY);
+    beamG.addColorStop(0, 'rgba(255, 250, 200, 0.96)');
+    beamG.addColorStop(0.55, 'rgba(255, 220, 105, 0.55)');
+    beamG.addColorStop(1, 'rgba(255, 200, 65, 0.85)');
+    ctx.fillStyle = beamG;
+    ctx.beginPath();
+    ctx.moveTo(holeX - 4, holeY);
+    ctx.lineTo(holeX + 4, holeY);
+    ctx.lineTo(hitX + spreadPx / 2, hitY);
+    ctx.lineTo(hitX - spreadPx / 2, hitY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Pinhole Oculus Ring & Projected Solar Disc Ellipse on Brass Rod
+    ctx.fillStyle = '#fffef0'; ctx.strokeStyle = '#9c5d0b'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(holeX, holeY, Math.max(5, holeMm * 0.18), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#fff7b2'; ctx.strokeStyle = '#c96f0b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(hitX, hitY, spreadPx * 0.65, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    capTitle.textContent = `${dayToLabel(doy)} — 남중 고도 ${altDeg.toFixed(1)}°, 황동선 ${distM.toFixed(1)}m 지점에 지름 ${majorAxisCm.toFixed(0)}cm 태양 상이 맺혀요`;
+    capBody.textContent =
+      '천문학자 조반니 도메니코 카시니는 1655년 볼로냐 산 페트로니오 대성당 자체를 거대한 바늘구멍 사진기(카메라 옵스쿠라)로 삼았어요. 여름 하지에는 해가 높아 기둥 바로 아래(10.4m)에 작고 동그란 빛점이 맺히고, 겨울 동지에는 해가 낮아 성당 문턱 끝(66.7m)까지 길쭉한 타원 빛점이 뻗어 나가 부활절 날짜와 1년의 정확한 길이를 재었답니다.';
+  }
+
+  function renderClock(dt) {
+    const weightPosPct = Number(sliderA.value); // 20 (inner fast) .. 100 (outer slow)
+    const driveKg = Number(sliderB.value);
+    valA.textContent = `중심에서 ${weightPosPct}% 지점`;
+    valB.textContent = `${driveKg} kg`;
+
+    // Rotational inertia scales as r^2, torque scales with driveKg
+    const inertiaRatio = Math.pow(weightPosPct / 65, 1.55) / Math.pow(driveKg / 80, 0.45);
+    const periodSec = 1.85 * inertiaRatio;
+    const prevHalf = Math.floor(clockPhase / Math.PI);
+    clockPhase += (dt * 2 * Math.PI) / periodSec;
+    const currHalf = Math.floor(clockPhase / Math.PI);
+
+    if (currHalf > prevHalf) {
+      wheelAngle += (Math.PI * 2) / 30;
+      beatCount++;
+      const hitBell = beatCount % 8 === 0;
+      if (hitBell) bellFlash = 1.0;
+      playClick(hitBell);
+    }
+    bellFlash = Math.max(0, bellFlash - dt * 2.4);
+
+    mv1.textContent = `${periodSec.toFixed(2)} 초`;
+    mv2.textContent = `${inertiaRatio.toFixed(2)} ×`;
+    mv3.textContent = `${Math.floor(beatCount / 8)} 회 (${beatCount}틱)`;
+
+    // Warm parchment-stone background inside Gothic tower room
+    ctx.fillStyle = '#231d18'; ctx.fillRect(0, 0, 1200, 740);
+
+    // Wrought-Iron Frame (x=390..850, y=260..640)
+    ctx.strokeStyle = '#6d6258'; ctx.lineWidth = 14;
+    ctx.strokeRect(410, 275, 420, 355);
+    ctx.fillStyle = '#b9a382'; ctx.fillRect(80, 630, 1040, 64);
+
+    // Great Gear + Crown Escape Wheel + Rope Barrel
+    const gx = 560, gy = 465;
+    ctx.save();
+    ctx.translate(gx, gy);
+    ctx.rotate(wheelAngle);
+    ctx.strokeStyle = '#9c8b7a'; ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2); ctx.stroke();
+    for (let k = 0; k < 16; k++) {
+      const a = (k * Math.PI) / 8;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 84, Math.sin(a) * 84);
+      ctx.lineTo(Math.cos(a) * 108, Math.sin(a) * 108);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Crown Escape Wheel engaged with vertical Verge shaft (`x=715`)
+    const ex = 715, ey = 425;
+    ctx.save();
+    ctx.translate(ex, ey);
+    ctx.rotate(-wheelAngle * 2.2);
+    ctx.strokeStyle = '#d49b28'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.stroke();
+    for (let k = 0; k < 12; k++) {
+      const a = (k * Math.PI) / 6;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 48, Math.sin(a) * 48);
+      ctx.lineTo(Math.cos(a) * 68, Math.sin(a) * 68);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Vertical Verge Spindle + Horizontal Swinging Foliot Bar (`y=158`)!
+    const swing = Math.sin(clockPhase); // -1..+1
+    ctx.strokeStyle = '#d8cab8'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(ex, 118); ctx.lineTo(ex, 575); ctx.stroke();
+
+    // Foliot crossbar foreshortened slightly as it twists left-right!
+    const halfArm = 215 * (0.82 + 0.18 * Math.cos(clockPhase));
+    const tiltY = swing * 18;
+    ctx.strokeStyle = '#b83224'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(ex - halfArm, 158 - tiltY);
+    ctx.lineTo(ex + halfArm, 158 + tiltY);
+    ctx.stroke();
+
+    // Two Sliding Regulating Weights along the Foliot Bar!
+    const wDist = (weightPosPct / 100) * (halfArm - 24);
+    [-1, 1].forEach(dir => {
+      const wx = ex + dir * wDist;
+      const wy = 158 + dir * tiltY * (wDist / halfArm) + 28;
+      ctx.strokeStyle = '#f5efe0'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(wx, wy - 28); ctx.lineTo(wx, wy - 12); ctx.stroke();
+      ctx.fillStyle = '#c93b2b'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 3;
+      ctx.fillRect(wx - 16, wy - 12, 32, 44);
+      ctx.strokeRect(wx - 16, wy - 12, 32, 44);
+    });
+
+    // Heavy Stone Driving Weight hanging on rope (`x=805`)
+    const dropY = 395 + ((beatCount % 24) * 6);
+    ctx.strokeStyle = '#c89b54'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(805, 295); ctx.lineTo(805, dropY); ctx.stroke();
+    const stoneH = 54 + (driveKg - 40) * 0.35;
+    ctx.fillStyle = '#7c6b58'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 3.5;
+    ctx.fillRect(777, dropY, 56, stoneH); ctx.strokeRect(777, dropY, 56, stoneH);
+
+    // Bronze Cathedral Bell on Left (`x=225, y=240`) + Striker Hammer
+    const bx = 225, by = 240;
+    if (bellFlash > 0.02) {
+      ctx.strokeStyle = `rgba(255, 224, 110, ${bellFlash.toFixed(2)})`;
+      ctx.lineWidth = 6;
+      [88, 118, 148].forEach(rr => {
+        ctx.beginPath(); ctx.arc(bx, by, rr + (1 - bellFlash) * 20, -Math.PI * 0.85, Math.PI * 0.2); ctx.stroke();
+      });
+    }
+    ctx.fillStyle = '#d49b28'; ctx.strokeStyle = '#241911'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(bx - 58, by + 48);
+    ctx.quadraticCurveTo(bx - 48, by - 48, bx, by - 56);
+    ctx.quadraticCurveTo(bx + 48, by - 48, bx + 58, by + 48);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Striker wire & hammer
+    const hammerKick = bellFlash > 0.5 ? -16 : 0;
+    ctx.strokeStyle = '#d94832'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(410, 360); ctx.lineTo(325, 360); ctx.lineTo(325, by + 22); ctx.lineTo(bx + 70 - hammerKick, by + 22); ctx.stroke();
+    ctx.fillStyle = '#d94832';
+    ctx.beginPath(); ctx.arc(bx + 68 - hammerKick, by + 22, 11, 0, Math.PI * 2); ctx.fill();
+
+    capTitle.textContent = weightPosPct < 45
+      ? `작은 추를 안쪽으로 당김 (${weightPosPct}%): 회전 관성이 줄어 막대가 빨리 흔들리고 시계가 빨라져요`
+      : `작은 추를 바깥쪽으로 밀어냄 (${weightPosPct}% · 주기 ${periodSec.toFixed(2)}초): 무거운 돌추가 단숨에 풀리지 않도록 일정한 박자로 붙잡아 줘요`;
+    capBody.textContent =
+      '1386년 영국 솔즈베리 대성당 시계에는 숫자판도 시침·분침도 없어요. 대신 꼭대기의 가로 막대(폴리오트)가 좌우로 흔들리며 톱니를 한 칸씩만 풀어 주어 정각마다 종(Bell, 중세 라틴어 clocca → clock의 어원)을 울렸지요. 수도사들은 막대 양끝의 작은 추를 안팎으로 옮겨 하루 오차를 조율했답니다.';
+  }
+
+  function tick(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    ctx.clearRect(0, 0, 1200, 740);
+    if (mode === 'meridian') renderMeridian();
+    else renderClock(dt);
+    requestAnimationFrame(tick);
+  }
+
+  function handleDrag(e) {
+    const rect = canvas.getBoundingClientRect();
+    const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    if (mode === 'meridian') {
+      // Dragging left->right along the floor sweeps Summer Solstice (172) -> Winter Solstice (355)!
+      const doy = Math.round(172 + nx * (355 - 172));
+      sliderA.value = Math.max(1, Math.min(365, doy));
+    } else {
+      const pct = Math.round(20 + Math.abs(nx - 0.6) * 200);
+      sliderA.value = Math.max(20, Math.min(100, pct));
+    }
+  }
+
+  canvas.addEventListener('pointerdown', e => { dragging = true; canvas.setPointerCapture(e.pointerId); handleDrag(e); });
+  canvas.addEventListener('pointermove', e => { if (dragging) handleDrag(e); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+
+  syncModeUI();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

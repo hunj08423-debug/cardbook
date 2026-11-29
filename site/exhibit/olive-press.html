@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>올리브 기름틀 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css?v=1">
+<!-- 고고과학관 '그림으로 먼저 보기' (2026-11-29): 시뮬레이터(science-labs/lab_05.html) 앞에서 원리를 네 단계로 보여 줘요.
+     성경 본문: 개역한글 출 27:20, 신 8:8, 미 6:15, 왕상 17:12, 막 14:32, 마 26:36, 요 18:1, 삼상 5:10 (bskorea.or.kr)
+     돌 대야와 돌 바퀴로 으깸 → 물을 부어 뜬 기름을 걷음(가장 좋은 기름) → 짚 바구니를 쌓고 돌을 얹음 → 벽 구멍에 끼운 나무 보와 매단 돌로 누름 → 통·항아리에서 기름이 물과 나뉨, 작은 그릇으로 떠냄
+       — Biblical Archaeology Society 도서관의 텔 미크네-에그론 발굴단 복원도(E. Cohen), L. Ritmeyer 복원도, 텔 단 기름틀 설명
+     돌 추 하나 약 140파운드(약 64kg), 에그론은 보 하나에 200파운드(약 90kg) 추 넷 — 같은 BAS 자료
+     에그론: 기원전 7세기, 기름틀 100곳 넘게, 알려진 옛 기름 생산지 가운데 가장 큼 — 같은 BAS 자료(103곳·115곳으로 늘어난 보고가 있어 '100곳 넘게'로 적음)
+     겟세마네 = 히브리어 gat shemanim '기름틀', 올리브 숲에 기름틀이 있었으리라는 뜻 — Britannica 'Gethsemane'. 전문가 검수 전이에요. -->
+<style>
+:root {
+  --stone2: #CFC2A8; --stone2-edge: #9E8C6C; --olive: #556126; --oil: #D9B23C; --residue: #8C6B45;
+  --wood: #8B5E34; --rope: #6B5638; --basket: #C49A55; --basket-edge: #8D6A33; --wall: #DCCFB5; --force: #C4532A;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --stone2: #6E6650; --stone2-edge: #9E8C6C; --olive: #9DAA5E; --oil: #E8C760; --residue: #8C6B45; --wood: #C9A271; --rope: #B59A72; --basket: #C49A55; --wall: #3A3E5C; --force: #F0997B; }
+}
+#fig[data-step="1"] #wheel { animation: roll 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes roll { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
+#fig[data-step="3"] #drip circle, #fig[data-step="2"] #drip circle { animation: drip 1.4s ease-in infinite; }
+#drip circle:nth-child(2) { animation-delay: .45s; } #drip circle:nth-child(3) { animation-delay: .9s; }
+@keyframes drip { from { transform: translateY(0); opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
+#fig[data-step="3"] #beamG { animation: press 2.6s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 304px 176px; }
+@keyframes press { from { transform: rotate(-1.2deg); } to { transform: rotate(0.6deg); } }
+#fig[data-step="4"] #oilTop { animation: rise 2.2s ease-out both; }
+@keyframes rise { from { transform: translateY(40px); opacity: .2; } to { transform: translateY(0); opacity: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 먼저 보기</p>
+  <h1>올리브 기름은 어떻게 짰을까</h1>
+  <p class="lead">올리브 기름으로 등불을 켜고, 몸에 바르고, 음식을 만들었어요. 옛 이스라엘 땅의 사람들이 올리브에서 기름을 짜던 방법을 네 단계로 볼게요.</p>
+
+  <figure class="fig" id="fig">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">올리브 기름을 짜는 네 단계</title>
+      <desc id="svgDesc">돌 대야에서 돌 바퀴로 올리브를 으깨고, 반죽을 담은 바구니를 쌓고, 벽에 끼운 긴 나무 보와 매단 돌로 누르고, 통에서 기름이 물 위로 떠오르는 그림</desc>
+
+      <!-- 1~3단계: 기름 짜는 방 -->
+      <g data-on="1 2 3">
+        <line x1="0" y1="284" x2="680" y2="284" stroke="var(--stone2-edge)" stroke-width="2"/>
+      </g>
+
+      <!-- 1단계: 으깨기 -->
+      <g data-on="1">
+        <path d="M120 284 L132 236 L548 236 L560 284 Z" fill="var(--stone2)" stroke="var(--stone2-edge)" stroke-width="2"/>
+        <path d="M146 246 L534 246 L530 270 L150 270 Z" fill="var(--olive)" opacity=".85"/>
+        <g fill="var(--olive)"><ellipse cx="190" cy="244" rx="9" ry="6"/><ellipse cx="226" cy="242" rx="9" ry="6"/><ellipse cx="452" cy="243" rx="9" ry="6"/><ellipse cx="488" cy="244" rx="9" ry="6"/><ellipse cx="514" cy="242" rx="9" ry="6"/></g>
+        <g id="wheel">
+          <circle cx="340" cy="196" r="52" fill="var(--stone2)" stroke="var(--stone2-edge)" stroke-width="3"/>
+          <circle cx="340" cy="196" r="8" fill="var(--stone2-edge)"/>
+          <line x1="340" y1="196" x2="430" y2="132" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <text x="340" y="70" class="lb" text-anchor="middle">돌 바퀴로 올리브를 으깨요</text>
+        <text x="340" y="306" class="sm" text-anchor="middle">넓고 얕은 돌 대야</text>
+      </g>
+
+      <!-- 2~3단계: 누르는 틀 -->
+      <g data-on="2 3">
+        <rect x="372" y="262" width="132" height="22" rx="3" fill="var(--stone2)" stroke="var(--stone2-edge)" stroke-width="2"/>
+        <path d="M516 284 L516 240 Q 540 232 564 240 L564 284 Z" fill="var(--stone2)" stroke="var(--stone2-edge)" stroke-width="2"/>
+        <path d="M504 268 L520 268" stroke="var(--stone2-edge)" stroke-width="3"/>
+        <g id="baskets">
+          <rect x="384" y="238" width="108" height="22" rx="10" fill="var(--basket)" stroke="var(--basket-edge)" stroke-width="2"/>
+          <rect x="384" y="214" width="108" height="22" rx="10" fill="var(--basket)" stroke="var(--basket-edge)" stroke-width="2"/>
+          <rect x="384" y="190" width="108" height="22" rx="10" fill="var(--basket)" stroke="var(--basket-edge)" stroke-width="2"/>
+          <rect x="392" y="174" width="92" height="14" rx="3" fill="var(--stone2)" stroke="var(--stone2-edge)" stroke-width="2"/>
+        </g>
+        <g id="drip" fill="var(--oil)"><circle cx="406" cy="264" r="3"/><circle cx="438" cy="264" r="3"/><circle cx="470" cy="264" r="3"/></g>
+      </g>
+      <g data-on="2">
+        <text x="540" y="304" class="xs" text-anchor="middle">즙이 모이는 통</text>
+        <text x="438" y="120" class="lb" text-anchor="middle">반죽을 담은 바구니</text>
+        <text x="438" y="140" class="sm" text-anchor="middle">여러 개를 쌓고 돌을 얹어요</text>
+        <path d="M438 148 L 438 168" stroke="var(--ink3)" stroke-width="1.4"/>
+      </g>
+
+      <!-- 3단계: 지렛대 -->
+      <g data-on="3">
+        <rect x="270" y="40" width="34" height="244" fill="var(--wall)" stroke="var(--stone2-edge)" stroke-width="1.5"/>
+        <rect x="290" y="166" width="14" height="20" fill="var(--ground)" stroke="var(--stone2-edge)" stroke-width="1"/>
+        <text x="287" y="32" class="xs" text-anchor="middle">벽</text>
+        <g id="beamG">
+          <line x1="296" y1="176" x2="650" y2="168" stroke="var(--wood)" stroke-width="12" stroke-linecap="round"/>
+          <line x1="612" y1="170" x2="600" y2="214" stroke="var(--rope)" stroke-width="2"/>
+          <line x1="632" y1="169" x2="632" y2="214" stroke="var(--rope)" stroke-width="2"/>
+          <line x1="650" y1="168" x2="662" y2="214" stroke="var(--rope)" stroke-width="2"/>
+          <g fill="var(--stone2)" stroke="var(--stone2-edge)" stroke-width="2">
+            <ellipse cx="598" cy="230" rx="17" ry="16"/><ellipse cx="632" cy="234" rx="17" ry="18"/><ellipse cx="664" cy="230" rx="15" ry="16"/>
+          </g>
+        </g>
+        <circle cx="300" cy="176" r="5" fill="var(--force)"/>
+        <text x="312" y="152" class="xs">받침점</text>
+        <path d="M632 262 L632 292" stroke="var(--force)" stroke-width="2.4" marker-end="url(#fa)"/>
+        <text x="618" y="306" class="sm" text-anchor="end">매단 돌의 무게</text>
+        <path d="M438 120 L438 158" stroke="var(--force)" stroke-width="5" marker-end="url(#fa)"/>
+        <text x="438" y="96" class="lb" text-anchor="middle">몇 배로 커진 힘</text>
+        <text x="438" y="114" class="xs" text-anchor="middle">돌을 멀리 매달수록 세져요</text>
+        <path d="M304 140 L 438 140" stroke="var(--ink3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M304 66 L 632 66" stroke="var(--ink3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <text x="468" y="60" class="xs" text-anchor="middle">벽에서 돌까지 (멀리)</text>
+        <text x="371" y="134" class="xs wide-only" text-anchor="middle">가까이</text>
+      </g>
+      <defs>
+        <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--force)"/></marker>
+      </defs>
+
+      <!-- 4단계: 기름이 위로 -->
+      <g data-on="4">
+        <path d="M250 52 Q 250 34 290 34 L 390 34 Q 430 34 430 52 L 450 120 Q 470 210 420 280 L 260 280 Q 210 210 230 120 Z" fill="none" stroke="var(--stone2-edge)" stroke-width="3"/>
+        <path d="M222 168 Q 215 230 262 278 L 418 278 Q 465 230 458 168 Z" fill="var(--residue)" opacity=".85"/>
+        <g id="oilTop"><path d="M232 128 L 448 128 Q 456 150 458 168 L 222 168 Q 224 150 232 128 Z" fill="var(--oil)"/></g>
+        <text x="500" y="150" class="lb">기름</text>
+        <text x="500" y="168" class="sm">물보다 가벼워서</text>
+        <text x="500" y="186" class="sm">위로 떠요</text>
+        <text x="500" y="240" class="lb">물과 찌꺼기</text>
+        <path d="M494 145 L 452 145" stroke="var(--ink3)" stroke-width="1.2"/>
+        <path d="M494 235 L 448 235" stroke="var(--ink3)" stroke-width="1.2"/>
+        <g transform="translate(170 96) rotate(-18)">
+          <path d="M-14 0 Q -16 22 0 24 Q 16 22 14 0 Z" fill="var(--stone2)" stroke="var(--stone2-edge)" stroke-width="2"/>
+          <line x1="10" y1="2" x2="40" y2="-30" stroke="var(--wood)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <text x="150" y="150" class="sm" text-anchor="middle">작은 그릇으로</text>
+        <text x="150" y="168" class="sm" text-anchor="middle">떠내요</text>
+        <text x="340" y="306" class="sm" text-anchor="middle">통이나 항아리 속 (옆에서 자른 모습)</text>
+      </g>
+    </svg>
+    <div class="cap" aria-live="polite">
+      <p data-cap="1">1. 먼저 넓고 얕은 돌 대야에 올리브를 붓고, 무거운 돌 바퀴를 굴려 으깨요. 으깬 반죽에 물을 부으면 물보다 가벼운 기름이 떠오르는데, 이것을 걷어 낸 것이 가장 좋은 기름이었어요.</p>
+      <p data-cap="2">2. 남은 반죽은 짚으로 엮은 납작한 바구니에 담아 여러 개를 쌓아요. 바구니 더미는 돌판 위에 놓고, 맨 위에는 평평한 돌을 얹어요. 눌린 반죽에서 나온 즙은 바구니 사이로 흘러나와 통에 모여요.</p>
+      <p data-cap="3">3. 긴 나무 보의 한쪽 끝을 벽의 구멍에 끼우고, 보를 바구니 위에 걸쳐요. 보의 다른 쪽 끝에는 구멍 뚫린 무거운 돌을 밧줄로 매달아요. 지렛대라서, 돌을 벽에서 멀리 매달수록 바구니를 누르는 힘이 커져요.</p>
+      <p data-cap="4">4. 통에 모인 즙을 그대로 두면, 물보다 가벼운 기름이 위로 떠올라 물과 나뉘어요. 위에 뜬 기름을 작은 그릇으로 떠내 항아리에 담았어요.</p>
+    </div>
+    <div class="steps" role="group" aria-label="단계 고르기">
+      <button type="button" data-s="1" aria-pressed="true">1 으깨기</button>
+      <button type="button" data-s="2" aria-pressed="false">2 바구니 쌓기</button>
+      <button type="button" data-s="3" aria-pressed="false">3 지렛대로 누르기</button>
+      <button type="button" data-s="4" aria-pressed="false">4 기름 떠내기</button>
+      <button type="button" id="next">다음 →</button>
+    </div>
+  </figure>
+
+  <h2>돌 추는 얼마나 무거웠을까</h2>
+  <p>보에 매단 돌에는 밧줄을 꿸 구멍이 뚫려 있어요. 발굴된 돌 추 하나는 보통 60kg쯤이었어요. 블레셋 사람의 도시 에그론에서는 보 하나에 90kg쯤 되는 돌 넷을 매달았던 것으로 보여요.</p>
+
+  <h2>기름틀이 100곳 넘게 나온 도시</h2>
+  <p>에그론(오늘날의 텔 미크네)에서는 기원전 7세기의 기름틀이 100곳 넘게 발굴됐어요. 지금까지 알려진 옛 도시 가운데 가장 큰 올리브기름 생산지예요. 사무엘상에는 하나님의 궤가 옮겨 간 블레셋 성읍으로 이 에그론이 나와요.</p>
+
+  <h2>겟세마네, ‘기름틀’</h2>
+  <p>예수님이 잡히시던 밤에 기도하신 곳은 감람산 기슭의 ‘겟세마네’예요. 이 이름은 히브리어 ‘갓 셰마님’에서 왔고, ‘기름틀’이라는 뜻이에요. <span class="label">이렇게 읽기도 해요</span>그래서 그곳이 올리브 나무가 자라고 기름틀이 있던 곳이었으리라고 보기도 해요.</p>
+
+  <h2>성경에서</h2>
+  <p>하나님은 성막의 등불을 위해 ‘감람으로 찧어낸 순결한 기름’을 가져오게 하셨어요. 약속의 땅은 감람나무가 나는 땅이었고, 사르밧 과부는 마지막 남은 가루와 기름으로 음식을 만들려 했어요. 미가는 ‘감람을 밟으나 기름을 네 몸에 바르지 못할’ 것이라고 경고했어요.</p>
+  <p class="ref">출애굽기 27:20 · 신명기 8:8 · 열왕기상 17:12 · 미가 6:15 · 마가복음 14:32 · 마태복음 26:36 · 요한복음 18:1 · 사무엘상 5:10</p>
+
+  <h2>직접 해 보기</h2>
+  <p>시뮬레이터에서는 받침점에서 바구니까지의 거리와 매다는 돌의 무게를 바꿔 볼 수 있어요. 돌을 멀리 매달면 바구니를 누르는 힘이 얼마나 커지는지 확인해 보세요.</p>
+  <a class="try" href="../science-labs/lab_05.html">시뮬레이터로 직접 해 보기 →</a>
+  <p class="try-note">시뮬레이터의 설명과 숫자는 아직 쉬운 말로 고치고 전문가에게 확인받는 중이에요.</p>
+
+  <div class="note">
+    <p>그림은 원리를 보여 주려고 단순하게 그렸어요. 돌 대야와 누르는 틀은 실제로는 한 방 안에 나란히 있었어요. 기름틀의 모양과 크기는 곳마다 조금씩 달라요.</p>
+    <p>이 쪽의 설명도 전문가 검토를 기다리고 있어요.</p>
+  </div>
+</main>
+<script src="explain.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험실 01 — 히스기야 수로(실로암 터널) 양방향 음향 유도 및 미소 구배 유속 실험기</title>
+<style>
+  :root {
+    --bg-page: #F4F0E6;
+    --bg-plate: #FAF7F0;
+    --bg-stage: #EDE6D6;
+    --bg-slot: #F2ECE0;
+    --ink: #231F1B;
+    --ink-muted: #5C5449;
+    --rule: #D6CEBE;
+    --rule-strong: #A99E8B;
+    --ochre: #8C6230;
+    --terracotta: #944A35;
+    --verdigris: #386961;
+    --lapis: #3C566E;
+    --umber: #6C5345;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .catalog-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 18px 44px;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 18px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.84rem;
+  }
+  .topbar a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--bg-plate);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .topbar a:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .plate-header {
+    margin-bottom: 18px;
+  }
+  .plate-kicker {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .plate-title {
+    font-size: clamp(1.28rem, 2.6vw, 1.72rem);
+    font-weight: 700;
+    margin: 0 0 6px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .plate-subtitle {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+  .plate-card {
+    background: var(--bg-plate);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    padding: 16px;
+  }
+  .stage-wrap {
+    width: 100%;
+    background: var(--bg-stage);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  #stageCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .plate-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    background: var(--bg-slot);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .swatch-line {
+    width: 18px; height: 3px; display: inline-block; border-radius: 2px;
+  }
+  .swatch-ring {
+    width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--terracotta); display: inline-block;
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .control-box {
+    background: var(--bg-slot);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 10px 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .control-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.83rem;
+  }
+  .control-label { font-weight: 600; color: var(--ink); }
+  .control-val {
+    font-variant-numeric: tabular-nums;
+    color: var(--ochre);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    margin: 4px 0 0;
+    accent-color: var(--ochre);
+    cursor: pointer;
+    height: 24px;
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  }
+  .preset-btn {
+    background: var(--bg-plate);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--bg-stage); }
+  .caption-slot {
+    margin-top: 16px;
+    padding: 15px 16px;
+    background: var(--bg-slot);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .metric-cell {
+    background: var(--bg-plate);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 9px 11px;
+    min-width: 0;
+  }
+  .metric-name {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+  .metric-num {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .metric-unit {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-left: 3px;
+  }
+  .catalog-note {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.94rem;
+    color: var(--ink);
+    line-height: 1.72;
+  }
+
+  /* A4 Stage 1: 320~390px mobile & 200% zoom overflow-x prevention + 48x48px touch targets */
+  svg, canvas, video, img, #stageCanvas { max-width: 100%; }
+  .plate-card, .stage-wrap, .control-box, .control-head > *, .legend-item, .metric-cell, .topbar > *, .nav-group > * {
+    min-width: 0;
+  }
+  .control-head { flex-wrap: wrap; }
+  .plate-kicker, .plate-title, .plate-subtitle, .control-label, .control-val, .legend-item, .metric-name, .metric-num, .catalog-note {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 12px;
+    height: auto;
+  }
+  .preset-btn, .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 13px;
+    height: auto;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  input[type="range"] {
+    min-height: 48px;
+    height: 48px;
+  }
+  @media (max-width: 400px) {
+    .catalog-shell { padding: 16px 12px 36px; }
+    .plate-card { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  /* A4 Stage 2: reduced-motion & video fallback */
+</style>
+
+<style id="cb-unified-subnav-style">
+  .cb-subnav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,238,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #D8CFC0; font: 600 13.5px/1.4 "IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif; color: #2A231C; }
+  .cb-subnav.dark { background: rgba(18,22,36,0.88); border-bottom-color: rgba(255,255,255,0.14); color: #EAE3D3; }
+  .cb-subnav-in { max-width: 1240px; margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cb-subnav a { text-decoration: none; color: inherit; }
+  .cb-subnav .cb-home-link { margin-right: auto; font-weight: 600; opacity: 0.92; }
+  .cb-subnav .cb-home-link b { font-family: "Gowun Batang","Noto Serif KR",serif; font-weight: 700; }
+  .cb-subnav .cb-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid #D4CBB9; background: #FDFBF7; color: #2A231C; font-size: 12.5px; font-weight: 600; }
+  .cb-subnav .cb-pill.on { background: #2A231C; color: #F7F4EE; border-color: #2A231C; }
+  .cb-subnav.dark .cb-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #EAE3D3; }
+  .cb-subnav.dark .cb-pill.on { background: #D3B067; color: #18140C; border-color: #D3B067; }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    if (window.self !== window.top) {
+      var n = document.getElementById("cb-unified-subnav");
+      if (n) n.style.display = "none";
+    }
+  });
+</script>
+
+</head>
+<body>
+<nav id="cb-unified-subnav" class="cb-subnav" aria-label="처음 만나는 기독교 문화 상단 이동 바"><div class="cb-subnav-in"><a class="cb-home-link" href="../index.html#home">← <b>처음 만나는 기독교 문화</b> · 카드 책으로</a><a class="cb-pill on" href="index.html">실험실 20선 전체 목차</a><a class="cb-pill" href="../beyond.html">기준 너머 체험관</a><a class="cb-pill" href="../bible/index.html">별과 모닥불 사이 (성경 여정)</a></div></nav>
+<main class="catalog-shell">
+  <nav class="topbar" aria-label="도록 탐색">
+    <a href="index.html">← 도록 전체 목차 (Exhibition Index)</a>
+    <div class="nav-group">
+      <a href="lab_10.html">‹ 이전 도판 (10)</a>
+      <a href="lab_02.html">다음 도판 (02) ›</a>
+    </div>
+  </nav>
+
+  <header class="plate-header">
+    <p class="plate-kicker">Plate 01 · Subterranean Civil &amp; Hydraulic Engineering · Jerusalem, c. 701 BCE</p>
+    <h1 class="plate-title">히스기야 수로(실로암 터널) 533m 양방향 곡선 굴착 음향 타격 유도 및 구배(0.06%) 유속 시뮬레이터</h1>
+    <p class="plate-subtitle">매닝(Manning) 개수로 방정식과 카르스트 석회암 내 곡괭이 타격 탄성파(P파) 감쇠 모델에 기반한 실측 물리 실험실</p>
+    <p class="plate-easy" style="margin:14px 0 0"><a href="../exhibit/siloam-tunnel.html" style="display:inline-block;padding:9px 16px;border-radius:999px;background:#A0522D;color:#fff;font-weight:700;font-size:15px;text-decoration:none">처음이라면 그림으로 먼저 보기 · 네 단계 →</a></p>
+  </header>
+
+  <section class="plate-card" aria-label="실로암 터널 물리 실험기">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas" width="960" height="540" aria-label="상단 S자 곡선 수로 평면 음향파 전파도와 하단 종단 구배 유속 모식도"></canvas>
+    </div>
+
+    <div class="plate-legend" aria-label="도형 범례">
+      <span class="legend-item"><span class="swatch-line" style="background:#386961"></span>기혼 샘→실로암 못 533m S자 굴착 수로 및 유수 입자</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#9E9484"></span>직선 최단 경로(320m) 기준선</span>
+      <span class="legend-item"><span class="swatch-ring"></span>양방향 굴착조 곡괭이 타격 탄성파(P파) 파면</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#8C6230"></span>종단 암반 바닥 경사면 및 수심 수위선</span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slSlope">수로 평균 구배 (S)</label>
+          <span class="control-val" id="valSlope">0.06 %</span>
+        </div>
+        <input type="range" id="slSlope" min="0.02" max="0.30" step="0.01" value="0.06">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDepth">수로 평균 수심 (y)</label>
+          <span class="control-val" id="valDepth">28 cm</span>
+        </div>
+        <input type="range" id="slDepth" min="12" max="65" step="1" value="28">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slDist">남·북 굴착조 잔여 암반 거리 (r)</label>
+          <span class="control-val" id="valDist">8.0 m</span>
+        </div>
+        <input type="range" id="slDist" min="1.5" max="45.0" step="0.5" value="8.0">
+      </div>
+      <div class="control-box">
+        <div class="control-head">
+          <label class="control-label" for="slFissure">석회암 카르스트 균열도</label>
+          <span class="control-val" id="valFissure">12 %</span>
+        </div>
+        <input type="range" id="slFissure" min="0" max="40" step="1" value="12">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="default">기원전 701년 실측 복원치 (구배 0.06% · 거리 8m)</button>
+      <button type="button" class="preset-btn" data-preset="breakthrough">실로암 비문 ‘3규빗(1.5m)’ 관통 직전 교신</button>
+      <button type="button" class="preset-btn" data-preset="deep">오벨 능선 심부 40m 음향 탐색 난항 구간</button>
+    </div>
+
+    <aside class="caption-slot" id="captionSlot" aria-live="polite">
+      <div class="metric-grid">
+        <div class="metric-cell">
+          <div class="metric-name">533m 총 표고 낙차</div>
+          <div class="metric-num"><span id="mDrop">0.32</span><span class="metric-unit">m</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">평균 유속 / 프루드 수</div>
+          <div class="metric-num"><span id="mVel">0.241</span><span class="metric-unit">m/s (Fr <span id="mFr">0.15</span>)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">체적 유량 / 도달 시간</div>
+          <div class="metric-num"><span id="mDis">40.5</span><span class="metric-unit">L/s (<span id="mTime">36.8</span>분)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">석회암 P파 전파 속도</div>
+          <div class="metric-num"><span id="mVp">4110</span><span class="metric-unit">m/s (<span id="mTof">1.95</span>ms)</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">타격음 신호대잡음비 (SNR)</div>
+          <div class="metric-num"><span id="mSnr">57.1</span><span class="metric-unit">dB</span></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-name">방향 유도 각도 오차</div>
+          <div class="metric-num"><span id="mUnc">±2.5</span><span class="metric-unit">°</span></div>
+        </div>
+      </div>
+      <p class="catalog-note" id="catalogNote"></p>
+    </aside>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const G_STD = 9.80665;
+
+  function computePhysics(slopePct, waterDepthCm, strikeDistM, fissurePct) {
+    const L_tunnel = 533.0;
+    const L_straight = 320.0;
+    const b_width = 0.60;
+    const n_manning = 0.028;
+
+    const S = slopePct / 100.0;
+    const y = waterDepthCm / 100.0;
+    const dropM = L_tunnel * S;
+
+    const area = b_width * y;
+    const wettedP = b_width + 2.0 * y;
+    const rHyd = area / wettedP;
+
+    const velocity = (1.0 / n_manning) * Math.pow(rHyd, 2.0 / 3.0) * Math.sqrt(S);
+    const dischargeLps = area * velocity * 1000.0;
+    const froude = velocity / Math.sqrt(G_STD * y);
+    const transitMin = (L_tunnel / velocity) / 60.0;
+
+    const fK = fissurePct / 100.0;
+    const vpMps = 4400.0 * (1.0 - 0.55 * fK);
+    const L0Db = 104.0;
+    const alphaDbPerM = 0.18 + 1.85 * fK;
+    const rEff = Math.max(strikeDistM, 0.5);
+    let rxDb = L0Db - 20.0 * Math.log10(rEff / 1.0) - alphaDbPerM * Math.max(0.0, strikeDistM - 1.0);
+    if (strikeDistM <= 2.5 && fissurePct >= 5.0) {
+      rxDb += (2.5 - strikeDistM) * 4.5 * Math.min(1.0, fissurePct / 12.0);
+    }
+
+    const noiseFloorDb = 26.0;
+    const snrDb = rxDb - noiseFloorDb;
+    const tofMs = (strikeDistM / vpMps) * 1000.0;
+    const snrLinAmp = Math.pow(10.0, Math.max(-20.0, Math.min(60.0, snrDb)) / 20.0);
+    const angUncertDeg = Math.min(85.0, Math.max(2.5, 95.0 / (1.0 + 0.35 * snrLinAmp)));
+
+    return {
+      dropM: Number(dropM.toFixed(4)),
+      hydraulicRadiusM: Number(rHyd.toFixed(5)),
+      velocityMps: Number(velocity.toFixed(5)),
+      dischargeLps: Number(dischargeLps.toFixed(4)),
+      froude: Number(froude.toFixed(5)),
+      transitMin: Number(transitMin.toFixed(3)),
+      pWaveMps: Number(vpMps.toFixed(2)),
+      snrDb: Number(snrDb.toFixed(3)),
+      tofMs: Number(tofMs.toFixed(4)),
+      angularUncertaintyDeg: Number(angUncertDeg.toFixed(3)),
+      tortuosity: Number((L_tunnel / L_straight).toFixed(4))
+    };
+  }
+
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const slSlope = document.getElementById('slSlope');
+  const slDepth = document.getElementById('slDepth');
+  const slDist = document.getElementById('slDist');
+  const slFissure = document.getElementById('slFissure');
+
+  const dom = {
+    valSlope: document.getElementById('valSlope'),
+    valDepth: document.getElementById('valDepth'),
+    valDist: document.getElementById('valDist'),
+    valFissure: document.getElementById('valFissure'),
+    mDrop: document.getElementById('mDrop'),
+    mVel: document.getElementById('mVel'),
+    mFr: document.getElementById('mFr'),
+    mDis: document.getElementById('mDis'),
+    mTime: document.getElementById('mTime'),
+    mVp: document.getElementById('mVp'),
+    mTof: document.getElementById('mTof'),
+    mSnr: document.getElementById('mSnr'),
+    mUnc: document.getElementById('mUnc'),
+    note: document.getElementById('catalogNote')
+  };
+
+  // Pre-build authentic Siloam S-curve planform normalized coordinates (Gihon NE -> Siloam SW)
+  const curvePts = [
+    [0.86, 0.14], [0.76, 0.16], [0.64, 0.22], [0.56, 0.30],
+    [0.61, 0.39], [0.66, 0.45], [0.57, 0.48], [0.46, 0.44],
+    [0.37, 0.37], [0.28, 0.35], [0.21, 0.41], [0.16, 0.48]
+  ];
+
+  // Sample dense polyline for particle advection and crew tips
+  const pathSamples = [];
+  (function buildSpline() {
+    for (let i = 0; i < curvePts.length - 1; i++) {
+      const p0 = curvePts[Math.max(0, i - 1)];
+      const p1 = curvePts[i];
+      const p2 = curvePts[i + 1];
+      const p3 = curvePts[Math.min(curvePts.length - 1, i + 2)];
+      const steps = 18;
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        const t2 = t * t, t3 = t2 * t;
+        const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t +
+          (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 +
+          (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+        const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t +
+          (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
+          (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+        pathSamples.push([x, y]);
+      }
+    }
+    pathSamples.push(curvePts[curvePts.length - 1]);
+  })();
+
+  const particles = new Float64Array(28);
+  for (let i = 0; i < particles.length; i++) particles[i] = i / particles.length;
+
+  let state = {
+    slopePct: 0.06,
+    waterDepthCm: 28,
+    strikeDistM: 8.0,
+    fissurePct: 12,
+    metrics: null
+  };
+
+  function updateUI() {
+    state.slopePct = parseFloat(slSlope.value);
+    state.waterDepthCm = parseFloat(slDepth.value);
+    state.strikeDistM = parseFloat(slDist.value);
+    state.fissurePct = parseFloat(slFissure.value);
+
+    const m = computePhysics(state.slopePct, state.waterDepthCm, state.strikeDistM, state.fissurePct);
+    state.metrics = m;
+
+    dom.valSlope.textContent = state.slopePct.toFixed(2) + ' %';
+    dom.valDepth.textContent = state.waterDepthCm.toFixed(0) + ' cm';
+    dom.valDist.textContent = state.strikeDistM.toFixed(1) + ' m';
+    dom.valFissure.textContent = state.fissurePct.toFixed(0) + ' %';
+
+    dom.mDrop.textContent = m.dropM.toFixed(2);
+    dom.mVel.textContent = m.velocityMps.toFixed(3);
+    dom.mFr.textContent = m.froude.toFixed(2);
+    dom.mDis.textContent = m.dischargeLps.toFixed(1);
+    dom.mTime.textContent = m.transitMin.toFixed(1);
+    dom.mVp.textContent = m.pWaveMps.toFixed(0);
+    dom.mTof.textContent = m.tofMs.toFixed(2);
+    dom.mSnr.textContent = m.snrDb.toFixed(1);
+    dom.mUnc.textContent = '±' + m.angularUncertaintyDeg.toFixed(1);
+
+    let s1, s2;
+    if (state.strikeDistM <= 2.2) {
+      s1 = `실로암 비문(KAI 189)이 기록한 관통 직전 ‘3규빗(약 1.5m)’ 구간과 같이 잔여 암반이 ${state.strikeDistM.toFixed(1)}m로 좁혀지면, 자연 카르스트 열극을 따라 곡괭이 타격음과 육성이 ${m.snrDb.toFixed(1)}dB의 높은 신호대잡음비로 전달되어 방향 오차가 ±${m.angularUncertaintyDeg.toFixed(1)}° 이내로 수렴한다.`;
+    } else if (m.snrDb < 10.0) {
+      s1 = `암반 이격 거리가 ${state.strikeDistM.toFixed(1)}m이고 균열도가 ${state.fissurePct.toFixed(0)}%인 심부 구간에서는 탄성파 산란 감쇠로 신호대잡음비가 ${m.snrDb.toFixed(1)}dB까지 낮아지며, 방위 추정 오차가 ±${m.angularUncertaintyDeg.toFixed(1)}°로 커져 실제 유적의 급격한 S자 우회 굴착 흔적을 설명해 준다.`;
+    } else {
+      s1 = `직선거리 320m를 533m(굴곡도 1.67)의 S자 곡선으로 관통한 남·북 굴착조는 석회암 내 초속 ${m.pWaveMps.toFixed(0)}m로 전파되는 철제 곡괭이 타격음을 추적하여 ±${m.angularUncertaintyDeg.toFixed(1)}°의 음향 유도 범위 안에서 접합점을 찾아냈다.`;
+    }
+    s2 = `또한 총연장 533m에 걸친 ${m.dropM.toFixed(2)}m의 미소 낙차(구배 ${state.slopePct.toFixed(2)}%)는 프루드 수 ${m.froude.toFixed(2)}의 잔잔한 상류(常流)를 형성하여 연질 멜레케 석회암 바닥의 침식을 막으면서도 초당 ${m.dischargeLps.toFixed(1)}L의 기혼 샘물을 성벽 안 실로암 못으로 안정 공급한다.`;
+    dom.note.textContent = s1 + ' ' + s2;
+  }
+
+  let animTime = 0;
+  let lastTs = 0;
+  let rafId = 0;
+  let inViewport = true;
+  let docVisible = !document.hidden;
+  let frameCount = 0;
+
+  function drawFrame(dt) {
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const m = state.metrics;
+    const splitY = Math.round(H * 0.60);
+
+    // --- TOP PANEL: Planform Karstic Bedrock & S-Curve Tunnel + Acoustic Waves ---
+    ctx.fillStyle = '#EAE2D0';
+    ctx.fillRect(0, 0, W, splitY);
+
+    // Subtle karstic limestone strata & fissure lines (deterministic geometry)
+    ctx.strokeStyle = 'rgba(138, 124, 102, 0.24)';
+    ctx.lineWidth = 1.1;
+    const fissureCount = Math.round(4 + state.fissurePct * 0.45);
+    for (let i = 0; i < fissureCount; i++) {
+      const fx = W * (0.12 + ((i * 0.173) % 0.76));
+      const fy = splitY * (0.14 + ((i * 0.291) % 0.72));
+      const ang = -0.65 + (i % 5) * 0.28;
+      const len = 26 + (i % 4) * 14;
+      ctx.beginPath();
+      ctx.moveTo(fx - Math.cos(ang) * len, fy - Math.sin(ang) * len);
+      ctx.lineTo(fx, fy + 4);
+      ctx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+      ctx.stroke();
+    }
+
+    const mapY = (ny) => ny * (splitY * 1.45);
+    const mapX = (nx) => nx * W;
+
+    // Straight-line 320m baseline (dashed)
+    const startPt = pathSamples[0];
+    const endPt = pathSamples[pathSamples.length - 1];
+    ctx.save();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = '#9E9484';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(mapX(startPt[0]), mapY(startPt[1]));
+    ctx.lineTo(mapX(endPt[0]), mapY(endPt[1]));
+    ctx.stroke();
+    ctx.restore();
+
+    // Excavated vs unexcavated separation gap near junction index (~56% along tunnel)
+    const jIdx = Math.floor(pathSamples.length * 0.56);
+    const gapHalf = Math.min(24, Math.max(1, Math.round((state.strikeDistM / 45.0) * 24)));
+    const northEndIdx = Math.max(4, jIdx - gapHalf);
+    const southStartIdx = Math.min(pathSamples.length - 5, jIdx + gapHalf);
+
+    // Full faint rock corridor
+    ctx.strokeStyle = 'rgba(108, 83, 69, 0.22)';
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < pathSamples.length; i++) {
+      const px = mapX(pathSamples[i][0]), py = mapY(pathSamples[i][1]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Excavated North branch & South branch
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    for (let i = 0; i <= northEndIdx; i++) {
+      const px = mapX(pathSamples[i][0]), py = mapY(pathSamples[i][1]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = southStartIdx; i < pathSamples.length; i++) {
+      const px = mapX(pathSamples[i][0]), py = mapY(pathSamples[i][1]);
+      if (i === southStartIdx) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Acoustic P-wave concentric pulses from North & South pickaxe faces
+    const nTip = [mapX(pathSamples[northEndIdx][0]), mapY(pathSamples[northEndIdx][1])];
+    const sTip = [mapX(pathSamples[southStartIdx][0]), mapY(pathSamples[southStartIdx][1])];
+    const snrNorm = Math.max(0.08, Math.min(1.0, (m.snrDb + 10.0) / 68.0));
+
+    for (let w = 0; w < 3; w++) {
+      const phase = ((animTime * 0.95 + w / 3) % 1.0);
+      const maxRad = 36 + (state.strikeDistM / 45.0) * 85;
+      const rad = 5 + phase * maxRad;
+      const alpha = (1.0 - phase) * 0.62 * snrNorm;
+
+      ctx.strokeStyle = `rgba(148, 74, 53, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(nTip[0], nTip[1], rad, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const phaseS = ((animTime * 0.95 + 0.5 + w / 3) % 1.0);
+      const radS = 5 + phaseS * maxRad;
+      const alphaS = (1.0 - phaseS) * 0.62 * snrNorm;
+      ctx.strokeStyle = `rgba(140, 98, 48, ${alphaS.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(sTip[0], sTip[1], radS, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Angular localization uncertainty cone from North tip toward South tip
+    const dx = sTip[0] - nTip[0];
+    const dy = sTip[1] - nTip[1];
+    const baseAng = Math.atan2(dy, dx);
+    const halfCone = (m.angularUncertaintyDeg * Math.PI) / 180.0;
+    const coneLen = Math.max(28, Math.hypot(dx, dy) * 0.95);
+    ctx.fillStyle = 'rgba(148, 74, 53, 0.13)';
+    ctx.beginPath();
+    ctx.moveTo(nTip[0], nTip[1]);
+    ctx.arc(nTip[0], nTip[1], coneLen, baseAng - halfCone, baseAng + halfCone);
+    ctx.closePath();
+    ctx.fill();
+
+    // Spring & Pool portals + active crew markers
+    ctx.fillStyle = '#3C566E';
+    ctx.beginPath(); ctx.arc(mapX(startPt[0]), mapY(startPt[1]), 7.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#386961';
+    ctx.beginPath(); ctx.arc(mapX(endPt[0]), mapY(endPt[1]), 8.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#944A35';
+    ctx.beginPath(); ctx.arc(nTip[0], nTip[1], 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#8C6230';
+    ctx.beginPath(); ctx.arc(sTip[0], sTip[1], 5, 0, Math.PI * 2); ctx.fill();
+
+    // Flowing water tracer dots along the channel
+    const advSpeed = m.velocityMps * 0.35;
+    ctx.fillStyle = '#FAF7F0';
+    for (let i = 0; i < particles.length; i++) {
+      particles[i] = (particles[i] + dt * advSpeed) % 1.0;
+      const idx = Math.floor(particles[i] * (pathSamples.length - 1));
+      if (idx <= northEndIdx || idx >= southStartIdx || state.strikeDistM <= 2.0) {
+        const px = mapX(pathSamples[idx][0]);
+        const py = mapY(pathSamples[idx][1]);
+        ctx.beginPath();
+        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Divider line
+    ctx.strokeStyle = '#A99E8B';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, splitY);
+    ctx.lineTo(W, splitY);
+    ctx.stroke();
+
+    // --- BOTTOM PANEL: Longitudinal Hydraulic Profile (Exaggerated Vertical Scale) ---
+    ctx.fillStyle = '#F3EDE0';
+    ctx.fillRect(0, splitY + 1, W, H - splitY - 1);
+
+    const padX = 58;
+    const profW = W - padX * 2;
+    const topBaseY = splitY + 46;
+    const maxDropPx = 68;
+    const dropPx = Math.min(maxDropPx, (state.slopePct / 0.30) * maxDropPx);
+    const depthPx = (state.waterDepthCm / 65.0) * 52;
+
+    const xLeft = padX;
+    const xRight = W - padX;
+    // Right = Gihon upstream (higher), Left = Siloam downstream (lower) to match NE->SW planform!
+    const bedRightY = topBaseY + 52;
+    const bedLeftY = bedRightY + dropPx;
+
+    // Bedrock base polygon
+    ctx.fillStyle = '#D8CEBC';
+    ctx.beginPath();
+    ctx.moveTo(xLeft, bedLeftY);
+    ctx.lineTo(xRight, bedRightY);
+    ctx.lineTo(xRight, H - 18);
+    ctx.lineTo(xLeft, H - 18);
+    ctx.closePath();
+    ctx.fill();
+
+    // Water body ribbon (tranquil open-channel flow from Right to Left)
+    ctx.fillStyle = 'rgba(56, 105, 97, 0.42)';
+    ctx.beginPath();
+    ctx.moveTo(xRight, bedRightY - depthPx);
+    for (let s = 0; s <= 32; s++) {
+      const u = s / 32;
+      const x = xRight - u * profW;
+      const baseBed = bedRightY + u * dropPx;
+      const ripple = Math.sin(u * 18 - animTime * (2.2 + m.velocityMps * 8.0)) * (1.2 + m.froude * 4.0);
+      ctx.lineTo(x, baseBed - depthPx + ripple);
+    }
+    ctx.lineTo(xLeft, bedLeftY);
+    ctx.lineTo(xRight, bedRightY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Water surface crest line
+    ctx.strokeStyle = '#386961';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let s = 0; s <= 32; s++) {
+      const u = s / 32;
+      const x = xRight - u * profW;
+      const baseBed = bedRightY + u * dropPx;
+      const ripple = Math.sin(u * 18 - animTime * (2.2 + m.velocityMps * 8.0)) * (1.2 + m.froude * 4.0);
+      if (s === 0) ctx.moveTo(x, baseBed - depthPx + ripple);
+      else ctx.lineTo(x, baseBed - depthPx + ripple);
+    }
+    ctx.stroke();
+
+    // Sloped rock-cut bed line & horizontal datum reference
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = '#9E9484';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(xRight, bedRightY);
+    ctx.lineTo(xLeft, bedRightY);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = '#8C6230';
+    ctx.lineWidth = 3.0;
+    ctx.beginPath();
+    ctx.moveTo(xRight, bedRightY);
+    ctx.lineTo(xLeft, bedLeftY);
+    ctx.stroke();
+
+    // Velocity vector arrows inside water layer (Right -> Left)
+    const arrowLen = 16 + m.velocityMps * 75;
+    ctx.strokeStyle = '#231F1B';
+    ctx.fillStyle = '#231F1B';
+    ctx.lineWidth = 1.8;
+    for (let a = 1; a <= 4; a++) {
+      const u = a / 5;
+      const cx = xRight - u * profW;
+      const cy = (bedRightY + u * dropPx) - depthPx * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + arrowLen * 0.5, cy);
+      ctx.lineTo(cx - arrowLen * 0.5, cy);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - arrowLen * 0.5, cy);
+      ctx.lineTo(cx - arrowLen * 0.5 + 6, cy - 3.5);
+      ctx.lineTo(cx - arrowLen * 0.5 + 6, cy + 3.5);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  const reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = !!(reduceMotionMQ && reduceMotionMQ.matches);
+  if (reduceMotionMQ) {
+    const onReduceChange = (e) => {
+      prefersReduced = !!e.matches;
+      if (prefersReduced) { pauseLoop(); drawFrame(0); }
+      else ensureRunning();
+    };
+    if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', onReduceChange);
+    else if (reduceMotionMQ.addListener) reduceMotionMQ.addListener(onReduceChange);
+  }
+
+  function tick(ts) {
+    if (!inViewport || !docVisible || prefersReduced) {
+      rafId = 0;
+      return;
+    }
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    animTime += dt;
+    frameCount++;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureRunning() {
+    if (!rafId && inViewport && docVisible && !prefersReduced) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function pauseLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    inViewport = entries.some((e) => e.isIntersecting);
+    if (inViewport) ensureRunning(); else pauseLoop();
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  document.addEventListener('visibilitychange', () => {
+    docVisible = !document.hidden;
+    if (docVisible) ensureRunning(); else pauseLoop();
+  });
+
+  [slSlope, slDepth, slDist, slFissure].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-preset');
+      if (p === 'default') {
+        slSlope.value = '0.06'; slDepth.value = '28'; slDist.value = '8.0'; slFissure.value = '12';
+      } else if (p === 'breakthrough') {
+        slSlope.value = '0.06'; slDepth.value = '28'; slDist.value = '1.5'; slFissure.value = '15';
+      } else if (p === 'deep') {
+        slSlope.value = '0.06'; slDepth.value = '28'; slDist.value = '40.0'; slFissure.value = '30';
+      }
+      updateUI();
+      if (!rafId) drawFrame(0.016);
+    });
+  });
+
+  updateUI();
+  drawFrame(0.016);
+  ensureRunning();
+
+  window.__labTelemetry = {
+    labId: 'lab_01',
+    computePhysics: computePhysics,
+    get isRunning() { return rafId !== 0; },
+    get isInViewport() { return inViewport; },
+    get frameCount() { return frameCount; },
+    pauseLoop: pauseLoop,
+    ensureRunning: ensureRunning
+  };
+})();
+</script>
+<script src="a4-motion-video-guard.js" defer></script>
+</body>
+</html>
