@@ -83,15 +83,15 @@
             </div>
           </article>
 
-          <article class="exs-sl exs-sl-4 full" aria-roledescription="slide" aria-label="4 / 6 시나이 밤하늘 4K 천구">
-            <div class="exs-sl-art"><img src="sinai-sky/assets/sinai_airglow_base.webp" alt="" style="object-position: 55% 42%" loading="lazy"></div>
+          <article class="exs-sl exs-sl-4 full" aria-roledescription="slide" aria-label="4 / 6 시나이 광야의 밤">
+            <div class="exs-sl-art"><img src="img/halls/sinai-wide.webp" alt="" style="object-position: 50% 62%" loading="lazy"></div>
             <div class="exs-sl-copy">
-              <p class="exs-sl-k"><i>제4관</i>시나이 4K 밤하늘</p>
-              <h3 class="exs-sl-t">시나이 광야의<br>실측 은하수 아래</h3>
-              <p class="exs-sl-s">성 카타리나 화강암 산릉 위로 북위 28.54° 실측 성도가 일주하는 광야의 밤하늘을 전체 화면으로 바라보세요.</p>
-              <a class="exs-sl-go" href="sinai-sky/index.html">4K 천구 바라보기</a>
+              <p class="exs-sl-k"><i>제4관</i>시나이 광야의 밤</p>
+              <h3 class="exs-sl-t">시나이 광야의<br>은하수 아래</h3>
+              <p class="exs-sl-s">이스라엘 백성이 진을 쳤던 곳으로 전해지는 라하 평원에서, 실제 지형과 별 목록으로 그린 밤하늘을 전체 화면으로 바라보세요.</p>
+              <a class="exs-sl-go" href="exhibit/sinai.html">밤하늘 보기</a>
             </div>
-            <span class="exs-sl-tag">NASA Gaia·Hipparcos 4K 실측 성도</span>
+            <span class="exs-sl-tag">실제 지형 자료 · 예일 밝은 별 목록</span>
           </article>
 
           <article class="exs-sl exs-sl-5" aria-roledescription="slide" aria-label="5 / 6 손끝 체험관">

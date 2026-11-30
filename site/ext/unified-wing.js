@@ -76,11 +76,11 @@
           <div class="uw-head-copy">
             <p class="uw-eyebrow">INTERACTIVE EXHIBITIONS &amp; VISUAL MONOGRAPHS · 아홉 가지 특별 전시관</p>
             <h2 class="uw-title" id="uwHomeTitle">손끝으로 원리를 깨우고, 밤하늘 아래 머무는 시간</h2>
-            <p class="uw-sub">삼천 년 전 성서의 밤바람과 시나이 반도 4K 실측 은하수부터, 3초 만에 공간 원리가 읽히는 직관 그림책 도해와 스무 가지 고대·근대 자연과학 물리 실험실까지 이 자리에서 바로 펼쳐 보세요.</p>
+            <p class="uw-sub">삼천 년 전 성서의 밤바람과 시나이 광야의 은하수부터, 3초 만에 공간 원리가 읽히는 직관 그림책 도해와 스무 가지 고대·근대 자연과학 물리 실험실까지 이 자리에서 바로 펼쳐 보세요.</p>
           </div>
           <nav class="uw-head-pills" aria-label="특별 전시 빠른 이동">
             <a class="uw-qpill" href="bible/index.html">별과 모닥불 사이</a>
-            <a class="uw-qpill" href="sinai-sky/index.html">시나이 4K 밤하늘</a>
+            <a class="uw-qpill" href="exhibit/sinai.html">시나이 광야의 밤</a>
             <a class="uw-qpill" href="beyond.html">기준 너머 체험관</a>
             <a class="uw-qpill" href="science-labs/index.html">물리 실험실 20선</a>
             <a class="uw-qpill" href="diagrams/index.html">3초 직관 도해</a>
@@ -105,15 +105,14 @@
 
           <article class="uw-hero-card">
             <div class="uw-hero-art">
-              <img src="sinai-sky/assets/sinai_airglow_base.webp" alt="" loading="lazy" decoding="async">
-              <img class="uw-fg-matte" src="sinai-sky/assets/sinai_foreground_matte.webp" alt="" loading="lazy" decoding="async">
+              <img src="img/halls/sinai-wide.webp" alt="" loading="lazy" decoding="async">
             </div>
             <div class="uw-hero-shade"></div>
-            <p class="uw-hero-kicker">CELESTIAL SPHERE 28.54°N · NASA Gaia·Hipparcos 실측 성도</p>
-            <h3 class="uw-hero-t"><a href="sinai-sky/index.html">시나이 밤하늘 — 성 카타리나 산릉 위 4K 실측 은하수 천구</a></h3>
-            <p class="uw-hero-desc">남부 시나이 화강암 능선과 우산아카시아 수관 너머로 북위 28.54° 자전축을 따라 입체 일주하는 은하수와 대기 감광을 원화 100% 감상 모드로 바라보세요.</p>
+            <p class="uw-hero-kicker">실제 지형 자료와 별 목록으로 그린 밤하늘</p>
+            <h3 class="uw-hero-t"><a href="exhibit/sinai.html">시나이 광야의 밤 — 라하 평원에서 본 은하수</a></h3>
+            <p class="uw-hero-desc">이스라엘 백성이 진을 쳤던 곳으로 전해지는 라하 평원에서, 제벨 무사 산줄기의 북쪽 봉우리 위로 별이 천천히 도는 밤하늘을 바라보세요.</p>
             <div class="uw-hero-actions">
-              <a class="uw-btn-primary" href="sinai-sky/index.html">4K 실측 천구 감상하기 →</a>
+              <a class="uw-btn-primary" href="exhibit/sinai.html">밤하늘 보기 →</a>
               <a class="uw-btn-ghost" href="deep/keep-sinai.html">시나이 수도원 깊이 읽기</a>
             </div>
           </article>
@@ -281,7 +280,7 @@
     strip.innerHTML = `
       <span class="uw-hub-strip-k">특별 실험실 · 별밤 서가</span>
       <a class="uw-qpill" href="bible/index.html">별과 모닥불 사이 (성경 여정)</a>
-      <a class="uw-qpill" href="sinai-sky/index.html">시나이 4K 실측 밤하늘</a>
+      <a class="uw-qpill" href="exhibit/sinai.html">시나이 광야의 밤</a>
       <a class="uw-qpill" href="beyond.html">기준 너머 체험관</a>
       <a class="uw-qpill" href="science-labs/index.html">자연과학 물리 실험실 20선</a>
       <a class="uw-qpill" href="diagrams/index.html">3초 직관 도해 (v2 · 25선)</a>
@@ -340,7 +339,7 @@
     const items = [];
     if (info.sinaiSky) {
       items.push({
-        kicker: '4K WebGL 실측 은하수 천구 · 북위 28.54°',
+        kicker: '실제 지형과 별 목록으로 그린 밤하늘 · 북위 28.6°',
         title: info.sinaiSky.title,
         desc: info.sinaiSky.desc,
         href: BASE + info.sinaiSky.href,

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="exhibit.css">
 <style>
-/* 시나이 실측 별하늘: 화면을 빈틈없이 채우되 산·나무 그림과 하늘이 어긋나지 않게 같은 비율로 */
+/* 시나이 실측 별하늘: 화면을 빈틈없이 채우되 산 그림(실측 지형)과 하늘이 어긋나지 않게 같은 비율로 */
 .amb-sinai-widget { position: fixed; inset: 0; overflow: hidden; background: #05070c; }
 .amb-sinai-stage { position: absolute; left: 50%; top: 50%; width: max(100vw, calc(100vh * 1376 / 768)); aspect-ratio: 1376 / 768; transform: translate(-50%, -50%); }
 .amb-sinai-stage > img, .amb-sinai-stage > canvas, .amb-sinai-layer-l1-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -30,12 +30,12 @@
 </head>
 <body class="pre">
 
-<section class="amb-sinai-widget" id="amb-sinai-night-sky" data-amb-module="amb_sinai_night_sky" aria-label="별이 천천히 도는 시나이 광야의 밤하늘. 화강암 봉우리와 아카시아 나무 한 그루.">
+<section class="amb-sinai-widget" id="amb-sinai-night-sky" data-amb-module="amb_sinai_night_sky" aria-label="별이 천천히 도는 시나이 광야의 밤하늘. 라하 평원에서 바라본 제벨 무사 산줄기의 북쪽 봉우리 위로 은하수가 떠 있어요.">
   <div class="amb-sinai-stage">
-    <img class="amb-sinai-layer-l0" src="assets/sinai_airglow_base.webp" alt="" decoding="async">
+    <img class="amb-sinai-layer-l0" src="assets/sinai_sky_base.webp" alt="" decoding="async">
     <canvas class="amb-sinai-webgl-canvas" aria-hidden="true"></canvas>
     <div class="amb-sinai-layer-l1-fallback" aria-hidden="true"><img class="amb-sinai-sky-wheel" src="assets/sinai_sky_wheel.webp" alt="" loading="lazy"></div>
-    <img class="amb-sinai-layer-l2" src="assets/sinai_foreground_matte.webp" alt="" decoding="async">
+    <img class="amb-sinai-layer-l2" src="assets/sinai_terrain.webp" alt="" decoding="async">
   </div>
 </section>
 <div class="vig" aria-hidden="true"></div>
@@ -54,9 +54,9 @@
 </header>
 
 <div class="cap">
-  <p class="k">상상도 · 남부 시나이</p>
+  <p class="k">실제 지형으로 그린 밤하늘 · 남부 시나이</p>
   <h1>시나이 광야의 밤</h1>
-  <p>모세가 십계명을 받은 산으로 성경에 나오는 시나이 산 일대를 그렸어요.</p>
+  <p>이스라엘 백성이 진을 쳤던 곳으로 전해지는 라하 평원에서, 시나이 산으로 여겨지는 제벨 무사 쪽을 바라본 밤하늘이에요.</p>
 </div>
 
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drTitle">
@@ -93,12 +93,13 @@
     <div class="about">
       <h3>이 풍경에 대해</h3>
       <ul>
-        <li>산과 나무는 AI(Veo)로 그린 상상도예요. 실제 사진이 아니에요.</li>
-        <li>하늘의 별은 NASA 과학시각화스튜디오의 실측 별 지도를 시나이 반도의 위도(북위 28.5°)에 맞춰 돌린 것이에요. 실제로는 하루에 한 바퀴지만, 여기서는 5분에 한 바퀴 돌아요.</li>
+        <li>산은 미국 항공우주국(NASA)이 우주왕복선에서 레이더로 잰 실제 지형 자료(SRTM, 30m 간격)로 그렸어요. 라하 평원 북쪽에서 남동쪽을 바라본 모습이에요. 사진은 아니고, 30m보다 작은 바위의 잔결만 그림으로 보탰어요.</li>
+        <li>가운데 우뚝 선 바위산은 제벨 무사 산줄기의 북쪽 끝 봉우리(라스 사프사파)예요. 제벨 무사 꼭대기는 이 봉우리 뒤에 가려 보이지 않아요.</li>
+        <li>별 9,000여 개는 예일 밝은 별 목록에 적힌 실제 위치와 밝기로 찍었고, 은하수는 NASA 과학시각화스튜디오의 별 지도로 그렸어요. 시나이 반도의 위도(북위 28.6°)에 맞춰 도는데, 실제로는 하루에 한 바퀴지만 여기서는 5분에 한 바퀴 돌아요.</li>
         <li>성경의 시나이 산(호렙 산)이 오늘날 어느 산인지는 확실하지 않아요. 4세기 무렵부터 남부 시나이의 제벨 무사가 전통적으로 그 산으로 여겨져 왔어요.</li>
       </ul>
     </div>
-    <p class="credit">성경 본문: 개역한글판(1961, 저작권 만료) · 별 지도: NASA Scientific Visualization Studio #4851</p>
+    <p class="credit">성경 본문: 개역한글판(1961, 저작권 만료) · 지형: SRTM 자료, 미국 지질조사국(USGS) 제공 · Terrain Tiles(Mapzen, AWS 공개 데이터) · 별: 예일 밝은 별 목록 5판(BSC5) · 은하수: NASA 고다드 우주비행센터 과학시각화스튜디오 #4851 (Gaia DR2: ESA/Gaia/DPAC)</p>
   </div>
 </aside>
 
@@ -108,6 +109,8 @@
   /* 소리 파일은 출처·라이선스를 확인하기 전까지 공개 주소에서는 끄고, 이 컴퓨터의 미리보기에서만 켜요 (2026-11-30) */
   const LOCAL_PREVIEW = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   Exhibit.start({ sound: LOCAL_PREVIEW ? [{ src: 'audio/desert_wind.ogg', vol: 0.55 }, { src: 'audio/night_crickets.ogg', vol: 0.12 }] : [] });
+  /* 다른 쪽 안(iframe)에 넣어 보여 줄 때는 '돌아가기'를 숨겨요 (기준 너머 체험관) */
+  if (window.self !== window.top) { var bk = document.getElementById('backLink'); if (bk) bk.style.visibility = 'hidden'; }
 </script>
 </body>
 </html>

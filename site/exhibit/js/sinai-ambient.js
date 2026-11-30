@@ -1,28 +1,64 @@
 /**
- * sinai-ambient.js (v2 — 4K WebGL 3D Celestial Sphere Renderer)
- * Replaces flat 2D CSS image rotation with real-time 3D spherical astrophotographic projection:
- *   1. Full `devicePixelRatio` (4K Retina ready) WebGL fragment shader computing per-pixel 3D view rays
- *      at `HFOV = 72°`, rotated around Mount Sinai's tilted Celestial Pole (`φ = 28.54° N`) by Hour Angle `HA(t)`,
- *      sampling NASA SVS #4851 `nasa_starmap_equirect.webp` (`8192x4096` POT texture with `4096x2048` fallback).
- *   2. Initial `t = 0` alignment (`AZ = 196°`, `LST0 = 20.35h`, `PITCH = 22.5°`) places the Sagittarius-Scutum-Cygnus
- *      Milky Way arch sweeping diagonally from top-left down into the central Sinai saddle & acacia canopy.
- *   3. Subpixel 4K high-frequency star-core sharpening + physical Beer-Lambert horizon atmospheric extinction
- *      (`airmass = 1.0 / max(sin(alt), 0.05)`) dissolving smoothly into `sinai_airglow_base.webp`.
- *   4. Automatic fallback to stereographic 2D NASA disc ONLY if WebGL is unavailable.
- *   5. Preserves 48x48px UI controls (`300s` / `120s` / `15s` / `Pause`, `Artwork` <-> `Catalog 0.28`),
- *      `prefers-reduced-motion`, `IntersectionObserver`, and zero SVG internal text nodes.
+ * sinai-ambient.js (v3.1, 2026-11-30)
+ * 시나이 광야의 밤하늘을 WebGL로 그려요.
+ *   1. 별: 예일 밝은 별 목록 5판(BSC5)의 별 9,000여 개를 '점'으로 하나하나 찍어요.
+ *      화면 크기와 상관없이 별이 또렷해요. 밝기(등급)와 색(표면 온도)은 목록 값을 따라요.
+ *   2. 은하수: NASA SVS #4851 별 지도에서 별을 지우고 부드럽게 만든 그림(sinai_milkyway_diffuse.webp)을
+ *      은은하게만 깔아요.
+ *   3. 산: 앞에 겹치는 sinai_terrain.webp 는 SRTM 실측 지형으로, 이 파일과 같은 자리·같은 카메라
+ *      (라하 평원 북쪽, 남동 150°, 위로 20°, 가로 시야 72°)에서 그린 그림이에요. 카메라 값을 바꾸면
+ *      산 그림도 다시 그려야 해요.
+ *   4. 첫 장면은 은하수 가운데(궁수자리)가 산 위로 떠오른 하늘이에요. 시나이(북위 28.57°) 하늘 그대로
+ *      5분에 한 바퀴씩 천천히 돌아요(실제로는 하루에 한 바퀴).
+ *   5. 지평선 쪽 하늘빛과 별 흐려짐은 고도에 따라 계산해요. 산 그림의 먼 능선 빛도 같은 식으로 맞췄어요.
+ *   6. WebGL을 못 쓰는 기기에서는 예전 둥근 하늘 그림(sinai_sky_wheel.webp)이 돌아가요.
  */
 (function () {
   "use strict";
 
+  /* 시험할 때만 window.AMB_SINAI_OPTS = { lst: 시간 } 으로 첫 하늘을 바꿔 볼 수 있어요 (공개 페이지에서는 쓰지 않아요) */
+  var OPT = (typeof window !== "undefined" && window.AMB_SINAI_OPTS) || {};
   var DEFAULT_PERIOD_SEC = 300;
-  var SINAI_LAT_DEG = 28.54; // Mount Sinai / Jebel Musa latitude (28.54° N)
-  var HFOV_DEG = 72.0;       // Wide-angle astrophotography horizontal FOV matching sinai_original.jpg
-  var CAM_AZ_DEG = 176.0;    // Facing SSE-South so Galactic Core sits in central saddle & Milky Way arches to top-left
-  var CAM_PITCH_DEG = 24.0;  // Upward camera tilt placing horizon ridge near y ~ 0.70H
-  var INITIAL_LST_RAD = (17.50 / 24.0) * Math.PI * 2.0; // Initial Local Sidereal Time at t = 0
+  var SINAI_LAT_DEG = 28.570;  // 라하 평원 북쪽 (제벨 무사 북북서 약 4 km)
+  var SINAI_LON_DEG = 33.952;
+  var HFOV_DEG = 72.0;         // 가로 시야각 — 산 그림(sinai_terrain.webp)과 같은 값이어야 해요
+  var CAM_AZ_DEG = 150.0;      // 바라보는 방향 (북 0°, 동 90°, 남 180°) — 산 그림과 같은 값
+  var CAM_PITCH_DEG = 20.0;    // 위로 든 각도 — 산 그림과 같은 값
+  var START_LST_HOURS = OPT.lst != null ? OPT.lst : 15.5;    // 첫 장면: 은하수 가운데가 사프사파 봉우리 위로 떠오른 하늘
+  var HORIZON_SIN = 0.0;       // 별과 은하수는 참 지평선까지 그리고, 산 그림이 앞을 가려요
+  var STAR_URL = "assets/sinai_stars.json";
+  var MILKY_URL = "assets/sinai_milkyway_diffuse.webp";
 
-  var VERTEX_SHADER_SRC = [
+  /* 보는 날짜 밤 10시(UTC 20시) 시나이의 지방 항성시(라디안) */
+  function tonightLstRad(now) {
+    var d = now || new Date();
+    var utcMs = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 20, 0, 0);
+    var jd = utcMs / 86400000 + 2440587.5;
+    var t = (jd - 2451545.0) / 36525.0;
+    var gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * t * t - (t * t * t) / 38710000.0;
+    var lst = (((gmst + SINAI_LON_DEG) % 360) + 360) % 360;
+    return (lst * Math.PI) / 180.0;
+  }
+
+  /* 표면 온도(K) → 화면 색. 실제 눈에 보이는 별은 거의 흰빛이라 색을 많이 덜어 내요. */
+  function tempToRgb(k) {
+    var t = Math.max(1500, Math.min(30000, k)) / 100.0;
+    var r, g, b;
+    if (t <= 66) {
+      r = 255;
+      g = 99.4708025861 * Math.log(t) - 161.1195681661;
+      b = t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+    } else {
+      r = 329.698727446 * Math.pow(t - 60, -0.1332047592);
+      g = 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+      b = 255;
+    }
+    var c = [r, g, b].map(function (v) { return Math.max(0, Math.min(255, v)) / 255; });
+    var keep = 0.45; // 색 진하기 (0 = 흰색, 1 = 흑체 색 그대로)
+    return c.map(function (v) { return 1 - keep + keep * v; });
+  }
+
+  var QUAD_VS = [
     "attribute vec2 a_pos;",
     "varying vec2 v_uv;",
     "void main() {",
@@ -31,84 +67,121 @@
     "}"
   ].join("\n");
 
-  var FRAGMENT_SHADER_SRC = [
+  var SKY_FS = [
     "precision highp float;",
     "varying vec2 v_uv;",
-    "uniform sampler2D u_starmap;",
-    "uniform sampler2D u_airglow;",
-    "uniform vec2 u_texel;",
+    "uniform sampler2D u_milky;",
     "uniform float u_aspect;",
-    "uniform float u_ha;",
+    "uniform float u_lst;",
     "uniform float u_sinLat;",
     "uniform float u_cosLat;",
     "uniform vec3 u_camRight;",
     "uniform vec3 u_camUp;",
     "uniform vec3 u_camFwd;",
     "uniform float u_tanHalfHFOV;",
-    "",
+    "uniform float u_milkyGain;",
+    "uniform float u_horizonSin;",
     "const float PI = 3.141592653589793;",
     "const float TWO_PI = 6.283185307179586;",
-    "",
-    "vec2 rayToStarmapUV(vec3 worldDir, float lst) {",
-    "  // Transform Sinai Horizon (East, Up, North) -> Equatorial (MeridianEq, EastEq, NCP)",
-    "  float sinDec = clamp(worldDir.y * u_sinLat + worldDir.z * u_cosLat, -1.0, 1.0);",
-    "  float dec = asin(sinDec);",
-    "  float xEq = worldDir.y * u_cosLat - worldDir.z * u_sinLat;",
-    "  float yEq = worldDir.x;",
-    "  float ra = lst + atan(yEq, xEq);",
-    "  // NASA SVS #4851 convention: centered at 0h RA (u = 0.5), RA increases to the left",
-    "  float u = fract(0.5 - ra / TWO_PI);",
-    "  float v = clamp(0.5 - dec / PI, 0.0004, 0.9996);",
-    "  return vec2(u, v);",
+    "// 밤하늘 바탕빛: 천정은 어둡고 지평선 쪽은 대기광 때문에 밝아요 (산 그림의 먼 능선 빛과 같은 식)",
+    "vec3 skyGlow(float sinAlt) {",
+    "  float a = degrees(asin(clamp(sinAlt, 0.0, 1.0)));",
+    "  return vec3(14.0, 21.0, 34.0) / 255.0 + vec3(32.2, 25.9, 15.3) / 255.0 * exp(-a / 8.0) + vec3(31.8, 37.1, 42.7) / 255.0 * exp(-a / 30.0);",
     "}",
-    "",
+    "vec2 rayToStarmapUV(vec3 w) {",
+    "  float sinDec = clamp(w.y * u_sinLat + w.z * u_cosLat, -1.0, 1.0);",
+    "  float dec = asin(sinDec);",
+    "  float xEq = w.y * u_cosLat - w.z * u_sinLat;",
+    "  float yEq = w.x;",
+    "  float ra = u_lst + atan(yEq, xEq);",
+    "  return vec2(fract(0.5 - ra / TWO_PI), clamp(0.5 - dec / PI, 0.0004, 0.9996));",
+    "}",
     "void main() {",
-    "  // Screen coordinates nx, ny in [-1, 1]; v_uv.y = 0 bottom, 1 top",
     "  float nx = (v_uv.x - 0.5) * 2.0;",
     "  float ny = (v_uv.y - 0.5) * 2.0;",
     "  float tanHalfVFOV = u_tanHalfHFOV / max(u_aspect, 0.2);",
-    "",
-    "  vec3 camRay = normalize(vec3(nx * u_tanHalfHFOV, ny * tanHalfVFOV, 1.0));",
-    "  vec3 worldDir = normalize(",
-    "    camRay.x * u_camRight + camRay.y * u_camUp + camRay.z * u_camFwd",
-    "  );",
-    "",
-    "  vec2 uvStar = rayToStarmapUV(worldDir, u_ha);",
-    "  vec3 starCenter = texture2D(u_starmap, uvStar).rgb;",
-    "",
-    "  // 4K subpixel bright-star pinpoint sharpening (unsharp high-pass on bright stellar cores)",
-    "  // Handle seam-safe horizontal offset via fract() and clamped vertical offset",
-    "  vec3 sE = texture2D(u_starmap, vec2(fract(uvStar.x + u_texel.x), uvStar.y)).rgb;",
-    "  vec3 sW = texture2D(u_starmap, vec2(fract(uvStar.x - u_texel.x), uvStar.y)).rgb;",
-    "  vec3 sN = texture2D(u_starmap, vec2(uvStar.x, clamp(uvStar.y - u_texel.y, 0.0004, 0.9996))).rgb;",
-    "  vec3 sS = texture2D(u_starmap, vec2(uvStar.x, clamp(uvStar.y + u_texel.y, 0.0004, 0.9996))).rgb;",
-    "  vec3 localAvg = 0.25 * (sE + sW + sN + sS);",
-    "  vec3 highFreq = max(starCenter - localAvg, vec3(0.0));",
-    "  float starLum = dot(starCenter, vec3(0.299, 0.587, 0.114));",
-    "  float brightCore = smoothstep(0.20, 0.82, starLum);",
-    "  vec3 crispCelestial = starCenter + highFreq * (0.95 + 1.15 * brightCore) + starCenter * (0.28 * brightCore * brightCore);",
-    "",
-    "  // Sample stationary Sinai desert atmospheric airglow (top of image is t = 0)",
-    "  vec2 uvAir = vec2(v_uv.x, 1.0 - v_uv.y);",
-    "  vec3 airglow = texture2D(u_airglow, uvAir).rgb;",
-    "",
-    "  // Physical horizon atmospheric extinction: airmass = 1.0 / max(sin(alt_eff), 0.05)",
-    "  // Offset by distant mountain horizon elevation (~0.105 rad ~ 6 deg) so airmass rises",
-    "  // steeply right above the central ridge (y ~ 0.70H) and left granite peaks",
-    "  float sinAltEff = (worldDir.y - 0.105) / 0.895;",
+    "  vec3 c = normalize(vec3(nx * u_tanHalfHFOV, ny * tanHalfVFOV, 1.0));",
+    "  vec3 w = normalize(c.x * u_camRight + c.y * u_camUp + c.z * u_camFwd);",
+    "  vec3 milky = texture2D(u_milky, rayToStarmapUV(w)).rgb;",
+    "  // 별 지도의 바탕 밝기를 빼고, 은하수만 은은하게",
+    "  vec3 band = max(milky - vec3(0.080, 0.090, 0.112), vec3(0.0));",
+    "  band = pow(band, vec3(1.12)) * u_milkyGain;",
+    "  float sinAltEff = (w.y - u_horizonSin) / (1.0 - u_horizonSin);",
     "  float airmass = 1.0 / max(sinAltEff, 0.05);",
-    "  // Wavelength-dependent Rayleigh + aerosol extinction (blue attenuates faster near horizon)",
-    "  vec3 extCoeff = vec3(0.115, 0.142, 0.178);",
-    "  vec3 transmittance = exp(-extCoeff * (airmass - 1.0));",
-    "  // Extra smooth horizon fade where sinAltEff approaches <= 0.05 so zero stars pop at ridge",
-    "  float horizonSoft = smoothstep(0.015, 0.16, sinAltEff);",
-    "  vec3 attenuatedSky = crispCelestial * transmittance * horizonSoft;",
-    "",
-    "  // Subtract cosmic floor before screen-fusing with stationary Sinai desert airglow",
-    "  vec3 skySignal = max(attenuatedSky - vec3(0.012, 0.022, 0.038), vec3(0.0)) * 1.08;",
-    "  vec3 finalColor = 1.0 - (1.0 - airglow) * (1.0 - clamp(skySignal, 0.0, 1.0));",
-    "",
-    "  gl_FragColor = vec4(clamp(finalColor, 0.0, 1.0), 1.0);",
+    "  vec3 trans = exp(-vec3(0.115, 0.142, 0.178) * (airmass - 1.0));",
+    "  float fade = smoothstep(0.0, 0.10, sinAltEff);",
+    "  vec3 sky = band * trans * fade;",
+    "  vec3 air = skyGlow(w.y);",
+    "  vec3 col = 1.0 - (1.0 - air) * (1.0 - clamp(sky, 0.0, 1.0));",
+    "  // 어두운 하늘에 계단 무늬(띠)가 생기지 않게 아주 작은 알갱이를 섞어요",
+    "  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);",
+    "  col += (n - 0.5) / 255.0;",
+    "  gl_FragColor = vec4(col, 1.0);",
+    "}"
+  ].join("\n");
+
+  var STAR_VS = [
+    "attribute vec3 a_eq;",      // 적도 좌표 단위 벡터 (x: 적경 0h, y: 적경 6h, z: 천구 북극)
+    "attribute float a_mag;",
+    "attribute vec3 a_col;",
+    "attribute float a_seed;",
+    "uniform float u_lst;",
+    "uniform float u_sinLat;",
+    "uniform float u_cosLat;",
+    "uniform vec3 u_camRight;",
+    "uniform vec3 u_camUp;",
+    "uniform vec3 u_camFwd;",
+    "uniform float u_tanHalfHFOV;",
+    "uniform float u_aspect;",
+    "uniform float u_px;",
+    "uniform float u_time;",
+    "uniform float u_horizonSin;",
+    "uniform float u_starGain;",
+    "varying vec3 v_col;",
+    "varying float v_int;",
+    "varying float v_halo;",
+    "void main() {",
+    "  float c = cos(u_lst), s = sin(u_lst);",
+    "  float xEq = a_eq.x * c + a_eq.y * s;",
+    "  float yEq = -a_eq.x * s + a_eq.y * c;",
+    "  float sd = a_eq.z;",
+    "  vec3 w = vec3(yEq, xEq * u_cosLat + sd * u_sinLat, -xEq * u_sinLat + sd * u_cosLat);",
+    "  vec3 cr = vec3(dot(w, u_camRight), dot(w, u_camUp), dot(w, u_camFwd));",
+    "  float sinAltEff = (w.y - u_horizonSin) / (1.0 - u_horizonSin);",
+    "  if (cr.z <= 0.02 || sinAltEff < -0.02) {",
+    "    gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0;",
+    "    v_col = vec3(0.0); v_int = 0.0; v_halo = 0.0; return;",
+    "  }",
+    "  float tanHalfVFOV = u_tanHalfHFOV / max(u_aspect, 0.2);",
+    "  vec2 ndc = vec2(cr.x / cr.z / u_tanHalfHFOV, cr.y / cr.z / tanHalfVFOV);",
+    "  // 등급 → 밝기: 눈이 느끼는 밝기에 가깝게 지수를 줄여요",
+    "  float flux = pow(10.0, -0.4 * (a_mag - 1.0));",
+    "  float airmass = 1.0 / max(sinAltEff, 0.05);",
+    "  float ext = exp(-0.20 * (airmass - 1.0)) * smoothstep(0.0, 0.05, sinAltEff);",
+    "  float low = 1.0 - clamp(sinAltEff * 3.0, 0.0, 1.0);",
+    "  float tw = 1.0 + (0.05 + 0.20 * low) * sin(u_time * (1.3 + a_seed * 2.9) + a_seed * 61.0);",
+    "  float b = pow(flux, 0.38) * ext * tw * u_starGain;",
+    "  v_int = clamp(b, 0.0, 1.0);",
+    "  v_halo = clamp(b - 1.0, 0.0, 2.5);",
+    "  v_col = a_col;",
+    "  gl_PointSize = clamp(2.6 + 1.8 * sqrt(max(b, 0.0)) + 3.0 * v_halo, 2.6, 12.0) * u_px;",
+    "  gl_Position = vec4(ndc, 0.0, 1.0);",
+    "}"
+  ].join("\n");
+
+  var STAR_FS = [
+    "precision mediump float;",
+    "varying vec3 v_col;",
+    "varying float v_int;",
+    "varying float v_halo;",
+    "void main() {",
+    "  vec2 p = gl_PointCoord * 2.0 - 1.0;",
+    "  float r2 = dot(p, p);",
+    "  if (r2 > 1.0) discard;",
+    "  float core = exp(-r2 * 3.6);",
+    "  float halo = exp(-r2 * 2.6) * 0.22 * v_halo;",
+    "  float a = core * v_int + halo;",
+    "  gl_FragColor = vec4(v_col * a, 1.0);",
     "}"
   ].join("\n");
 
@@ -125,11 +198,9 @@
   }
 
   function createProgram(gl, vsSrc, fsSrc) {
-    var vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
-    var fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
     var prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
+    gl.attachShader(prog, compileShader(gl, gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compileShader(gl, gl.FRAGMENT_SHADER, fsSrc));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
       var info = gl.getProgramInfoLog(prog);
@@ -142,93 +213,93 @@
   function loadImagePromise(src) {
     return new Promise(function (resolve, reject) {
       var img = new Image();
-      img.crossOrigin = "anonymous";
       img.decoding = "async";
-      img.onload = function () {
-        resolve(img);
-      };
-      img.onerror = function () {
-        reject(new Error("Failed to load texture: " + src));
-      };
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error("Failed to load texture: " + src)); };
       img.src = src;
     });
   }
 
+  function loadStars(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("star list " + r.status);
+      return r.json();
+    });
+  }
+
   function createWebGLSkyRenderer(canvas, widgetEl) {
-    var gl =
-      canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }) ||
-      canvas.getContext("experimental-webgl", { alpha: false, antialias: false, depth: false, stencil: false });
+    var opts = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" };
+    var gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+    if (!gl) return null;
 
-    if (!gl) {
-      return null;
-    }
+    var skyProg = createProgram(gl, QUAD_VS, SKY_FS);
+    var starProg = createProgram(gl, STAR_VS, STAR_FS);
 
-    var prog = createProgram(gl, VERTEX_SHADER_SRC, FRAGMENT_SHADER_SRC);
-    gl.useProgram(prog);
-
-    // Fullscreen triangle-strip quad [-1, 1]^2
     var quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-      gl.STATIC_DRAW
-    );
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
-    var aPosLoc = gl.getAttribLocation(prog, "a_pos");
-    gl.enableVertexAttribArray(aPosLoc);
-    gl.vertexAttribPointer(aPosLoc, 2, gl.FLOAT, false, 0, 0);
-
-    var locs = {
-      starmap: gl.getUniformLocation(prog, "u_starmap"),
-      airglow: gl.getUniformLocation(prog, "u_airglow"),
-      texel: gl.getUniformLocation(prog, "u_texel"),
-      aspect: gl.getUniformLocation(prog, "u_aspect"),
-      ha: gl.getUniformLocation(prog, "u_ha"),
-      sinLat: gl.getUniformLocation(prog, "u_sinLat"),
-      cosLat: gl.getUniformLocation(prog, "u_cosLat"),
-      camRight: gl.getUniformLocation(prog, "u_camRight"),
-      camUp: gl.getUniformLocation(prog, "u_camUp"),
-      camFwd: gl.getUniformLocation(prog, "u_camFwd"),
-      tanHalfHFOV: gl.getUniformLocation(prog, "u_tanHalfHFOV")
+    function U(prog, names) {
+      var o = {};
+      names.forEach(function (n) { o[n] = gl.getUniformLocation(prog, "u_" + n); });
+      return o;
+    }
+    var common = ["aspect", "lst", "sinLat", "cosLat", "camRight", "camUp", "camFwd", "tanHalfHFOV", "horizonSin"];
+    var skyU = U(skyProg, common.concat(["milky", "milkyGain"]));
+    var starU = U(starProg, common.concat(["px", "time", "starGain"]));
+    var skyA = { pos: gl.getAttribLocation(skyProg, "a_pos") };
+    var starA = {
+      eq: gl.getAttribLocation(starProg, "a_eq"),
+      mag: gl.getAttribLocation(starProg, "a_mag"),
+      col: gl.getAttribLocation(starProg, "a_col"),
+      seed: gl.getAttribLocation(starProg, "a_seed")
     };
 
-    // Precompute static Sinai camera & astronomical uniforms
     var latRad = (SINAI_LAT_DEG * Math.PI) / 180.0;
     var azRad = (CAM_AZ_DEG * Math.PI) / 180.0;
     var pitchRad = (CAM_PITCH_DEG * Math.PI) / 180.0;
-    var tanHalfHFOV = Math.tan(((HFOV_DEG * Math.PI) / 180.0) * 0.5);
-
     var sinAz = Math.sin(azRad), cosAz = Math.cos(azRad);
     var sinP = Math.sin(pitchRad), cosP = Math.cos(pitchRad);
+    var cam = {
+      right: [cosAz, 0.0, -sinAz],
+      up: [-sinAz * sinP, cosP, -cosAz * sinP],
+      fwd: [sinAz * cosP, sinP, cosAz * cosP]
+    };
+    var tanHalfHFOV = Math.tan(((HFOV_DEG * Math.PI) / 180.0) * 0.5);
 
-    gl.uniform1f(locs.sinLat, Math.sin(latRad));
-    gl.uniform1f(locs.cosLat, Math.cos(latRad));
-    gl.uniform3f(locs.camRight, cosAz, 0.0, -sinAz);
-    gl.uniform3f(locs.camUp, -sinAz * sinP, cosP, -cosAz * sinP);
-    gl.uniform3f(locs.camFwd, sinAz * cosP, sinP, cosAz * cosP);
-    gl.uniform1f(locs.tanHalfHFOV, tanHalfHFOV);
-    gl.uniform1i(locs.starmap, 0);
-    gl.uniform1i(locs.airglow, 1);
+    function setCommon(u) {
+      gl.uniform1f(u.sinLat, Math.sin(latRad));
+      gl.uniform1f(u.cosLat, Math.cos(latRad));
+      gl.uniform3fv(u.camRight, cam.right);
+      gl.uniform3fv(u.camUp, cam.up);
+      gl.uniform3fv(u.camFwd, cam.fwd);
+      gl.uniform1f(u.tanHalfHFOV, tanHalfHFOV);
+      gl.uniform1f(u.horizonSin, HORIZON_SIN);
+    }
+    gl.useProgram(skyProg);
+    setCommon(skyU);
+    gl.uniform1i(skyU.milky, 0);
+    gl.uniform1f(skyU.milkyGain, 0.72);
+    gl.useProgram(starProg);
+    setCommon(starU);
+    gl.uniform1f(starU.starGain, 1.6);
 
-    var starmapTex = null;
-    var airglowTex = null;
+    var milkyTex = null, starBuf = null, starCount = 0;
     var ready = false;
     var currentAspect = 1376.0 / 768.0;
+    var lst0 = (START_LST_HOURS / 24.0) * Math.PI * 2.0;
+    var t0 = performance.now();
 
     function resizeCanvas() {
       var rect = canvas.getBoundingClientRect();
       if (rect.width < 2 || rect.height < 2) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 3);
-      var targetW = Math.max(2, Math.round(rect.width * dpr));
-      var targetH = Math.max(2, Math.round(rect.height * dpr));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       var maxDim = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 4096;
-      targetW = Math.min(targetW, maxDim);
-      targetH = Math.min(targetH, maxDim);
-
-      if (canvas.width !== targetW || canvas.height !== targetH) {
-        canvas.width = targetW;
-        canvas.height = targetH;
+      var w = Math.min(maxDim, Math.max(2, Math.round(rect.width * dpr)));
+      var h = Math.min(maxDim, Math.max(2, Math.round(rect.height * dpr)));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
       }
       currentAspect = rect.width / rect.height;
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -238,7 +309,6 @@
       var tex = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeatS ? gl.REPEAT : gl.CLAMP_TO_EDGE);
@@ -247,39 +317,41 @@
       return tex;
     }
 
-    var maxTexSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
-    var primaryStarmapUrl =
-      maxTexSize >= 8192
-        ? "assets/nasa_starmap_equirect.webp"
-        : "assets/nasa_starmap_equirect_4k.webp";
-
-    var starmapPromise = loadImagePromise(primaryStarmapUrl).catch(function () {
-      return loadImagePromise("assets/nasa_starmap_equirect_4k.webp");
-    });
-    var airglowPromise = loadImagePromise("assets/sinai_airglow_base.webp");
+    function uploadStars(data) {
+      var rows = data.d;
+      var n = rows.length;
+      var arr = new Float32Array(n * 8);
+      for (var i = 0; i < n; i++) {
+        var ra = rows[i][0], dec = rows[i][1], mag = rows[i][2], k = rows[i][3] * 100;
+        var cd = Math.cos(dec);
+        var rgb = tempToRgb(k || 5800);
+        var o = i * 8;
+        arr[o] = cd * Math.cos(ra);
+        arr[o + 1] = cd * Math.sin(ra);
+        arr[o + 2] = Math.sin(dec);
+        arr[o + 3] = mag;
+        arr[o + 4] = rgb[0];
+        arr[o + 5] = rgb[1];
+        arr[o + 6] = rgb[2];
+        arr[o + 7] = ((i * 2654435761) % 1000) / 1000; // 반짝임 박자를 별마다 다르게
+      }
+      starBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, starBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+      starCount = n;
+    }
 
     var onReadyCallback = null;
-
-    Promise.all([starmapPromise, airglowPromise])
-      .then(function (imgs) {
-        var starImg = imgs[0];
-        var airImg = imgs[1];
-        var isPOT =
-          (starImg.naturalWidth & (starImg.naturalWidth - 1)) === 0 &&
-          (starImg.naturalHeight & (starImg.naturalHeight - 1)) === 0;
-
-        starmapTex = uploadTexture(0, starImg, isPOT);
-        airglowTex = uploadTexture(1, airImg, false);
-
-        gl.useProgram(prog);
-        gl.uniform2f(locs.texel, 1.0 / starImg.naturalWidth, 1.0 / starImg.naturalHeight);
-
+    Promise.all([loadImagePromise(MILKY_URL), loadStars(STAR_URL)])
+      .then(function (res) {
+        var mw = res[0];
+        var pot = (mw.naturalWidth & (mw.naturalWidth - 1)) === 0 && (mw.naturalHeight & (mw.naturalHeight - 1)) === 0;
+        milkyTex = uploadTexture(0, mw, pot);
+        uploadStars(res[1]);
         resizeCanvas();
         ready = true;
         widgetEl.classList.add("webgl-ready");
-        if (typeof onReadyCallback === "function") {
-          onReadyCallback();
-        }
+        if (typeof onReadyCallback === "function") onReadyCallback();
       })
       .catch(function () {
         widgetEl.classList.remove("webgl-ready");
@@ -288,23 +360,51 @@
 
     function renderAtPhase(phaseRad) {
       if (!ready) return;
-      gl.useProgram(prog);
+      var lst = lst0 + phaseRad;
+      var px = Math.max(1.0, canvas.width / 1700.0);
+      var time = (performance.now() - t0) * 0.001;
+
+      // 1) 은하수와 지평선 빛
+      gl.disable(gl.BLEND);
+      gl.useProgram(skyProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(skyA.pos);
+      gl.vertexAttribPointer(skyA.pos, 2, gl.FLOAT, false, 0, 0);
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, starmapTex);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, airglowTex);
-      gl.uniform1f(locs.aspect, currentAspect);
-      gl.uniform1f(locs.ha, INITIAL_LST_RAD + phaseRad);
+      gl.bindTexture(gl.TEXTURE_2D, milkyTex);
+      gl.uniform1f(skyU.aspect, currentAspect);
+      gl.uniform1f(skyU.lst, lst);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.disableVertexAttribArray(skyA.pos);
+
+      // 2) 별 (빛을 더해 그려요)
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(starProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, starBuf);
+      var stride = 8 * 4;
+      gl.enableVertexAttribArray(starA.eq);
+      gl.vertexAttribPointer(starA.eq, 3, gl.FLOAT, false, stride, 0);
+      gl.enableVertexAttribArray(starA.mag);
+      gl.vertexAttribPointer(starA.mag, 1, gl.FLOAT, false, stride, 12);
+      gl.enableVertexAttribArray(starA.col);
+      gl.vertexAttribPointer(starA.col, 3, gl.FLOAT, false, stride, 16);
+      gl.enableVertexAttribArray(starA.seed);
+      gl.vertexAttribPointer(starA.seed, 1, gl.FLOAT, false, stride, 28);
+      gl.uniform1f(starU.aspect, currentAspect);
+      gl.uniform1f(starU.lst, lst);
+      gl.uniform1f(starU.px, px);
+      gl.uniform1f(starU.time, time);
+      gl.drawArrays(gl.POINTS, 0, starCount);
+      gl.disableVertexAttribArray(starA.eq);
+      gl.disableVertexAttribArray(starA.mag);
+      gl.disableVertexAttribArray(starA.col);
+      gl.disableVertexAttribArray(starA.seed);
     }
 
     return {
-      isReady: function () {
-        return ready;
-      },
-      onReady: function (cb) {
-        onReadyCallback = cb;
-      },
+      isReady: function () { return ready; },
+      onReady: function (cb) { onReadyCallback = cb; },
       resize: resizeCanvas,
       render: renderAtPhase
     };
@@ -315,232 +415,92 @@
 
     var canvas = widgetEl.querySelector(".amb-sinai-webgl-canvas");
     var wheelEl = widgetEl.querySelector(".amb-sinai-sky-wheel");
-    var statusReadout = document.getElementById("sinai-status-readout");
-    var modeReadout = document.getElementById("sinai-mode-readout");
-    var dockEl = document.getElementById("sinai-control-dock");
-    var dockToggleBtn = document.getElementById("sinai-dock-toggle");
-    var speedButtons = document.querySelectorAll("[data-sinai-speed]");
-    var modeButtons = document.querySelectorAll("[data-sinai-mode]");
-
-    var reducedMotionQuery = window.matchMedia
-      ? window.matchMedia("(prefers-reduced-motion: reduce)")
-      : { matches: false };
+    var reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
     var state = {
-      targetSpeedSec: DEFAULT_PERIOD_SEC, // 300 | 120 | 15
-      userPaused: Boolean(reducedMotionQuery.matches),
-      userOverrodeReducedMotion: false,
+      periodSec: DEFAULT_PERIOD_SEC,
+      userPaused: false,
       inViewport: true,
       pageVisible: !document.hidden,
-      mode: "artwork",
       phaseRad: 0.0,
       lastTimeMs: null,
       rafId: 0
     };
 
-    var webglRenderer = null;
+    var renderer = null;
     try {
-      if (canvas) {
-        webglRenderer = createWebGLSkyRenderer(canvas, widgetEl);
-      }
+      if (canvas) renderer = createWebGLSkyRenderer(canvas, widgetEl);
     } catch (_err) {
-      webglRenderer = null;
+      renderer = null;
     }
+    if (!renderer) widgetEl.classList.add("webgl-fallback");
 
-    if (!webglRenderer) {
-      widgetEl.classList.add("webgl-fallback");
+    function rotating() {
+      return !state.userPaused && !reducedMotionQuery.matches;
     }
-
-    function isEffectivelyPaused() {
-      return (
-        state.userPaused ||
-        !state.inViewport ||
-        !state.pageVisible ||
-        (reducedMotionQuery.matches && !state.userOverrodeReducedMotion)
-      );
+    function active() {
+      return state.inViewport && state.pageVisible;
     }
 
     function tick(nowMs) {
       state.rafId = 0;
-      if (isEffectivelyPaused()) {
-        state.lastTimeMs = null;
-        return;
-      }
-
-      if (state.lastTimeMs !== null) {
-        var dtSec = Math.min(0.25, Math.max(0.0, (nowMs - state.lastTimeMs) * 0.001));
-        var omega = (Math.PI * 2.0) / state.targetSpeedSec;
-        state.phaseRad = (state.phaseRad + omega * dtSec) % (Math.PI * 2.0);
+      if (!active()) { state.lastTimeMs = null; return; }
+      if (rotating() && state.lastTimeMs !== null) {
+        var dt = Math.min(0.25, Math.max(0.0, (nowMs - state.lastTimeMs) * 0.001));
+        state.phaseRad = (state.phaseRad + ((Math.PI * 2.0) / state.periodSec) * dt) % (Math.PI * 2.0);
       }
       state.lastTimeMs = nowMs;
-
-      if (webglRenderer && webglRenderer.isReady()) {
-        webglRenderer.render(state.phaseRad);
-      }
-
+      if (renderer && renderer.isReady()) renderer.render(state.phaseRad);
+      // 별이 멈춰 있어도(움직임 줄이기 설정) 반짝임은 이어지게 계속 그려요
       state.rafId = window.requestAnimationFrame(tick);
     }
 
-    function syncFallbackWheel() {
-      if (!wheelEl || typeof wheelEl.getAnimations !== "function") return;
-      var anims = wheelEl.getAnimations();
-      if (!anims || !anims.length) return;
-      var anim = anims[0];
-      var rate = DEFAULT_PERIOD_SEC / state.targetSpeedSec;
-      if (typeof anim.updatePlaybackRate === "function") {
-        anim.updatePlaybackRate(rate);
-      } else {
-        anim.playbackRate = rate;
-      }
-      if (isEffectivelyPaused()) {
-        anim.pause();
-      } else {
-        anim.play();
-      }
-    }
-
     function syncPlayback() {
-      var paused = isEffectivelyPaused();
-      widgetEl.classList.toggle("is-paused", paused);
-
-      if (webglRenderer) {
-        if (webglRenderer.isReady()) {
-          webglRenderer.render(state.phaseRad);
-        }
-        if (!paused && !state.rafId) {
+      widgetEl.classList.toggle("is-paused", !rotating());
+      if (renderer) {
+        if (active() && !state.rafId) {
           state.lastTimeMs = null;
           state.rafId = window.requestAnimationFrame(tick);
-        } else if (paused && state.rafId) {
+        } else if (!active() && state.rafId) {
           window.cancelAnimationFrame(state.rafId);
           state.rafId = 0;
           state.lastTimeMs = null;
         }
-      } else {
-        syncFallbackWheel();
-      }
-
-      if (statusReadout) {
-        if (reducedMotionQuery.matches && !state.userOverrodeReducedMotion && state.userPaused) {
-          statusReadout.textContent = "모션감소 정지";
-        } else if (!state.inViewport) {
-          statusReadout.textContent = "화면이탈 자동정지";
-        } else if (state.userPaused) {
-          statusReadout.textContent = "일시정지됨";
-        } else {
-          statusReadout.textContent = state.targetSpeedSec + "s / 1회전";
+      } else if (wheelEl && typeof wheelEl.getAnimations === "function") {
+        var anims = wheelEl.getAnimations();
+        if (anims && anims.length) {
+          if (rotating() && active()) anims[0].play(); else anims[0].pause();
         }
       }
-
-      speedButtons.forEach(function (btn) {
-        var val = btn.getAttribute("data-sinai-speed");
-        var active = state.userPaused ? val === "pause" : Number(val) === state.targetSpeedSec;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
     }
 
-    if (webglRenderer) {
-      webglRenderer.onReady(function () {
-        webglRenderer.render(state.phaseRad);
+    if (renderer) {
+      renderer.onReady(function () {
+        renderer.render(state.phaseRad);
         syncPlayback();
       });
-
-      if ("ResizeObserver" in window) {
-        var ro = new ResizeObserver(function () {
-          webglRenderer.resize();
-          if (webglRenderer.isReady()) {
-            webglRenderer.render(state.phaseRad);
-          }
-        });
-        ro.observe(canvas);
-      } else {
-        window.addEventListener("resize", function () {
-          webglRenderer.resize();
-          if (webglRenderer.isReady()) {
-            webglRenderer.render(state.phaseRad);
-          }
-        });
-      }
+      var onResize = function () {
+        renderer.resize();
+        if (renderer.isReady()) renderer.render(state.phaseRad);
+      };
+      if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(canvas);
+      else window.addEventListener("resize", onResize);
     }
 
-    function setSpeed(speedSpec, fromUserTap) {
-      if (fromUserTap && reducedMotionQuery.matches) {
-        state.userOverrodeReducedMotion = speedSpec !== "pause";
-      }
-      if (speedSpec === "pause") {
-        state.userPaused = true;
-      } else {
-        var sec = Number(speedSpec);
-        if (sec > 0) {
-          state.targetSpeedSec = sec;
-          state.userPaused = false;
-        }
-      }
-      syncPlayback();
-    }
-
-    function setMode(mode) {
-      var nextMode = mode === "catalog" ? "catalog" : "artwork";
-      state.mode = nextMode;
-      document.body.classList.toggle("mode-artwork", nextMode === "artwork");
-      document.body.classList.toggle("mode-catalog", nextMode === "catalog");
-
-      if (modeReadout) {
-        modeReadout.textContent = nextMode === "catalog" ? "도록 헤더 (0.28)" : "원화 100%";
-      }
-
-      modeButtons.forEach(function (btn) {
-        var active = btn.getAttribute("data-sinai-mode") === nextMode;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-    }
-
-    speedButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setSpeed(btn.getAttribute("data-sinai-speed"), true);
-      });
-    });
-
-    modeButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setMode(btn.getAttribute("data-sinai-mode"));
-      });
-    });
-
-    if (dockToggleBtn && dockEl) {
-      dockToggleBtn.addEventListener("click", function () {
-        var collapsed = dockEl.classList.toggle("is-collapsed");
-        dockToggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      });
-    }
-
-    var onReducedMotionChange = function (e) {
-      state.userOverrodeReducedMotion = false;
-      state.userPaused = Boolean(e.matches);
-      syncPlayback();
-    };
-    if (typeof reducedMotionQuery.addEventListener === "function") {
-      reducedMotionQuery.addEventListener("change", onReducedMotionChange);
-    } else if (typeof reducedMotionQuery.addListener === "function") {
-      reducedMotionQuery.addListener(onReducedMotionChange);
-    }
+    var onMotionChange = function () { syncPlayback(); };
+    if (typeof reducedMotionQuery.addEventListener === "function") reducedMotionQuery.addEventListener("change", onMotionChange);
+    else if (typeof reducedMotionQuery.addListener === "function") reducedMotionQuery.addListener(onMotionChange);
 
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.target === widgetEl) {
-              state.inViewport = entry.isIntersecting && entry.intersectionRatio > 0.01;
-              syncPlayback();
-            }
-          });
-        },
-        { threshold: [0, 0.02, 0.1] }
-      );
-      io.observe(widgetEl);
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.target === widgetEl) {
+            state.inViewport = e.isIntersecting && e.intersectionRatio > 0.01;
+            syncPlayback();
+          }
+        });
+      }, { threshold: [0, 0.02, 0.1] }).observe(widgetEl);
     }
-
     document.addEventListener("visibilitychange", function () {
       state.pageVisible = !document.hidden;
       syncPlayback();
@@ -549,33 +509,20 @@
     syncPlayback();
 
     return {
-      setSpeed: function (s) {
-        setSpeed(s, true);
-      },
-      setMode: setMode,
-      pause: function () {
-        setSpeed("pause", true);
-      },
-      resume: function () {
-        setSpeed(state.targetSpeedSec, true);
-      }
+      pause: function () { state.userPaused = true; syncPlayback(); },
+      resume: function () { state.userPaused = false; syncPlayback(); },
+      setPeriod: function (sec) { if (sec > 0) state.periodSec = sec; },
+      setPhase: function (rad) { state.phaseRad = rad; if (renderer && renderer.isReady()) renderer.render(rad); }
     };
   }
 
   function boot() {
     var widget = document.querySelector('[data-amb-module="amb_sinai_night_sky"]');
-    if (widget) {
-      window.ambSinaiInstance = initSinaiModule(widget);
-    }
+    if (widget) window.ambSinaiInstance = initSinaiModule(widget);
   }
 
-  window.AmbSinaiNightSky = {
-    init: initSinaiModule
-  };
+  window.AmbSinaiNightSky = { init: initSinaiModule, tonightLstRad: tonightLstRad };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
