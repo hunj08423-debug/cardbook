@@ -22,6 +22,7 @@
  *   데이터 절약 모드나 느린 연결(2G·3G)에서는 기본 판만 써요. 창고 파일을 못 열면 기본 판으로 돌아가요.
  *   '크게 보기'에서 전체 화면 단추를 누르면 그 화면에 맞는 판으로 바꿔요(AI 상상도 표시도 함께 커져요).
  *   창고 주소와 판 목록은 data/veo-clips.json 의 hd, 영상마다 쓰는 이름은 clips.*.hd 와 아래 BANNER 의 hd 예요.
+ *   원본이 1080p라서 판이 다른 영상은 hd.tiersFor 에 그 영상의 판 목록을 따로 적어요(예: veo-18 은 720·1080).
  * 소리와 원본 길이 (2026-12-01): '크게 보기'는 언제나 창고의 큰 판(720p 이상)을 써요. 큰 판에는 Veo가 함께 만든 소리가 들어 있고,
  *   그대로 자른 영상(21~25번)은 원본 길이 그대로예요. 카드 위에서 움직이는 작은 영상은 지금처럼 짧고 조용해요.
  *   소리는 '크게 보기'의 스피커 단추를 눌러야 나요(처음엔 꺼져 있어요). 한 번 켜면 다음 장면으로 넘겨도 켜져 있어요.
@@ -263,8 +264,8 @@
   }
 
   // ── 고화질 판 고르기 (2026-12-01) ──
-  let HD = null;                                        // data/veo-clips.json 의 hd: { base, tiers }
-  const TIER_W = { 720: 1280, 1440: 2560, 2160: 3840 }; // 판마다 가로 화소 수
+  let HD = null;                                        // data/veo-clips.json 의 hd: { base, tiers, tiersFor }
+  const TIER_W = { 720: 1280, 1080: 1920, 1440: 2560, 2160: 3840 }; // 판마다 가로 화소 수
   const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
   function slowNet() {
     const c = navigator.connection;
@@ -275,7 +276,8 @@
   function hdPick(key, need, baseW) {
     baseW = baseW || 960;
     if (!HD || !key || slowNet() || !(need > baseW * 1.05)) return null;
-    const tiers = (Array.isArray(HD.tiers) ? HD.tiers : []).filter(t => TIER_W[t]).sort((a, b) => a - b);
+    const own = HD.tiersFor && HD.tiersFor[key];          // 이 영상만 판이 다르면 그 목록을 써요
+    const tiers = (Array.isArray(own) ? own : Array.isArray(HD.tiers) ? HD.tiers : []).filter(t => TIER_W[t]).sort((a, b) => a - b);
     if (!tiers.length) return null;
     let t = tiers[tiers.length - 1];
     for (const x of tiers) if (TIER_W[x] >= need * 0.95) { t = x; break; }
