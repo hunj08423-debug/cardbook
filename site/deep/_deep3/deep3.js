@@ -133,13 +133,16 @@ $('#openStory').onclick = openStory; $('#openStory2').onclick = openStory; $('#s
 $('#stPrev').onclick = () => { if (sti > 0) { sti--; drawStory(); } };
 $('#stNext').onclick = () => { if (sti < DATA.front.length - 1) { sti++; drawStory(); } else { closeStory(); achieve(1); check(); } };
 
-/* 장면을 지나며 */
+/* 장면을 지나며 · 2026-12-01: 화면보다 훨씬 긴 장면은 한꺼번에 35%가 보이지 않아 영영 안 나타날 수 있어서,
+   장면이 화면 높이의 35%를 채워도 나타나게 해요(작은 화면·가로 화면) */
 const obs = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
+  const vh = (en.rootBounds && en.rootBounds.height) || innerHeight;
+  if (en.intersectionRatio < 0.35 && en.intersectionRect.height < vh * 0.35) return;
   en.target.classList.add('in');
   const id = en.target.dataset.sc || (en.target.id === 'imagine' ? 'imagine' : null);
   if (id && !P.seen[id]) { P.seen[id] = true; save(); check(); }
-}), {threshold: 0.35});
+}), {threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35]});
 $$('.sc').forEach(s => obs.observe(s)); obs.observe($('#imagine'));
 /* 발견의 순간: 불을 끈다 */
 $$('.sc.night').forEach(night => new IntersectionObserver(es => es.forEach(en => document.body.classList.toggle('dim', en.isIntersecting && en.intersectionRatio > 0.3 && !document.body.classList.contains('daylight'))), {threshold: [0, 0.3, 0.6]}).observe(night));
@@ -1647,7 +1650,7 @@ $$('.qcard').forEach(c => {   // 쪽의 물음 카드: 답 보기 · 영화로 �
     const film = kind === 'q' && (x.film || []).length ? `<p class="qxs-gop"><button type="button" class="qxs-film" data-q="${i}">▶ 영화로 보기${x.flen ? ' · ' + esc(x.flen) : ''}</button></p>` : '';
     const nx = nextOf(kind, i);
     inner.innerHTML =
-      `<div class="qxs-img"><img src="${esc(x.img.u)}" alt="${esc(x.img.alt)}"${x.pos ? ` style="object-position:${esc(x.pos)}"` : ''}></div>` +
+      `<div class="qxs-img"><img src="${esc(x.img.u)}" alt="${esc(x.img.alt)}"${x.pos ? ` style="object-position:${esc(x.pos)}"` : ''}>${x.img.ai ? '<span class="ai-tag">AI 상상도</span>' : ''}</div>` +
       `<button type="button" class="qxs-x" aria-label="닫기">✕</button>` +
       `<div class="qxs-b"><p class="qxs-k">${head}</p><h3 id="qxsQ">${esc(x.q)}</h3><div class="qxs-a">${x.a.map(p => `<p>${p}</p>`).join('')}</div>` +
       seeBox(x) + film +
@@ -1721,6 +1724,26 @@ document.addEventListener('click', ev => { try {
   const d = a.closest('dialog');
   if (d && d.open) { d.close(); setTimeout(go, 80); } else go();
 } catch (x) {} });
+
+/* 사진 틀: 불러오는 동안 옅은 바탕(wait), 못 불러오면 짧은 안내(fail) · 2026-11-30
+   틀 바탕이 거의 검은색이라, 사진이 늦게 뜨면 깨진 칸처럼 보였어요. ‘○째 장면 다시 보기’로 건너뛸 때는 그 장면 사진을 바로 불러오기 시작해요. */
+(function(){ try {
+  const MSG = '사진을 불러오지 못했어요 · 새로 고침해 보세요';
+  document.querySelectorAll('.ph .frame > img').forEach(img => {
+    const fr = img.parentElement;
+    const ok = () => { fr.classList.remove('wait', 'fail'); };
+    const bad = () => { fr.classList.remove('wait'); fr.classList.add('fail'); fr.setAttribute('data-msg', MSG); };
+    if (img.complete) { if (!img.naturalWidth && !/\.svg(\?|#|$)/i.test(img.currentSrc || img.src)) bad(); return; }
+    fr.classList.add('wait');
+    img.addEventListener('load', ok, {once: true});
+    img.addEventListener('error', bad, {once: true});
+  });
+  document.addEventListener('click', ev => { try {
+    const a = ev.target && ev.target.closest ? ev.target.closest('a.see-go') : null; if (!a) return;
+    const el = document.getElementById(a.dataset.sc === 'front' ? 'lcard' : 'sc-' + a.dataset.sc); if (!el) return;
+    el.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  } catch (x) {} }, true);
+} catch (x) {} })();
 
 initMods();
 bigInit();
