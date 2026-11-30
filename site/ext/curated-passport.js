@@ -705,7 +705,7 @@
         <span class="sister-foot-dot" aria-hidden="true">·</span>
         <a class="sister-foot-a" href="${esc(resolveStudyHref('diagrams/index.html'))}">3초 직관 도해</a>
         <span class="sister-foot-dot" aria-hidden="true">·</span>
-        <a class="sister-foot-a" href="${esc(resolveStudyHref('sinai-sky/index.html'))}">시나이 4K 밤하늘</a>
+        <a class="sister-foot-a" href="${esc(resolveStudyHref('exhibit/sinai.html'))}">시나이 광야의 밤</a>
         <span class="sister-foot-dot" aria-hidden="true">|</span>
         <span class="sister-foot-k">이웃 서재</span>
         ${spaces.map((sp, i) => `${i > 0 ? '<span class="sister-foot-dot" aria-hidden="true">·</span>' : ''}<a class="sister-foot-a" href="${esc(resolveSisterHref(sp.href))}">${esc(sp.title)}</a>`).join('')}

@@ -136,6 +136,7 @@
       "fit": "contain",
       "alt": "성당 천장 구멍으로 들어온 햇빛이 바닥 줄 위에 떨어지는 그림",
       "clip": "veo-08",
+      "face": "face-cassini.webp",
       "tryHref": "science-labs/lab_14.html",
       "tryLabel": "미리 해 보기",
       "what": "성당 바닥에 긴 줄을 긋고, 천장의 작은 구멍으로 들어온 햇빛을 재던 천문학자예요.",
@@ -162,6 +163,7 @@
       "img": "lab-18.webp",
       "alt": "타원 궤도를 도는 행성 실험 화면",
       "clip": "veo-09",
+      "face": "face-kepler.webp",
       "tryHref": "science-labs/lab_18.html",
       "tryLabel": "미리 해 보기",
       "what": "행성이 동그라미가 아니라 조금 길쭉한 타원을 그리며 돈다는 것을 찾아냈어요.",
@@ -176,7 +178,8 @@
       "review": "전문가 검수 전",
       "kind": [
         "서재",
-        "실험"
+        "실험",
+        "영상"
       ],
       "era": "1627–1691",
       "place": "영국",
@@ -186,6 +189,8 @@
       "meta": "1627–1691 · 영국",
       "img": "lab-19.webp",
       "alt": "J자 유리관 공기 실험 화면",
+      "clip": "veo-22",
+      "face": "face-boyle.webp",
       "tryHref": "science-labs/lab_19.html",
       "tryLabel": "미리 해 보기",
       "what": "공기를 누르면 부피가 줄어든다는 것을 실험으로 보여 준 과학자예요.",
@@ -221,7 +226,8 @@
       "review": "전문가 검수 전",
       "kind": [
         "그림 설명",
-        "실험"
+        "실험",
+        "영상"
       ],
       "era": "기원전 700년 무렵",
       "place": "예루살렘",
@@ -276,6 +282,7 @@
       "meta": "기원전 700년 무렵 · 예루살렘",
       "img": "lab-01.webp",
       "alt": "구불구불한 터널 물길 실험 화면",
+      "clip": "veo-23",
       "href": "exhibit/siloam-tunnel.html",
       "go": "그림으로 먼저 보기",
       "tryHref": "science-labs/lab_01.html",
@@ -293,7 +300,8 @@
       "review": "전문가 검수 전",
       "kind": [
         "그림 설명",
-        "실험"
+        "실험",
+        "영상"
       ],
       "era": "1세기",
       "place": "지중해",
@@ -347,6 +355,7 @@
       "meta": "1세기 · 지중해",
       "img": "lab-02.webp",
       "alt": "바람을 받는 돛배 실험 화면",
+      "clip": "veo-24",
       "href": "exhibit/grain-ship.html",
       "go": "그림으로 먼저 보기",
       "tryHref": "science-labs/lab_02.html",
@@ -364,7 +373,8 @@
       "review": "전문가 검수 전",
       "kind": [
         "그림 설명",
-        "실험"
+        "실험",
+        "영상"
       ],
       "era": "",
       "place": "쿰란 동굴",
@@ -404,6 +414,7 @@
       "meta": "쿰란 동굴",
       "img": "lab-03.webp",
       "alt": "양피지 위 글자를 비추는 돋보기 실험 화면",
+      "clip": "veo-25",
       "href": "exhibit/scroll-light.html",
       "go": "그림으로 먼저 보기",
       "tryHref": "science-labs/lab_03.html",
@@ -698,7 +709,8 @@
       "review": "전문가 검수 전",
       "kind": [
         "그림 설명",
-        "실험"
+        "실험",
+        "영상"
       ],
       "era": "다윗 시대",
       "place": "이스라엘",
@@ -758,6 +770,7 @@
       "meta": "다윗 시대 · 이스라엘",
       "img": "lab-07.webp",
       "alt": "줄을 튕기는 수금 실험 화면",
+      "clip": "veo-21",
       "href": "exhibit/kinnor.html",
       "go": "그림으로 먼저 보기",
       "tryHref": "science-labs/lab_07.html",
@@ -1220,15 +1233,27 @@
           "label": "출애굽기 19장"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "SRTM 지형 자료 (미국 지질조사국 제공, AWS Terrain Tiles)",
+          "url": "https://registry.opendata.aws/terrain-tiles/"
+        },
+        {
+          "name": "예일 밝은 별 목록 5판 (BSC5)",
+          "url": "https://tdc-www.harvard.edu/catalogs/bsc5.html"
+        },
+        {
+          "name": "NASA SVS #4851 Deep Star Maps 2020",
+          "url": "https://svs.gsfc.nasa.gov/4851"
+        }
+      ],
       "title": "시나이 광야의 밤",
       "meta": "출애굽기 19장 · 시나이 반도",
       "img": "sinai.webp",
-      "alt": "별이 가득한 광야의 밤과 바위산",
-      "ai": true,
+      "alt": "라하 평원에서 바라본 시나이 산 북쪽 봉우리와 은하수",
       "href": "exhibit/sinai.html",
       "go": "밤하늘 보기",
-      "what": "모세가 십계명을 받은 시나이 산 일대의 밤하늘이에요. 별은 NASA 별 지도로 맞췄고, 산은 상상해 그렸어요."
+      "what": "이스라엘 백성이 진을 쳤던 곳으로 전해지는 라하 평원에서 본 밤하늘이에요. 산은 실제 지형 자료로, 별은 실제 별 목록으로 그렸어요."
     },
     {
       "id": "journey",
