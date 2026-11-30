@@ -3786,7 +3786,7 @@
         css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=7';
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=13';
+        s.src = 'ext/exhibit-halls.js?v=14';
         s.onload = () => (window.ExhibitHalls ? resolve(window.ExhibitHalls) : reject(new Error('no ExhibitHalls')));
         s.onerror = () => reject(new Error('load failed'));
         document.head.appendChild(s);

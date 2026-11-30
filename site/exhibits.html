@@ -116,12 +116,14 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
   // 고화질 판 (2026-12-01): ext/exhibit-halls.js 와 같은 방식으로 골라요.
   // 4K 원본에서 만든 720p · 1440p · 2160p 판이 media.christculture.net(R2 창고)에 있어요. 못 열면 기본 판(가로 960)으로 돌아가요.
   // 영상 칸 크기에 맞춰 고르고, 전체 화면으로 키우면 그 화면에 맞는 판으로 바꿔요. 데이터 절약 모드·느린 연결에서는 기본 판만 써요.
-  var HD = null, TIER_W = { 720: 1280, 1440: 2560, 2160: 3840 };
+  // 원본이 1080p인 영상은 hd.tiersFor 에 따로 적은 판(720·1080)만 써요.
+  var HD = null, TIER_W = { 720: 1280, 1080: 1920, 1440: 2560, 2160: 3840 };
   function dpr() { return Math.min(window.devicePixelRatio || 1, 2); }
   function slowNet() { var c = navigator.connection; return !!(c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''))); }
   function hdPick(key, need) {
     if (!HD || !key || slowNet() || !(need > 960 * 1.05)) return null;
-    var tiers = (Array.isArray(HD.tiers) ? HD.tiers : []).filter(function (t) { return TIER_W[t]; }).sort(function (a, b) { return a - b; });
+    var own = HD.tiersFor && HD.tiersFor[key];
+    var tiers = (Array.isArray(own) ? own : Array.isArray(HD.tiers) ? HD.tiers : []).filter(function (t) { return TIER_W[t]; }).sort(function (a, b) { return a - b; });
     if (!tiers.length) return null;
     var t = tiers[tiers.length - 1];
     for (var i = 0; i < tiers.length; i++) if (TIER_W[tiers[i]] >= need * 0.95) { t = tiers[i]; break; }
