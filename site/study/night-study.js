@@ -4,6 +4,15 @@
  * - Fullscreen API (100vw × 100dvh) + ?fullscreen=1 자동 진입
  * - 진품 사료 디테일 클로즈업 패닝(Ken Burns) + 선택형 Web Audio 어쿠스틱 빗소리·장작불 환경음
  */
+/* 검수 전 안내 창(review-notice.js)도 함께 불러와요 · 2026-11-30 */
+(function () { try {
+  if (window.__cbReviewNotice || document.querySelector('script[data-review-notice]')) return;
+  var me = document.currentScript; if (!me || !me.src) return;
+  var s = document.createElement('script');
+  s.src = new URL('../review-notice.js?v=1', me.src).href;
+  s.setAttribute('data-review-notice', '');
+  (document.head || document.documentElement).appendChild(s);
+} catch (e) {} })();
 (function () {
   'use strict';
 
