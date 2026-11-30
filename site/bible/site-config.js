@@ -28,7 +28,7 @@ window.BIBLE_JOURNEY_SITE = {
     hun: {
       name: "그림과 질문 노트",
       badge: "그림과 질문 노트",
-      url: "https://hunj08423-debug.github.io/hun/",
+      url: "https://note.christculture.net/",
       localPrefix: "/hun/"
     }
   },
