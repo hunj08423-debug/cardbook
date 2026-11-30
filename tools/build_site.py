@@ -120,7 +120,7 @@ HEAD = '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta
 open(os.path.join(deep_dst, 'sinai.html'), 'w', encoding='utf-8').write(HEAD + '<link rel="icon" href="../icon.svg" type="image/svg+xml">\n<link rel="icon" href="../icon-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n</head>\n<body>\n' + dh + '\n</body>\n</html>\n')
 
 # 아이콘, 링크 미리보기 그림, 홈 화면 설정(만드는 법: make_brand.py)
-SITE_URL = 'https://cardbook.hunji08423.workers.dev/'
+SITE_URL = 'https://christculture.net/'
 OG_DESC = '하루 한 편, 기독교 문화와 역사의 이야기를 읽고 카드를 한 장씩 모아 가는 책이에요.'
 for f in os.listdir(os.path.join(SITE, 'brand')):
     shutil.copy2(os.path.join(SITE, 'brand', f), os.path.join(OUT, f))

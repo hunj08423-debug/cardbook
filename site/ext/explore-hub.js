@@ -3783,10 +3783,10 @@
       .then(data => new Promise((resolve, reject) => {
         window.EXHIBIT_DATA = data;
         const css = document.createElement('link');
-        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=5';
+        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=6';
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=11';
+        s.src = 'ext/exhibit-halls.js?v=12';
         s.onload = () => (window.ExhibitHalls ? resolve(window.ExhibitHalls) : reject(new Error('no ExhibitHalls')));
         s.onerror = () => reject(new Error('load failed'));
         document.head.appendChild(s);

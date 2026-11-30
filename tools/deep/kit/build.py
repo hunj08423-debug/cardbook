@@ -55,7 +55,7 @@ def tpl():
     return open(os.path.join(KIT, 'deep3_tpl.html'), encoding='utf-8').read()
 
 PSHARED = 'deep3'          # 미리보기(아티팩트)용 공유 폴더 이름: 아티팩트 서버는 ‘_’로 시작하는 경로를 받지 않아요
-LIVE_DEEP = 'https://cardbook.hunji08423.workers.dev/deep/'   # 미리 보기에서 다른 카드로 가는 길(뒷이야기)
+LIVE_DEEP = 'https://christculture.net/deep/'   # 미리 보기에서 다른 카드로 가는 길(뒷이야기)
 SHARED = '_deep3'            # 모든 깊은 카드가 같이 쓰는 틀 파일(site/deep/_deep3/deep3.css·deep3.js). 본부만 사용자 폴더에 넣어요.
 JS_HEAD = "document.documentElement.classList.add('js');\nconst DATA = /*__DATA__*/null;\n"
 

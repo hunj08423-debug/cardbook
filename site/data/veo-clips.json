@@ -1,41 +1,59 @@
 {
   "note": "준비된 Veo 영상만 적어요. 번호(veo-01~veo-20)는 시트 번호와 같아요. 'b'가 붙은 파일은 15초 판에서 잘라 낸 것이고, 붙지 않은 파일은 1차(4초) 판이에요. 10번과 13번은 1차 판을 써요. 16번(갈릴리 배의 이음새)은 2026년 11월 30일 첫 장면 그림을 먼저 만들고 그 그림에서 따로 만든 판이에요. 같은 날 조립 장면이 더 자연스러운 판으로 다시 만들어 바꿨고, 장면이 갑자기 바뀌기 전인 앞 7.2초만 써요. 21번(다윗의 수금)은 2026년 11월 30일 Flow로 만든 15초 판(밤 바위에 기댄 수금)에서 앞 6.5초를 잘라 낸 것이에요. 22~25번(보일의 J자 관, 실로암 터널, 바울이 탄 곡물선, 사해사본을 지나가는 빛)은 2026년 11월 30일 Flow로 만든 10~15초 판에서 6.5초를 잘라 낸 것이에요. 곡물선(24번)만 1초부터 잘랐어요. 23번(실로암 터널)은 같은 날 등잔을 히스기야 때의 열린 접시 모양으로 고쳐 다시 만든 판이에요.",
+  "hd": {
+    "note": "고화질 판(2026-12-01). 4K 원본에서 사이트 판과 같은 부분을 같은 방식(왕복·겹쳐 잇기·끝에서 어두워지기)으로 잘라 720p·1440p·2160p로 만들어 Cloudflare R2 창고에 두었어요. 주소는 base + 이름 + \"-\" + 판 + \".mp4\" 예요(예: veo-01-1440.mp4). 화면 크기에 맞는 판을 고르고, 못 열면 src(사이트 안 기본 판)로 돌아가요. 10·13·18번은 4K 원본이 아직 없어서 기본 판만 써요. 배너 세 편(banner-people·arch·rest)도 같은 창고에 있어요.",
+    "base": "https://media.christculture.net/veo/",
+    "tiers": [
+      720,
+      1440,
+      2160
+    ]
+  },
   "clips": {
     "veo-01": {
       "src": "media/veo/veo-01b.mp4",
-      "poster": "media/veo/veo-01b.webp"
+      "poster": "media/veo/veo-01b.webp",
+      "hd": "veo-01"
     },
     "veo-02": {
       "src": "media/veo/veo-02b.mp4",
-      "poster": "media/veo/veo-02b.webp"
+      "poster": "media/veo/veo-02b.webp",
+      "hd": "veo-02"
     },
     "veo-03": {
       "src": "media/veo/veo-03b.mp4",
-      "poster": "media/veo/veo-03b.webp"
+      "poster": "media/veo/veo-03b.webp",
+      "hd": "veo-03"
     },
     "veo-04": {
       "src": "media/veo/veo-04b.mp4",
-      "poster": "media/veo/veo-04b.webp"
+      "poster": "media/veo/veo-04b.webp",
+      "hd": "veo-04"
     },
     "veo-05": {
       "src": "media/veo/veo-05b.mp4",
-      "poster": "media/veo/veo-05b.webp"
+      "poster": "media/veo/veo-05b.webp",
+      "hd": "veo-05"
     },
     "veo-06": {
       "src": "media/veo/veo-06b.mp4",
-      "poster": "media/veo/veo-06b.webp"
+      "poster": "media/veo/veo-06b.webp",
+      "hd": "veo-06"
     },
     "veo-07": {
       "src": "media/veo/veo-07b.mp4",
-      "poster": "media/veo/veo-07b.webp"
+      "poster": "media/veo/veo-07b.webp",
+      "hd": "veo-07"
     },
     "veo-08": {
       "src": "media/veo/veo-08b.mp4",
-      "poster": "media/veo/veo-08b.webp"
+      "poster": "media/veo/veo-08b.webp",
+      "hd": "veo-08"
     },
     "veo-09": {
       "src": "media/veo/veo-09b.mp4",
-      "poster": "media/veo/veo-09b.webp"
+      "poster": "media/veo/veo-09b.webp",
+      "hd": "veo-09"
     },
     "veo-10": {
       "src": "media/veo/veo-10.mp4",
@@ -43,11 +61,13 @@
     },
     "veo-11": {
       "src": "media/veo/veo-11b.mp4",
-      "poster": "media/veo/veo-11b.webp"
+      "poster": "media/veo/veo-11b.webp",
+      "hd": "veo-11"
     },
     "veo-12": {
       "src": "media/veo/veo-12b.mp4",
-      "poster": "media/veo/veo-12b.webp"
+      "poster": "media/veo/veo-12b.webp",
+      "hd": "veo-12"
     },
     "veo-13": {
       "src": "media/veo/veo-13.mp4",
@@ -55,19 +75,23 @@
     },
     "veo-14": {
       "src": "media/veo/veo-14b.mp4",
-      "poster": "media/veo/veo-14b.webp"
+      "poster": "media/veo/veo-14b.webp",
+      "hd": "veo-14"
     },
     "veo-15": {
       "src": "media/veo/veo-15b.mp4",
-      "poster": "media/veo/veo-15b.webp"
+      "poster": "media/veo/veo-15b.webp",
+      "hd": "veo-15"
     },
     "veo-16": {
       "src": "media/veo/veo-16.mp4",
-      "poster": "media/veo/veo-16.webp"
+      "poster": "media/veo/veo-16.webp",
+      "hd": "veo-16"
     },
     "veo-17": {
       "src": "media/veo/veo-17b.mp4",
-      "poster": "media/veo/veo-17b.webp"
+      "poster": "media/veo/veo-17b.webp",
+      "hd": "veo-17"
     },
     "veo-18": {
       "src": "media/veo/veo-18b.mp4",
@@ -75,31 +99,38 @@
     },
     "veo-19": {
       "src": "media/veo/veo-19b.mp4",
-      "poster": "media/veo/veo-19b.webp"
+      "poster": "media/veo/veo-19b.webp",
+      "hd": "veo-19"
     },
     "veo-20": {
       "src": "media/veo/veo-20b.mp4",
-      "poster": "media/veo/veo-20b.webp"
+      "poster": "media/veo/veo-20b.webp",
+      "hd": "veo-20"
     },
     "veo-21": {
       "src": "media/veo/veo-21.mp4",
-      "poster": "media/veo/veo-21.webp"
+      "poster": "media/veo/veo-21.webp",
+      "hd": "veo-21"
     },
     "veo-22": {
       "src": "media/veo/veo-22.mp4",
-      "poster": "media/veo/veo-22.webp"
+      "poster": "media/veo/veo-22.webp",
+      "hd": "veo-22"
     },
     "veo-23": {
       "src": "media/veo/veo-23.mp4",
-      "poster": "media/veo/veo-23.webp"
+      "poster": "media/veo/veo-23.webp",
+      "hd": "veo-23"
     },
     "veo-24": {
       "src": "media/veo/veo-24.mp4",
-      "poster": "media/veo/veo-24.webp"
+      "poster": "media/veo/veo-24.webp",
+      "hd": "veo-24"
     },
     "veo-25": {
       "src": "media/veo/veo-25.mp4",
-      "poster": "media/veo/veo-25.webp"
+      "poster": "media/veo/veo-25.webp",
+      "hd": "veo-25"
     }
   },
   "held": {}

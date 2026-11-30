@@ -94,4 +94,4 @@
 ## 알아 둘 것
 - 위키미디어 API는 2026년부터 요청 수를 제한해요(로그인 없는 요청은 낮은 한도, 동시 3개 이하 권장, 429면 Retry-After). 창이 많을수록 기다림이 늘어요. 묶음 목록을 한 번에 묻는 `--plan-file`/`--fetch-file`을 쓰게 하고, 검색은 웹 검색 도구로 먼저 하게 해요.
 - 허용 도메인(사용자 설정 › 기능): commons.wikimedia.org, upload.wikimedia.org, thumb.wikimedia.org. 화면 점검 스크린샷의 글꼴까지 맞추려면 fonts.googleapis.com, fonts.gstatic.com도.
-- 사용자 기록(localStorage)은 사이트 주소마다 따로예요. 깊은 카드와 카드 책이 같은 주소(cardbook.hunji08423.workers.dev)라 단계가 함께 보여요.
+- 사용자 기록(localStorage)은 사이트 주소마다 따로예요. 깊은 카드와 카드 책이 같은 주소(christculture.net)라 단계가 함께 보여요.
