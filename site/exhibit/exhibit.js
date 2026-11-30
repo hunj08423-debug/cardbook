@@ -1,4 +1,13 @@
 /* 특집 전시 공용 동작: 처음 제목 → 장면, 가만히 있으면 글 숨김, 함께 읽기 서랍, 소리, 전체 화면 */
+/* 검수 전 안내 창(review-notice.js)도 함께 불러와요 · 2026-11-30 */
+(function () { try {
+  if (window.__cbReviewNotice || document.querySelector('script[data-review-notice]')) return;
+  var me = document.currentScript; if (!me || !me.src) return;
+  var s = document.createElement('script');
+  s.src = new URL('../review-notice.js?v=1', me.src).href;
+  s.setAttribute('data-review-notice', '');
+  (document.head || document.documentElement).appendChild(s);
+} catch (e) {} })();
 window.Exhibit = (function () {
   'use strict';
   const body = document.body;

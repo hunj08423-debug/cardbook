@@ -1204,7 +1204,6 @@
       "img": "annunciation-full.webp",
       "iw": 640,
       "ih": 517,
-      "fit": "contain",
       "dark": true,
       "big": "exhibit/art/luke_annunciation.jpg",
       "bigW": 1600,
