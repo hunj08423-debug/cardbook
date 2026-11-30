@@ -265,7 +265,8 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
       var box = document.querySelector('[data-thumb="' + id + '"]');
       if (!c || !box) return;
       var v = document.createElement('video');
-      var hd = hdPick(c.hd, (box.getBoundingClientRect().width || 480) * dpr());
+      // '영상 보기'는 큰 판(720p 이상)을 써요. 소리(아래 조절 막대로 켜요)와 원본 길이가 큰 판에만 있어서예요.
+      var hd = hdPick(c.hd, Math.max((box.getBoundingClientRect().width || 480) * dpr(), 1100));
       if (hd) keepBase(v, c.src);
       v._clip = c;
       v.src = hd ? hd.src : c.src; if (c.poster) v.poster = c.poster;

@@ -22,6 +22,10 @@
  *   데이터 절약 모드나 느린 연결(2G·3G)에서는 기본 판만 써요. 창고 파일을 못 열면 기본 판으로 돌아가요.
  *   '크게 보기'에서 전체 화면 단추를 누르면 그 화면에 맞는 판으로 바꿔요(AI 상상도 표시도 함께 커져요).
  *   창고 주소와 판 목록은 data/veo-clips.json 의 hd, 영상마다 쓰는 이름은 clips.*.hd 와 아래 BANNER 의 hd 예요.
+ * 소리와 원본 길이 (2026-12-01): '크게 보기'는 언제나 창고의 큰 판(720p 이상)을 써요. 큰 판에는 Veo가 함께 만든 소리가 들어 있고,
+ *   그대로 자른 영상(21~25번)은 원본 길이 그대로예요. 카드 위에서 움직이는 작은 영상은 지금처럼 짧고 조용해요.
+ *   소리는 '크게 보기'의 스피커 단추를 눌러야 나요(처음엔 꺼져 있어요). 한 번 켜면 다음 장면으로 넘겨도 켜져 있어요.
+ *   소리가 있는 영상은 clips.*.sound 가 true 예요.
  */
 (function () {
   'use strict';
@@ -82,6 +86,8 @@
   const ICON_PREV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_FS = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_FS_EXIT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_SND_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const ICON_SND_ON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const ICON_NEXT = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -230,7 +236,7 @@
       ${rest}
       <footer class="xh-foot">
         <p>체험과 그림 해설 47가지는 전시관 대신, 그 이야기가 담긴 카드 안에서 만나도록 옮기는 중이에요.</p>
-        <p class="xh-foot-ai">‘AI 상상도’ 표시가 붙은 영상과 그림은 AI(구글 Veo)로 만든 상상도예요. 실제 사진이 아니에요.</p>
+        <p class="xh-foot-ai">‘AI 상상도’ 표시가 붙은 영상과 그림은 AI(구글 Veo)로 만든 상상도예요. 실제 사진이 아니에요. 영상 속 소리도 AI가 함께 만든 소리예요.</p>
       </footer>
     </div>`;
   }
@@ -531,6 +537,33 @@
       if (isFull()) { exitFull(); return; }
       try { const p = (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage); if (p && p.catch) p.catch(() => {}); } catch (e) {}
     }
+    // 소리 (2026-12-01): 처음엔 꺼져 있고, 누르면 켜져요. 켠 상태는 크게 보기를 닫을 때까지 다음 장면에도 이어져요.
+    let soundOn = false;
+    function paintSound() {
+      const b = stage.querySelector('.xh-lb-snd');
+      if (!b) return;
+      b.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      b.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');
+      b.title = soundOn ? '소리 끄기' : '소리 켜기';
+      b.innerHTML = soundOn ? ICON_SND_ON : ICON_SND_OFF;
+    }
+    // 소리를 켠 채로 틀다가 브라우저가 막으면, 소리를 끄고 다시 틀어요.
+    function playLb(v) {
+      v._xhWant = true;
+      let p;
+      try { p = v.play(); } catch (e) { p = null; }
+      if (p && p.catch) p.catch(() => {
+        if (!v.muted && v.isConnected) { v.muted = true; soundOn = false; paintSound(); playSafe(v); }
+      });
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      if (vid) {
+        vid.muted = !soundOn;
+        if (soundOn) { vid.volume = 0.85; if (vid.paused) playLb(vid); }
+      }
+      paintSound();
+    }
     function paintFull() {
       const on = isFull();
       stage.classList.toggle('is-full', on);
@@ -559,17 +592,19 @@
         const box = isFull()
           ? Math.min(screen.width, screen.height * 16 / 9)
           : Math.min(window.innerWidth - (window.innerWidth > 640 ? 144 : 24), window.innerHeight * 0.68 * 16 / 9);
-        const hd = hdPick(clip.hd, box * DPR(), clip.w || 960);
+        // 크게 보기는 화면이 작아도 큰 판(720p 이상)을 써요. 소리와 원본 길이가 큰 판에만 있어서예요.
+        const hd = hdPick(clip.hd, Math.max(box * DPR(), 1100), clip.w || 960);
         setSize(hd ? hd.w : 960, hd ? hd.h : 540);
         const v = newVideo(hd ? hd.src : clip.src, clip.poster, 'xh-lb-video', hd ? clip.src : '');
         v._xhClip = clip;
         v.preload = 'auto';
+        if (clip.sound && soundOn) { v.muted = false; v.removeAttribute('muted'); v.volume = 0.85; }
         if (reduceMotion()) v.controls = true;
         v.addEventListener('loadedmetadata', () => { if (v.videoWidth && v.videoHeight) setSize(v.videoWidth, v.videoHeight); });
         v.addEventListener('click', () => { if (v.paused) playSafe(v); else v.pause(); });
         stage.appendChild(v);
         vid = v;
-        if (!reduceMotion()) playSafe(v);
+        if (!reduceMotion()) playLb(v);
       } else {
         const w = +m.getAttribute('data-big-w') || 1280, h = +m.getAttribute('data-big-h') || 720;
         setSize(w, h);
@@ -584,6 +619,14 @@
       if (m.querySelector('.xh-ai')) stage.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
       const fast = m.getAttribute('data-fast');
       if (fast) stage.insertAdjacentHTML('beforeend', '<span class="xh-ff">빨리 감은 장면</span>');
+      if (clip && clip.sound) {
+        const sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'xh-lb-snd';
+        sb.addEventListener('click', e => { e.stopPropagation(); toggleSound(); });
+        stage.appendChild(sb);
+        paintSound();
+      }
       if (clip && canFull()) {
         const fb = document.createElement('button');
         fb.type = 'button';
@@ -625,6 +668,7 @@
     }
     function cleanup() {
       if (isFull()) exitFull();
+      soundOn = false;
       clearStage();
       document.documentElement.classList.remove('xh-lb-open');
       if (opener && opener.isConnected) { try { opener.focus({ preventScroll: true }); } catch (e) {} }

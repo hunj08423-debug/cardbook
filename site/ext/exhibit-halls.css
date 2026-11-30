@@ -158,6 +158,16 @@ dialog.xh-lb::backdrop { background: rgba(10, 8, 6, 0.95); }
 .xh-lb-stage.is-full > .xh-ai { right: 18px; bottom: 16px; font-size: 13px; padding: 2px 10px; }
 .xh-lb-stage.is-full > .xh-ff { left: 18px; bottom: 16px; }
 .xh-lb-stage.is-full > .xh-lb-fs { top: 16px; right: 18px; }
+/* 소리 단추: 전체 화면 단추 왼쪽 (2026-12-01) */
+.xh-lb-stage > .xh-lb-snd {
+  position: absolute; top: 10px; right: 56px; z-index: 3; display: grid; place-items: center; width: 38px; height: 38px;
+  padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: #fbf6ec;
+  background: rgba(12, 10, 8, 0.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0.8;
+}
+.xh-lb-stage > .xh-lb-snd:only-of-type { right: 10px; }
+.xh-lb-stage > .xh-lb-snd:hover, .xh-lb-stage > .xh-lb-snd:focus-visible, .xh-lb-stage > .xh-lb-snd[aria-pressed="true"] { opacity: 1; background: rgba(12, 10, 8, 0.62); }
+.xh-lb-stage > .xh-lb-snd:focus-visible { outline: 2px solid #f0cf8a; outline-offset: 2px; }
+.xh-lb-stage.is-full > .xh-lb-snd { top: 16px; right: 64px; }
 .xh-lb-cap { padding: 14px 2px 0; }
 .xh-lb-k { margin: 0 0 3px; font: 600 12.5px/1.4 var(--sans); color: #d9b878; }
 .xh-lb-t { margin: 0; font: 700 clamp(20px, 2.6vw, 26px)/1.35 var(--serif); color: #fbf6ec; }
