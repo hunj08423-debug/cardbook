@@ -4,7 +4,7 @@
   "sites": {
     "cardbook": "https://christculture.net/",
     "vcs": "https://hunj08423-debug.github.io/vcs-ko/",
-    "hun": "https://hunj08423-debug.github.io/hun/"
+    "hun": "https://note.christculture.net/"
   },
   "stats": {
     "cardbookTotalCards": 338,
@@ -22926,7 +22926,7 @@
           "book-keller"
         ],
         "path": "?scene=creation",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=creation"
+        "url": "https://note.christculture.net/?scene=creation"
       },
       "war": {
         "id": "war",
@@ -22943,7 +22943,7 @@
           "book-keller"
         ],
         "path": "?scene=war",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=war"
+        "url": "https://note.christculture.net/?scene=war"
       },
       "inerrancy": {
         "id": "inerrancy",
@@ -22959,7 +22959,7 @@
           "fuller-doubt"
         ],
         "path": "?scene=inerrancy",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=inerrancy"
+        "url": "https://note.christculture.net/?scene=inerrancy"
       },
       "hell": {
         "id": "hell",
@@ -22975,7 +22975,7 @@
           "book-keller"
         ],
         "path": "?scene=hell",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=hell"
+        "url": "https://note.christculture.net/?scene=hell"
       },
       "loaves": {
         "id": "loaves",
@@ -22990,7 +22990,7 @@
           "book-keller"
         ],
         "path": "?scene=loaves",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=loaves"
+        "url": "https://note.christculture.net/?scene=loaves"
       },
       "pet": {
         "id": "pet",
@@ -23005,7 +23005,7 @@
           "book-lewis-grief"
         ],
         "path": "?scene=pet",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=pet"
+        "url": "https://note.christculture.net/?scene=pet"
       },
       "prayer": {
         "id": "prayer",
@@ -23021,7 +23021,7 @@
           "art-disclose"
         ],
         "path": "?scene=prayer",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=prayer"
+        "url": "https://note.christculture.net/?scene=prayer"
       },
       "depress": {
         "id": "depress",
@@ -23037,7 +23037,7 @@
           "edu-gatekeeper"
         ],
         "path": "?scene=depress",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=depress"
+        "url": "https://note.christculture.net/?scene=depress"
       },
       "suffer": {
         "id": "suffer",
@@ -23053,7 +23053,7 @@
           "book-keller"
         ],
         "path": "?scene=suffer",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=suffer"
+        "url": "https://note.christculture.net/?scene=suffer"
       },
       "hypo": {
         "id": "hypo",
@@ -23069,7 +23069,7 @@
           "org-mhdata"
         ],
         "path": "?scene=hypo",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=hypo"
+        "url": "https://note.christculture.net/?scene=hypo"
       },
       "women": {
         "id": "women",
@@ -23083,7 +23083,7 @@
           "book-women"
         ],
         "path": "?scene=women",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=women"
+        "url": "https://note.christculture.net/?scene=women"
       },
       "jesa": {
         "id": "jesa",
@@ -23099,7 +23099,7 @@
           "org-faithorder"
         ],
         "path": "?scene=jesa",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=jesa"
+        "url": "https://note.christculture.net/?scene=jesa"
       },
       "identity": {
         "id": "identity",
@@ -23114,7 +23114,7 @@
           "org-109"
         ],
         "path": "?scene=identity",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=identity"
+        "url": "https://note.christculture.net/?scene=identity"
       },
       "tongues": {
         "id": "tongues",
@@ -23128,7 +23128,7 @@
           "bp-spirit"
         ],
         "path": "?scene=tongues",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=tongues"
+        "url": "https://note.christculture.net/?scene=tongues"
       },
       "catholic": {
         "id": "catholic",
@@ -23143,7 +23143,7 @@
           "org-faithorder"
         ],
         "path": "?scene=catholic",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=catholic"
+        "url": "https://note.christculture.net/?scene=catholic"
       },
       "interfaith": {
         "id": "interfaith",
@@ -23158,7 +23158,7 @@
           "book-keller"
         ],
         "path": "?scene=interfaith",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=interfaith"
+        "url": "https://note.christculture.net/?scene=interfaith"
       },
       "cult": {
         "id": "cult",
@@ -23176,7 +23176,7 @@
           "media-hd"
         ],
         "path": "?scene=cult",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=cult"
+        "url": "https://note.christculture.net/?scene=cult"
       },
       "parent": {
         "id": "parent",
@@ -23192,7 +23192,7 @@
           "org-mhdata"
         ],
         "path": "?scene=parent",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=parent"
+        "url": "https://note.christculture.net/?scene=parent"
       },
       "fade": {
         "id": "fade",
@@ -23208,7 +23208,7 @@
           "book-gaanan"
         ],
         "path": "?scene=fade",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=fade"
+        "url": "https://note.christculture.net/?scene=fade"
       },
       "canaan": {
         "id": "canaan",
@@ -23224,7 +23224,7 @@
           "book-rediscover"
         ],
         "path": "?scene=canaan",
-        "url": "https://hunj08423-debug.github.io/hun/?scene=canaan"
+        "url": "https://note.christculture.net/?scene=canaan"
       }
     },
     "hunCourses": {
@@ -23239,7 +23239,7 @@
         "artwork": "「수태고지」 시모네 마르티니·리포 멤미, 1333년 이탈리아 피렌체, 우피치 미술관",
         "passage": "누가복음 1:26~38",
         "path": "advent.html#week1",
-        "url": "https://hunj08423-debug.github.io/hun/advent.html#week1"
+        "url": "https://note.christculture.net/advent.html#week1"
       },
       "advent:week2": {
         "id": "advent:week2",
@@ -23252,7 +23252,7 @@
         "artwork": "「방문」 콘스탄츠의 하인리히 장인(으로 전해짐), 1310~1320년 무렵 호두나무에 채색·금박, 수정 · 미국 뉴욕, 메트로폴리탄 미술관",
         "passage": "누가복음 1:39~45",
         "path": "advent.html#week2",
-        "url": "https://hunj08423-debug.github.io/hun/advent.html#week2"
+        "url": "https://note.christculture.net/advent.html#week2"
       },
       "advent:week3": {
         "id": "advent:week3",
@@ -23265,7 +23265,7 @@
         "artwork": "「그리스도의 탄생」 안드레이 루블료프(로 전해짐), 1405년 무렵 러시아 모스크바, 크렘린 블라고베셴스키 대성당",
         "passage": "누가복음 2:1~7",
         "path": "advent.html#week3",
-        "url": "https://hunj08423-debug.github.io/hun/advent.html#week3"
+        "url": "https://note.christculture.net/advent.html#week3"
       },
       "advent:week4": {
         "id": "advent:week4",
@@ -23278,7 +23278,7 @@
         "artwork": "「그리스도의 탄생과 목자들」 야코포 디 초네와 공방, 1370~1371년 영국 런던, 내셔널 갤러리",
         "passage": "누가복음 2:8~20",
         "path": "advent.html#week4",
-        "url": "https://hunj08423-debug.github.io/hun/advent.html#week4"
+        "url": "https://note.christculture.net/advent.html#week4"
       },
       "christmas:scene1": {
         "id": "christmas:scene1",
@@ -23291,7 +23291,7 @@
         "artwork": "「밤의 탄생」 헤르트헨 토트 신트 얀스, 1490년 무렵 영국 런던, 내셔널 갤러리",
         "passage": "요한복음 1:1~14",
         "path": "christmas.html#scene1",
-        "url": "https://hunj08423-debug.github.io/hun/christmas.html#scene1"
+        "url": "https://note.christculture.net/christmas.html#scene1"
       },
       "christmas:scene2": {
         "id": "christmas:scene2",
@@ -23304,7 +23304,7 @@
         "artwork": "「시므온의 찬송」 렘브란트 판 레인, 1631년 네덜란드 헤이그, 마우리츠하위스 미술관",
         "passage": "누가복음 2:22~40",
         "path": "christmas.html#scene2",
-        "url": "https://hunj08423-debug.github.io/hun/christmas.html#scene2"
+        "url": "https://note.christculture.net/christmas.html#scene2"
       },
       "christmas:scene3": {
         "id": "christmas:scene3",
@@ -23317,7 +23317,7 @@
         "artwork": "「동방박사의 경배」 조토 디 본도네, 1303~1304년 무렵 이탈리아 파도바, 스크로베니 예배당 벽화",
         "passage": "마태복음 2:1~12",
         "path": "christmas.html#scene3",
-        "url": "https://hunj08423-debug.github.io/hun/christmas.html#scene3"
+        "url": "https://note.christculture.net/christmas.html#scene3"
       },
       "christmas:scene4": {
         "id": "christmas:scene4",
@@ -23330,7 +23330,7 @@
         "artwork": "「이집트로 피신 중의 휴식」 카라바조, 1597년 무렵 이탈리아 로마, 도리아 팜필리 미술관",
         "passage": "마태복음 2:13~15",
         "path": "christmas.html#scene4",
-        "url": "https://hunj08423-debug.github.io/hun/christmas.html#scene4"
+        "url": "https://note.christculture.net/christmas.html#scene4"
       },
       "after-epiphany:scene1": {
         "id": "after-epiphany:scene1",
@@ -23343,7 +23343,7 @@
         "artwork": "「그리스도의 세례」 피에로 델라 프란체스카, 1437~1445년 무렵 영국 런던, 내셔널 갤러리",
         "passage": "마태복음 3:13~17",
         "path": "after-epiphany.html#scene1",
-        "url": "https://hunj08423-debug.github.io/hun/after-epiphany.html#scene1"
+        "url": "https://note.christculture.net/after-epiphany.html#scene1"
       },
       "after-epiphany:scene2": {
         "id": "after-epiphany:scene2",
@@ -23356,7 +23356,7 @@
         "artwork": "「가나의 혼인 잔치」 파올로 베로네세, 1562~1563년 프랑스 파리, 루브르 박물관",
         "passage": "요한복음 2:1~11",
         "path": "after-epiphany.html#scene2",
-        "url": "https://hunj08423-debug.github.io/hun/after-epiphany.html#scene2"
+        "url": "https://note.christculture.net/after-epiphany.html#scene2"
       },
       "after-epiphany:scene3": {
         "id": "after-epiphany:scene3",
@@ -23369,7 +23369,7 @@
         "artwork": "「베드로와 안드레를 부르심」 두초 디 부오닌세냐, 1308~1311년 미국 워싱턴, 내셔널 갤러리 오브 아트",
         "passage": "마태복음 4:18~22",
         "path": "after-epiphany.html#scene3",
-        "url": "https://hunj08423-debug.github.io/hun/after-epiphany.html#scene3"
+        "url": "https://note.christculture.net/after-epiphany.html#scene3"
       },
       "after-epiphany:scene4": {
         "id": "after-epiphany:scene4",
@@ -23382,7 +23382,7 @@
         "artwork": "「그리스도의 변모」 조반니 벨리니, 1480년 무렵 이탈리아 나폴리, 카포디몬테 미술관",
         "passage": "마태복음 17:1~9",
         "path": "after-epiphany.html#scene4",
-        "url": "https://hunj08423-debug.github.io/hun/after-epiphany.html#scene4"
+        "url": "https://note.christculture.net/after-epiphany.html#scene4"
       },
       "lent:scene1": {
         "id": "lent:scene1",
@@ -23395,7 +23395,7 @@
         "artwork": "「산 위의 시험」 두초 디 부오닌세냐, 1308~1311년 미국 뉴욕, 프릭 컬렉션",
         "passage": "마태복음 4:1~11",
         "path": "lent.html#scene1",
-        "url": "https://hunj08423-debug.github.io/hun/lent.html#scene1"
+        "url": "https://note.christculture.net/lent.html#scene1"
       },
       "lent:scene2": {
         "id": "lent:scene2",
@@ -23408,7 +23408,7 @@
         "artwork": "「돌아온 아들」 바르톨로메 에스테반 무리요, 1667~1670년 미국 워싱턴, 내셔널 갤러리",
         "passage": "누가복음 15:11~32",
         "path": "lent.html#scene2",
-        "url": "https://hunj08423-debug.github.io/hun/lent.html#scene2"
+        "url": "https://note.christculture.net/lent.html#scene2"
       },
       "lent:scene3": {
         "id": "lent:scene3",
@@ -23421,7 +23421,7 @@
         "artwork": "「아이들을 축복하시는 예수님」 소 루카스 크라나흐와 공방, 1545~1550년 무렵 미국 뉴욕, 메트로폴리탄 미술관",
         "passage": "마가복음 10:13~16",
         "path": "lent.html#scene3",
-        "url": "https://hunj08423-debug.github.io/hun/lent.html#scene3"
+        "url": "https://note.christculture.net/lent.html#scene3"
       },
       "lent:scene4": {
         "id": "lent:scene4",
@@ -23434,7 +23434,7 @@
         "artwork": "「돌무화과나무 위에서 예수님을 기다리는 삭개오」 제임스 티소, 1886~1896년 미국 뉴욕, 브루클린 미술관",
         "passage": "누가복음 19:1~10",
         "path": "lent.html#scene4",
-        "url": "https://hunj08423-debug.github.io/hun/lent.html#scene4"
+        "url": "https://note.christculture.net/lent.html#scene4"
       },
       "lent:scene5": {
         "id": "lent:scene5",
@@ -23447,7 +23447,7 @@
         "artwork": "「나사로를 살리심」 조토 디 본도네, 1304~1306년 무렵 이탈리아 파도바, 스크로베니 예배당",
         "passage": "요한복음 11:1~44",
         "path": "lent.html#scene5",
-        "url": "https://hunj08423-debug.github.io/hun/lent.html#scene5"
+        "url": "https://note.christculture.net/lent.html#scene5"
       },
       "lent:scene6": {
         "id": "lent:scene6",
@@ -23460,7 +23460,7 @@
         "artwork": "「예루살렘에 들어가심」 두초 디 부오닌세냐, 1308~1311년 이탈리아 시에나, 대성당 미술관",
         "passage": "마태복음 21:1~11",
         "path": "lent.html#scene6",
-        "url": "https://hunj08423-debug.github.io/hun/lent.html#scene6"
+        "url": "https://note.christculture.net/lent.html#scene6"
       },
       "easter:scene1": {
         "id": "easter:scene1",
@@ -23473,7 +23473,7 @@
         "artwork": "「나를 붙들지 말라」 프라 안젤리코, 1440년 무렵 이탈리아 피렌체, 산마르코 수도원 1번 방",
         "passage": "요한복음 20:1~18",
         "path": "easter.html#scene1",
-        "url": "https://hunj08423-debug.github.io/hun/easter.html#scene1"
+        "url": "https://note.christculture.net/easter.html#scene1"
       },
       "easter:scene2": {
         "id": "easter:scene2",
@@ -23486,7 +23486,7 @@
         "artwork": "「의심하던 도마」 치마 다 코넬리아노, 1502~1504년 무렵 영국 런던, 내셔널 갤러리",
         "passage": "요한복음 20:19~29",
         "path": "easter.html#scene2",
-        "url": "https://hunj08423-debug.github.io/hun/easter.html#scene2"
+        "url": "https://note.christculture.net/easter.html#scene2"
       },
       "easter:scene3": {
         "id": "easter:scene3",
@@ -23499,7 +23499,7 @@
         "artwork": "「엠마오의 저녁 식사」 카라바조, 1601년 영국 런던, 내셔널 갤러리",
         "passage": "누가복음 24:13~35",
         "path": "easter.html#scene3",
-        "url": "https://hunj08423-debug.github.io/hun/easter.html#scene3"
+        "url": "https://note.christculture.net/easter.html#scene3"
       },
       "easter:scene4": {
         "id": "easter:scene4",
@@ -23512,7 +23512,7 @@
         "artwork": "「놀라운 고기잡이」 콘라트 비츠, 1444년 스위스 제네바, 예술역사박물관",
         "passage": "요한복음 21:1~14",
         "path": "easter.html#scene4",
-        "url": "https://hunj08423-debug.github.io/hun/easter.html#scene4"
+        "url": "https://note.christculture.net/easter.html#scene4"
       },
       "easter:scene5": {
         "id": "easter:scene5",
@@ -23525,7 +23525,7 @@
         "artwork": "「승천」 조토 디 본도네, 1304~1306년 무렵 이탈리아 파도바, 스크로베니 예배당",
         "passage": "사도행전 1:1~11",
         "path": "easter.html#scene5",
-        "url": "https://hunj08423-debug.github.io/hun/easter.html#scene5"
+        "url": "https://note.christculture.net/easter.html#scene5"
       },
       "easter:scene6": {
         "id": "easter:scene6",
@@ -23538,7 +23538,7 @@
         "artwork": "「성령강림」 후안 바우티스타 마이노, 1612~1614년 스페인 마드리드, 프라도 미술관",
         "passage": "사도행전 2:1~13",
         "path": "easter.html#scene6",
-        "url": "https://hunj08423-debug.github.io/hun/easter.html#scene6"
+        "url": "https://note.christculture.net/easter.html#scene6"
       },
       "after-pentecost:scene1": {
         "id": "after-pentecost:scene1",
@@ -23551,7 +23551,7 @@
         "artwork": "「삼위일체」 안드레이 루블료프, 15세기 초 러시아, 정교회 소장(2023년까지 모스크바 트레티야코프 미술관)",
         "passage": "창세기 18:1~8",
         "path": "after-pentecost.html#scene1",
-        "url": "https://hunj08423-debug.github.io/hun/after-pentecost.html#scene1"
+        "url": "https://note.christculture.net/after-pentecost.html#scene1"
       },
       "after-pentecost:scene2": {
         "id": "after-pentecost:scene2",
@@ -23564,7 +23564,7 @@
         "artwork": "「갈릴리 바다의 폭풍 속 그리스도」 렘브란트 판 레인, 1633년 미국 보스턴, 이저벨라 스튜어트 가드너 미술관(1990년 도난, 아직 찾지 못함)",
         "passage": "마가복음 4:35~41",
         "path": "after-pentecost.html#scene2",
-        "url": "https://hunj08423-debug.github.io/hun/after-pentecost.html#scene2"
+        "url": "https://note.christculture.net/after-pentecost.html#scene2"
       },
       "after-pentecost:scene3": {
         "id": "after-pentecost:scene3",
@@ -23577,7 +23577,7 @@
         "artwork": "「선한 사마리아인(들라크루아를 따라서)」 빈센트 반 고흐, 1890년 네덜란드 오테를로, 크뢸러뮐러 미술관",
         "passage": "누가복음 10:25~37",
         "path": "after-pentecost.html#scene3",
-        "url": "https://hunj08423-debug.github.io/hun/after-pentecost.html#scene3"
+        "url": "https://note.christculture.net/after-pentecost.html#scene3"
       },
       "after-pentecost:scene4": {
         "id": "after-pentecost:scene4",
@@ -23590,7 +23590,7 @@
         "artwork": "「빵과 물고기의 기적」 야코포 틴토레토, 1545~1550년 무렵 미국 뉴욕, 메트로폴리탄 미술관",
         "passage": "요한복음 6:1~14",
         "path": "after-pentecost.html#scene4",
-        "url": "https://hunj08423-debug.github.io/hun/after-pentecost.html#scene4"
+        "url": "https://note.christculture.net/after-pentecost.html#scene4"
       },
       "after-pentecost:scene5": {
         "id": "after-pentecost:scene5",
@@ -23603,7 +23603,7 @@
         "artwork": "「열 명의 나병 환자를 고치심」 『에히터나흐의 황금 복음서』 가운데, 1030~1050년 무렵 독일 뉘른베르크, 게르만 국립 박물관",
         "passage": "누가복음 17:11~19",
         "path": "after-pentecost.html#scene5",
-        "url": "https://hunj08423-debug.github.io/hun/after-pentecost.html#scene5"
+        "url": "https://note.christculture.net/after-pentecost.html#scene5"
       },
       "after-pentecost:scene6": {
         "id": "after-pentecost:scene6",
@@ -23616,7 +23616,7 @@
         "artwork": "「일곱 가지 자비의 일」 알크마르의 화가, 1504년 네덜란드 암스테르담, 레이크스 미술관",
         "passage": "마태복음 25:31~46",
         "path": "after-pentecost.html#scene6",
-        "url": "https://hunj08423-debug.github.io/hun/after-pentecost.html#scene6"
+        "url": "https://note.christculture.net/after-pentecost.html#scene6"
       },
       "feel:thomas": {
         "id": "feel:thomas",
@@ -23629,7 +23629,7 @@
         "artwork": "「의심하는 도마」 카라바조",
         "passage": "",
         "path": "feel.html",
-        "url": "https://hunj08423-debug.github.io/hun/feel.html"
+        "url": "https://note.christculture.net/feel.html"
       },
       "feel:prodigal": {
         "id": "feel:prodigal",
@@ -23642,7 +23642,7 @@
         "artwork": "「탕자의 귀향」 렘브란트",
         "passage": "",
         "path": "feel.html",
-        "url": "https://hunj08423-debug.github.io/hun/feel.html"
+        "url": "https://note.christculture.net/feel.html"
       },
       "feel:isenheim": {
         "id": "feel:isenheim",
@@ -23655,7 +23655,7 @@
         "artwork": "「이젠하임 제단화」 마티아스 그뤼네발트",
         "passage": "",
         "path": "feel.html",
-        "url": "https://hunj08423-debug.github.io/hun/feel.html"
+        "url": "https://note.christculture.net/feel.html"
       },
       "feel:angelico": {
         "id": "feel:angelico",
@@ -23668,7 +23668,7 @@
         "artwork": "「수태고지」 프라 안젤리코",
         "passage": "",
         "path": "feel.html",
-        "url": "https://hunj08423-debug.github.io/hun/feel.html"
+        "url": "https://note.christculture.net/feel.html"
       },
       "feel:latour": {
         "id": "feel:latour",
@@ -23681,7 +23681,7 @@
         "artwork": "「갓난아기」 조르주 드 라 투르",
         "passage": "",
         "path": "feel.html",
-        "url": "https://hunj08423-debug.github.io/hun/feel.html"
+        "url": "https://note.christculture.net/feel.html"
       },
       "feel:elgreco": {
         "id": "feel:elgreco",
@@ -23694,7 +23694,7 @@
         "artwork": "「성령 강림」 엘 그레코",
         "passage": "",
         "path": "feel.html",
-        "url": "https://hunj08423-debug.github.io/hun/feel.html"
+        "url": "https://note.christculture.net/feel.html"
       },
       "feel:millet": {
         "id": "feel:millet",
@@ -23707,7 +23707,7 @@
         "artwork": "「만종」 장프랑수아 밀레",
         "passage": "",
         "path": "feel.html",
-        "url": "https://hunj08423-debug.github.io/hun/feel.html"
+        "url": "https://note.christculture.net/feel.html"
       }
     },
     "hunResources": {
