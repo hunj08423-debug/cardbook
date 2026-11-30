@@ -17,6 +17,22 @@ const esc = (s) =>
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 
+/* -------------------- 2026-11-30 · 검수 전 글은 잠시 숨겨요 --------------------
+   성경 본문(개역한글)과 공식 성경 읽기 링크만 남겨요. 아래 값을 false로 바꾸면 다시 켜져요.
+   - docents : 66권 해설(data/docents) — 전문가 검수 뒤에 다시 켜요
+   - lexicon : 본문 낱말 풀이(고대 일상 감각 사전, data/lexicon.json) — 검수 뒤에
+   - vcs     : 「그림으로 읽는 성경」(VCS) 링크 — VCS 허락 전까지 쓰지 않아요
+   - journeys: 예전 다섯 여정 쪽 — 새 장면 쪽(exhibit/)이나 성경 본문으로 바로 보내요 */
+const HOLD = { docents: true, lexicon: true, vcs: true, journeys: true };
+const JOURNEY_FORWARD = {
+  "gen-18": "../exhibit/mamre.html",
+  "ruth-1-2": "#book/RUT/1",
+  "night-sky": "#book/PSA/8",
+  "luke-1-2": "#book/LUK/2",
+  "john-21": "#book/JHN/21",
+  "galilee": "#book/JHN/21"
+};
+
 /* -------------------- 5대 대표 여정의 시네마 2줄 자막 & 공간 손끝 동작 정의 -------------------- */
 const JOURNEY_SCENES = {
   "gen-18": {
@@ -315,7 +331,7 @@ function getChapterEcosystem(chapterKey) {
   const raw = state.eco.byChapter[chapterKey] || {};
   const bCode = chapterKey.split(".")[0];
   let cb = (raw.cardbook || []).map((x) => ({ ...x, meta: state.eco.catalog.cardbook[x.id] })).filter((x) => x.meta);
-  const vcs = (raw.vcs || []).map((x) => ({ ...x, meta: state.eco.catalog.vcs[x.id] })).filter((x) => x.meta);
+  const vcs = HOLD.vcs ? [] : (raw.vcs || []).map((x) => ({ ...x, meta: state.eco.catalog.vcs[x.id] })).filter((x) => x.meta);
   const hc = (raw.hunCourses || []).map((x) => ({ ...x, meta: state.eco.catalog.hunCourses[x.id] })).filter((x) => x.meta);
   let hs = (raw.hunScenes || []).map((x) => ({ ...x, meta: state.eco.catalog.hunScenes[x.id] })).filter((x) => x.meta);
 
@@ -673,11 +689,11 @@ async function loadBookBundle(code) {
   }
   const [bRes, dRes] = await Promise.all([
     fetch(`data/books/${code}.json`),
-    fetch(`data/docents/${code}.json`)
+    HOLD.docents ? Promise.resolve(null) : fetch(`data/docents/${code}.json`)
   ]);
-  if (!bRes.ok || !dRes.ok) return null;
+  if (!bRes.ok || (dRes && !dRes.ok)) return null;
   const bookData = await bRes.json();
-  const docentData = await dRes.json();
+  const docentData = dRes ? await dRes.json() : { chapters: {} };
   state.bookCache[code] = bookData;
   state.docentCache[code] = docentData;
   return { bookData, docentData };
@@ -795,7 +811,7 @@ function paintScrollSheet() {
       ${state.scrollTab === "verses" ? `<button type="button" class="glass-pill compact" id="toggleWebBtn" aria-pressed="${String(state.showWebEn)}">영문 WEB ${state.showWebEn ? "켜짐" : "꺼짐"}</button>` : ""}`;
   } else {
     modeRow.innerHTML = `
-      <span style="font-size:0.76rem;color:var(--ink-dim)">점선 어휘를 누르면 고대 일상 감각 사전이 열립니다</span>
+      <span style="font-size:0.76rem;color:var(--ink-dim)">${HOLD.lexicon ? "개역한글판 본문" : "점선 어휘를 누르면 고대 일상 감각 사전이 열립니다"}</span>
       <button type="button" class="glass-pill compact" id="toggleWebBtn" aria-pressed="${String(state.showWebEn)}">영문 WEB ${state.showWebEn ? "켜짐" : "꺼짐"}</button>`;
   }
 
@@ -841,6 +857,7 @@ function paintScrollSheet() {
   }
 
   $("#scrollFerryCount").textContent = eco.total ? `${eco.total}` : "";
+  $("#scrollPauseBtn").style.display = docObj.hesitation ? "" : "none";   // 해설을 숨긴 동안은 멈칫 노트 단추도 숨겨요
   const bskUrl = CFG.officialBible ? CFG.officialBible.bskoreaUrl(bookMeta.code, ch) : "#";
   const cbckUrl = CFG.officialBible ? CFG.officialBible.catholicUrl(bookMeta.cbckSlug, ch) : "#";
   $("#scrollOfficialLinks").innerHTML = `
@@ -879,7 +896,12 @@ async function route() {
   }
 
   if (rawHash.startsWith("journey/")) {
-    await enterJourney(rawHash.slice("journey/".length));
+    const jid = rawHash.slice("journey/".length);
+    if (HOLD.journeys) {
+      location.replace(JOURNEY_FORWARD[jid] || "#home");
+      return;
+    }
+    await enterJourney(jid);
     return;
   }
 
@@ -918,7 +940,7 @@ async function init() {
 
   for (const b of state.canon.books || []) state.bookMap[b.code] = b;
   buildBookAliases();
-  initLexiconIndex(state.lexicon);
+  if (!HOLD.lexicon) initLexiconIndex(state.lexicon);
 
   /* 소리 파일은 출처·라이선스를 확인하기 전까지 공개 주소에서는 끄고, 이 컴퓨터의 미리보기에서만 켜요 (2026-11-30) */
   const LOCAL_PREVIEW = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
