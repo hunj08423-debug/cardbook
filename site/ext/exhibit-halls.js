@@ -15,6 +15,13 @@
  * 맨 위 배너(BANNER)는 전시관 세 곳을 8초마다 넘겨 보여 줘요. 마우스를 올리면 멈추고 그 장면이 움직여요.
  * 배너 그림(img/halls/banner-*.webp, 큰 화면은 -2560)은 배너 영상(media/veo/banner-*-1080.mp4)의 첫 장면이에요.
  * 셋 다 Flow 4K 업스케일 원본에서 뽑았어요 (2026-11-29).
+ *
+ * 고화질 판 (2026-12-01): 4K 원본에서 만든 720p · 1440p · 2160p 판을 media.christculture.net(Cloudflare R2 창고)에 두었어요.
+ *   영상이 보일 자리의 실제 화소 수(가로 길이 × 화면 배율, 배율은 2까지만 셈)에 맞는 판을 골라요.
+ *   사이트 안의 기본 판(장면은 가로 960, 배너는 1920)으로 충분하면 기본 판을 그대로 써요.
+ *   데이터 절약 모드나 느린 연결(2G·3G)에서는 기본 판만 써요. 창고 파일을 못 열면 기본 판으로 돌아가요.
+ *   '크게 보기'에서 전체 화면 단추를 누르면 그 화면에 맞는 판으로 바꿔요(AI 상상도 표시도 함께 커져요).
+ *   창고 주소와 판 목록은 data/veo-clips.json 의 hd, 영상마다 쓰는 이름은 clips.*.hd 와 아래 BANNER 의 hd 예요.
  */
 (function () {
   'use strict';
@@ -46,21 +53,21 @@
   const places = n => (KO_NUM[n] ? KO_NUM[n] + ' 곳' : n + '곳');
   const BANNER = [
     {
-      hall: 'people', name: '사람관', img: 'banner-people.webp', big: 'banner-people-2560.webp', clip: 'media/veo/banner-people-1080.mp4',
+      hall: 'people', name: '사람관', img: 'banner-people.webp', big: 'banner-people-2560.webp', clip: 'media/veo/banner-people-1080.mp4', hd: 'banner-people',
       alt: '촛불 하나를 켜 둔 옛 서재의 책상. 봉인한 편지와 깃펜, 톱니바퀴가 든 상자가 놓여 있어요.',
       cap: '밤늦도록 촛불이 꺼지지 않던 서재. 그들은 무엇을 고민했을까요?',
       chip: `사람관 · 서재 ${places(PEOPLE_OPEN.length)}이 열려 있어요`,
       title: '질문을 멈추지 않은 그리스도인들'
     },
     {
-      hall: 'arch', name: '고고과학관', img: 'banner-arch.webp', big: 'banner-arch-2560.webp', clip: 'media/veo/banner-arch-1080.mp4',
+      hall: 'arch', name: '고고과학관', img: 'banner-arch.webp', big: 'banner-arch-2560.webp', clip: 'media/veo/banner-arch-1080.mp4', hd: 'banner-arch',
       alt: '돌 분향단의 숯불 위에서 유향이 녹으며 하얀 연기가 피어올라요.',
       cap: '숯불 위에서 녹는 유향. 동방 박사들이 가져온 바로 그 향이에요.',
       chip: '고고과학관 · 꾸미는 중',
       title: '성경 속 물건이 움직이던 모습'
     },
     {
-      hall: 'rest', name: '쉼관', img: 'banner-rest.webp', big: 'banner-rest-2560.webp', clip: 'media/veo/banner-rest-1080.mp4', pos: '50% 72%',
+      hall: 'rest', name: '쉼관', img: 'banner-rest.webp', big: 'banner-rest-2560.webp', clip: 'media/veo/banner-rest-1080.mp4', hd: 'banner-rest', pos: '50% 72%',
       alt: '안개 낀 새벽 호숫가. 조약돌 위 숯불 곁에 생선 두 마리와 둥근 빵이 놓여 있어요.',
       cap: '새벽 호숫가의 숯불과 생선. 설명 없이 바라만 봐도 좋아요.',
       chip: '쉼관 · 그림, 밤하늘, 다섯 장면',
@@ -73,6 +80,8 @@
   const ICON_ZOOM = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   const ICON_PREV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_FS = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_FS_EXIT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_NEXT = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -159,7 +168,7 @@
     const n = BANNER.length;
     const slides = BANNER.map((b, i) => `
         <div class="xh-bn-slide xh-${b.hall}${i ? '' : ' is-on'}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${n} · ${esc(b.name)}"${b.pos ? ` style="--bn-pos:${esc(b.pos)}"` : ''}>
-          <div class="xh-bn-media" data-bn-clip="${esc(b.clip)}">
+          <div class="xh-bn-media" data-bn-clip="${esc(b.clip)}" data-bn-hd="${esc(b.hd || '')}">
             <img src="${esc(imgSrc(b.img))}"${b.big ? ` srcset="${esc(imgSrc(b.img))} 1280w, ${esc(imgSrc(b.big))} 2560w" sizes="(min-width: 1360px) 1300px, 100vw"` : ''} alt="${esc(b.alt)}" width="1280" height="720" decoding="async"${i ? '' : ' fetchpriority="high"'}>
             <span class="xh-ai">AI 상상도</span>
             <p class="xh-bn-cap">${esc(b.cap)}</p>
@@ -230,7 +239,10 @@
   function loadClips() {
     return fetch(CLIPS_URL, { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : {}))
-      .then(j => (j && j.clips && typeof j.clips === 'object' ? j.clips : {}))
+      .then(j => {
+        HD = (j && j.hd && typeof j.hd.base === 'string' && j.hd.base) ? j.hd : null;
+        return (j && j.clips && typeof j.clips === 'object' ? j.clips : {});
+      })
       .catch(() => ({}));
   }
 
@@ -240,18 +252,65 @@
   const reduceMotion = () => media('(prefers-reduced-motion: reduce)');
 
   function playSafe(v) {
+    v._xhWant = true;
     try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
   }
 
-  function newVideo(src, poster, cls) {
+  // ── 고화질 판 고르기 (2026-12-01) ──
+  let HD = null;                                        // data/veo-clips.json 의 hd: { base, tiers }
+  const TIER_W = { 720: 1280, 1440: 2560, 2160: 3840 }; // 판마다 가로 화소 수
+  const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
+  function slowNet() {
+    const c = navigator.connection;
+    return !!(c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')));
+  }
+  // key: 'veo-01' 같은 이름 · need: 필요한 가로 화소 수 · baseW: 사이트 안 기본 판의 가로 화소 수
+  // 기본 판으로 충분하거나 고를 판이 없으면 null 이에요.
+  function hdPick(key, need, baseW) {
+    baseW = baseW || 960;
+    if (!HD || !key || slowNet() || !(need > baseW * 1.05)) return null;
+    const tiers = (Array.isArray(HD.tiers) ? HD.tiers : []).filter(t => TIER_W[t]).sort((a, b) => a - b);
+    if (!tiers.length) return null;
+    let t = tiers[tiers.length - 1];
+    for (const x of tiers) if (TIER_W[x] >= need * 0.95) { t = x; break; }
+    if (TIER_W[t] <= baseW) return null;
+    return { src: HD.base + key + '-' + t + '.mp4', w: TIER_W[t], h: Math.round(TIER_W[t] * 9 / 16) };
+  }
+  function cssW(el, dflt) {
+    const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    return (r && r.width) || dflt;
+  }
+
+  // base: 사이트 안의 기본 판. src 가 창고(R2)의 고화질 판인데 열리지 않으면 기본 판으로 바꿔요.
+  // 이 처리를 다른 오류 처리보다 먼저 붙여서, 바꿀 수 있을 때는 영상을 지우지 않게 해요.
+  function newVideo(src, poster, cls, base) {
     const v = document.createElement('video');
     v.className = cls;
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
     v.disablePictureInPicture = true;
     if (poster) v.poster = poster;
+    v._xhBase = base || '';
+    v.addEventListener('error', e => {
+      const b = v._xhBase;
+      if (!b || v.getAttribute('src') === b) return;
+      e.stopImmediatePropagation();
+      v.src = b;
+      if (v._xhWant) playSafe(v);
+    });
     v.src = src;
     return v;
+  }
+
+  // 전체 화면처럼 더 큰 자리에서는 더 큰 판으로 바꿔요. 보던 곳에서 이어서 재생해요.
+  function upgrade(v, clip, need) {
+    const hd = clip && hdPick(clip.hd, need, clip.w || 960);
+    if (!hd || v.getAttribute('src') === hd.src || (v.videoWidth || 0) >= hd.w) return;
+    const t = v.currentTime || 0, go = !v.paused || v._xhWant;
+    v._xhBase = clip.src;
+    v.addEventListener('loadedmetadata', () => { try { v.currentTime = t; } catch (e) {} }, { once: true });
+    v.src = hd.src;
+    if (go) playSafe(v);
   }
 
   // 한 번에 한 장면만 움직여요.
@@ -273,6 +332,7 @@
     }
     function stop(v, rewind) {
       if (!v) return;
+      v._xhWant = false;
       try { v.pause(); } catch (e) {}
       v.classList.remove('is-playing');
       if (rewind) {
@@ -315,7 +375,8 @@
 
   function mountClip(mediaEl, clip, player) {
     if (!clip || !clip.src || mediaEl.querySelector('video')) return null;
-    const v = newVideo(clip.src, clip.poster, 'xh-video');
+    const hd = hdPick(clip.hd, cssW(mediaEl, 360) * DPR(), clip.w || 960);
+    const v = newVideo(hd ? hd.src : clip.src, clip.poster, 'xh-video', hd ? clip.src : '');
     v.addEventListener('error', () => { v.remove(); mediaEl.classList.remove('has-clip'); });
     mediaEl.insertBefore(v, mediaEl.querySelector('.xh-badge, .xh-ai'));
     mediaEl.classList.add('has-clip');
@@ -455,9 +516,33 @@
       };
     }
     function clearStage() {
-      if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) {} vid = null; }
+      if (vid) { try { vid._xhWant = false; vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) {} vid = null; }
       stage.innerHTML = '';
     }
+    // 전체 화면 (2026-12-01): 영상 칸(AI 상상도 표시 포함)을 통째로 화면 가득 키워요.
+    // 영상 칸만 전체 화면으로 만들 수 있는 브라우저에서만 단추를 보여 줘요(아이폰은 표시가 가려져서 빼요).
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+    const isFull = () => fsEl() === stage;
+    const canFull = () => !!(stage.requestFullscreen || stage.webkitRequestFullscreen);
+    function exitFull() {
+      try { const p = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }
+    function toggleFull() {
+      if (isFull()) { exitFull(); return; }
+      try { const p = (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }
+    function paintFull() {
+      const on = isFull();
+      stage.classList.toggle('is-full', on);
+      const b = stage.querySelector('.xh-lb-fs');
+      if (b) { b.setAttribute('aria-label', on ? '전체 화면 닫기' : '전체 화면으로 보기'); b.innerHTML = on ? ICON_FS_EXIT : ICON_FS; }
+    }
+    function onFull() {
+      paintFull();
+      if (isFull() && vid && vid._xhClip) upgrade(vid, vid._xhClip, Math.min(screen.width, screen.height * 16 / 9) * DPR());
+    }
+    document.addEventListener('fullscreenchange', onFull);
+    document.addEventListener('webkitfullscreenchange', onFull);
     function setSize(w, h) {
       fig.style.setProperty('--lb-w', Math.round(w) + 'px');
       fig.style.setProperty('--lb-ar', String(w / h));
@@ -470,8 +555,14 @@
       clearStage();
       const clip = m._xhClip;
       if (clip) {
-        setSize(960, 540);
-        const v = newVideo(clip.src, clip.poster, 'xh-lb-video');
+        // 크게 보기 자리(화면 높이의 68% 안, 전체 화면이면 화면 전체)에 맞는 판을 골라요
+        const box = isFull()
+          ? Math.min(screen.width, screen.height * 16 / 9)
+          : Math.min(window.innerWidth - (window.innerWidth > 640 ? 144 : 24), window.innerHeight * 0.68 * 16 / 9);
+        const hd = hdPick(clip.hd, box * DPR(), clip.w || 960);
+        setSize(hd ? hd.w : 960, hd ? hd.h : 540);
+        const v = newVideo(hd ? hd.src : clip.src, clip.poster, 'xh-lb-video', hd ? clip.src : '');
+        v._xhClip = clip;
         v.preload = 'auto';
         if (reduceMotion()) v.controls = true;
         v.addEventListener('loadedmetadata', () => { if (v.videoWidth && v.videoHeight) setSize(v.videoWidth, v.videoHeight); });
@@ -493,6 +584,14 @@
       if (m.querySelector('.xh-ai')) stage.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
       const fast = m.getAttribute('data-fast');
       if (fast) stage.insertAdjacentHTML('beforeend', '<span class="xh-ff">빨리 감은 장면</span>');
+      if (clip && canFull()) {
+        const fb = document.createElement('button');
+        fb.type = 'button';
+        fb.className = 'xh-lb-fs';
+        fb.addEventListener('click', e => { e.stopPropagation(); toggleFull(); });
+        stage.appendChild(fb);
+        paintFull();
+      } else if (isFull()) exitFull();
       $('[data-lb-k]').textContent = info.k;
       $('[data-lb-t]').textContent = info.t;
       const put = (sel, s) => { const el = $(sel); el.textContent = s || ''; el.hidden = !s; };
@@ -525,6 +624,7 @@
       else { dlg.removeAttribute('open'); cleanup(); }
     }
     function cleanup() {
+      if (isFull()) exitFull();
       clearStage();
       document.documentElement.classList.remove('xh-lb-open');
       if (opener && opener.isConnected) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
@@ -569,7 +669,9 @@
       const m = slides[i].querySelector('.xh-bn-media');
       let v = m.querySelector('video');
       if (!v && !player.tap && m.getAttribute('data-bn-clip')) {
-        v = newVideo(m.getAttribute('data-bn-clip'), '', 'xh-bn-video');
+        const base = m.getAttribute('data-bn-clip');
+        const hd = hdPick(m.getAttribute('data-bn-hd'), cssW(m, 1300) * DPR(), 1920);
+        v = newVideo(hd ? hd.src : base, '', 'xh-bn-video', hd ? base : '');
         v.addEventListener('error', () => v.remove());
         m.insertBefore(v, m.querySelector('.xh-ai'));
         player.track(v);

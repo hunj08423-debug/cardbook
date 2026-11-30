@@ -113,6 +113,38 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var items = [], clips = {}, state = { q: '', hall: '', kind: '' };
+  // 고화질 판 (2026-12-01): ext/exhibit-halls.js 와 같은 방식으로 골라요.
+  // 4K 원본에서 만든 720p · 1440p · 2160p 판이 media.christculture.net(R2 창고)에 있어요. 못 열면 기본 판(가로 960)으로 돌아가요.
+  // 영상 칸 크기에 맞춰 고르고, 전체 화면으로 키우면 그 화면에 맞는 판으로 바꿔요. 데이터 절약 모드·느린 연결에서는 기본 판만 써요.
+  var HD = null, TIER_W = { 720: 1280, 1440: 2560, 2160: 3840 };
+  function dpr() { return Math.min(window.devicePixelRatio || 1, 2); }
+  function slowNet() { var c = navigator.connection; return !!(c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''))); }
+  function hdPick(key, need) {
+    if (!HD || !key || slowNet() || !(need > 960 * 1.05)) return null;
+    var tiers = (Array.isArray(HD.tiers) ? HD.tiers : []).filter(function (t) { return TIER_W[t]; }).sort(function (a, b) { return a - b; });
+    if (!tiers.length) return null;
+    var t = tiers[tiers.length - 1];
+    for (var i = 0; i < tiers.length; i++) if (TIER_W[tiers[i]] >= need * 0.95) { t = tiers[i]; break; }
+    return { src: HD.base + key + '-' + t + '.mp4', w: TIER_W[t] };
+  }
+  function keepBase(v, base) {
+    if (v._base) return;
+    v._base = base;
+    v.addEventListener('error', function () { if (v.getAttribute('src') !== base) { v.src = base; var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+  }
+  function onFull() {
+    var v = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!v || v.tagName !== 'VIDEO' || !v._clip) return;
+    var hd = hdPick(v._clip.hd, Math.min(screen.width, screen.height * 16 / 9) * dpr());
+    if (!hd || v.getAttribute('src') === hd.src || (v.videoWidth || 0) >= hd.w) return;
+    var t = v.currentTime || 0, go = !v.paused;
+    keepBase(v, v._clip.src);
+    v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) {} }, { once: true });
+    v.src = hd.src;
+    if (go) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  document.addEventListener('fullscreenchange', onFull);
+  document.addEventListener('webkitfullscreenchange', onFull);
 
   function primary(it) { return (it.bible || []).filter(function (b) { return b.book && ORDER[b.book] != null; })[0] || null; }
   function vStart(v) { var m = String(v || '').match(/\d+/); return m ? +m[0] : 0; }
@@ -233,7 +265,10 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
       var box = document.querySelector('[data-thumb="' + id + '"]');
       if (!c || !box) return;
       var v = document.createElement('video');
-      v.src = c.src; if (c.poster) v.poster = c.poster;
+      var hd = hdPick(c.hd, (box.getBoundingClientRect().width || 480) * dpr());
+      if (hd) keepBase(v, c.src);
+      v._clip = c;
+      v.src = hd ? hd.src : c.src; if (c.poster) v.poster = c.poster;
       v.controls = true; v.playsInline = true; v.muted = true; v.autoplay = true; v.loop = true;
       v.setAttribute('aria-label', (it.title || '') + ' 영상 (AI 상상도)');
       box.innerHTML = '';
@@ -256,6 +291,7 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
   ]).then(function (res) {
     items = (res[0].items || []).slice().sort(cmp);
     clips = (res[1] && res[1].clips) || {};
+    HD = (res[1] && res[1].hd && typeof res[1].hd.base === 'string' && res[1].hd.base) ? res[1].hd : null;
     items.forEach(function (it) { it._hay = hay(it); });
     draw();
   }).catch(function () {

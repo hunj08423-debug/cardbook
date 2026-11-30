@@ -33,7 +33,7 @@ REPO = os.path.abspath(os.path.join(KIT, '..', '..', '..'))
 SRCROOT = os.environ.get('DEEP_SRC') or os.path.abspath(os.path.join(REPO, '..', 'deep_src'))
 API = 'https://commons.wikimedia.org/w/api.php'
 # 위키미디어는 연락할 수 있는 주소를 User-Agent에 적어 달라고 해요. 개인 정보 대신 공개된 사이트 주소를 적어요.
-UA = 'CardbookDeepKit/1.0 (+https://cardbook.hunji08423.workers.dev/; educational, non-commercial) python-urllib'
+UA = 'CardbookDeepKit/1.0 (+https://christculture.net/; educational, non-commercial) python-urllib'
 STD_W = (330, 500, 960, 1280, 1920, 3840)
 PAUSE = 1.0                      # 요청 사이 쉬는 시간(초): 위키미디어에 부담을 주지 않게
 MAX_ORIG = 100 * 1024 * 1024     # 원본이 이보다 크면(100MB) 받기 전에 사용자님께 여쭤요(사용자님 결정 2026-11-18)
@@ -279,7 +279,7 @@ def print_snippets(snippet):
 # ---------- 사용자 컴퓨터로 받기(그림 받기 파일) ----------
 # 여러 창이 같은 인터넷 길로 받으면 위키미디어가 오래 막아요. 사용자 컴퓨터는 다른 길이라, 사용자가 더블클릭 한 번으로 받게 해요.
 USER_OUT = os.environ.get('DEEP_USER_OUT') or '/mnt/user-data/outputs/deep/user_get'
-BAT_UA = 'CardbookDeepKit/1.0 (+https://cardbook.hunji08423.workers.dev/; run by the site owner) curl'
+BAT_UA = 'CardbookDeepKit/1.0 (+https://christculture.net/; run by the site owner) curl'
 KEEP = ('title', 'page', 'url', 'thumb', 'w', 'h', 'size', 'tw', 'th', 'mime', 'ok', 'license', 'why', 'license_url', 'artist', 'date', 'desc', 'restrictions', 'categories')
 
 def ascii_name(fn, title):

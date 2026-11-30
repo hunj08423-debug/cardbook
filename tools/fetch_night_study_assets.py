@@ -24,7 +24,7 @@ OUT_DIR = ROOT / "site" / "assets" / "study"
 HUN_DIR = ROOT.parent / "hun" / "img" / "thinkers"
 
 API_URL = "https://commons.wikimedia.org/w/api.php"
-UA = "CardbookNightStudy/1.0 (+https://cardbook.hunji08423.workers.dev/; educational museum archive) Python-urllib/3"
+UA = "CardbookNightStudy/1.0 (+https://christculture.net/; educational museum archive) Python-urllib/3"
 
 
 def strip_html(text: str) -> str:
