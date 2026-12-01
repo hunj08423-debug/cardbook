@@ -27,6 +27,9 @@
 /* 가만히 바라볼 때는 가장자리 그늘도 걷혀서 그림이 원래 밝기 그대로 보여요 */
 .vig { transition: opacity 1.1s ease; }
 body.idle .vig { opacity: 0; }
+/* 원본 보기 단추(2026-12-02): 위키미디어 공용의 원본 그림을 새 창에서 열어요 */
+.wh a.pill { text-decoration: none; }
+.wh a.pill.orig { gap: 4px; }
 </style>
 </head>
 <body class="pre">
@@ -47,6 +50,7 @@ body.idle .vig { opacity: 0; }
 <header class="wh">
   <a class="back" href="../index.html#home" id="backLink">← 돌아가기 <small>제3관 · 그림 앞의 말씀</small></a>
   <button class="pill" type="button" id="readBtn" aria-expanded="false" aria-controls="drawer">함께 읽기</button>
+  <a class="pill orig" href="https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner,_American_(active_France)_-_The_Annunciation_-_Google_Art_Project.jpg" target="_blank" rel="noopener" title="위키미디어 공용에서 원본 그림을 아주 크게 볼 수 있어요">원본<span class="lbl-long">크게 보기</span><span aria-hidden="true">↗</span></a>
   <button class="pill" type="button" id="fullBtn"><span class="lbl-long">전체 화면</span><span aria-hidden="true">⛶</span></button>
 </header>
 
@@ -89,7 +93,7 @@ body.idle .vig { opacity: 0; }
         <li>마리아를 후광이나 화려한 옷 없이, 구겨진 옷차림의 앳된 소녀로 그렸어요.</li>
       </ul>
     </div>
-    <p class="credit">그림: Henry Ossawa Tanner, The Annunciation (1898), Philadelphia Museum of Art · 위키미디어 공용(Google Art Project), 퍼블릭 도메인<br>성경 본문: 개역한글판(1961, 저작권 만료)</p>
+    <p class="credit">그림: Henry Ossawa Tanner, The Annunciation (1898), Philadelphia Museum of Art · 위키미디어 공용(Google Art Project), 퍼블릭 도메인 · <a href="https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner,_American_(active_France)_-_The_Annunciation_-_Google_Art_Project.jpg" target="_blank" rel="noopener">원본 보기</a><br>성경 본문: 개역한글판(1961, 저작권 만료)</p>
   </div>
 </aside>
 
