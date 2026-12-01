@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>누룩 없는 납작빵 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="scene.css">
+<!--
+  고고과학관 · 장면과 그림 · 누룩 없는 납작빵 (시안, 2026-12-01)
+  바탕 자료: 고고과학 딥리서치 보고서 wis_04_wis1-leaven.md
+  - 보고서의 숫자와 주장 가운데, 원래 논문·기관 쪽에서 다시 확인한 것만 실었어요.
+  - 확인하지 못했거나 학자 사이에 의견이 갈리는 것은 아래 '검수 보기'에 따로 적었어요.
+  - 실물 사진은 지금은 위키미디어 공용에서 바로 불러와요. 공개하기 전에 사이트 안으로 내려받아 두는 게 좋아요.
+-->
+<style>
+:root {
+  --dough: #E9D5AA; --dough-edge: #B99B62; --dough-raw: #EADFC4; --baked: #D6A055; --spot: #8A5A22;
+  --bowl: #B9774A; --bowl-edge: #7E4E2E; --bowl-in: #8F5A36;
+  --stone: #A9A39A; --stone-edge: #77716A; --ember: #E5702F; --steam: #9AA3AD;
+  --yeast: #C98A3A; --lab: #6C8F4E; --bubble: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dough: #D9C394; --dough-edge: #F0DDB4; --dough-raw: #DCD0B3; --baked: #CF9A4F; --spot: #6E4518;
+    --bowl: #A86C43; --bowl-edge: #E2B48C; --bowl-in: #6E4A30;
+    --stone: #8E887F; --stone-edge: #C9C2B8; --ember: #F08A48; --steam: #C3CAD2;
+    --yeast: #E0A257; --lab: #97BE76; --bubble: #F4F1EA;
+  }
+}
+.sim .cnt { font-size: 13px; font-weight: 600; fill: var(--acc); }
+.sim .tk { font-size: 11px; fill: var(--ink3); }
+.sim .ev { font-size: 11.5px; font-weight: 600; }
+@media (max-width: 560px) {
+  .sim .cnt { font-size: 19px; }
+  .sim .tk { font-size: 16px; }
+  .sim .ev { font-size: 16px; }
+}
+</style>
+<script src="../review-notice.js?v=1" defer data-review-notice></script>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 보기</p>
+  <h1>누룩 없는 빵은 왜 납작할까</h1>
+  <p class="lead">이스라엘 백성은 이집트를 급히 떠나느라, 부풀지 않은 반죽으로 무교병을 구웠어요(출애굽기 12:39). 옛날에 빵을 부풀리려면 몇 시간을 기다려야 했어요. 누룩이 무엇이고, 누룩 없는 빵은 왜 금방 구울 수 있는지 살펴볼게요.</p>
+
+  <figure class="clip">
+    <div class="frame">
+      <video id="clipVid" src="../media/veo/veo-15b.mp4" poster="../media/veo/veo-15b.webp" muted loop playsinline preload="metadata" aria-label="진흙 화덕 안 달군 자갈 위에서 거친 반죽 한 장이 부풀지 않은 채 노릇하게 구워지는 상상 영상"></video>
+      <span class="ai">AI 상상도</span>
+    </div>
+    <figcaption>진흙 화덕 안 달군 자갈 위에서, 거친 가루 반죽이 부풀지 않은 채 노릇하게 구워져요. AI로 만든 상상 영상이에요. 이스라엘 백성이 실제로 어떻게 구웠는지는 성경에 자세히 나오지 않아요.</figcaption>
+  </figure>
+
+  <h2>옛 빵과 누룩</h2>
+  <p>옛사람들은 가루에 물을 부어 반죽하고, 화덕 벽이나 달군 돌에 얇게 펴서 구웠어요. 빵을 부풀리고 싶을 때는 전날 반죽에서 떼어 둔 시큼한 반죽, 곧 ‘누룩’을 섞었어요.</p>
+  <div class="finds">
+    <figure class="find big">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Loaf_of_Bread_MET_36.3.74_EGDP016119.jpg/960px-Loaf_of_Bread_MET_36.3.74_EGDP016119.jpg" width="960" height="640" alt="갈색으로 바싹 마른 둥글고 납작한 옛 빵" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:Loaf_of_Bread_MET_36.3.74_EGDP016119.jpg" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">고대 이집트 · 기원전 15세기</span>
+        <b>무덤 바구니에서 나온 납작한 빵</b>
+        이집트 테베, 하트네페르와 라모세 부부의 무덤에서 음식을 담은 바구니 안에 들어 있던 빵이에요. 지름 16.5cm, 두께 1.5cm로 납작해요. 3,500년쯤 된 진짜 빵이에요.
+        <span class="cr">사진: 메트로폴리탄 미술관 · 퍼블릭 도메인(CC0) · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+    <figure class="find">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Saccharomyces_cerevisiae_SEM.jpg/960px-Saccharomyces_cerevisiae_SEM.jpg" width="960" height="620" alt="전자 현미경으로 본 동글동글한 효모 세포들. 몇몇 세포에 작은 혹이 돋아 있어요" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/w/index.php?curid=52254246" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">전자 현미경 사진</span>
+        <b>빵 효모</b>
+        누룩 속에 사는 미생물 가운데 하나예요. 동그란 세포에 작은 혹(싹)이 돋아 떨어지면서 수가 늘어요.
+        <span class="cr">사진: Mogana Das Murtey · Patchamuthu Ramasamy · CC BY-SA 3.0 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+    <figure class="find">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Tabun_-_2.jpg/960px-Tabun_-_2.jpg" width="960" height="678" alt="흑백 사진. 가운데가 뚫린 둥근 진흙 화덕과 손잡이 달린 뚜껑, 짚으로 엮은 둥근 쟁반" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:Tabun_-_2.jpg" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">20세기 초 기록 · 팔레스타인</span>
+        <b>진흙 화덕 ‘타분’</b>
+        바닥에 자갈을 깔고 그 위에 반죽을 올린 뒤, 뚜껑을 덮고 겉에 불을 덮어 굽는 화덕이에요. 근대에 찍은 사진이에요.
+        <span class="cr">사진: 구스타프 달만(1935년 출판) · 퍼블릭 도메인 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>두 반죽에 시간을 흐르게 해 보세요</h2>
+  <figure class="fig sim" id="sim">
+    <div class="svgwrap">
+      <svg viewBox="0 0 680 330" role="img" aria-labelledby="simT simD">
+        <title id="simT">누룩 넣은 반죽과 누룩 없는 반죽에 흐르는 시간</title>
+        <desc id="simD">누룩 없는 반죽은 달군 돌 위에서 몇 분 만에 납작한 빵으로 구워지고, 누룩 넣은 반죽은 몇 시간에 걸쳐 기체 방울이 생기며 천천히 부풀어요. 왼쪽 위 돋보기에는 반죽 속 효모와 유산균, 기체 방울이 보여요.</desc>
+        <defs>
+          <radialGradient id="emberG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--ember)" stop-opacity=".75"/><stop offset="1" stop-color="var(--ember)" stop-opacity="0"/></radialGradient>
+          <clipPath id="lensClip"><circle cx="74" cy="118" r="44"/></clipPath>
+        </defs>
+        <text class="nm" x="200" y="30" text-anchor="middle">누룩 넣은 반죽</text>
+        <text class="sub wide-only" x="200" y="48" text-anchor="middle">어제 남겨 둔 반죽 한 덩이를 섞었어요</text>
+        <text class="nm" x="510" y="30" text-anchor="middle">누룩 없는 반죽</text>
+        <text class="sub wide-only" x="510" y="48" text-anchor="middle">가루와 물만, 얇게 펴서 바로 구워요</text>
+        <g><rect x="300" y="62" width="80" height="28" rx="14" fill="var(--ground)" stroke="var(--rule)"/><text class="cnt" id="clockT" x="340" y="82" text-anchor="middle">0분</text></g>
+
+        <!-- 왼쪽: 그릇 속 반죽 -->
+        <g id="dough"></g>
+        <path d="M100 196C104 236 146 254 200 254C254 254 296 236 300 196Z" fill="var(--bowl)" stroke="var(--bowl-edge)" stroke-width="2"/>
+        <ellipse cx="200" cy="196" rx="100" ry="10" fill="none" stroke="var(--bowl-edge)" stroke-width="2.4"/>
+        <g id="sourG" opacity="0">
+          <path class="smell" d="M262 136c-6-7 6-12 0-19s6-12 0-19" fill="none" stroke="var(--ink3)" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="smell" d="M278 142c-6-7 6-12 0-19s6-12 0-19" fill="none" stroke="var(--ink3)" stroke-width="2.2" stroke-linecap="round"/>
+          <text class="gl" x="290" y="120">시큼한 냄새</text>
+        </g>
+        <!-- 돋보기 -->
+        <line x1="104" y1="148" x2="150" y2="178" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="74" cy="118" r="44" fill="var(--dough)" stroke="var(--ink3)" stroke-width="2.4"/>
+        <g clip-path="url(#lensClip)" id="lens"></g>
+        <circle cx="74" cy="118" r="44" fill="none" stroke="var(--ink2)" stroke-width="3"/>
+        <text class="gl" x="74" y="64" text-anchor="middle">돋보기로 보면</text>
+
+        <!-- 오른쪽: 달군 돌 위의 반죽 -->
+        <ellipse cx="510" cy="232" rx="140" ry="26" fill="url(#emberG)"/>
+        <g id="stones"></g>
+        <g id="flat"></g>
+        <g id="steam"></g>
+        <g id="doneChip" opacity="0"><rect x="456" y="150" width="108" height="26" rx="13" fill="var(--ground)" stroke="var(--ok)"/><text class="cnt" x="510" y="168" text-anchor="middle" style="fill:var(--ok)">다 구웠어요</text></g>
+
+        <!-- 아래: 시간 줄 -->
+        <line x1="60" y1="290" x2="620" y2="290" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>
+        <g id="ticks"></g>
+        <circle id="tMark" cx="60" cy="290" r="7" fill="var(--acc)"/>
+      </svg>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="width:12px;height:8px;border-radius:50%;background:var(--yeast)"></i>효모</span>
+      <span><i class="sw" style="width:12px;height:4px;border-radius:2px;background:var(--lab)"></i>유산균</span>
+      <span><i class="sw" style="width:10px;height:10px;border-radius:50%;background:var(--bubble);border:1px solid var(--ink3)"></i>기체 방울</span>
+    </div>
+    <div class="ctl" role="group" aria-label="실험 조작">
+      <button type="button" id="play" class="primary">시간 흐르게 하기 ▶</button>
+      <button type="button" id="reset">처음으로</button>
+    </div>
+    <label class="time">시간 <input type="range" id="pRange" min="0" max="100" step="1" value="0" aria-describedby="simCap"> <output id="pOut" for="pRange">0분</output></label>
+    <div class="cap" id="simCap" aria-live="polite"></div>
+  </figure>
+  <p class="try-note">그림은 원리를 보여 주려고 단순하게 만들었어요. 아래 시간 줄은 처음 10분을 크게 늘려 그렸어요. 반죽이 부푸는 빠르기는 누룩의 양과 온도에 따라 달라요.</p>
+
+  <h2>왜 이런 일이 생길까요</h2>
+  <ol class="why">
+    <li><b>누룩은 ‘어제의 반죽’이었어요</b><p>옛날에는 가게에서 파는 효모가 없었어요. 그래서 전날 반죽에서 한 덩이를 떼어 두었다가 새 반죽에 섞었어요. 1세기 로마의 학자 플리니우스도 빵을 구울 때 보통 ‘전날 남겨 둔 반죽’을 쓴다고 적었어요. 이 시큼한 반죽 속에 눈에 보이지 않는 효모와 유산균이 살아 있어요.</p></li>
+    <li><b>미생물이 내뿜는 기체가 반죽을 부풀려요</b><p>반죽 속에서 곡물의 녹말이 당으로 바뀌면, 효모가 그 당을 먹고 이산화탄소를 내뿜어요. 이 기체 방울이 반죽 속에 갇히면서 반죽이 부풀어요. 유산균은 산을 만들어 반죽을 시큼하게 해요. 누룩 속에는 보통 유산균이 효모보다 열 배에서 백 배쯤 많아요. 이렇게 부풀기까지는 몇 시간이 걸려요.</p></li>
+    <li><b>얇게 펴서 뜨겁게 구우면 몇 분이면 익어요</b><p>누룩을 넣지 않으면 기다릴 필요가 없어요. 반죽을 얇게 펴서 뜨거운 화덕 벽이나 달군 돌에 올리면, 열이 금세 반죽 속까지 들어가 몇 분 만에 익어요. 튀니지 북부 시골의 진흙 화덕을 살펴본 연구에서는, 불을 피우고 30분쯤 달군 뒤 빵 12장을 안쪽 벽에 붙여 굽는 데 5분이면 충분했어요.</p></li>
+  </ol>
+
+  <h2>더 깊이</h2>
+  <p>궁금한 것을 눌러 보세요.</p>
+  <div class="qs">
+    <button type="button" class="q" data-q="q1"><small>더 깊이 1</small><b>가장 오래된 빵은 언제 구웠을까요?</b><span>농사보다 4,000년 앞선 1만 4천 4백 년 전</span></button>
+    <button type="button" class="q" data-q="q2"><small>더 깊이 2</small><b>옛사람들은 빵을 어디에 구웠을까요?</b><span>화덕 벽, 달군 돌, 자갈 화덕</span></button>
+    <button type="button" class="q" data-q="q3"><small>더 깊이 3</small><b>적은 누룩이 어떻게 온 덩이를 부풀릴까요?</b><span>가루 서 말과 누룩 한 덩이</span></button>
+  </div>
+
+  <dialog class="qd" id="qd" aria-labelledby="qdT">
+    <div class="hd">
+      <div><small id="qdK"></small><h3 id="qdT"></h3></div>
+      <button type="button" class="x" id="qdX" aria-label="닫기">×</button>
+    </div>
+    <div class="bd" id="qdB"></div>
+  </dialog>
+
+  <template id="q1">
+    <p>요르단 북동쪽 ‘검은 사막’의 슈바이카 1 유적에는 1만 4천 4백 년쯤 전 사냥하고 열매를 모으며 살던 사람들의 집터가 있어요. 돌로 둘러싼 화덕 자리에서 까맣게 탄 음식 조각 24점이 나왔어요. 현미경으로 살펴보니, 가루를 반죽해 구운 빵 같은 음식이었어요.</p>
+    <p>야생 밀, 보리, 귀리와 물가 풀의 덩이줄기를 갈고 체로 친 뒤 반죽해 구운 것이었어요. 연구진은 부풀리지 않은 납작빵으로 봐요. 이 땅에서 농사가 시작되기보다 적어도 4,000년 앞서요.</p>
+    <div class="again"><b>다시 보면</b><p>사람은 아주 오래전부터 가루와 물만으로 납작빵을 구워 먹었어요.</p></div>
+    <p class="srcline">출처: Arranz-Otaegui 외 2018(PNAS 115) · 유니버시티 칼리지 런던 보도자료 2018</p>
+  </template>
+  <template id="q2">
+    <p>레위기 2:4의 ‘화덕’은 히브리 말로 ‘탄누르’예요. 탄누르는 히브리 성경에 열다섯 번 나오는데, 그 가운데 일곱 번은 빵 굽는 화덕이에요. 진흙으로 빚은 통 모양 화덕이에요. 오늘날에도 중동과 북아프리카의 탄누르 화덕에서는 안에 불을 때고, 얇게 편 반죽을 뜨거운 안쪽 벽에 붙여 구워요.</p>
+    <p>달군 돌이나 숯불 위에 바로 굽기도 했어요. 열왕기상 19:6의 ‘숯불에 구운 떡’은 히브리 말로 ‘달군 돌의 우가’, 곧 달군 돌 위에 구운 둥근 빵이에요. 출애굽기 12:39의 ‘무교병’도 원문에서는 같은 말 ‘우가’를 써서 ‘누룩 없는 둥글납작한 빵들’이라고 해요.</p>
+    <p>바닥에 자갈을 깔고 반죽을 올린 뒤 뚜껑을 덮고 겉에 불을 덮어 굽는 ‘타분’ 화덕도 있어요. 다만 이런 화덕을 언제부터 썼는지는 학자마다 생각이 달라요.</p>
+    <div class="again"><b>다시 보면</b><p>성경은 이스라엘 백성이 무교병을 어떤 화덕에 구웠는지까지는 적지 않았어요.</p></div>
+    <p class="srcline">출처: C. Shafer-Elliott, Biblical Archaeology Society(2015 실험) · Portillo 외 2017 · BDB 히브리어 사전 H5692 · Ebeling·Rogel 2015(Levant 47)</p>
+  </template>
+  <template id="q3">
+    <p class="vs">또 비유로 말씀하시되 천국은 마치 여자가 가루 서 말 속에 갖다 넣어 전부 부풀게 한 누룩과 같으니라<cite>마태복음 13:33 (개역한글)</cite></p>
+    <p>누룩 한 덩이를 반죽에 섞어 치대면, 그 속의 미생물이 반죽 전체로 고루 퍼져요. 그리고 반죽 속 당을 먹으며 수를 늘려서, 밤새 기다리면 온 반죽이 부풀어요. ‘가루 서 말’은 아주 많은 양이에요. 오늘날의 부피로 따지면 40리터 가까이 돼요.</p>
+    <p>바울도 ‘적은 누룩이 온 덩어리에 퍼진다’고 말했어요(고린도전서 5:6). 마태복음에서는 하늘나라를 누룩에 빗대었고, 고린도전서에서는 바울이 공동체에 퍼질 수 있는 잘못을 누룩에 빗대었어요.</p>
+    <div class="again"><b>다시 보면</b><p>누룩은 아주 적은 양으로도 큰 반죽 전체를 바꾸었어요. 그래서 성경에서 여러 뜻으로 빗대어졌어요.</p></div>
+    <p class="srcline">출처: 영어 위키백과 ‘Parable of the Leaven’ · 개역한글</p>
+  </template>
+
+  <h2>성경에서</h2>
+  <ul class="verses">
+    <li><q>그들이 가지고 나온 발교되지 못한 반죽으로 무교병을 구웠으니 이는 그들이 애굽에서 쫓겨 남으로 지체할 수 없었음이며 아무 양식도 준비하지 못하였음이었더라</q><span class="r">출애굽기 12:39</span><span class="why2">‘발교되지 못한’은 부풀지 않은, ‘무교병’은 누룩 없는 빵이라는 뜻이에요</span></li>
+    <li><q>백성이 발교되지 못한 반죽 담은 그릇을 옷에 싸서 어깨에 메니라</q><span class="r">출애굽기 12:34</span><span class="why2">부풀 시간도 없이 반죽 그릇째 들고 떠났어요</span></li>
+    <li><q>네가 화덕에 구운 것으로 소제의 예물을 드리려거든 고운가루에 기름을 섞어 만든 무교병이나 기름을 바른 무교전병을 드릴것이요</q><span class="r">레위기 2:4</span><span class="why2">화덕(탄누르)에 구운 누룩 없는 빵이 나와요</span></li>
+    <li><q>본즉 머리맡에 숯불에 구운 떡과 한 병 물이 있더라 이에 먹고 마시고 다시 누웠더니</q><span class="r">열왕기상 19:6</span><span class="why2">‘숯불에 구운 떡’은 원문에서 달군 돌에 구운 둥근 빵이에요</span></li>
+    <li><q>또 비유로 말씀하시되 천국은 마치 여자가 가루 서 말 속에 갖다 넣어 전부 부풀게 한 누룩과 같으니라</q><span class="r">마태복음 13:33</span><span class="why2">적은 누룩이 많은 가루를 부풀리는 모습</span></li>
+    <li><q>너희의 자랑하는 것이 옳지 아니하도다 적은 누룩이 온 덩어리에 퍼지는 것을 알지 못하느냐</q><span class="r">고린도전서 5:6</span><span class="why2">바울이 누룩이 퍼지는 모습을 빗대어 말했어요</span></li>
+  </ul>
+  <p class="try-note">성경 본문은 개역한글이에요.</p>
+
+  <details class="box" id="audit">
+    <summary>검수 보기 · 이 쪽에 쓴 내용과 근거</summary>
+    <div class="in">
+      <p>이 쪽의 글은 고고과학 딥리서치 보고서를 바탕으로 썼어요. 보고서에 있던 내용 가운데 원래 논문이나 기관 쪽에서 다시 확인한 것만 실었어요. 확인한 것도 전문가의 눈으로 한 번 더 봐 주시면 고맙겠어요.</p>
+      <table class="audit">
+        <thead><tr><th>이 쪽에 쓴 말</th><th>근거</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>출애굽기 12:34, 12:39 / 레위기 2:4 / 열왕기상 19:6 / 마태복음 13:33 / 고린도전서 5:6 본문</td><td>개역한글(퍼블릭 도메인 본문 대조)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>출애굽기 12:39의 ‘무교병’ = ‘우고트 마초트’(누룩 없는 둥근 빵) / 열왕기상 19:6 = ‘달군 돌의 우가’</td><td>BDB 히브리어 사전 H5692(Blue Letter Bible)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>누룩은 전날 남겨 둔 반죽이었다(플리니우스 『박물지』 18.26) / 옛날에는 따로 파는 빵 효모가 없었다</td><td>플리니우스 『박물지』 18.26(보스톡·라일리 번역) · 보고서(따로 키운 빵 효모는 19세기 후반부터 퍼짐)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>녹말이 당으로 바뀌고, 효모가 당을 먹고 이산화탄소를 내뿜어 반죽이 부푼다 / 유산균이 만든 젖산 때문에 시큼하다</td><td>보고서(Ercolini 외 2013 등) · 영어 위키백과 ‘Sourdough’</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>누룩 속 유산균은 효모보다 보통 10~100배 많다</td><td>Gobbetti 1998(Trends Food Sci. Technol. 9: 보통 100:1) · Minervini·Gobbetti 외 2012(Applied and Environmental Microbiology 78: 100:1~10:1, Phys.org 보도)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>누룩 넣은 반죽은 부풀기까지 몇 시간(밤새) 걸린다</td><td>보고서(Rizzello 외 2019 등의 사워도우 발효 실험: 4~28시간)</td><td><span class="st ok">확인함</span> <span class="st mid">시간은 조건마다 다름</span></td></tr>
+          <tr><td>튀니지 북부 진흙 화덕: 30분쯤 달군 뒤 빵 12장을 안쪽 벽에 붙여 5분에 구움</td><td>Portillo 외 2017(Quaternary International 431)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>슈바이카 1: 1만 4천 4백 년 전, 탄 음식 조각 24점, 야생 밀·보리·귀리·덩이줄기, 농사보다 4,000년 이상 앞섬 / 부풀리지 않은 납작빵으로 봄</td><td>Arranz-Otaegui 외 2018(PNAS 115: ‘빵 같은 음식’) · UCL 보도자료(‘납작빵’) · 보고서</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>메트로폴리탄 미술관의 빵(36.3.74): 하트네페르와 라모세의 무덤, 음식을 담은 바구니(36.3.57) 안, 지름 16.5cm, 두께 1.5cm, 기원전 1491~1473년 무렵</td><td>메트로폴리탄 미술관 소장품 기록</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>‘탄누르’는 히브리 성경에 15번, 그중 7번이 빵 화덕</td><td>C. Shafer-Elliott, Biblical Archaeology Society · Strong H8574(히브리어 본문 15회)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>타분: 자갈 바닥에 반죽, 뚜껑과 겉에 숯·마른 똥 / 언제부터 썼는지는 학자마다 다름</td><td>영어 위키백과 ‘Tabun oven’ · Ebeling·Rogel 2015(Levant 47)</td><td><span class="st ok">확인함</span> <span class="st mid">학자 사이 의견이 갈림</span></td></tr>
+          <tr><td>효모 사진: 싹이 돋으며 늘어나는 빵 효모</td><td>위키미디어 공용 파일 설명</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>타분 사진: 구스타프 달만의 책(1935)</td><td>보고서 · 위키미디어 공용</td><td><span class="st chk">출처 쪽수 확인 필요</span></td></tr>
+          <tr><td>‘가루 서 말’은 40리터 가까이</td><td>영어 위키백과 ‘Parable of the Leaven’(약 38리터)</td><td><span class="st mid">추정값</span></td></tr>
+          <tr><td>영상: 자갈 바닥 화덕에서 굽는 모습</td><td>AI 상상도 · 성경은 굽는 방법을 자세히 적지 않음</td><td><span class="st mid">상상도</span></td></tr>
+          <tr><td>실험 그림의 시간, 부푸는 정도, 미생물 수</td><td>원리를 보여 주려고 만든 단순한 모형</td><td><span class="st mid">실측값 아님</span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><b>보고서에는 있지만 이 쪽에 싣지 않은 것</b></p>
+      <ul class="left">
+        <li><b>오늘날 무교병(마차)의 구멍과 줄무늬에 붙인 설교 이야기</b>: 이런 모양은 근대에 기계로 만들면서 생긴 것이라, 다루지 않았어요.</li>
+        <li><b>무교병을 굽는 시간에 대한 랍비 문헌의 규정</b>: 종교 규정이라 이 쪽에서는 다루지 않았어요.</li>
+        <li><b>옛 그릇 속에서 되살린 효모(2019년 연구)</b>: 빵이 아니라 술을 담그던 그릇에서 나온 연구라 뺐어요.</li>
+        <li><b>고대 이집트의 여느 빵이 부푼 빵이었는지</b>: 학자 사이에 의견이 갈려서 뺐어요.</li>
+        <li><b>이집트 장인 마을의 곡식 배급량</b>: 이 쪽의 주제와 멀어서 뺐어요.</li>
+        <li><b>2019년 누리소통망에서 화제가 된 아마추어의 효모 빵 실험</b>: 학술 검증을 거치지 않아 뺐어요.</li>
+        <li><b>사진의 사용 조건</b>: 보고서와 위키미디어 공용의 표시를 따랐어요. 공개하기 전에 사진마다 한 번 더 확인해 주세요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="box">
+    <summary>출처</summary>
+    <div class="in">
+      <ol class="srcs">
+        <li>대한성서공회 개역한글 — <a href="https://www.bskorea.or.kr/bible/korbibReadpage.php" target="_blank" rel="noopener">bskorea.or.kr</a></li>
+        <li>Arranz-Otaegui, A. 외 (2018), “Archaeobotanical evidence reveals the origins of bread 14,400 years ago in northeastern Jordan”, <i>PNAS</i> 115(31): 7925–7930 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6077754" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC6077754</a></li>
+        <li>University College London (2018), “Bread predates agriculture by 4,000 years” — <a href="https://www.ucl.ac.uk/news/2018/jul/bread-predates-agriculture-4000-years" target="_blank" rel="noopener">ucl.ac.uk</a></li>
+        <li>Portillo, M. 외 (2017), “An ethnoarchaeological study of livestock dung fuels from cooking installations in northern Tunisia”, <i>Quaternary International</i> 431: 131–144 — <a href="https://centaur.reading.ac.uk/69065" target="_blank" rel="noopener">centaur.reading.ac.uk</a></li>
+        <li>플리니우스 『박물지』 18권 26장 “The Various Kinds of Leaven”, J. Bostock·H. T. Riley 번역 — <a href="https://peterburk.github.io/pliny/ChaptersHtml/18.%20Book%20XVIII.%20The%20Natural%20History%20Of%20Grain./26.%20Chap.%2026.%20(11)-The%20Various%20Kinds%20Of%20Leaven..html" target="_blank" rel="noopener">peterburk.github.io/pliny</a></li>
+        <li>Wikipedia, “Sourdough” · “Parable of the Leaven” · “Tabun oven” — <a href="https://en.wikipedia.org/wiki/Sourdough" target="_blank" rel="noopener">en.wikipedia.org/wiki/Sourdough</a></li>
+        <li>Gobbetti, M. (1998), “The sourdough microflora: interactions of lactic acid bacteria and yeasts”, <i>Trends in Food Science &amp; Technology</i> 9: 267–274 · Phys.org (2012), Gobbetti 연구진의 이탈리아 사워도우 미생물 연구 — <a href="https://phys.org/news/2012-02-microbiotas-characterized-traditional-italian-sourdough.html" target="_blank" rel="noopener">phys.org</a></li>
+        <li>The Metropolitan Museum of Art, “Loaf of Bread” (36.3.74) — <a href="https://www.metmuseum.org/art/collection/search/571401" target="_blank" rel="noopener">metmuseum.org</a></li>
+        <li>C. Shafer-Elliott, “Biblical Bread: Baking Like the Ancient Israelites”, Biblical Archaeology Society — <a href="https://www.biblicalarchaeology.org/daily/ancient-cultures/daily-life-and-practice/biblical-bread-baking-like-the-ancient-israelites/" target="_blank" rel="noopener">biblicalarchaeology.org</a></li>
+        <li>Brown-Driver-Briggs Hebrew Lexicon, H5692 ‘ugâ’ — <a href="https://www.blueletterbible.org/lexicon/h5692/dby/wlc" target="_blank" rel="noopener">blueletterbible.org</a></li>
+        <li>Ebeling, J. &amp; Rogel, M. (2015), “The tabun and its misidentification in the archaeological record”, <i>Levant</i> 47(3): 328–349</li>
+        <li>사진 — 위키미디어 공용: <a href="https://commons.wikimedia.org/wiki/File:Loaf_of_Bread_MET_36.3.74_EGDP016119.jpg" target="_blank" rel="noopener">무덤 바구니의 빵(메트로폴리탄 미술관)</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=52254246" target="_blank" rel="noopener">빵 효모(M. D. Murtey·P. Ramasamy)</a> · <a href="https://commons.wikimedia.org/wiki/File:Tabun_-_2.jpg" target="_blank" rel="noopener">진흙 화덕 타분(G. Dalman)</a></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="note">
+    <p>영상은 AI로 만든 상상도예요. 실험 그림은 원리를 보여 주려고 단순하게 만들었어요.</p>
+    <p>이 쪽의 설명은 AI로 초벌 검토만 했고, 만든 사람이 직접 살펴보는 중이에요. 전문가 검수를 꼭 받으려고 해요.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function arr(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function mixVar(a, b, t) {
+    var A = arr(cssVar(a)), B = arr(cssVar(b));
+    return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(A[i] + (B[i] - A[i]) * clamp(t)); }).join(',') + ')';
+  }
+
+  /* 시간 줄: 슬라이더 0~1(u)을 실제 시간(분)으로 바꿔요. 처음 30%가 0~10분, 나머지가 10분~8시간이에요. */
+  var FAST = 0.3, MAXMIN = 480;
+  function minutes(u) { return u <= FAST ? (u / FAST) * 10 : 10 * Math.pow(MAXMIN / 10, (u - FAST) / (1 - FAST)); }
+  function uOf(m) { return m <= 10 ? FAST * m / 10 : FAST + (1 - FAST) * Math.log(m / 10) / Math.log(MAXMIN / 10); }
+  function fmt(m) {
+    if (m < 0.5) return '0분';
+    if (m < 59.5) return Math.round(m) + '분';
+    var h = Math.floor(m / 60), r = Math.round((m - h * 60) / 30) * 30;
+    if (r === 60) { h++; r = 0; }
+    return h + '시간' + (r ? ' 30분' : '');
+  }
+  var X0 = 60, X1 = 620;
+  (function () {
+    var out = '';
+    [[0, '0'], [5, '5분'], [60, '1시간'], [240, '4시간'], [480, '8시간']].forEach(function (t) {
+      var x = X0 + (X1 - X0) * uOf(t[0]);
+      out += '<line x1="' + x.toFixed(1) + '" y1="283" x2="' + x.toFixed(1) + '" y2="297" stroke="var(--ink3)" stroke-width="1.6"/>';
+      out += '<text class="tk" x="' + x.toFixed(1) + '" y="316" text-anchor="middle">' + t[1] + '</text>';
+    });
+    var x5 = X0 + (X1 - X0) * uOf(5);
+    out += '<text class="ev" x="' + x5.toFixed(1) + '" y="276" text-anchor="middle" style="fill:var(--ok)">납작빵</text>';
+    var x6 = X0 + (X1 - X0) * uOf(360);
+    out += '<text class="ev" x="' + x6.toFixed(1) + '" y="276" text-anchor="middle" style="fill:var(--acc)">부푼 반죽</text>';
+    $('ticks').innerHTML = out;
+    // 달군 돌
+    var r = rnd(29), st = '';
+    for (var row = 0; row < 3; row++) {
+      for (var i = 0; i < 9; i++) {
+        var cx = 392 + i * 30 + (row % 2) * 14 + (r() - 0.5) * 6, cy = 222 + row * 10 + (r() - 0.5) * 3;
+        st += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (12 + r() * 3).toFixed(1) + '" ry="' + (6 + r() * 1.6).toFixed(1) + '" fill="var(--stone)" stroke="var(--stone-edge)" stroke-width="1.2"/>';
+      }
+    }
+    $('stones').innerHTML = st;
+  })();
+
+  // 반죽 속 기공, 돋보기 속 미생물·기체 방울 자리(정해 둔 자리)
+  var PORES = (function () { var r = rnd(7), o = []; for (var i = 0; i < 26; i++) o.push({ a: r(), b: r(), s: 1.6 + r() * 2.4 }); return o; })();
+  var RODS = (function () { var r = rnd(11), o = []; for (var i = 0; i < 26; i++) o.push({ x: 36 + r() * 76, y: 80 + r() * 76, a: r() * 180 }); return o; })();
+  var YEAST = [{ x: 58, y: 104 }, { x: 92, y: 126 }, { x: 66, y: 142 }];
+  var LBUB = (function () { var r = rnd(13), o = []; for (var i = 0; i < 16; i++) o.push({ x: 40 + r() * 70, y: 86 + r() * 66, s: 3 + r() * 5 }); return o; })();
+  var SPOTS = (function () { var r = rnd(17), o = []; for (var i = 0; i < 16; i++) o.push({ x: 446 + r() * 128, y: 202 + r() * 12, s: 2 + r() * 4, k: r() }); return o; })();
+
+  var u = 0, playing = false, raf = 0, last = 0, clock = 0, RUN_MS = 14000;
+  var cap = $('simCap'), playBtn = $('play'), pRange = $('pRange'), pOut = $('pOut'), lastCap = '';
+  function setCap(s) { if (s !== lastCap) { cap.innerHTML = '<p>' + s + '</p>'; lastCap = s; } }
+  var CAPS = {
+    start: '왼쪽은 어제 남겨 둔 시큼한 반죽(누룩)을 섞은 반죽, 오른쪽은 가루와 물만 뭉친 반죽이에요. 오른쪽 반죽은 얇게 펴서 달군 돌 위에 바로 올렸어요. 시간을 흐르게 해 볼까요?',
+    baking: '오른쪽 반죽은 몇 분 만에 물기가 날아가고 노릇한 점이 생겨요. 왼쪽 반죽은 아직 그대로예요.',
+    early: '오른쪽은 벌써 다 구웠어요. 왼쪽 반죽 속에서는 이제 막 미생물이 일을 시작했어요.',
+    mid: '왼쪽 반죽 속 효모가 당을 먹고 이산화탄소를 내뿜어요. 작은 기체 방울이 생기며 조금씩 부풀어요. 유산균이 만든 산 때문에 시큼한 냄새도 나요.',
+    late: '몇 시간이 지나자 왼쪽 반죽이 눈에 띄게 부풀었어요.',
+    end: '밤새 기다려서야 왼쪽 반죽이 두 배쯤 부풀었어요. 출애굽기 12:39은 백성이 지체할 수 없어서, 부풀지 않은 반죽으로 무교병을 구웠다고 해요.'
+  };
+  function render() {
+    var m = minutes(u);
+    // 왼쪽: 부푸는 정도
+    var s = clamp((m - 20) / 400), V = 1 + (3 * s * s - 2 * s * s * s);
+    var RY0 = 20, rx = 86 + 18 * (V - 1), ry = RY0 * (1 + 1.4 * (V - 1)), cy = 196;
+    var d = 'M' + (200 - rx).toFixed(1) + ' ' + cy + 'A' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 0 1 ' + (200 + rx).toFixed(1) + ' ' + cy + 'Z';
+    var g = '<path d="' + d + '" fill="var(--dough)" stroke="var(--dough-edge)" stroke-width="1.8"/>';
+    var np = Math.round(PORES.length * s);
+    for (var i = 0; i < np; i++) {
+      var q = PORES[i], fx = (2 * q.a - 1) * 0.82, h = Math.sqrt(1 - fx * fx);
+      var px = 200 + fx * rx, py = cy - 4 - (0.12 + 0.7 * q.b) * (ry - 6) * h;
+      g += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (q.s * (0.6 + 0.4 * s)).toFixed(1) + '" fill="var(--bubble)" stroke="var(--dough-edge)" stroke-width=".8" opacity=".85"/>';
+    }
+    if (s > 0.04) {
+      var y0 = cy - RY0;
+      g += '<line x1="146" y1="' + y0 + '" x2="306" y2="' + y0 + '" stroke="var(--ink3)" stroke-width="1.4" stroke-dasharray="5 4" opacity="' + clamp((s - 0.04) / 0.1).toFixed(2) + '"/>';
+      g += '<text class="gl" x="312" y="' + (y0 + 4) + '" opacity="' + clamp((s - 0.04) / 0.1).toFixed(2) + '">처음 높이</text>';
+    }
+    $('dough').innerHTML = g;
+    $('sourG').setAttribute('opacity', clamp((s - 0.15) / 0.25).toFixed(2));
+    // 돋보기
+    var L = '';
+    RODS.forEach(function (r0) { L += '<rect x="' + (r0.x - 5).toFixed(1) + '" y="' + (r0.y - 1.6).toFixed(1) + '" width="10" height="3.2" rx="1.6" fill="var(--lab)" transform="rotate(' + r0.a.toFixed(0) + ' ' + r0.x.toFixed(1) + ' ' + r0.y.toFixed(1) + ')"/>'; });
+    YEAST.forEach(function (y0, k) {
+      L += '<ellipse cx="' + y0.x + '" cy="' + y0.y + '" rx="7.5" ry="6" fill="var(--yeast)" stroke="var(--spot)" stroke-width=".8"/>';
+      if (s > 0.1 + k * 0.15) L += '<circle cx="' + (y0.x + 8) + '" cy="' + (y0.y - 4) + '" r="' + (2 + 2 * clamp(s * 2)).toFixed(1) + '" fill="var(--yeast)" stroke="var(--spot)" stroke-width=".8"/>';
+    });
+    var nb = Math.round(LBUB.length * s);
+    for (var j = 0; j < nb; j++) { var b = LBUB[j], wob = playing ? Math.sin(clock / 300 + j) * 1.2 : 0; L += '<circle cx="' + b.x.toFixed(1) + '" cy="' + (b.y + wob).toFixed(1) + '" r="' + b.s.toFixed(1) + '" fill="var(--bubble)" stroke="var(--ink3)" stroke-width="1"/>'; }
+    $('lens').innerHTML = L;
+    // 오른쪽: 굽는 정도
+    var k2 = clamp(m / 5);
+    var f = '<ellipse cx="510" cy="208" rx="82" ry="13" fill="' + mixVar('--dough-raw', '--baked', k2) + '" stroke="var(--dough-edge)" stroke-width="1.6"/>';
+    SPOTS.forEach(function (sp) { if (k2 > sp.k * 0.8) f += '<ellipse cx="' + sp.x.toFixed(1) + '" cy="' + sp.y.toFixed(1) + '" rx="' + sp.s.toFixed(1) + '" ry="' + (sp.s * 0.55).toFixed(1) + '" fill="var(--spot)" opacity="' + (0.25 + 0.5 * clamp((k2 - sp.k * 0.8) / 0.3)).toFixed(2) + '"/>'; });
+    $('flat').innerHTML = f;
+    var sa = k2 > 0.02 && k2 < 1 ? Math.sin(Math.PI * k2) : 0, st = '';
+    if (sa > 0) {
+      [470, 510, 550].forEach(function (x, i) {
+        var off = playing ? ((clock / 40 + i * 13) % 20) : 6;
+        st += '<path d="M' + x + ' ' + (190 - off).toFixed(1) + 'c-6-8 6-13 0-21s6-13 0-21" fill="none" stroke="var(--steam)" stroke-width="2.4" stroke-linecap="round" opacity="' + (0.8 * sa).toFixed(2) + '"/>';
+      });
+    }
+    $('steam').innerHTML = st;
+    $('doneChip').setAttribute('opacity', k2 >= 1 ? 1 : 0);
+    // 시계, 시간 줄
+    $('clockT').textContent = fmt(m);
+    pOut.value = fmt(m);
+    $('tMark').setAttribute('cx', (X0 + (X1 - X0) * u).toFixed(1));
+    if (document.activeElement !== pRange) pRange.value = Math.round(u * 100);
+    setCap(u < 0.001 ? CAPS.start : (u >= 0.999 ? CAPS.end : (m < 5 ? CAPS.baking : (m < 60 ? CAPS.early : (m < 240 ? CAPS.mid : CAPS.late)))));
+    playBtn.textContent = playing ? '잠깐 멈추기 ❚❚' : (u >= 0.999 ? '다시 해 보기 ↺' : (u > 0.001 ? '계속 ▶' : '시간 흐르게 하기 ▶'));
+  }
+  function tick(now) {
+    var dt = Math.min(50, now - last); last = now; clock += dt;
+    u = Math.min(1, u + dt / RUN_MS);
+    if (u >= 1) { playing = false; render(); return; }
+    render();
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (u >= 0.999) u = 0;
+    if (reduce) { u = 1; playing = false; render(); return; }
+    playing = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); render();
+  }
+  function stop() { playing = false; cancelAnimationFrame(raf); }
+  playBtn.addEventListener('click', function () { if (playing) { stop(); render(); } else play(); });
+  $('reset').addEventListener('click', function () { stop(); u = 0; render(); });
+  pRange.addEventListener('input', function () { var v = +pRange.value / 100; stop(); u = v; render(); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', render);
+  }
+  render();
+})();
+</script>
+<script src="scene.js" defer></script>
+</body>
+</html>

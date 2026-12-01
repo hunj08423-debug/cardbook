@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>순은 한 방울과 회취법 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="scene.css">
+<!--
+  고고과학관 · 장면과 그림 · 순은 한 방울 (시안, 2026-12-01)
+  바탕 자료: 고고과학 딥리서치 보고서 wis_05_wis1-cupellation.md
+  - 성경이 오늘날의 화학을 미리 알았다는 식의 풀이는 하지 않아요. 옛 정련 기술만 살펴봐요.
+  - 보고서의 숫자와 주장 가운데, 원래 문헌·기관 쪽에서 다시 확인한 것만 실었어요.
+  - 실물 사진은 지금은 위키미디어 공용에서 바로 불러와요. 공개하기 전에 사이트 안으로 내려받아 두는 게 좋아요.
+-->
+<style>
+:root {
+  --furnace: #2A211C; --ember: #F08A3C; --coal: #2E2723; --coal-edge: #8A4326;
+  --ash: #E6E1D6; --ash-edge: #A39B8C; --ash-dot: #C9C1B1;
+  --clay: #B07A52; --clay-edge: #7A4E30; --air: #F6EBD7;
+  --litharge: #F3C65A; --litharge-edge: #C9862E; --soak: #C8B35C; --soak-dark: #3A2E28;
+  --silver: #EEF1F4; --silver-edge: #8F99A3; --lead: #8E9196; --copper: #B8693A;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --furnace: #1E1714; --ember: #F29A52; --coal: #262020; --coal-edge: #9A4E2C;
+    --ash: #D9D3C6; --ash-edge: #EFE8DA; --ash-dot: #BDB4A3;
+    --clay: #A06E4A; --clay-edge: #D8A47C; --air: #F3E7D0;
+    --litharge: #F5CB66; --litharge-edge: #E0A048; --soak: #BFA954; --soak-dark: #2F2520;
+    --silver: #F1F4F7; --silver-edge: #A9B2BB; --lead: #9DA0A5; --copper: #C47A4A;
+  }
+}
+.sim .tag { font-size: 12px; font-weight: 600; fill: #F6F1DF; }
+.sim .tagsub { font-size: 11px; fill: #E9E4D6; }
+.sim .clk { font-size: 13px; font-weight: 600; fill: #F6F1DF; }
+.sim .pan { font-size: 11.5px; fill: #E9E4D6; }
+.sim .pan b, .sim .panb { font-weight: 600; }
+.ctl.opts { gap: 14px; }
+.ctl.opts .pick { margin-left: 0; align-items: center; }
+.ctl.opts .pick > span { font-size: 13px; color: var(--ink2); margin-right: 2px; }
+@media (max-width: 560px) {
+  .sim .tag { font-size: 17px; }
+  .sim .tagsub { font-size: 15px; }
+  .sim .clk { font-size: 18px; }
+  .sim .pan { font-size: 15px; }
+}
+</style>
+<script src="../review-notice.js?v=1" defer data-review-notice></script>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 보기</p>
+  <h1>은은 어떻게 깨끗해질까</h1>
+  <p class="lead">시편 기자는 여호와의 말씀을 ‘흙 도가니에 일곱번 단련한 은’에 빗대었어요(시편 12:6). 옛사람들은 은을 어떻게 깨끗하게 만들었을까요? 녹은 납이 찌꺼기를 데리고 재 접시 속으로 스며드는 방법, ‘회취법’을 살펴볼게요.</p>
+
+  <figure class="clip">
+    <div class="frame">
+      <video id="clipVid" src="../media/veo/veo-19b.mp4" poster="../media/veo/veo-19b.webp" muted loop playsinline preload="metadata" aria-label="숯불 위에 놓인 구멍 많은 잿빛 접시 안에서, 붉게 녹은 금속이 줄어들고 반짝이는 은 한 방울이 남는 상상 영상"></video>
+      <span class="ai">AI 상상도</span>
+    </div>
+    <figcaption>숯불 위 잿빛 접시 안에서 붉게 녹은 금속이 점점 줄어들고, 반짝이는 은 한 방울이 남아요. AI로 만든 상상 영상이에요. 실제 정련에서는 풀무로 바람을 불어 넣었고, 옛 접시와 화덕의 모습도 이와 다를 수 있어요.</figcaption>
+  </figure>
+
+  <h2>은 단지와 재 접시</h2>
+  <p>동전이 생기기 전, 사람들은 은을 저울에 달아 값을 치렀어요. 이스라엘 땅 여러 곳에서는 은 조각이 가득 든 단지가 나왔어요. 은을 정련할 때 쓰던 재 접시도 함께 볼게요.</p>
+  <div class="finds">
+    <figure class="find big">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Silver_Hoard%2C_Ekron%2C_7th_Century_BC_%2842499639944%29.jpg/960px-Silver_Hoard%2C_Ekron%2C_7th_Century_BC_%2842499639944%29.jpg" width="960" height="773" alt="깨진 붉은 토기 단지 앞에 은반지, 귀걸이, 은 조각, 붉고 흰 구슬 꿰미가 흩어져 있는 모습" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:Silver_Hoard,_Ekron,_7th_Century_BC_(42499639944).jpg" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">기원전 7세기 · 에그론</span>
+        <b>에그론에서 나온 은 보물</b>
+        블레셋의 성읍 에그론에서 나온 은 조각과 은반지, 귀걸이, 구슬, 그리고 토기 단지예요. 예레미야가 활동하던 때와 가까운 무렵의 것이에요. 예루살렘 이스라엘 박물관에 있어요.
+        <span class="cr">사진: Gary Todd · CC0 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+    <figure class="find">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Hoard_silver_jewelry._Eshtemoa._Israel_Museum%2C_Jerusalem.JPG/960px-Hoard_silver_jewelry._Eshtemoa._Israel_Museum%2C_Jerusalem.JPG" width="960" height="720" alt="깨진 토기 단지 넷과 주전자 하나, 그 앞에 쌓인 구불구불한 은 조각들" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:Hoard_silver_jewelry._Eshtemoa._Israel_Museum,_Jerusalem.JPG" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">기원전 10세기 말~8세기 · 에스드모아</span>
+        <b>은 조각이 든 단지들</b>
+        유다 산지의 에스드모아에서 은 조각이 가득 든 토기 단지 다섯 개가 나왔어요. 장신구를 잘라 단지의 좁은 입구로 넣은 것으로 보여요.
+        <span class="cr">사진: Chamberi · CC BY-SA 3.0 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+    <figure class="find">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/An_incomplete_post_medieval_bone_ash_cupel_dating_from_16th-18th_century%2C_used_for_refining_gold%2C_AD.1550-1750._%28FindID_789134%29.jpg/960px-An_incomplete_post_medieval_bone_ash_cupel_dating_from_16th-18th_century%2C_used_for_refining_gold%2C_AD.1550-1750._%28FindID_789134%29.jpg" width="960" height="751" style="object-position:6% 50%" alt="회색 재로 만든 작은 접시를 옆과 위와 아래에서 찍은 사진. 위에서 본 모습에 얕게 오목한 자리가 보여요" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:An_incomplete_post_medieval_bone_ash_cupel_dating_from_16th-18th_century,_used_for_refining_gold,_AD.1550-1750._(FindID_789134).jpg" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">1550~1750년 무렵 · 영국</span>
+        <b>뼈 재로 만든 작은 접시</b>
+        금속을 정련할 때 쓰던 ‘회취 접시’예요. 지름이 2.7cm쯤이고, 위쪽이 얕게 오목해요. 성경 시대보다 훨씬 뒤의 것이지만, 이런 접시가 녹은 산화납을 빨아들였어요.
+        <span class="cr">사진: The Portable Antiquities Scheme(Stuart Wyatt) · CC BY 2.0 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>은을 정련해 보세요</h2>
+  <p>옛 정련공은 구리가 섞인 은에 납을 넣고, 재로 만든 접시나 화덕에서 녹였어요. 그리고 풀무로 바람을 불어 넣었어요. 이 방법을 ‘회취법’이라고 해요. ‘재(灰)에 바람을 분다(吹)’는 뜻이에요. 납의 양을 골라 직접 해 보세요.</p>
+  <figure class="fig sim" id="sim">
+    <div class="svgwrap">
+      <svg viewBox="0 0 680 340" role="img" aria-labelledby="simT simD">
+        <title id="simT">재 접시에서 은을 정련하는 모습(자른 모습)</title>
+        <desc id="simD">숯불 위에 재로 만든 접시가 있고, 접시를 반으로 자른 모습이 보여요. 접시의 오목한 곳에 구리가 섞인 은과 납이 녹아 있어요. 왼쪽 흙관으로 풀무 바람이 들어오면 납이 산화납으로 바뀌어 구리를 데리고 접시 속으로 스며들고, 녹은 금속은 점점 작아져요. 납이 넉넉하면 마지막에 무지갯빛이 스친 뒤 깨끗한 은 한 방울이 번쩍이며 남아요. 납이 모자라면 납이 먼저 다 타 버려서, 구리가 남은 금속이 납작하게 퍼져 접시에 달라붙어요.</desc>
+        <defs>
+          <radialGradient id="glowG" cx="50%" cy="80%" r="62%">
+            <stop offset="0" stop-color="var(--ember)" stop-opacity=".62"/>
+            <stop offset="1" stop-color="var(--ember)" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="meltG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFE2B3"/>
+            <stop offset=".45" stop-color="#F6A85E"/>
+            <stop offset="1" stop-color="#D8653A"/>
+          </linearGradient>
+          <linearGradient id="silverG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".55" stop-color="var(--silver)"/>
+            <stop offset="1" stop-color="var(--silver-edge)"/>
+          </linearGradient>
+          <linearGradient id="rainG" x1="0" y1="0" x2="1" y2="1">
+            <stop id="rg0" offset="0" stop-color="#7FD3F0"/>
+            <stop id="rg1" offset=".35" stop-color="#C79CF2"/>
+            <stop id="rg2" offset=".7" stop-color="#F2D36B"/>
+            <stop id="rg3" offset="1" stop-color="#8CE0A8"/>
+          </linearGradient>
+          <radialGradient id="flashG">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+            <stop offset=".35" stop-color="#FFF8E6" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="boxClip"><rect x="20" y="16" width="640" height="300" rx="14"/></clipPath>
+          <clipPath id="cupClip"><path d="M190 148L216 148Q330 226 444 148L470 148L442 246L218 246Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#boxClip)">
+          <rect x="20" y="16" width="640" height="300" fill="var(--furnace)"/>
+          <rect id="glow" x="20" y="16" width="640" height="300" fill="url(#glowG)" opacity=".7"/>
+          <g id="coals"></g>
+          <!-- 풀무에서 오는 흙관 -->
+          <path d="M20 98L178 133L182 147L20 128Z" fill="var(--clay)" stroke="var(--clay-edge)" stroke-width="1.6" stroke-linejoin="round"/>
+          <ellipse cx="180" cy="140" rx="3.2" ry="7.4" fill="#1A1412" transform="rotate(12 180 140)"/>
+          <g id="air"></g>
+          <!-- 재 접시(자른 모습) -->
+          <path d="M190 148L216 148Q330 226 444 148L470 148L442 246L218 246Z" fill="var(--ash)" stroke="var(--ash-edge)" stroke-width="1.6" stroke-linejoin="round"/>
+          <g clip-path="url(#cupClip)">
+            <g id="dots"></g>
+            <path id="soak" d="" fill="var(--soak)" opacity=".9"/>
+            <path id="stain" d="" fill="var(--soak-dark)" opacity="0"/>
+          </g>
+          <path d="M216 148Q330 226 444 148" fill="none" stroke="var(--ash-edge)" stroke-width="1.4"/>
+          <!-- 처음 넣은 금속 -->
+          <g id="solids">
+            <rect x="294" y="161" width="56" height="21" rx="5" fill="#6F737A" stroke="#4D5056" stroke-width="1.4"/>
+            <path d="M300 160l14 -6l9 5l-12 6z" fill="#C9CDD2" stroke="#8C9298" stroke-width="1.2"/>
+            <path d="M326 156l16 -3l3 8l-15 3z" fill="#C9CDD2" stroke="#8C9298" stroke-width="1.2"/>
+            <path d="M344 162l12 -5l6 7l-11 4z" fill="#BFA98E" stroke="#8C7A62" stroke-width="1.2"/>
+          </g>
+          <!-- 녹은 금속과 은 -->
+          <path id="pool" d="" fill="url(#meltG)" stroke="#B7542F" stroke-width="1.2" opacity="0"/>
+          <path id="poolDull" d="" fill="#7E7068" stroke="#4E4540" stroke-width="1.2" opacity="0"/>
+          <g id="drops"></g>
+          <g id="bead" opacity="0">
+            <ellipse id="beadE" cx="330" cy="177" rx="17" ry="12" fill="url(#meltG)" stroke="#B7542F" stroke-width="1.2"/>
+            <ellipse id="beadR" cx="330" cy="177" rx="17" ry="12" fill="url(#rainG)" opacity="0"/>
+            <ellipse id="beadH" cx="324" cy="171" rx="6" ry="3" fill="#FFFFFF" opacity=".55"/>
+          </g>
+          <circle id="flash" cx="330" cy="177" r="60" fill="url(#flashG)" opacity="0"/>
+        </g>
+        <rect x="20" y="16" width="640" height="300" rx="14" fill="none" stroke="var(--rule)"/>
+        <!-- 단계 -->
+        <g><rect id="clkR" x="34" y="28" width="132" height="26" rx="13" fill="rgba(0,0,0,.34)"/><text class="clk" id="clockT" x="100" y="46" text-anchor="middle">준비</text></g>
+        <text class="tag" x="36" y="88">풀무 바람</text>
+        <!-- 녹은 금속 속 -->
+        <g>
+          <rect x="482" y="26" width="166" height="100" rx="10" fill="rgba(0,0,0,.34)"/>
+          <text class="pan panb" x="496" y="47">녹은 금속 속</text>
+          <rect x="496" y="58" width="140" height="16" rx="3" fill="rgba(255,255,255,.08)"/>
+          <rect id="barS" x="496" y="58" width="20" height="16" fill="var(--silver)"/>
+          <rect id="barC" x="516" y="58" width="7" height="16" fill="var(--copper)"/>
+          <rect id="barP" x="523" y="58" width="113" height="16" fill="var(--lead)"/>
+          <rect x="496" y="88" width="10" height="10" rx="2" fill="var(--silver)"/><text class="pan" x="510" y="97">은</text>
+          <rect x="534" y="88" width="10" height="10" rx="2" fill="var(--copper)"/><text class="pan" x="548" y="97">구리</text>
+          <rect x="590" y="88" width="10" height="10" rx="2" fill="var(--lead)"/><text class="pan" x="604" y="97">납</text>
+          <text class="pan" id="panNote" x="496" y="116"></text>
+        </g>
+        <!-- 이름표 -->
+        <line id="poolLine" x1="478" y1="148" x2="400" y2="158" stroke="#E9E4D6" stroke-width="1.2" opacity=".8"/>
+        <text class="tag" id="poolTag" x="482" y="152">은 조각과 납</text>
+        <line x1="478" y1="208" x2="452" y2="212" stroke="#E9E4D6" stroke-width="1.2" opacity=".8"/>
+        <text class="tag" x="482" y="212">재 접시</text>
+        <text class="tagsub" x="482" y="230">자른 모습이에요</text>
+        <g id="soakLab" opacity="0">
+          <line x1="190" y1="210" x2="250" y2="190" stroke="#E9E4D6" stroke-width="1.2" opacity=".8"/>
+          <text class="tag" x="184" y="214" text-anchor="end">스며든 산화납</text>
+        </g>
+      </svg>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="width:12px;height:10px;border-radius:5px;background:#F6A85E;border:1px solid #B7542F"></i>녹은 금속</span>
+      <span><i class="sw" style="width:12px;height:7px;border-radius:4px;background:var(--litharge);border:1px solid var(--litharge-edge)"></i>산화납</span>
+      <span><i class="sw" style="width:10px;height:10px;border-radius:50%;background:var(--silver);border:1px solid var(--silver-edge)"></i>깨끗한 은</span>
+    </div>
+    <div class="ctl" role="group" aria-label="정련 조작">
+      <button type="button" id="play" class="primary">풀무질 하기 ▶</button>
+      <button type="button" id="reset">처음으로</button>
+    </div>
+    <div class="ctl opts" role="group" aria-label="납의 양 고르기">
+      <span class="pick" role="group" aria-label="납의 양">
+        <span>납의 양</span>
+        <button type="button" data-lead="enough" aria-pressed="true">넉넉히</button>
+        <button type="button" data-lead="little" aria-pressed="false">모자라게</button>
+      </span>
+    </div>
+    <label class="time">진행 <input type="range" id="pRange" min="0" max="100" step="1" value="0" aria-describedby="simCap"> <output id="pOut" for="pRange">준비</output></label>
+    <div class="cap" id="simCap" aria-live="polite"></div>
+  </figure>
+  <p class="try-note">회취법을 단순하게 그린 모형이에요. 납의 양은 옛 기록(구리 무게의 10~16배)을 바탕으로 골랐고, 그림 속 크기·색·빠르기는 실제로 잰 값이 아니에요. 근대의 분석법 책에는, 작은 접시에 올린 시료가 번쩍이기까지 12~15분쯤 걸린다고 나와요.</p>
+
+  <h2>왜 이런 일이 생길까요</h2>
+  <ol class="why">
+    <li><b>바람을 맞은 납이 산화납으로 바뀌어요</b><p>은을 정련할 때는 960~1,000 °C까지 달구고, 풀무로 바람을 불어 넣었어요. 녹은 납은 공기 속 산소와 만나 산화납이 돼요. 산화납은 구리 같은 다른 금속도 산화시켜 함께 녹여요. 은은 산화되지 않아서 금속 그대로 남아요.</p></li>
+    <li><b>재 접시는 녹은 산화납을 빨아들여요</b><p>녹은 산화납은 구멍이 많은 재 접시에 스펀지처럼 스며들어요. 그래서 접시나 화덕 바닥은 뼈를 태운 재나 석회처럼 칼슘이 많은 재료로 만들었어요. 모래가 섞인 흙은 납과 엉겨 끈끈해져서 산화납이 스며들지 못하게 해요. 산화납이 다 빠지면, 은은 접시 가운데에 동그란 알갱이로 남아요.</p></li>
+    <li><b>납은 알맞게 넉넉해야 해요</b><p>옛 기록은 구리를 빼내려면 구리 무게의 10배쯤 되는 납이 있어야 한다고 했고, 16배를 넣으라는 기록도 있어요. 납이 모자라면 납이 먼저 다 타 버려서, 은 속에 구리가 남아요. 그런 금속은 접시에 납작하게 퍼져 달라붙고, 둘레의 재 접시는 거의 까맣게 물들어요. 거꾸로 납이 너무 많으면, 은도 조금 접시에 스며들어 줄어들어요.</p></li>
+  </ol>
+
+  <h2>더 깊이</h2>
+  <p>궁금한 것을 눌러 보세요.</p>
+  <div class="qs">
+    <button type="button" class="q" data-q="q1"><small>더 깊이 1</small><b>왜 하필 납을 넣을까요?</b><span>찌꺼기를 데리고 나가는 산화납</span></button>
+    <button type="button" class="q" data-q="q2"><small>더 깊이 2</small><b>은이 곧 돈이었다고요?</b><span>에스드모아와 에그론의 은 보물</span></button>
+    <button type="button" class="q" data-q="q3"><small>더 깊이 3</small><b>정련이 끝난 걸 어떻게 알았을까요?</b><span>무지갯빛, 그리고 번쩍</span></button>
+  </div>
+
+  <dialog class="qd" id="qd" aria-labelledby="qdT">
+    <div class="hd">
+      <div><small id="qdK"></small><h3 id="qdT"></h3></div>
+      <button type="button" class="x" id="qdX" aria-label="닫기">×</button>
+    </div>
+    <div class="bd" id="qdB"></div>
+  </dialog>
+
+  <template id="q1">
+    <p>회취법은 아주 오래된 방법이에요. 사람들은 이른 청동기 시대부터, 납 광석을 녹여 얻은 납에서 은을 뽑아낼 때 이 방법을 썼어요.</p>
+    <p>은에 구리 같은 다른 금속이 섞여 있으면, 불에 녹이기만 해서는 잘 갈라지지 않아요. 그래서 정련공은 납을 함께 넣고 960~1,000 °C까지 달군 뒤 바람을 불어 넣었어요. 바람을 맞은 납은 산화납이 되고, 녹은 산화납은 구리 같은 다른 금속도 산화시켜 함께 데리고 가요. 그리고 구멍 많은 재 접시나 화덕 바닥에 스며들거나 걷혀 나가요.</p>
+    <p>1797년 『브리태니커 백과사전』은 재 접시를 이렇게 설명했어요. 불에 바뀌어 녹은 찌꺼기가 된 금속은 빨아들이고, 금속으로 남아 있는 동안에는 그대로 붙잡아 두는 작은 그릇이라고요.</p>
+    <div class="again"><b>다시 보면</b><p>납은 스스로 타 없어지면서 찌꺼기를 데리고 나가요. 그래서 이 방법으로 은을 정련하려면 납이 꼭 있어야 했어요.</p></div>
+    <p class="srcline">출처: 위키백과 ‘Cupellation’ · 잉글리시 헤리티지 연구 보고서(고고학 데이터 서비스) · 『브리태니커 백과사전』 3판(1797) ‘Cupel’ 항목</p>
+  </template>
+  <template id="q2">
+    <p>동전은 기원전 7세기 중반에야 처음 생겼어요. 그전에는 은을 저울에 달아서 값을 치렀어요. 은덩이든 장신구든 잘라 낸 조각이든, 무게가 중요했어요. 예레미야도 밭값으로 은 17세겔을 달아 주었어요(예레미야 32:9).</p>
+    <p>유다 산지의 에스드모아에서는 은 조각이 가득 든 토기 단지 다섯 개가 나왔어요. 기원전 10세기 말에서 8세기 무렵의 것이에요. 장신구를 일부러 잘라 단지의 좁은 입구로 넣은 것으로 보여요. 발굴자는 이 은에 구리 같은 다른 금속이 조금씩 섞여 있었다고 보고했어요.</p>
+    <p>블레셋의 성읍 에그론에서도 기원전 7세기의 은 보물이 여러 묶음 나왔어요. 에그론은 기원전 604년에 바빌론의 느부갓네살 왕에게 무너졌어요. 예레미야가 활동하던 무렵이에요.</p>
+    <div class="again"><b>다시 보면</b><p>은을 저울에 달아 쓰던 때에는, 은에 무엇이 섞였는지도 중요했어요. 다른 금속이 섞여 있으면, 무게가 같아도 은은 그만큼 적으니까요. 저울과 세겔 이야기는 <a href="shekel-scale.html">‘세겔은 원래 무게였어요’ 전시</a>에서 더 볼 수 있어요.</p></div>
+    <p class="srcline">출처: 메트로폴리탄 미술관 ‘Ingot with Hittite hieroglyphs’ 해설 · Z. Yeivin, ‘The Mysterious Silver Hoard from Eshtemoa’(BAR 1987) · BASOR 311(1998) · BAS 사진 해설 · 개역한글</p>
+  </template>
+  <template id="q3">
+    <p>옛 정련공에게는 온도계가 없었어요. 대신 녹은 금속의 빛깔이 바뀌는 것을 보고 정련이 어디까지 되었는지 알았어요.</p>
+    <p>1797년 『브리태니커 백과사전』은 이렇게 적었어요. 녹은 금속 위로 여러 빛깔의 막이 떠올라 가장자리로 흘러가 재 접시에 스며들어요. 마지막에는 겉의 무지갯빛이 더 또렷해지고, 은 알갱이가 갑자기 환하게 빛나면 정련이 끝난 거예요.</p>
+    <p>근대의 분석법 책도 같은 모습을 적어요. 무지갯빛 띠가 사라지면 맑게 빛나는 방울이 남는데, 이렇게 ‘번쩍이는’ 모습은 구리나 납이 거의 남지 않은 깨끗한 은일수록 뚜렷하대요.</p>
+    <div class="again"><b>다시 보면</b><p>마지막 막이 걷히고 은이 번쩍이는 것이, 정련이 끝났다는 신호였어요. 은이 깨끗해지는 순간은 눈으로 알아볼 수 있었어요.</p></div>
+    <p class="srcline">출처: 『브리태니커 백과사전』 3판(1797) ‘Cupellation’ 항목 · 911Metallurgist ‘Cupellation’(근대 분석법 책 내용)</p>
+  </template>
+
+  <h2>성경에서</h2>
+  <ul class="verses">
+    <li><q>여호와의 말씀은 순결함이여 흙 도가니에 일곱번 단련한 은 같도다</q><span class="r">시편 12:6</span><span class="why2">여러 번 단련한 은에 말씀의 순결함을 빗대었어요</span></li>
+    <li><q>풀무를 맹렬히 불면 그 불에 납이 살라져서 단련하는 자의 일이 헛되게 되느니라 이와같이 악한 자가 제하여지지 아니하나니</q><span class="r">예레미야 6:29</span><span class="why2">납이 다 타도록 불어도 찌끼가 빠지지 않는 정련에 빗대었어요</span></li>
+    <li><q>그가 은을 연단하여 깨끗케 하는 자 같이 앉아서 레위 자손을 깨끗케 하되 금, 은 같이 그들을 연단하리니 그들이 의로운 제물을 나 여호와께 드릴 것이라</q><span class="r">말라기 3:3</span><span class="why2">은을 깨끗하게 하는 사람에 빗대었어요</span></li>
+    <li><q>도가니는 은을, 풀무는 금을 연단하거니와 여호와는 마음을 연단 하시느니라</q><span class="r">잠언 17:3</span><span class="why2">도가니와 풀무로 금속을 연단하는 일을 말해요</span></li>
+    <li><q>은에서 찌끼를 제하라 그리하면 장색의 쓸만한 그릇이 나올 것이요</q><span class="r">잠언 25:4</span><span class="why2">찌끼를 없애야 쓸 만한 그릇이 나와요</span></li>
+    <li><q>하나님이여 주께서 우리를 시험하시되 우리를 단련하시기를 은을 단련함 같이 하셨으며</q><span class="r">시편 66:10</span><span class="why2">어려운 때를 지나는 일을 은의 단련에 빗대었어요</span></li>
+    <li><q>도가니로 은을, 풀무로 금을, 칭찬으로 사람을 시련하느니라</q><span class="r">잠언 27:21</span><span class="why2">칭찬도 사람을 시험한다고 말해요</span></li>
+  </ul>
+  <p class="try-note">성경 본문은 개역한글이에요.</p>
+
+  <details class="box" id="audit">
+    <summary>검수 보기 · 이 쪽에 쓴 내용과 근거</summary>
+    <div class="in">
+      <p>이 쪽의 글은 고고과학 딥리서치 보고서를 바탕으로 썼어요. 보고서에 있던 내용 가운데 원래 문헌이나 기관 쪽에서 다시 확인한 것만 실었어요. 확인한 것도 전문가의 눈으로 한 번 더 봐 주시면 고맙겠어요.</p>
+      <table class="audit">
+        <thead><tr><th>이 쪽에 쓴 말</th><th>근거</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>시편 12:6, 66:10 / 예레미야 6:29 / 말라기 3:3 / 잠언 17:3, 25:4, 27:21 본문</td><td>개역한글(퍼블릭 도메인 본문) 대조</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>회취법: 960~1,000 °C로 달구고 바람을 넣음 / 납이 산화납이 됨 / 산화납은 걷혀 나가거나 화덕 바닥에 스며듦 / 바닥은 조개껍데기·석회·뼈 재처럼 칼슘이 많은 재료 / 모래 성분(실리카)은 납과 엉겨 흡수를 막음 / 납 327 °C·은 960 °C에 녹음 / 은 알갱이는 가운데에 남음 / 이른 청동기 시대부터 납 광석에서 은을 얻을 때 씀</td><td>위키백과 ‘Cupellation’</td><td><span class="st ok">2차 자료로 확인함</span></td></tr>
+          <tr><td>산화납이 구리 같은 다른 금속을 산화시켜 함께 빠져나감 / 회취 접시는 뼈 재로 만듦</td><td>잉글리시 헤리티지 연구 보고서(고고학 데이터 서비스) · 런던 박물관 ‘Assaying cupel’ 해설</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>재 접시는 녹은 찌꺼기는 빨아들이고 금속은 붙잡아 둠 / 여러 빛깔의 막이 가장자리로 흘러 스며듦 / 무지갯빛이 또렷해진 뒤 은 알갱이가 갑자기 환하게 빛나면 끝 / 구리는 무게의 10배쯤 되는 납이 필요 / 바람이 꼭 필요함</td><td>『브리태니커 백과사전』 3판(1797) ‘Cupel’·‘Cupellation’ 항목</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>납은 구리 무게의 16배 / 너무 적으면 구리가 남고, 너무 많으면 은이 접시에 스며 줄어듦</td><td>W. B. Dick, 『Encyclopedia of Practical Receipts and Processes』 ‘Silver’(Cooley 인용)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>기름방울 같은 산화납이 접시에 빨려 듦 / 무지갯빛 띠가 사라지면 맑게 빛나는 방울이 남음 / 깨끗할수록 번쩍임이 뚜렷함 / 작은 시료는 12~15분쯤</td><td>911Metallurgist ‘Cupellation’(근대 분석법 책 내용, 원래 책 이름은 밝혀져 있지 않음)</td><td><span class="st ok">확인함</span> <span class="st chk">원래 책 확인 필요</span></td></tr>
+          <tr><td>구리가 남으면 금속이 퍼져 접시에 달라붙고, 둘레가 거의 까맣게 됨 / 납만 있으면 스민 자리가 누렇게 됨</td><td>911Metallurgist ‘Cupellation &amp; Silver Assaying’</td><td><span class="st ok">확인함</span> <span class="st chk">원래 책 확인 필요</span></td></tr>
+          <tr><td>동전은 기원전 7세기 중반에 처음 생김 / 은괴를 달아서 썼을 것</td><td>메트로폴리탄 미술관 ‘Ingot with Hittite hieroglyphs’(1989.281.16) 해설</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>에스드모아: 토기 단지 다섯 개 / 기원전 10세기 말~8세기 / 장신구를 잘라 좁은 입구로 넣음 / 구리 같은 다른 금속이 조금씩 섞임</td><td>Z. Yeivin, ‘The Mysterious Silver Hoard from Eshtemoa’(BAR 1987) 본문·사진 해설</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>에그론: 기원전 7세기 은 보물 여러 묶음(1985·1988·1992년 발굴) / 기원전 604년 느부갓네살에게 무너짐 / 이스라엘 박물관 소장</td><td>BASOR 311(1998) 초록 · BAS 사진 해설 · 위키미디어 공용 설명</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>예레미야가 밭값으로 은 17세겔을 달아 줌</td><td>예레미야 32:9(개역한글) · 이 사이트의 ‘세겔’ 전시</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>회취 접시 사진: 1550~1750년 무렵, 뼈 재, 윗지름 27.22mm</td><td>영국 PAS 기록 FindID 789134(위키미디어 공용 설명). 기록에는 ‘금을 정련하는 데 쓰던’ 접시로 적혀 있음</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>사진 세 장의 사용 조건(CC0 · CC BY-SA 3.0 · CC BY 2.0)</td><td>위키미디어 공용 표시</td><td><span class="st ok">표시 확인함</span></td></tr>
+          <tr><td>특집 전시 카드의 ‘실제로는 몇십 분이 걸려요’</td><td>근대 분석법: 작은 시료가 번쩍이기까지 12~15분, 꺼내기까지 15~20분 더(911Metallurgist)</td><td><span class="st mid">작은 시료 기준</span></td></tr>
+          <tr><td>영상: 숯불 위 접시에서 은 한 방울이 남는 모습</td><td>AI 상상도 · 실제로는 풀무 바람을 넣었고, 접시와 화덕 모습은 다를 수 있음</td><td><span class="st mid">상상도</span></td></tr>
+          <tr><td>실험 그림의 크기·색·빠르기, ‘모자라게’의 납 양(구리의 4배쯤)</td><td>옛 기록을 바탕으로 만든 단순한 모형</td><td><span class="st mid">실측값 아님</span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><b>보고서에는 있지만 이 쪽에 싣지 않은 것</b></p>
+      <ul class="left">
+        <li><b>‘은을 정련하는 사람은 녹은 은에 자기 얼굴이 비칠 때까지 지켜본다’는 이야기</b>: 말라기 3:3과 함께 자주 들리는 이야기지만, 보고서는 옛 야금 기록에서 그 근거를 찾지 못했다고 했어요. 그래서 이 쪽에는 싣지 않았어요.</li>
+        <li><b>성경이 오늘날의 화학을 미리 알려 주었다는 주장</b>: 이 쪽은 옛 정련 기술만 살펴보고, 그런 주장은 다루지 않았어요.</li>
+        <li><b>에스드모아 은의 무게와 쓰임새</b>: 무게는 연구마다 다르게 보고되었고(약 23~27kg), 세금이었는지 다른 것이었는지도 해석이 나뉘어 싣지 않았어요.</li>
+        <li><b>철기 시대 은이 어디에서 왔는지(사르데냐·이베리아·에게해 등)</b>: 연구자마다 보는 바가 달라 싣지 않았어요.</li>
+        <li><b>점토 인장이 찍힌 은 꾸러미를 ‘동전의 앞선 모습’으로 보는 해석</b>: 학자들 사이에 의견이 나뉘어 싣지 않았어요.</li>
+        <li><b>정련하다 잃는 은의 비율(최대 44%), 북극 얼음에 남은 옛 납 오염 같은 이야기</b>: 이 쪽의 주제와 멀거나 원래 연구를 확인하지 못해 뺐어요.</li>
+        <li><b>플리니우스·스트라본·테오필루스·아그리콜라의 기록</b>: 원문을 다시 확인하지 못해 싣지 않았어요.</li>
+        <li><b>사진의 사용 조건</b>: 위키미디어 공용의 표시를 따랐어요. 공개하기 전에 사진마다 한 번 더 확인해 주세요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="box">
+    <summary>출처</summary>
+    <div class="in">
+      <ol class="srcs">
+        <li>대한성서공회 개역한글 — <a href="https://www.bskorea.or.kr/bible/korbibReadpage.php" target="_blank" rel="noopener">bskorea.or.kr</a></li>
+        <li>Wikipedia, “Cupellation” — <a href="https://en.wikipedia.org/wiki/Cupellation" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+        <li>English Heritage 연구 보고서(회취 접시 분석), 고고학 데이터 서비스 — <a href="https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-1893-1/dissemination/pdf/englishh2-85121.pdf" target="_blank" rel="noopener">archaeologydataservice.ac.uk</a></li>
+        <li>London Museum, “Assaying cupel”(85.428/3/1) — <a href="https://www.londonmuseum.org.uk/collections/v/object-906060/assaying-cupel" target="_blank" rel="noopener">londonmuseum.org.uk</a></li>
+        <li><i>Encyclopaedia Britannica</i> 3판(1797), “Cupel” — <a href="https://jimclifford.ca/early_encyclopedia_britannica/articles/1797/eb_3rd_1797_007471.html" target="_blank" rel="noopener">jimclifford.ca</a> · “Cupellation” — <a href="https://jimclifford.ca/early_encyclopedia_britannica/articles/1797/eb_3rd_1797_007472.html" target="_blank" rel="noopener">jimclifford.ca</a></li>
+        <li>W. B. Dick, <i>Encyclopedia of Practical Receipts and Processes</i>, “Silver”(Cooley 인용) — <a href="https://chestofbooks.com/reference/Encyclopedia-Of-Practical-Receipts-And-Processes/Silver.html" target="_blank" rel="noopener">chestofbooks.com</a></li>
+        <li>911Metallurgist, “Cupellation” — <a href="https://www.911metallurgist.com/blog/cupellation/" target="_blank" rel="noopener">911metallurgist.com</a> · “Cupellation &amp; Silver Assaying” — <a href="https://www.911metallurgist.com/blog/cupellation-silver-assaying/" target="_blank" rel="noopener">911metallurgist.com</a></li>
+        <li>The Metropolitan Museum of Art, “Ingot with Hittite hieroglyphs”(1989.281.16) — <a href="https://www.metmuseum.org/art/collection/search/327405" target="_blank" rel="noopener">metmuseum.org</a></li>
+        <li>Z. Yeivin, “The Mysterious Silver Hoard from Eshtemoa”, <i>Biblical Archaeology Review</i> 13:6(1987) — <a href="https://library.biblicalarchaeology.org/article/the-mysterious-silver-hoard-from-eshtemoa/" target="_blank" rel="noopener">library.biblicalarchaeology.org</a></li>
+        <li><i>BASOR</i> 311(1998), 텔 미크네-에그론의 기원전 7세기 은 장신구 보물 — <a href="https://www.journals.uchicago.edu/toc/basor/1998/311" target="_blank" rel="noopener">journals.uchicago.edu</a> · BAS 사진 해설(에그론, 기원전 604년) — <a href="https://library.biblicalarchaeology.org/?p=99109" target="_blank" rel="noopener">library.biblicalarchaeology.org</a></li>
+        <li>사진 — 위키미디어 공용: <a href="https://commons.wikimedia.org/wiki/File:Silver_Hoard,_Ekron,_7th_Century_BC_(42499639944).jpg" target="_blank" rel="noopener">에그론의 은 보물(Gary Todd)</a> · <a href="https://commons.wikimedia.org/wiki/File:Hoard_silver_jewelry._Eshtemoa._Israel_Museum,_Jerusalem.JPG" target="_blank" rel="noopener">에스드모아의 은 단지(Chamberi)</a> · <a href="https://commons.wikimedia.org/wiki/File:An_incomplete_post_medieval_bone_ash_cupel_dating_from_16th-18th_century,_used_for_refining_gold,_AD.1550-1750._(FindID_789134).jpg" target="_blank" rel="noopener">뼈 재 회취 접시(PAS, Stuart Wyatt)</a></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="note">
+    <p>영상은 AI로 만든 상상도예요. 정련 그림은 옛 기록을 바탕으로 단순하게 만든 모형이에요.</p>
+    <p>이 쪽의 설명은 AI로 초벌 검토만 했고, 만든 사람이 직접 살펴보는 중이에요. 전문가 검수를 꼭 받으려고 해요.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function smooth(v) { v = clamp(v); return v * v * (3 - 2 * v); }
+  function mix(a, b, k) { return a + (b - a) * k; }
+  function f1(v) { return v.toFixed(1); }
+
+  // 접시의 오목한 곳: x 216~444, 테두리 높이 148, 가장 깊은 곳 187
+  var CX = 330, X0 = 216, X1 = 444, RIM = 148, DEP = 156;
+  function dishY(x) { var t = clamp((x - X0) / (X1 - X0)); return RIM + DEP * t * (1 - t); }
+
+  // 숯, 재 접시의 결(정해 둔 자리)
+  (function () {
+    var r = rnd(11), s = '';
+    for (var i = 0; i < 22; i++) {
+      var w = 30 + r() * 34, h = 15 + r() * 12, x = 20 + r() * 620, y = 248 + r() * 58, a = ((r() - 0.5) * 24).toFixed(1);
+      s += '<g transform="rotate(' + a + ' ' + f1(x + w / 2) + ' ' + f1(y + h / 2) + ')"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="5" fill="var(--coal)" stroke="var(--coal-edge)" stroke-width="1.4"/>' +
+        '<path d="M' + f1(x + 6) + ' ' + f1(y + h * 0.55) + 'l' + f1(w * 0.3) + ' -3l' + f1(w * 0.28) + ' 4" fill="none" stroke="var(--ember)" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></g>';
+    }
+    $('coals').innerHTML = s;
+    var d = '', r2 = rnd(7), n = 0;
+    while (n < 80) {
+      var px = 196 + r2() * 270, py = 152 + r2() * 92;
+      var half = 140 - (py - 148) * (28 / 98);
+      if (Math.abs(px - CX) > half - 4 || py < dishY(px) + 4) continue;
+      d += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="' + (0.8 + r2() * 1.1).toFixed(1) + '" fill="var(--ash-dot)"/>';
+      n++;
+    }
+    $('dots').innerHTML = d;
+  })();
+
+  // 녹은 금속 모양
+  function lensPath(W, h) {
+    var xl = CX - W, xr = CX + W, y = dishY(xl), d = 'M' + f1(xl) + ' ' + f1(y);
+    for (var i = 1; i <= 18; i++) { var x = xl + (xr - xl) * i / 18; d += 'L' + f1(x) + ' ' + f1(dishY(x)); }
+    return d + 'Q' + CX + ' ' + f1(y - 2 * h) + ' ' + f1(xl) + ' ' + f1(y) + 'Z';
+  }
+  function topY(W, h, x) { var xl = CX - W, s = clamp((x - xl) / (2 * W)); return dishY(xl) - 4 * h * s * (1 - s); }
+  function soakPath(depth) {
+    var a = 222, b = 438, top = '', bot = '';
+    for (var i = 0; i <= 20; i++) {
+      var x = a + (b - a) * i / 20, t = (x - X0) / (X1 - X0), y = dishY(x);
+      top += (i ? 'L' : 'M') + f1(x) + ' ' + f1(y);
+      var xb = b - (b - a) * i / 20, tb = (xb - X0) / (X1 - X0);
+      bot += 'L' + f1(xb) + ' ' + f1(dishY(xb) + depth * (0.35 + 0.65 * Math.sin(Math.PI * tb)));
+    }
+    return top + bot + 'Z';
+  }
+  function stainPath(W) {
+    var a = CX - W - 16, b = CX + W + 16, top = '', bot = '';
+    for (var i = 0; i <= 14; i++) {
+      var x = a + (b - a) * i / 14; top += (i ? 'L' : 'M') + f1(x) + ' ' + f1(dishY(x) - 1);
+      var xb = b - (b - a) * i / 14, k = Math.sin(Math.PI * i / 14);
+      bot += 'L' + f1(xb) + ' ' + f1(dishY(xb) + 3 + 13 * k);
+    }
+    return top + bot + 'Z';
+  }
+
+  // 모형의 값: 은 1, 구리 0.35, 납은 구리의 16배(넉넉히) 또는 4배(모자라게)
+  var CFG = { enough: { P: 5.6, end: 0.78, cuOut: 1, soak: 46 }, little: { P: 1.4, end: 0.46, cuOut: 0.25, soak: 18 } };
+  var S = 1, C0 = 0.35, MELT = 0.08, SC = 140 / 6.95;
+  var lead = 'enough';
+  var u = 0, playing = false, raf = 0, last = 0, clock = 0, RUN_MS = 12000;
+  var cap = $('simCap'), playBtn = $('play'), pRange = $('pRange'), pOut = $('pOut'), lastCap = '';
+  function setCap(s) { if (s !== lastCap) { cap.innerHTML = '<p>' + s + '</p>'; lastCap = s; } }
+  function poolW(V) { return 20 + 80 * Math.pow(Math.max(0, V - 1) / 5.95, 0.6); }
+
+  function stage() {
+    if (u < 0.001) return '준비';
+    if (u < MELT) return '1 녹이기';
+    if (lead === 'enough') {
+      if (u < 0.78) return '2 바람 불기';
+      if (u < 0.875) return '3 마지막 막';
+      if (u < 0.93) return '4 번쩍!';
+      return '다 됐어요';
+    }
+    return u < 0.46 ? '2 바람 불기' : '납이 다 탔어요';
+  }
+  function caption() {
+    var en = lead === 'enough';
+    if (u < 0.001) return en ? '구리가 섞인 은 조각에 납을 넉넉히 얹었어요. 납은 구리 무게의 16배쯤이에요. 풀무질을 해 보세요.' : '구리가 섞인 은 조각에 납을 조금만 얹었어요. 납은 구리 무게의 4배쯤이에요. 풀무질을 해 보세요.';
+    if (u < MELT) return '숯불에 달군 재 접시 위에서 금속이 녹아요. 납은 327 °C에 녹지만, 은까지 녹이려면 960 °C가 넘게 달궈야 해요.';
+    if (en) {
+      if (u < 0.3) return '풀무 바람을 맞은 납이 산화납으로 바뀌어요. 기름방울 같은 산화납이 생겨 가장자리로 밀려가요.';
+      if (u < 0.6) return '녹은 산화납이 구리를 함께 데리고, 구멍 많은 재 접시 속으로 스며들어요. 스며든 자리가 물들어요.';
+      if (u < 0.78) return '납이 줄어들수록 녹은 금속도 작아져요. 은은 그대로 남아 가운데로 모여요.';
+      if (u < 0.875) return '마지막 남은 얇은 막에 무지갯빛이 어른거려요.';
+      if (u < 0.93) return '막이 사라지는 순간, 은이 번쩍 환하게 빛나요. 정련이 끝났다는 신호예요.';
+      return '깨끗한 은 한 방울이 남았어요. 구리는 산화납과 함께 재 접시 속으로 빠져나갔어요.';
+    }
+    if (u < 0.3) return '풀무 바람을 맞은 납이 산화납으로 바뀌어요. 그런데 납이 적어서, 녹은 금속이 처음부터 작아요.';
+    if (u < 0.46) return '납이 빠르게 줄어들어요. 구리는 아직 다 빠지지 않았어요.';
+    if (u < 0.999) return '납이 먼저 다 타 버렸어요. 구리가 남은 금속은 납작하게 퍼져 접시에 달라붙고, 둘레가 거뭇하게 물들어요. 납이 없으니 구리를 데리고 나갈 산화납도 더 생기지 않아요.';
+    return '은 속에 구리가 남았어요. 예레미야 6:29에도 ‘그 불에 납이 살라져서 단련하는 자의 일이 헛되게 되느니라’라는 말이 나와요.';
+  }
+
+  function render() {
+    var c = CFG[lead], en = lead === 'enough';
+    var meltK = smooth(u / MELT);
+    var g = clamp((u - MELT) / (c.end - MELT));
+    var P = c.P * (1 - g), Cu = C0 * (1 - c.cuOut * g), V = S + P + Cu;
+    var W = poolW(V), h = 3 + 0.06 * W;
+    var stickK = en ? 0 : smooth((u - 0.46) / 0.12);
+    if (!en) { W = mix(W, 36, stickK); h = mix(h, 2.4, stickK); }
+    var beadK = en ? smooth((u - 0.72) / 0.06) : 0;
+    var rainK = en ? Math.min(smooth((u - 0.79) / 0.035), 1 - smooth((u - 0.86) / 0.02)) : 0;
+    var flashK = en ? Math.min(smooth((u - 0.872) / 0.016), 1 - smooth((u - 0.892) / 0.04)) : 0;
+    var silverOn = en && u >= 0.884;
+    var blowing = u > 0.02 && u < 0.999;
+
+    // 불빛
+    var gl = 0.55 + (blowing ? 0.25 + (playing ? 0.08 * Math.sin(clock / 170) : 0) : 0);
+    $('glow').setAttribute('opacity', gl.toFixed(2));
+    // 풀무 바람
+    var a = '';
+    if (blowing) {
+      var ph = playing ? (clock / 22) % 40 : 10;
+      [-7, 0, 7].forEach(function (dy, j) {
+        a += '<path d="M188 ' + (142 + dy) + 'C222 ' + (144 + dy) + ' 250 ' + (150 + dy * 0.6) + ' 286 ' + (156 + dy * 0.3) + '" fill="none" stroke="var(--air)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 9" stroke-dashoffset="' + f1(-ph - j * 6) + '" opacity=".8"/>';
+      });
+    }
+    $('air').innerHTML = a;
+    // 스며든 산화납, 거뭇한 얼룩
+    var depth = c.soak * g;
+    $('soak').setAttribute('d', depth > 0.3 ? soakPath(depth) : '');
+    $('stain').setAttribute('d', stickK > 0 ? stainPath(W) : '');
+    $('stain').setAttribute('opacity', (0.92 * stickK).toFixed(2));
+    $('soakLab').setAttribute('opacity', clamp(depth / 10).toFixed(2));
+    // 처음 넣은 금속, 녹은 금속
+    $('solids').setAttribute('opacity', (1 - meltK).toFixed(2));
+    var poolOp = meltK * (1 - beadK);
+    var lp = poolOp > 0.001 ? lensPath(W, h) : '';
+    $('pool').setAttribute('d', lp); $('pool').setAttribute('opacity', (poolOp * (1 - stickK)).toFixed(2));
+    $('poolDull').setAttribute('d', stickK > 0 ? lp : ''); $('poolDull').setAttribute('opacity', (poolOp * stickK).toFixed(2));
+    // 산화납 방울
+    var dr = '';
+    var dropOn = meltK * (u < c.end ? 1 : 0) * (1 - beadK);
+    if (dropOn > 0.02 && u > MELT) {
+      for (var i = 0; i < 8; i++) {
+        var p = (u * 26 + i / 8) % 1, side = i % 2 ? 1 : -1, x = CX + side * p * W * 0.9, y = topY(W, h, x);
+        var op = dropOn * (p < 0.8 ? 1 : (1 - p) / 0.2);
+        dr += '<ellipse cx="' + f1(x) + '" cy="' + f1(y - 0.5) + '" rx="' + f1(3.5 + 3 * (1 - p)) + '" ry="2.1" fill="var(--litharge)" stroke="var(--litharge-edge)" stroke-width=".8" opacity="' + op.toFixed(2) + '"/>';
+      }
+    }
+    $('drops').innerHTML = dr;
+    // 은 알갱이
+    var rx = Math.max(20, W), ry = rx * mix(0.45, 0.72, clamp((40 - rx) / 23)), cy = dishY(CX) + 2 - ry;
+    $('bead').setAttribute('opacity', beadK.toFixed(2));
+    ['beadE', 'beadR'].forEach(function (id) { var e = $(id); e.setAttribute('rx', f1(rx)); e.setAttribute('ry', f1(ry)); e.setAttribute('cy', f1(cy)); });
+    $('beadE').setAttribute('fill', silverOn ? 'url(#silverG)' : 'url(#meltG)');
+    $('beadE').setAttribute('stroke', silverOn ? 'var(--silver-edge)' : '#B7542F');
+    $('beadR').setAttribute('opacity', (0.85 * rainK).toFixed(2));
+    var hh = $('beadH'); hh.setAttribute('cx', f1(CX - rx * 0.35)); hh.setAttribute('cy', f1(cy - ry * 0.45)); hh.setAttribute('rx', f1(rx * 0.32)); hh.setAttribute('ry', f1(ry * 0.22));
+    hh.setAttribute('opacity', silverOn ? '.9' : '.45');
+    if (rainK > 0) {
+      var hue = (u * 2600 + (playing ? clock / 12 : 0)) % 360;
+      for (var k = 0; k < 4; k++) $('rg' + k).setAttribute('stop-color', 'hsl(' + Math.round((hue + k * 80) % 360) + ',78%,68%)');
+    }
+    var fl = $('flash'); fl.setAttribute('cy', f1(cy)); fl.setAttribute('r', f1(36 + 50 * flashK)); fl.setAttribute('opacity', flashK.toFixed(2));
+    // 녹은 금속 속
+    var wS = S * SC, wC = Cu * SC * meltK + (1 - meltK) * C0 * SC, wP = P * SC * meltK + (1 - meltK) * c.P * SC;
+    $('barS').setAttribute('width', f1(wS));
+    $('barC').setAttribute('x', f1(496 + wS)); $('barC').setAttribute('width', f1(wC));
+    $('barP').setAttribute('x', f1(496 + wS + wC)); $('barP').setAttribute('width', f1(wP));
+    $('panNote').textContent = u >= 0.999 ? (en ? '은만 남았어요' : '구리가 남았어요') : (en ? '납: 구리의 16배쯤' : '납: 구리의 4배쯤');
+    // 이름표
+    var tag = u < 0.001 ? '은 조각과 납' : (en ? (silverOn ? '은 한 방울' : '녹은 금속') : (stickK > 0.5 ? '남은 금속' : '녹은 금속'));
+    $('poolTag').textContent = tag;
+    var tx, ty;
+    if (u < MELT * 0.5) { tx = 352; ty = 162; }
+    else if (beadK > 0.5) { tx = CX + rx * 0.75; ty = cy - ry * 0.35; }
+    else { tx = CX + W * 0.55; ty = topY(W, h, tx) + 2; }
+    $('poolLine').setAttribute('x2', f1(tx)); $('poolLine').setAttribute('y2', f1(ty));
+    // 단계, 글
+    var st = stage();
+    $('clockT').textContent = st; pOut.value = st;
+    if (document.activeElement !== pRange) pRange.value = Math.round(u * 100);
+    setCap(caption());
+    playBtn.textContent = playing ? '잠깐 멈추기 ❚❚' : (u >= 0.999 ? '다시 해 보기 ↺' : (u > 0.001 ? '계속 ▶' : '풀무질 하기 ▶'));
+  }
+  function tick(now) {
+    var dt = Math.min(50, now - last); last = now; clock += dt;
+    u = Math.min(1, u + dt / RUN_MS);
+    if (u >= 1) { playing = false; render(); return; }
+    render();
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (u >= 0.999) u = 0;
+    if (reduce) { u = 1; playing = false; render(); return; }
+    playing = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); render();
+  }
+  function stop() { playing = false; cancelAnimationFrame(raf); }
+  playBtn.addEventListener('click', function () { if (playing) { stop(); render(); } else play(); });
+  $('reset').addEventListener('click', function () { stop(); u = 0; render(); });
+  pRange.addEventListener('input', function () { stop(); u = +pRange.value / 100; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lead]'), function (b) {
+    b.addEventListener('click', function () {
+      lead = b.getAttribute('data-lead');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-lead]'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      stop(); u = 0; render();
+    });
+  });
+  render();
+})();
+</script>
+<script src="scene.js" defer></script>
+</body>
+</html>
