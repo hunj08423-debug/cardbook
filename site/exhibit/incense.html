@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>유향과 돌 분향단 · 고고과학관 · 처음 만나는 기독교 문화</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="scene.css">
+<!--
+  고고과학관 · 장면과 그림 · 돌 분향단의 유향 (시안, 2026-12-01)
+  바탕 자료: 고고과학 딥리서치 보고서 tiers_08_sci-s08-incensealtar.md
+  - 보고서의 중심인 아랏 성소 제단 연구는, 같은 연구의 다른 내용과 성소의 성격을 두고 해석이 갈려 이 쪽에 싣지 않았어요.
+    대신 유향나무와 유향, 옛 기록(플리니우스), 연기가 오르는 까닭을 다뤘어요.
+  - 보고서의 숫자와 주장 가운데, 원래 문헌·기관 쪽에서 다시 확인한 것만 실었어요.
+  - 실물 사진은 지금은 위키미디어 공용에서 바로 불러와요. 공개하기 전에 사이트 안으로 내려받아 두는 게 좋아요.
+-->
+<style>
+:root {
+  --sky1: #F4D7A1; --sky2: #F8EBCF; --sun: #F3B73F; --wsky1: #BFCDD8; --wsky2: #E4EAEE; --cloud: #FFFFFF;
+  --sand: #DCC59B; --sand-edge: #BFA676; --mat: #C9A65E; --mat-edge: #8F7234;
+  --bark: #C49566; --bark2: #E6CEA8; --bark-edge: #8C6340; --cut: #5E3F26;
+  --milk: #FCFAF3; --milk-edge: #CFC6B4; --tearS: #F0E1A0; --tearS-edge: #BFA250; --tearW: #DE9E77; --tearW-edge: #A35C3C;
+  --room: #2B2420; --lime: #D6CBB2; --lime-edge: #9E927A; --soot: #3A302A; --coal: #2E2723; --coal-edge: #8A4326; --ember: #F08A3C;
+  --amber: #E8A34A; --smoke: #F4F1EA; --wind: #CFD5DE; --dim: #1E1915;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky1: #D9BC85; --sky2: #E8D8B6; --sun: #F0B23C; --wsky1: #A9B8C4; --wsky2: #CBD4DA;
+    --sand: #C9B286; --mat: #B8954F; --bark: #B5875A; --bark2: #D9C098; --room: #241E1B; --lime: #CFC3A9; --lime-edge: #E6DCC6;
+  }
+}
+.sim .tag { font-size: 12px; font-weight: 600; fill: #F6F1DF; }
+.sim .tagsub { font-size: 11px; fill: #E9E4D6; }
+.sim .tagd { font-size: 12px; font-weight: 600; fill: #3A2E24; }
+.sim .tagsubd { font-size: 11px; fill: #5A4A3A; }
+.sim .clk { font-size: 13px; font-weight: 600; fill: #F6F1DF; }
+.sim .note { font-size: 11.5px; fill: #E9E4D6; }
+.ctl.opts { gap: 14px; }
+.ctl.opts .pick { margin-left: 0; align-items: center; }
+.ctl.opts .pick > span { font-size: 13px; color: var(--ink2); margin-right: 2px; }
+@media (max-width: 560px) {
+  .sim .tag, .sim .tagd { font-size: 17px; }
+  .sim .tagsub, .sim .tagsubd { font-size: 15px; }
+  .sim .clk { font-size: 18px; }
+  .sim .note { font-size: 15px; }
+}
+</style>
+<script src="../review-notice.js?v=1" defer data-review-notice></script>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../index.html#hub">← 특집 전시로 돌아가기</a>
+  <p class="k">고고과학관 · 그림으로 보기</p>
+  <h1>유향은 어떻게 향기가 될까</h1>
+  <p class="lead">동방에서 온 박사들은 아기 예수께 황금과 유향과 몰약을 예물로 드렸어요(마태복음 2:11). 유향은 아라비아 남쪽과 아프리카 동쪽의 메마른 땅에서 자라는 나무의 진이에요. 나무에서 어떻게 얻고, 불 위에서 어떻게 향기가 되는지 살펴볼게요.</p>
+
+  <figure class="clip">
+    <div class="frame">
+      <video id="clipVid" src="../media/veo/veo-20b.mp4" poster="../media/veo/veo-20b.webp" muted loop playsinline preload="metadata" aria-label="돌을 오목하게 판 자리의 숯불 위에서 노르스름한 유향 알갱이가 녹으며 하얀 연기가 피어오르는 상상 영상"></video>
+      <span class="ai">AI 상상도</span>
+    </div>
+    <figcaption>돌을 오목하게 판 자리에 숯불이 피어 있고, 그 위에 올린 유향 알갱이가 녹으며 하얀 연기가 피어올라요. AI로 만든 상상 영상이에요. 성경 시대의 분향 모습을 그대로 보여 주는 것은 아니에요.</figcaption>
+  </figure>
+
+  <h2>유향나무와 돌 제단</h2>
+  <p>유향나무는 비가 적은 메마른 땅에서 자라요. 그 진이 굳은 알갱이가 유향이에요. 이스라엘 땅에서는 박물관이 ‘분향 제단’으로 소개하는 돌 제단도 나왔어요.</p>
+  <div class="finds">
+    <figure class="find big">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Limestone_Incense_Altar%2C_Megiddo%2C_8th_Century_BC_%2842500035834%29.jpg/960px-Limestone_Incense_Altar%2C_Megiddo%2C_8th_Century_BC_%2842500035834%29.jpg" width="960" height="640" alt="박물관 진열장 안에 놓인 석회암 제단 세 개. 왼쪽 제단의 네 모서리에 뿔처럼 솟은 부분이 있어요" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:Limestone_Incense_Altar,_Megiddo,_8th_Century_BC_(42500035834).jpg" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">기원전 8세기 · 메깃도</span>
+        <b>네 뿔 달린 돌 제단</b>
+        북이스라엘의 메깃도에서 나온 석회암 제단들이에요. 네 모서리에 뿔처럼 솟은 부분이 있어요. 박물관은 이것을 분향 제단으로 소개해요. 예루살렘 이스라엘 박물관에 있어요.
+        <span class="cr">사진: Gary Todd · CC0 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+    <figure class="find">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Boswellia_sacra_in_Wadi_Dowkah_%28Dhofar%29.JPG/960px-Boswellia_sacra_in_Wadi_Dowkah_%28Dhofar%29.JPG" width="960" height="718" alt="돌이 깔린 메마른 땅에 가지를 넓게 뻗은 키 작은 유향나무 한 그루" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:Boswellia_sacra_in_Wadi_Dowkah_(Dhofar).JPG" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">오늘날 · 오만 도파르</span>
+        <b>유향나무</b>
+        오만 남쪽 도파르 지방의 와디 다우카에서 자라는 유향나무예요. 비가 적은 메마른 땅에서 자라요.
+        <span class="cr">사진: Mauro Raffaelli · CC BY-SA 3.0 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+    <figure class="find">
+      <span class="ph">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Frankincense.JPG/960px-Frankincense.JPG" width="960" height="666" alt="옅은 노란빛과 흰빛이 도는 유향 알갱이가 수북이 쌓인 모습" loading="lazy" decoding="async">
+        <span class="miss">사진을 불러오지 못했어요 · <a href="https://commons.wikimedia.org/wiki/File:Frankincense.JPG" target="_blank" rel="noopener">원본 보기</a></span>
+      </span>
+      <figcaption>
+        <span class="when">오늘날 · 오만 도파르</span>
+        <b>유향 알갱이</b>
+        유향나무의 진이 굳은 알갱이 100g이에요. 옅은 노란빛과 흰빛이 돌아요.
+        <span class="cr">사진: Gaius Cornelius(작가로 추정) · 퍼블릭 도메인 · 위키미디어 공용</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>나무에서 향연까지 따라가 보세요</h2>
+  <p>1세기 로마의 학자 플리니우스가 적은 대로 유향나무에서 유향을 거두고, 숯불 위에 올려 보세요. 상처를 낼 때와 바람을 골라 볼 수 있어요.</p>
+  <figure class="fig sim" id="sim">
+    <div class="svgwrap">
+      <svg viewBox="0 0 680 340" role="img" aria-labelledby="simT simD">
+        <title id="simT">유향나무에서 유향을 거두어 숯불 위에 올리기</title>
+        <desc id="simD">왼쪽에는 유향나무 줄기가 있어요. 껍질에 상처를 내면 젖처럼 하얀 진이 배어 나와 굳어 알갱이가 되고, 땅에 떨어진 것은 야자 잎 돗자리로 받아요. 한여름에 거둔 유향은 하얗고, 겨울에 상처를 내어 봄에 거둔 것은 붉은빛이 돌아요. 오른쪽에는 돌 분향단을 자른 모습이 있어요. 오목한 자리의 숯불 위에 유향을 올리면 녹으면서 하얀 연기가 피어올라요. 바람이 없으면 연기는 처음에 곧게 오르다가 위에서 소용돌이치며 퍼지고, 바람이 불면 옆으로 휘어요.</desc>
+        <defs>
+          <linearGradient id="skyS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+          <linearGradient id="skyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wsky1)"/><stop offset="1" stop-color="var(--wsky2)"/></linearGradient>
+          <radialGradient id="emberG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--ember)" stop-opacity=".75"/><stop offset="1" stop-color="var(--ember)" stop-opacity="0"/></radialGradient>
+          <clipPath id="leftClip"><rect x="20" y="16" width="304" height="300" rx="14"/></clipPath>
+          <clipPath id="rightClip"><rect x="356" y="16" width="304" height="300" rx="14"/></clipPath>
+        </defs>
+        <!-- 왼쪽: 유향나무 -->
+        <g clip-path="url(#leftClip)">
+          <rect x="20" y="16" width="304" height="300" fill="url(#skyS)"/>
+          <rect id="winterSky" x="20" y="16" width="304" height="300" fill="url(#skyW)" opacity="0"/>
+          <g id="sun"><circle cx="286" cy="50" r="15" fill="var(--sun)"/><g id="rays" stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round"></g></g>
+          <g id="cloudW" opacity="0"><ellipse cx="268" cy="58" rx="36" ry="12" fill="var(--cloud)"/><ellipse cx="252" cy="50" rx="18" ry="11" fill="var(--cloud)"/><ellipse cx="278" cy="47" rx="20" ry="13" fill="var(--cloud)"/></g>
+          <rect x="20" y="282" width="304" height="34" fill="var(--sand)"/>
+          <path d="M20 282h304" stroke="var(--sand-edge)" stroke-width="2"/>
+          <g id="mat"></g>
+          <path id="trunk" d="M118 316C126 250 140 176 138 16L226 16C218 120 224 240 214 316Z" fill="var(--bark)" stroke="var(--bark-edge)" stroke-width="1.6"/>
+          <g id="flakes"></g>
+          <path id="cut" d="M152 148L200 166" stroke="var(--cut)" stroke-width="3.2" stroke-linecap="round" fill="none" stroke-dasharray="52" stroke-dashoffset="52"/>
+          <g id="drops"></g>
+          <rect id="leftDim" x="20" y="16" width="304" height="300" fill="var(--dim)" opacity="0"/>
+        </g>
+        <rect x="20" y="16" width="304" height="300" rx="14" fill="none" stroke="var(--rule)"/>
+        <!-- 가운데 화살표 -->
+        <g id="arrow"><circle id="arrowC" cx="340" cy="166" r="12" fill="var(--ground)" stroke="var(--acc)" stroke-width="1.6"/><path d="M336 160l7 6l-7 6" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" id="arrowP"/></g>
+        <!-- 오른쪽: 돌 분향단 -->
+        <g clip-path="url(#rightClip)">
+          <rect x="356" y="16" width="304" height="300" fill="var(--room)"/>
+          <g id="windG" opacity="0"></g>
+          <g id="smoke"></g>
+          <path d="M450 316L450 232L466 232L466 222L474 232L586 232L594 222L594 232L610 232L610 316Z" fill="var(--lime)" stroke="var(--lime-edge)" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M490 232Q530 272 570 232Z" fill="#231C18"/>
+          <path d="M486 232Q530 278 574 232" fill="none" stroke="var(--soot)" stroke-width="5" opacity=".75"/>
+          <ellipse cx="530" cy="244" rx="38" ry="12" fill="url(#emberG)"/>
+          <g id="coals"></g>
+          <ellipse id="puddle" cx="530" cy="238" rx="0" ry="0" fill="var(--amber)" stroke="#B9712B" stroke-width="1"/>
+          <g id="bubbles"></g>
+          <g id="tears"></g>
+          <path id="flame" d="" fill="#F7B54E" opacity="0"/>
+          <rect id="rightDim" x="356" y="16" width="304" height="300" fill="var(--dim)" opacity=".45"/>
+        </g>
+        <rect x="356" y="16" width="304" height="300" rx="14" fill="none" stroke="var(--rule)"/>
+        <!-- 단계, 이름표 -->
+        <g><rect x="32" y="26" width="136" height="26" rx="13" fill="rgba(0,0,0,.42)"/><text class="clk" id="clockT" x="100" y="44" text-anchor="middle">준비</text></g>
+        <text class="note" id="windNote" x="646" y="40" text-anchor="end">바람 없음</text>
+        <line id="dropLine" x1="232" y1="128" x2="198" y2="170" stroke="#5A4A3A" stroke-width="1.2" opacity="0"/>
+        <text class="tagd" id="dropTag" x="234" y="124" opacity="0">갓 나온 진</text>
+        <text class="tagd" x="232" y="214">유향나무</text>
+        <text class="tagsubd" x="232" y="232">얇은 껍질</text>
+        <text class="tagsubd" x="34" y="276">야자 잎 돗자리</text>
+        <text class="tag" x="372" y="206">돌 분향단</text>
+        <text class="tagsub" x="372" y="224">자른 모습이에요</text>
+        <g id="smokeLab" opacity="0"><line x1="452" y1="88" x2="520" y2="120" stroke="#E9E4D6" stroke-width="1.2" opacity=".8"/><text class="tag" x="372" y="84">향기로운 연기</text></g>
+      </svg>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="width:10px;height:10px;border-radius:50%;background:var(--milk);border:1px solid var(--milk-edge)"></i>갓 나온 진</span>
+      <span><i class="sw" style="width:10px;height:10px;border-radius:50%;background:var(--tearS);border:1px solid var(--tearS-edge)"></i>굳은 유향</span>
+      <span><i class="sw" style="width:14px;height:8px;border-radius:4px;background:#BDB6A8"></i>연기</span>
+    </div>
+    <div class="ctl" role="group" aria-label="실험 조작">
+      <button type="button" id="play" class="primary">유향 거두기 ▶</button>
+      <button type="button" id="reset">처음으로</button>
+    </div>
+    <div class="ctl opts" role="group" aria-label="조건 고르기">
+      <span class="pick" role="group" aria-label="상처를 낼 때">
+        <span>상처 낼 때</span>
+        <button type="button" data-season="summer" aria-pressed="true">한여름</button>
+        <button type="button" data-season="winter" aria-pressed="false">한겨울</button>
+      </span>
+      <span class="pick" role="group" aria-label="바람">
+        <span>바람</span>
+        <button type="button" data-wind="calm" aria-pressed="true">없음</button>
+        <button type="button" data-wind="windy" aria-pressed="false">조금</button>
+      </span>
+    </div>
+    <label class="time">진행 <input type="range" id="pRange" min="0" max="100" step="1" value="0" aria-describedby="simCap"> <output id="pOut" for="pRange">준비</output></label>
+    <div class="cap" id="simCap" aria-live="polite"></div>
+  </figure>
+  <p class="try-note">플리니우스의 기록과 오늘날의 설명을 바탕으로 단순하게 그린 모형이에요. 진이 굳는 데에도, 유향이 먼 길을 오는 데에도 실제로는 훨씬 오래 걸려요. 그림 속 빛깔과 크기, 연기 모양은 실제로 잰 값이 아니에요.</p>
+
+  <h2>왜 이런 일이 생길까요</h2>
+  <ol class="why">
+    <li><b>상처 난 껍질에서 진이 배어 나와요</b><p>유향나무의 줄기에 상처를 내면, 젖처럼 하얀 진이 배어 나와요. 진은 공기와 만나면 천천히 굳어 알갱이가 돼요. 사람들은 이 알갱이를 모아 유향으로 썼어요. 오늘날에도 오만과 예멘, 소말리아에서는 나무에 상처를 내어 유향을 거둬요.</p></li>
+    <li><b>향기는 데워진 기름에서 나와요</b><p>유향에는 쉽게 날아가는 기름(정유)이 들어 있어요. 숯불에 올려 데우면 이 기름이 공기 속으로 날아가 향기가 퍼지고, 진은 녹으며 연기를 내요. 플리니우스는 좋은 유향일수록 달군 숯 위에서 금방 불이 붙는다고 적었어요.</p></li>
+    <li><b>뜨거운 공기가 연기를 싣고 올라가요</b><p>불에 데워진 공기는 둘레의 공기보다 가벼워서 위로 올라가요. 연기 알갱이도 그 공기를 타고 함께 올라가요. 바람이 없으면 연기는 처음에 곧고 가늘게 오르다가, 위로 갈수록 소용돌이치며 퍼져요. 바람이 불면 옆으로 휘고 더 빨리 흐트러져요.</p></li>
+  </ol>
+
+  <h2>더 깊이</h2>
+  <p>궁금한 것을 눌러 보세요.</p>
+  <div class="qs">
+    <button type="button" class="q" data-q="q1"><small>더 깊이 1</small><b>유향은 어디에서 왔을까요?</b><span>아라비아 남쪽에서 가자까지, 낙타의 길</span></button>
+    <button type="button" class="q" data-q="q2"><small>더 깊이 2</small><b>‘레보나’는 무슨 뜻일까요?</b><span>이름에 담긴 하얀 빛깔</span></button>
+    <button type="button" class="q" data-q="q3"><small>더 깊이 3</small><b>분향단은 어떻게 생겼을까요?</b><span>출애굽기의 분향단과 땅속의 돌 제단</span></button>
+  </div>
+
+  <dialog class="qd" id="qd" aria-labelledby="qdT">
+    <div class="hd">
+      <div><small id="qdK"></small><h3 id="qdT"></h3></div>
+      <button type="button" class="x" id="qdX" aria-label="닫기">×</button>
+    </div>
+    <div class="bd" id="qdB"></div>
+  </dialog>
+
+  <template id="q1">
+    <p>유향과 몰약은 아라비아 남쪽과 에티오피아, 소말리아에서 자라는 나무에서만 얻을 수 있었어요. 1세기 로마의 학자 플리니우스는 아라비아 말고는 유향이 나는 나라가 없고, 아라비아에서도 일부 땅에서만 난다고 적었어요.</p>
+    <p>유향은 낙타에 실려 ‘향료의 길’을 따라 북쪽으로 옮겨졌어요. 이 길은 아라비아 남쪽의 샤브와에서 시작해 지중해 바닷가의 가자에서 끝났어요. 플리니우스는 이 길이 낙타가 쉬어 가는 65개 구간으로 나뉜다고 했어요.</p>
+    <p>예레미야 6:20에도 ‘시바에서 유향’을 가져온다는 말이 나와요. 시바(스바)는 아라비아 남서쪽에 있던 나라로 여겨져요.</p>
+    <div class="again"><b>다시 보면</b><p>유향은 아주 먼 남쪽 땅에서 여러 날 낙타에 실려 와야 하는 귀한 물건이었어요.</p></div>
+    <p class="srcline">출처: 메트로폴리탄 미술관 ‘Trade between Arabia and the Empires of Rome and Asia’ · 플리니우스 『박물지』 12권(래컴 번역) · 개역한글</p>
+  </template>
+  <template id="q2">
+    <p>유향을 히브리 말로 ‘레보나’라고 해요. ‘하얗다’라는 말에서 나온 낱말이에요. 사전은 유향이 하얘서, 또는 그 연기가 하얘서 붙은 이름일 것이라고 풀이해요.</p>
+    <p>플리니우스도 가장 좋은 유향으로 하얀 것을 꼽았어요. 방울처럼 동그랗게 매달려 굳은 것은 ‘수컷 유향’이라고 불렀고, 그리스 사람들은 이런 알갱이를 ‘스타고니아’라고 불렀대요. 좋은 유향은 하얗고 크며, 잘 부서지고, 이로 깨물면 휘지 않고 부스러진다고 했어요.</p>
+    <p>우리말 ‘유향’은 한자로 ‘乳香’이라고 써요. ‘젖 유(乳)’ 자가 들어 있어요.</p>
+    <div class="again"><b>다시 보면</b><p>유향은 이름에서부터 하얀 빛깔과 이어져 있어요. 그래서 좋은 유향을 고를 때도 빛깔을 먼저 보았어요.</p></div>
+    <p class="srcline">출처: Strong 사전 H3828 ‘레보나’(H3836 ‘하얗다’에서 나온 말) · 플리니우스 『박물지』 12권 32장(보스톡·라일리 번역)</p>
+  </template>
+  <template id="q3">
+    <p>출애굽기는 분향할 단을 조각목으로 만들되, 길이와 너비가 한 규빗인 네모 반듯한 모양에 높이는 두 규빗으로 하고, 뿔을 단과 이어지게 만들라고 해요. 그리고 윗면과 옆면과 뿔을 정금으로 싸라고 해요(출애굽기 30:1–3). 그 위에는 아침과 저녁에 향기로운 향을 사르게 했어요(30:7–8).</p>
+    <p>땅속에서는 이런 모양을 떠올리게 하는 돌 제단도 나와요. 북이스라엘의 메깃도에서는 네 모서리에 뿔처럼 솟은 부분이 있는 석회암 제단들이 나왔어요. 아라비아 남쪽 예멘에서는 향 이름이 새겨진 작은 돌 향로가 나왔어요(기원전 5~4세기, 대영박물관).</p>
+    <div class="again"><b>다시 보면</b><p>성경의 분향단은 금으로 싼 나무 단이었어요. 땅속에서 나온 돌 제단과 향로는, 그때 사람들이 향을 피우던 그릇이 어떤 모양이었는지 짐작하게 해 줘요.</p></div>
+    <p class="srcline">출처: 개역한글 출애굽기 30장 · 위키미디어 공용 사진 설명(이스라엘 박물관의 메깃도 석회암 제단, 대영박물관의 예멘 향로)</p>
+  </template>
+
+  <h2>성경에서</h2>
+  <ul class="verses">
+    <li><q>집에 들어가 아기와 그 모친 마리아의 함께 있는 것을 보고 엎드려 아기께 경배하고 보배합을 열어 황금과 유향과 몰약을 예물로 드리니라</q><span class="r">마태복음 2:11</span><span class="why2">동방 박사들이 드린 예물 가운데 하나예요</span></li>
+    <li><q>여호와께서 모세에게 이르시되 너는 소합향과 나감향과 풍자향의 향품을 취하고 그 향품을 유향에 섞되 각기 동일한 중수로 하고</q><span class="r">출애굽기 30:34</span><span class="why2">거룩한 향을 만들 때 유향이 들어갔어요</span></li>
+    <li><q>아론이 아침마다 그 위에 향기로운 향을 사르되 등불을 정리할 때에 사를지며</q><span class="r">출애굽기 30:7</span><span class="why2">분향단 위에 아침마다 향을 살랐어요</span></li>
+    <li><q>누구든지 소제의 예물을 여호와께 드리려거든 고운 가루로 예물을 삼아 그 위에 기름을 붓고 또 그 위에 유향을 놓아</q><span class="r">레위기 2:1</span><span class="why2">곡식 예물 위에도 유향을 놓았어요</span></li>
+    <li><q>시바에서 유향과 원방에서 향품을 내게로 가져옴은 어찜이요 나는 그들의 번제를 받지 아니하며 그들의 희생을 달게 여기지 않노라</q><span class="r">예레미야 6:20</span><span class="why2">유향이 먼 시바에서 들여온 물건이었음을 보여 줘요</span></li>
+    <li><q>나의 기도가 주의 앞에 분향함과 같이 되며 나의 손드는 것이 저녁 제사같이 되게 하소서</q><span class="r">시편 141:2</span><span class="why2">기도를 분향에 빗대었어요</span></li>
+  </ul>
+  <p class="try-note">성경 본문은 개역한글이에요.</p>
+
+  <details class="box" id="audit">
+    <summary>검수 보기 · 이 쪽에 쓴 내용과 근거</summary>
+    <div class="in">
+      <p>이 쪽의 글은 고고과학 딥리서치 보고서를 바탕으로 썼어요. 보고서에 있던 내용 가운데 원래 문헌이나 기관 쪽에서 다시 확인한 것만 실었어요. 확인한 것도 전문가의 눈으로 한 번 더 봐 주시면 고맙겠어요.</p>
+      <table class="audit">
+        <thead><tr><th>이 쪽에 쓴 말</th><th>근거</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>마태복음 2:11 / 출애굽기 30:1–3, 30:7–8, 30:34 / 레위기 2:1 / 예레미야 6:20 / 시편 141:2 본문</td><td>개역한글(퍼블릭 도메인 본문, Blue Letter Bible KOR·YouVersion 개역한글 대조)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>유향은 쉽게 날아가는 기름이 든 나무진 / 줄기에 상처를 내면 젖 같은 진이 나와 공기와 만나 굳음 / 오만·예멘(하드라마우트)·소말리아의 나무에서 얻음</td><td>브리태니커 ‘frankincense’</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>유향과 몰약은 아라비아 남쪽·에티오피아·소말리아의 나무에서만 얻음 / 향료의 길은 샤브와에서 가자까지, 낙타로 / 65개 구간(플리니우스)</td><td>메트로폴리탄 미술관 ‘Trade between Arabia and the Empires of Rome and Asia’(2000)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>플리니우스: 아라비아 말고는 유향이 나지 않음 / 가장 더운 때(시리우스가 뜰 무렵) 껍질이 얇고 진이 가득한 곳에 상처를 냄 / 상처를 넓히되 떼어 내지 않음 / 기름진 거품이 나와 천천히 굳음 / 야자 잎 돗자리로 받음 / 여름 것은 하얗고 가장 깨끗, 겨울에 상처 내어 봄에 거둔 것은 붉고 못함 / ‘수컷 유향’·‘스타고니아’ / 좋은 유향은 하얗고 크고 잘 부서지며 달군 숯에 금방 불이 붙음</td><td>플리니우스 『박물지』 12권 30·32장(보스톡·라일리 번역, 래컴 번역)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>‘레보나’는 ‘하얗다’에서 나온 말, 유향이나 그 연기가 하얘서 붙은 이름일 것</td><td>Strong 사전 H3828(H3836에서 나옴)</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>데워진 공기가 둘레보다 가벼워 연기를 싣고 오름 / 바람이 없으면 처음엔 곧게 오르다가 위에서 소용돌이치며 퍼짐</td><td>미국물리학회 유체역학 분과 ‘Gallery of Fluid Motion’(2018) · efluids 실험 갤러리 ‘Burning Incense’</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>메깃도의 석회암 제단들: 기원전 8세기, 이스라엘 박물관, ‘분향 제단’</td><td>위키미디어 공용 사진 설명(박물관 설명을 옮김)</td><td><span class="st ok">사진 설명으로 확인함</span> <span class="st chk">박물관 원부 확인 필요</span></td></tr>
+          <tr><td>예멘의 돌 향로: 향 이름이 새겨짐, 기원전 5~4세기, 대영박물관</td><td>위키미디어 공용 사진 설명</td><td><span class="st ok">사진 설명으로 확인함</span></td></tr>
+          <tr><td>유향나무 사진(오만 도파르, 와디 다우카) / 유향 100g(도파르)</td><td>위키미디어 공용 사진 설명</td><td><span class="st ok">확인함</span></td></tr>
+          <tr><td>사진 세 장의 사용 조건(CC0 · CC BY-SA 3.0 · 퍼블릭 도메인)</td><td>위키미디어 공용 표시. 유향 알갱이 사진은 찍은 사람이 분명하게 표시되어 있지 않아, 위키미디어가 작가로 추정한 이름을 적었어요</td><td><span class="st ok">표시 확인함</span> <span class="st chk">작가 표시 확인 필요</span></td></tr>
+          <tr><td>영상: 돌을 오목하게 판 자리의 숯불 위에서 유향이 녹는 모습</td><td>AI 상상도</td><td><span class="st mid">상상도</span></td></tr>
+          <tr><td>실험 그림의 진이 굳는 빠르기, 알갱이 빛깔, 연기 모양, 바람에 휘는 정도</td><td>옛 기록과 오늘날의 설명을 바탕으로 만든 단순한 모형</td><td><span class="st mid">실측값 아님</span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><b>보고서에는 있지만 이 쪽에 싣지 않은 것</b></p>
+      <ul class="left">
+        <li><b>아랏 요새 성소의 돌 제단에서 나온 잔여물 연구(2020)</b>: 큰 제단에서 유향과 동물 기름이 함께 나왔다는 연구예요. 같은 연구의 다른 내용과 성소의 성격을 두고 해석이 갈려, 이 쪽에서는 다루지 않았어요.</li>
+        <li><b>브엘세바의 큰 네 뿔 제단, 히스기야·요시야의 개혁과 지방 제단의 관계</b>: 학자마다 해석이 달라 싣지 않았어요.</li>
+        <li><b>유향의 약효나 건강에 좋다는 이야기</b>: 이 쪽의 주제와 멀고, 연구마다 말하는 바가 달라 싣지 않았어요.</li>
+        <li><b>유향의 성분 비율, 기화 온도 같은 숫자</b>: 나무의 종류와 분석법에 따라 값이 달라 싣지 않았어요.</li>
+        <li><b>로마 시대의 유향 값, 네로가 장례 때 태운 유향 이야기</b>: 원문을 다시 확인하지 못해 싣지 않았어요.</li>
+        <li><b>디오스코리데스가 적었다는 ‘불에 태워 가짜 유향 가리기’, 테오프라스토스의 기록</b>: 원문을 다시 확인하지 못해 싣지 않았어요.</li>
+        <li><b>사진의 사용 조건</b>: 위키미디어 공용의 표시를 따랐어요. 공개하기 전에 사진마다 한 번 더 확인해 주세요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="box">
+    <summary>출처</summary>
+    <div class="in">
+      <ol class="srcs">
+        <li>대한성서공회 개역한글 — <a href="https://www.bskorea.or.kr/bible/korbibReadpage.php" target="_blank" rel="noopener">bskorea.or.kr</a> · Blue Letter Bible KOR 대조 — <a href="https://www.blueletterbible.org/kor/exo/30" target="_blank" rel="noopener">출애굽기 30장</a> · <a href="https://www.blueletterbible.org/lexicon/h3828/lsb" target="_blank" rel="noopener">H3828 ‘레보나’(유향)</a></li>
+        <li>Encyclopaedia Britannica, “frankincense” — <a href="https://www.britannica.com/topic/frankincense" target="_blank" rel="noopener">britannica.com</a></li>
+        <li>The Metropolitan Museum of Art, “Trade between Arabia and the Empires of Rome and Asia”(2000) — <a href="https://www.metmuseum.org/en/essays/trade-between-arabia-and-the-empires-of-rome-and-asia" target="_blank" rel="noopener">metmuseum.org</a></li>
+        <li>플리니우스 『박물지』 12권 32장 “Various Kinds of Frankincense”, J. Bostock·H. T. Riley 번역 — <a href="https://peterburk.github.io/pliny/ChaptersHtml/12.%20Book%20XII.%20The%20Natural%20History%20Of%20Trees/32.%20Chap.%2032.-Various%20Kinds%20Of%20Frankincense..html" target="_blank" rel="noopener">peterburk.github.io/pliny</a> · 12권 51–135절, H. Rackham 번역 — <a href="https://www.attalus.org/pliny/hn12b.html" target="_blank" rel="noopener">attalus.org</a></li>
+        <li>APS Division of Fluid Dynamics, Gallery of Fluid Motion(2018), 향 연기의 흐름 — <a href="https://gfm.aps.org/meetings/dfd-2018/5b9c4e1bb8ac3105e5ac91dc" target="_blank" rel="noopener">gfm.aps.org</a> · efluids gallery of experiments, “Burning Incense” — <a href="https://www.efluids.com/efluids/gallery_exp/exp_pages/incense.jsp" target="_blank" rel="noopener">efluids.com</a></li>
+        <li>사진 — 위키미디어 공용: <a href="https://commons.wikimedia.org/wiki/File:Limestone_Incense_Altar,_Megiddo,_8th_Century_BC_(42500035834).jpg" target="_blank" rel="noopener">메깃도의 석회암 제단(Gary Todd)</a> · <a href="https://commons.wikimedia.org/wiki/File:Boswellia_sacra_in_Wadi_Dowkah_(Dhofar).JPG" target="_blank" rel="noopener">와디 다우카의 유향나무(Mauro Raffaelli)</a> · <a href="https://commons.wikimedia.org/wiki/File:Frankincense.JPG" target="_blank" rel="noopener">유향 알갱이</a> · <a href="https://commons.wikimedia.org/wiki/File:Incense_burner,_from_Yemen,_5th-4th_century_BCE._An_ancient_South_Arabian_inscription_about_the_names_of_incense._British_Museum.jpg" target="_blank" rel="noopener">예멘의 돌 향로(대영박물관)</a></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="note">
+    <p>영상은 AI로 만든 상상도예요. 실험 그림은 옛 기록과 오늘날의 설명을 바탕으로 단순하게 만든 모형이에요.</p>
+    <p>이 쪽의 설명은 AI로 초벌 검토만 했고, 만든 사람이 직접 살펴보는 중이에요. 전문가 검수를 꼭 받으려고 해요.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function smooth(v) { v = clamp(v); return v * v * (3 - 2 * v); }
+  function f1(v) { return v.toFixed(1); }
+  function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function mixC(a, b, k) { var x = hex(a), y = hex(b); return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(x[i] + (y[i] - x[i]) * k); }).join(',') + ')'; }
+
+  // 해살, 돗자리, 껍질 조각, 숯(정해 둔 모양)
+  (function () {
+    var s = '';
+    for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; s += '<path d="M' + f1(286 + Math.cos(a) * 21) + ' ' + f1(50 + Math.sin(a) * 21) + 'L' + f1(286 + Math.cos(a) * 28) + ' ' + f1(50 + Math.sin(a) * 28) + '"/>'; }
+    $('rays').innerHTML = s;
+    var m = '<rect x="40" y="288" width="168" height="16" rx="3" fill="var(--mat)" stroke="var(--mat-edge)" stroke-width="1.2"/>';
+    for (var j = 0; j < 14; j++) m += '<path d="M' + (46 + j * 11.6) + ' 289v14" stroke="var(--mat-edge)" stroke-width="1" opacity=".55"/>';
+    $('mat').innerHTML = m + '<path d="M41 296h166" stroke="var(--mat-edge)" stroke-width="1" opacity=".5"/>';
+    var r = rnd(9), fl = '';
+    for (var k = 0; k < 13; k++) {
+      var y = 30 + k * 21 + r() * 8, left = 138 - (y - 16) * 0.06, x = left + 6 + r() * 60, w = 14 + r() * 16, h = 7 + r() * 6;
+      if (y > 136 && y < 176 && x > 140 && x < 206) continue;
+      fl += '<path d="M' + f1(x) + ' ' + f1(y) + 'q' + f1(w * 0.5) + ' ' + f1(-h * 0.6) + ' ' + f1(w) + ' ' + f1(-h * 0.1) + 'q' + f1(-w * 0.2) + ' ' + f1(h * 0.7) + ' ' + f1(-w) + ' ' + f1(h * 0.6) + 'z" fill="var(--bark2)" stroke="var(--bark-edge)" stroke-width="1" opacity=".9"/>';
+    }
+    $('flakes').innerHTML = fl;
+    var c = '';
+    [[502, 240, 20, 10], [522, 246, 24, 11], [546, 240, 18, 10], [512, 236, 16, 8], [536, 250, 16, 7]].forEach(function (q) {
+      c += '<rect x="' + (q[0] - q[2] / 2) + '" y="' + (q[1] - q[3] / 2) + '" width="' + q[2] + '" height="' + q[3] + '" rx="3" fill="var(--coal)" stroke="var(--coal-edge)" stroke-width="1.2"/><path d="M' + (q[0] - q[2] / 2 + 3) + ' ' + q[1] + 'h' + (q[2] - 6) + '" stroke="var(--ember)" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>';
+    });
+    $('coals').innerHTML = c;
+  })();
+
+  // 상처를 따라 맺히는 진 방울
+  var A = { x: 152, y: 148 }, B = { x: 200, y: 166 };
+  var DROPS = [[0.1, 4.2, 6], [0.27, 5.2, 14], [0.43, 4.6, 4], [0.6, 5.6, 18], [0.76, 4.4, 8], [0.92, 5, 12]];
+  var FALL = [[0.27, 0.3, 92], [0.6, 0.36, 150]];
+  var TEARS = [[514, -2], [526, 1], [540, -1], [520, 3], [534, 4]];
+
+  var season = 'summer', wind = 'calm';
+  var u = 0, playing = false, raf = 0, last = 0, clock = 0, RUN_MS = 14000;
+  var cap = $('simCap'), playBtn = $('play'), pRange = $('pRange'), pOut = $('pOut'), lastCap = '';
+  function setCap(s) { if (s !== lastCap) { cap.innerHTML = '<p>' + s + '</p>'; lastCap = s; } }
+
+  function stage() {
+    if (u < 0.001) return '준비';
+    if (u < 0.1) return '1 상처 내기';
+    if (u < 0.28) return '2 진이 배어요';
+    if (u < 0.46) return '3 진이 굳어요';
+    if (u < 0.54) return '4 모아서 먼 길';
+    if (u < 0.66) return '5 숯불 위에';
+    return '6 향기로운 연기';
+  }
+  function caption() {
+    var su = season === 'summer', calm = wind === 'calm';
+    if (u < 0.001) return su ? '아라비아 남쪽의 유향나무예요. 플리니우스는 가장 더운 한여름에, 껍질이 얇고 진이 가득한 곳에 상처를 낸다고 적었어요. 유향을 거두어 보세요.' : '이번에는 한겨울에 상처를 내 볼게요. 플리니우스는 겨울에 낸 상처에서 봄에 거두는 유향도 있다고 적었어요.';
+    if (u < 0.1) return '칼로 껍질에 상처를 내요. 상처는 조금씩 넓히되, 껍질을 떼어 내지는 않아요.';
+    if (u < 0.28) return '상처에서 젖처럼 하얀 진이 거품처럼 배어 나와요.';
+    if (u < 0.46) return su ? '진은 공기와 만나 천천히 굳어 동글동글한 알갱이가 돼요. 한여름에 거둔 것은 하얗고 깨끗해요.' : '진은 공기와 만나 천천히 굳어 알갱이가 돼요. 겨울에 상처를 내어 봄에 거둔 것은 붉은빛이 돌아요.';
+    if (u < 0.54) return '땅에 떨어진 것은 야자 잎 돗자리로 받아 함께 모아요. 모은 유향은 낙타에 실려 먼 길을 거쳐 왔어요.';
+    if (u < 0.66) return '유향을 달군 숯불 위에 올려요. 플리니우스는 좋은 유향은 달군 숯 위에서 금방 불이 붙는다고 적었어요.';
+    if (u < 0.82) return calm ? '유향이 녹으면서 하얀 연기가 피어올라요. 데워진 공기가 둘레보다 가벼워서 연기를 싣고 위로 올라가요.' : '유향이 녹으면서 하얀 연기가 피어올라요. 바람이 불어 연기가 옆으로 휘어요.';
+    if (u < 0.999) return calm ? '바람이 없으니 연기는 처음엔 곧고 가늘게 오르다가, 위로 갈수록 소용돌이치며 퍼져요.' : '바람이 불면 곧게 오르던 연기 줄기도 더 빨리 흐트러져요.';
+    return su ? '향기는 유향 속 쉽게 날아가는 기름이 데워져 퍼지는 거예요. 플리니우스는 한여름에 거둔 하얀 유향을 가장 좋은 것으로 꼽았어요.' : '향기는 유향 속 쉽게 날아가는 기름이 데워져 퍼지는 거예요. 플리니우스는 봄에 거둔 붉은빛 유향은 여름 것과 견줄 수 없다고 했어요.';
+  }
+
+  function smokeSvg(T, k, windy, front) {
+    if (k < 0.01) return '';
+    var sx = 530, sy = 228, lam = windy ? 34 : 82, out = '';
+    function drift(h) { return windy ? 0.42 * h + 0.0006 * h * h : 0; }
+    // 곧게 오르는 가는 줄기
+    var d = '';
+    for (var h = 0; h <= Math.min(lam, front); h += 4) {
+      var x = sx + drift(h) + Math.sin(T / 700 + h / 26) * (0.6 + h * 0.015);
+      d += (h ? 'L' : 'M') + f1(x) + ' ' + f1(sy - h);
+    }
+    out += '<path d="' + d + '" fill="none" stroke="var(--smoke)" stroke-width="' + f1(2 + 0.6 * k) + '" stroke-linecap="round" opacity="' + (0.8 * k).toFixed(2) + '"/>';
+    // 위에서 소용돌이치며 퍼지는 연기
+    var N = 64, life = 4600;
+    for (var i = 0; i < N; i++) {
+      var age = ((T + i * (life / N)) % life) / life, hh = lam + age * 196, turb = hh - lam;
+      var y = sy - hh;
+      if (y < 18 || hh > front) continue;
+      var amp = Math.min(46, 0.3 * turb) * (windy ? 1.25 : 1), j = (i * 0.618) % 1;
+      var x2 = sx + drift(hh) + amp * Math.sin(hh / 17 - T / 380 + j * 1.3) + (j - 0.5) * turb * 0.12;
+      var rr = 2.6 + turb * 0.07 + j * 2;
+      var op = k * 0.42 * Math.min(1, 0.45 + age * 10) * (1 - age);
+      out += '<circle cx="' + f1(x2) + '" cy="' + f1(y) + '" r="' + f1(rr) + '" fill="var(--smoke)" opacity="' + op.toFixed(2) + '"/>';
+    }
+    return out;
+  }
+
+  function render() {
+    var su = season === 'summer', windy = wind === 'windy';
+    var T = playing ? clock : u * RUN_MS;
+    // 계절
+    $('winterSky').setAttribute('opacity', su ? '0' : '1');
+    $('sun').setAttribute('opacity', su ? '1' : '0.25');
+    $('cloudW').setAttribute('opacity', su ? '0' : '1');
+    // 상처
+    var cutK = smooth((u - 0.02) / 0.07);
+    $('cut').setAttribute('stroke-dashoffset', f1(52 * (1 - cutK)));
+    // 진 방울
+    var oozeK = smooth((u - 0.09) / 0.17), hardK = smooth((u - 0.28) / 0.16);
+    var tearC = su ? '#F0E1A0' : '#DE9E77', tearE = su ? '#BFA250' : '#A35C3C';
+    var fill = mixC('#FCFAF3', tearC, hardK), edge = mixC('#CFC6B4', tearE, hardK), dr = '';
+    if (oozeK > 0) {
+      DROPS.forEach(function (q, i) {
+        var bx = A.x + (B.x - A.x) * q[0], by = A.y + (B.y - A.y) * q[0] + 3;
+        var g = smooth((oozeK - i * 0.08) / 0.7), r = q[1] * g, run = q[2] * smooth((oozeK - 0.25 - i * 0.05) / 0.6);
+        if (r < 0.3) return;
+        dr += '<ellipse cx="' + f1(bx) + '" cy="' + f1(by + run / 2) + '" rx="' + f1(r) + '" ry="' + f1(r + run / 2) + '" fill="' + fill + '" stroke="' + edge + '" stroke-width="1"/>';
+        if (hardK < 0.5 && i % 2 === 0) dr += '<circle cx="' + f1(bx - r * 0.3) + '" cy="' + f1(by - r * 0.2) + '" r="' + f1(r * 0.28) + '" fill="#FFFFFF" opacity=".8"/>';
+        else if (hardK >= 0.5) dr += '<ellipse cx="' + f1(bx - r * 0.35) + '" cy="' + f1(by + run / 2 - r * 0.35) + '" rx="' + f1(r * 0.3) + '" ry="' + f1(r * 0.2) + '" fill="#FFFFFF" opacity=".55"/>';
+      });
+      FALL.forEach(function (q) {
+        var bx = A.x + (B.x - A.x) * q[0], by = A.y + (B.y - A.y) * q[0] + 3, fk = smooth((u - q[1]) / 0.08);
+        if (u < q[1] - 0.06) return;
+        var y = by + 20 + (292 - by - 20) * fk, x = bx + (q[2] - bx) * fk;
+        dr += '<ellipse cx="' + f1(x) + '" cy="' + f1(y) + '" rx="4.6" ry="' + f1(4.6 + (fk > 0 && fk < 1 ? 2 : 0)) + '" fill="' + fill + '" stroke="' + edge + '" stroke-width="1"/>';
+      });
+    }
+    $('drops').innerHTML = dr;
+    var dl = $('dropTag'), dline = $('dropLine'), showTag = oozeK > 0.25 ? 1 : 0;
+    dl.setAttribute('opacity', showTag); dline.setAttribute('opacity', showTag * 0.8);
+    dl.textContent = hardK > 0.5 ? '굳은 유향' : '갓 나온 진';
+    // 화살표
+    var arK = Math.min(smooth((u - 0.44) / 0.04), 1 - smooth((u - 0.58) / 0.06));
+    $('arrowC').setAttribute('fill', arK > 0.5 ? 'var(--acc)' : 'var(--ground)');
+    $('arrowP').setAttribute('stroke', arK > 0.5 ? 'var(--ground)' : 'var(--acc)');
+    // 두 칸 강조
+    var toRight = smooth((u - 0.47) / 0.06);
+    $('leftDim').setAttribute('opacity', (0.38 * toRight).toFixed(2));
+    $('rightDim').setAttribute('opacity', (0.45 * (1 - toRight)).toFixed(2));
+    // 숯불 위의 유향
+    var placeK = smooth((u - 0.52) / 0.05), meltK = smooth((u - 0.58) / 0.3), tr = '';
+    if (placeK > 0) {
+      TEARS.forEach(function (q, i) {
+        var s = 4.6 * (1 - 0.75 * meltK), y = 232 + q[1] - 26 * (1 - placeK);
+        if (s < 0.6) return;
+        tr += '<ellipse cx="' + q[0] + '" cy="' + f1(y - s * 0.4) + '" rx="' + f1(s) + '" ry="' + f1(s * (0.9 - 0.4 * meltK)) + '" fill="' + tearC + '" stroke="' + tearE + '" stroke-width="1" opacity="' + placeK.toFixed(2) + '"/>';
+      });
+    }
+    $('tears').innerHTML = tr;
+    $('puddle').setAttribute('rx', f1(30 * meltK)); $('puddle').setAttribute('ry', f1(5.4 * meltK));
+    var bb = '';
+    if (meltK > 0.1 && u < 0.999) {
+      for (var b = 0; b < 5; b++) {
+        var ph = ((T / 900) + b * 0.37) % 1;
+        bb += '<circle cx="' + f1(512 + b * 9) + '" cy="' + f1(238 - ph * 3) + '" r="' + f1(1 + ph * 1.6) + '" fill="none" stroke="#FFE6B0" stroke-width=".9" opacity="' + (meltK * (1 - ph) * 0.9).toFixed(2) + '"/>';
+      }
+    }
+    $('bubbles').innerHTML = bb;
+    // 작은 불꽃
+    var flK = Math.min(smooth((u - 0.55) / 0.02), 1 - smooth((u - 0.61) / 0.04));
+    var fh = 19 + 5 * Math.sin(T / 90), fw = 7 + 1.4 * Math.sin(T / 130);
+    $('flame').setAttribute('d', 'M' + f1(530 - fw) + ' 232Q' + f1(530 - fw * 0.6) + ' ' + f1(232 - fh * 0.6) + ' 530 ' + f1(232 - fh) + 'Q' + f1(530 + fw * 0.6) + ' ' + f1(232 - fh * 0.6) + ' ' + f1(530 + fw) + ' 232Z');
+    $('flame').setAttribute('opacity', (0.95 * flK).toFixed(2));
+    // 연기, 바람
+    var smK = smooth((u - 0.58) / 0.1);
+    $('smoke').innerHTML = smokeSvg(T, smK, windy, 20 + 260 * clamp((u - 0.58) / 0.14));
+    $('smokeLab').setAttribute('opacity', smK > 0.5 ? '1' : '0');
+    var wd = $('windG'), wv = '';
+    wd.setAttribute('opacity', windy && u > 0.5 ? '1' : '0');
+    if (windy) {
+      [70, 126, 170].forEach(function (y, j) {
+        var x0 = 360 + ((T / 9 + j * 120) % 320);
+        wv += '<path d="M' + f1(x0) + ' ' + y + 'h44" stroke="var(--wind)" stroke-width="2" stroke-linecap="round" opacity=".45"/>';
+      });
+    }
+    wd.innerHTML = wv;
+    $('windNote').textContent = windy ? '바람이 조금 불어요' : '바람 없음';
+    // 단계, 글
+    var st = stage();
+    $('clockT').textContent = st; pOut.value = st;
+    if (document.activeElement !== pRange) pRange.value = Math.round(u * 100);
+    setCap(caption());
+    playBtn.textContent = playing ? '잠깐 멈추기 ❚❚' : (u >= 0.999 ? '다시 해 보기 ↺' : (u > 0.001 ? '계속 ▶' : '유향 거두기 ▶'));
+  }
+  function tick(now) {
+    var dt = Math.min(50, now - last); last = now; clock += dt;
+    u = Math.min(1, u + dt / RUN_MS);
+    if (u >= 1) { playing = false; render(); return; }
+    render();
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (u >= 0.999) u = 0;
+    if (reduce) { u = 1; playing = false; render(); return; }
+    playing = true; clock = u * RUN_MS; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); render();
+  }
+  function stop() { playing = false; cancelAnimationFrame(raf); }
+  playBtn.addEventListener('click', function () { if (playing) { stop(); render(); } else play(); });
+  $('reset').addEventListener('click', function () { stop(); u = 0; render(); });
+  pRange.addEventListener('input', function () { stop(); u = +pRange.value / 100; render(); });
+  [['season', function (v) { season = v; }], ['wind', function (v) { wind = v; }]].forEach(function (pair) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-' + pair[0] + ']'), function (b) {
+      b.addEventListener('click', function () {
+        pair[1](b.getAttribute('data-' + pair[0]));
+        Array.prototype.forEach.call(document.querySelectorAll('[data-' + pair[0] + ']'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        render();
+      });
+    });
+  });
+  render();
+})();
+</script>
+<script src="scene.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "about": "특집 전시(사람관·고고과학관·쉼관)의 카드 목록이에요. 카드를 고치거나 더할 때는 이 파일 한 곳만 고치면 돼요. ext/exhibit-halls.js 가 이 파일을 읽어서 카드를 그려요.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "fields": {
     "id": "카드 이름표 (영문, 겹치면 안 돼요)",
     "hall": "관: people 사람관 · arch 고고과학관 · rest 쉼관",
@@ -978,9 +978,11 @@
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
-        "영상"
+        "영상",
+        "그림 설명",
+        "실험"
       ],
-      "era": "",
+      "era": "1세기",
       "place": "",
       "bible": [
         {
@@ -988,12 +990,105 @@
           "ch": 9,
           "v": "17",
           "label": "마태복음 9:17"
+        },
+        {
+          "book": "mrk",
+          "ch": 2,
+          "v": "22",
+          "label": "마가복음 2:22"
+        },
+        {
+          "book": "luk",
+          "ch": 5,
+          "v": "37–39",
+          "label": "누가복음 5:37–39"
+        },
+        {
+          "book": "gen",
+          "ch": 21,
+          "v": "14",
+          "label": "창세기 21:14"
+        },
+        {
+          "book": "jos",
+          "ch": 9,
+          "v": "4",
+          "label": "여호수아 9:4"
+        },
+        {
+          "book": "jos",
+          "ch": 9,
+          "v": "13",
+          "label": "여호수아 9:13"
+        },
+        {
+          "book": "1sa",
+          "ch": 16,
+          "v": "20",
+          "label": "사무엘상 16:20"
+        },
+        {
+          "book": "job",
+          "ch": 32,
+          "v": "19",
+          "label": "욥기 32:19"
+        },
+        {
+          "book": "psa",
+          "ch": 119,
+          "v": "83",
+          "label": "시편 119:83"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "BiblicalTraining Library: Wineskins",
+          "url": "https://www.biblicaltraining.org/library/wineskins"
+        },
+        {
+          "name": "Bible Dictionary of Animals, Plants and other Objects: Wineskin (Fausset 인용)",
+          "url": "https://www.studylight.org/dictionaries/eng/apo/w/wineskin.html"
+        },
+        {
+          "name": "International Standard Bible Encyclopedia (1915): Wine-Skins",
+          "url": "https://www.studylight.org/encyclopedias/eng/isb/w/wine-skins.html"
+        },
+        {
+          "name": "I. Lev Beyth 외, The tell-tale conservation of two 2,000 year old leather water skins (AIC OSG Postprints 25)",
+          "url": "https://resources.culturalheritage.org/osg-postprints/v25/beyth/"
+        },
+        {
+          "name": "리옹 미술관: Man carrying a goatskin (Inv. B 1701)",
+          "url": "https://www.mba-lyon.fr/en/fiche-oeuvre/man-carrying-goatskin"
+        },
+        {
+          "name": "The Oxford Companion to Wine: second fermentation",
+          "url": "https://app.ckbk.com/reference/wine05383c19s001e277e002e003/second-fermentation"
+        },
+        {
+          "name": "E. Dickinson·K. E. High (2022), Heritage Science 10:65",
+          "url": "https://doi.org/10.1186/s40494-022-00690-w"
+        },
+        {
+          "name": "R. Larsen (2008), The Chemical Degradation of Leather, CHIMIA 62",
+          "url": "https://doaj.org/article/e971bf291303472d890fa1c6cf942b16"
+        },
+        {
+          "name": "T. Aouizerat 외 (2019), mBio 10(2) — 옛 토기에서 되살린 효모",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6495373"
+        }
+      ],
       "clip": "veo-11",
       "title": "새 포도주와 가죽 부대",
+      "meta": "1세기 · 예수님의 비유",
+      "href": "exhibit/wineskin.html",
+      "go": "그림으로 보기",
       "what": "포도주가 익으면서 생긴 가스로 가죽 부대가 팽팽하게 부풀어요. 낡은 부대는 늘어나지 못해 터져요.",
+      "story": "유대 광야의 ‘편지의 동굴’에서는 1,900년쯤 된 가죽 물부대가 나왔어요. 그 속에서 바르 코크바의 편지 묶음이 발견되기도 했어요.",
       "ref": "마태복음 9:17"
     },
     {
@@ -1003,22 +1098,99 @@
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
-        "영상"
+        "영상",
+        "그림 설명",
+        "실험"
       ],
-      "era": "",
-      "place": "",
+      "era": "로마 시대",
+      "place": "갈릴리",
       "bible": [
         {
           "book": "mat",
           "ch": 24,
           "v": "41",
           "label": "마태복음 24:41"
+        },
+        {
+          "book": "luk",
+          "ch": 17,
+          "v": "35",
+          "label": "누가복음 17:35"
+        },
+        {
+          "book": "num",
+          "ch": 11,
+          "v": "8",
+          "label": "민수기 11:8"
+        },
+        {
+          "book": "deu",
+          "ch": 24,
+          "v": "6",
+          "label": "신명기 24:6"
+        },
+        {
+          "book": "job",
+          "ch": 41,
+          "v": "24",
+          "label": "욥기 41:24"
+        },
+        {
+          "book": "jer",
+          "ch": 25,
+          "v": "10",
+          "label": "예레미야 25:10"
+        },
+        {
+          "book": "mat",
+          "ch": 18,
+          "v": "6",
+          "label": "마태복음 18:6"
+        },
+        {
+          "book": "mrk",
+          "ch": 9,
+          "v": "42",
+          "label": "마가복음 9:42"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "J. R. Ebeling·Y. M. Rowan (2004), The Archaeology of the Daily Grind, Near Eastern Archaeology 67(2)",
+          "url": "https://www.researchgate.net/publication/269861166_The_Archaeology_of_the_Daily_Grind_Ground_Stone_Tools_and_Food_Production_in_the_Southern_Levant"
+        },
+        {
+          "name": "D. Rosenberg 외 (2021), Scientific Reports 11:9480 — 엘와드 테라스 현무암 공이",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8096842"
+        },
+        {
+          "name": "D. R. Piperno 외 (2004), Nature 430 — 오할로 2 갈돌의 녹말",
+          "url": "https://www.doi.org/10.1038/NATURE02734"
+        },
+        {
+          "name": "P. Mahoney (2007), Am. J. Phys. Anthropol. 132 — 오할로 2 사람들의 이",
+          "url": "https://kar.kent.ac.uk/53217"
+        },
+        {
+          "name": "Wikipedia: Quern-stone",
+          "url": "https://en.wikipedia.org/wiki/Quern-stone"
+        },
+        {
+          "name": "위키미디어 공용: Lower mill-stone at Capernaum (Ian Scott)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lower_mill-stone_at_Capernaum_(5830976474).jpg"
+        }
+      ],
       "clip": "veo-13",
       "title": "현무암 맷돌",
+      "meta": "로마 시대 · 갈릴리 현무암",
+      "href": "exhibit/millstone.html",
+      "go": "그림으로 보기",
       "what": "구멍이 숭숭한 검은 돌 두 개 사이에서 밀알이 깨져 거친 가루가 돼요.",
+      "story": "옛 방식대로 갈아 본 실험에서, 사암 갈판으로 간 곡식에는 돌가루 같은 것이 6.4%, 현무암 갈판은 0.2% 섞였어요.",
       "ref": "마태복음 24:41"
     },
     {
@@ -1028,22 +1200,75 @@
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
-        "영상"
+        "영상",
+        "그림 설명",
+        "실험"
       ],
-      "era": "",
-      "place": "",
+      "era": "1세기",
+      "place": "지중해 바닷가",
       "bible": [
         {
           "book": "act",
           "ch": 16,
           "v": "14",
           "label": "사도행전 16:14"
+        },
+        {
+          "book": "exo",
+          "ch": 26,
+          "v": "1",
+          "label": "출애굽기 26:1"
+        },
+        {
+          "book": "pro",
+          "ch": 31,
+          "v": "22",
+          "label": "잠언 31:22"
+        },
+        {
+          "book": "luk",
+          "ch": 16,
+          "v": "19",
+          "label": "누가복음 16:19"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "N. Sukenik 외 (2021), Early evidence of royal purple dyed textile from Timna Valley (Israel), PLOS ONE 16(1)",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245897"
+        },
+        {
+          "name": "G. Shalvi 외 (2025), Tel Shiqmona during the Iron Age: a purple dye ‘factory’, PLOS ONE 20(4)",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0321082"
+        },
+        {
+          "name": "C. J. Cooksey (2001), Tyrian Purple: 6,6′-Dibromoindigo and Related Compounds, Molecules 6(9)",
+          "url": "https://www.doi.org/10.3390/60900736"
+        },
+        {
+          "name": "J. L. Wolk·A. A. Frimer (2010), Preparation of Tyrian Purple, Molecules 15(8) — 프리들랜더 1909",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6264235"
+        },
+        {
+          "name": "P. A. Harland, AGRW 129 — 두아디라 염색공들의 비문(서기 50년 무렵)",
+          "url": "https://philipharland.com/greco-roman-associations/?p=210"
+        },
+        {
+          "name": "위키미디어 공용: Hexaplex trunculus 01 (H. Zell)",
+          "url": "https://commons.wikimedia.org/wiki/File:Hexaplex_trunculus_01.JPG"
+        }
+      ],
       "clip": "veo-14",
       "title": "뿔고둥 보라색",
+      "meta": "1세기 · 지중해 바닷가",
+      "href": "exhibit/murex.html",
+      "go": "그림으로 보기",
       "what": "바다 고둥에서 나온 하얀 즙이 햇빛을 받으면 노랑, 초록을 거쳐 짙은 보라색이 돼요.",
+      "story": "1909년 한 화학자가 고둥 1만 2천 마리를 모아 얻은 순수한 보라색 염료는 1.4g뿐이었어요.",
       "ref": "사도행전 16:14",
       "fast": "실제로는 햇빛 아래서 몇 분이 걸려요."
     },
@@ -1054,22 +1279,91 @@
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
-        "영상"
+        "영상",
+        "그림 설명",
+        "실험"
       ],
-      "era": "",
-      "place": "",
+      "era": "고대 근동",
+      "place": "진흙 화덕",
       "bible": [
         {
           "book": "exo",
           "ch": 12,
           "v": "39",
           "label": "출애굽기 12:39"
+        },
+        {
+          "book": "exo",
+          "ch": 12,
+          "v": "34",
+          "label": "출애굽기 12:34"
+        },
+        {
+          "book": "lev",
+          "ch": 2,
+          "v": "4",
+          "label": "레위기 2:4"
+        },
+        {
+          "book": "1ki",
+          "ch": 19,
+          "v": "6",
+          "label": "열왕기상 19:6"
+        },
+        {
+          "book": "mat",
+          "ch": 13,
+          "v": "33",
+          "label": "마태복음 13:33"
+        },
+        {
+          "book": "1co",
+          "ch": 5,
+          "v": "6",
+          "label": "고린도전서 5:6"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "A. Arranz-Otaegui 외 (2018), Archaeobotanical evidence reveals the origins of bread 14,400 years ago in northeastern Jordan, PNAS 115(31)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6077754"
+        },
+        {
+          "name": "M. Portillo 외 (2017), An ethnoarchaeological study of livestock dung fuels from cooking installations in northern Tunisia, Quaternary International 431",
+          "url": "https://centaur.reading.ac.uk/69065"
+        },
+        {
+          "name": "F. Minervini·M. Gobbetti 외 (2012), 19 Sourdoughs Used for Traditional/Typical Italian Breads, Applied and Environmental Microbiology 78(4)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273004"
+        },
+        {
+          "name": "플리니우스 『박물지』 18권 26장, 보스톡·라일리 번역",
+          "url": "https://peterburk.github.io/pliny/ChaptersHtml/18.%20Book%20XVIII.%20The%20Natural%20History%20Of%20Grain./26.%20Chap.%2026.%20(11)-The%20Various%20Kinds%20Of%20Leaven..html"
+        },
+        {
+          "name": "C. Shafer-Elliott, Biblical Bread: Baking Like the Ancient Israelites, Biblical Archaeology Society",
+          "url": "https://www.biblicalarchaeology.org/daily/ancient-cultures/daily-life-and-practice/biblical-bread-baking-like-the-ancient-israelites/"
+        },
+        {
+          "name": "메트로폴리탄 미술관, Loaf of Bread (36.3.74) — 하트네페르와 라모세의 무덤",
+          "url": "https://www.metmuseum.org/art/collection/search/571401"
+        },
+        {
+          "name": "위키미디어 공용: Tabun - 2 (G. Dalman)",
+          "url": "https://commons.wikimedia.org/wiki/File:Tabun_-_2.jpg"
+        }
+      ],
       "clip": "veo-15",
       "title": "누룩 없는 납작빵",
+      "meta": "고대 근동 · 진흙 화덕",
+      "href": "exhibit/flatbread.html",
+      "go": "그림으로 보기",
       "what": "달군 자갈 위에 얇은 반죽을 올려 구워요. 누룩이 없어 부풀지 않아요.",
+      "story": "누룩 넣은 반죽은 부풀기까지 몇 시간을 기다려야 해요. 그런데 진흙 화덕 벽에 붙인 납작빵 12장은 5분 만에 다 구워졌어요.",
       "ref": "출애굽기 12:39"
     },
     {
@@ -1110,22 +1404,93 @@
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
-        "영상"
+        "영상",
+        "그림 설명",
+        "실험"
       ],
-      "era": "",
-      "place": "",
+      "era": "사사 시대",
+      "place": "타작마당",
       "bible": [
         {
           "book": "jdg",
           "ch": 6,
           "v": "38",
           "label": "사사기 6:38"
+        },
+        {
+          "book": "jdg",
+          "ch": 6,
+          "v": "37",
+          "label": "사사기 6:37"
+        },
+        {
+          "book": "jdg",
+          "ch": 6,
+          "v": "40",
+          "label": "사사기 6:40"
+        },
+        {
+          "book": "gen",
+          "ch": 27,
+          "v": "28",
+          "label": "창세기 27:28"
+        },
+        {
+          "book": "1ki",
+          "ch": 17,
+          "v": "1",
+          "label": "열왕기상 17:1"
+        },
+        {
+          "book": "psa",
+          "ch": 133,
+          "v": "3",
+          "label": "시편 133:3"
+        },
+        {
+          "book": "hos",
+          "ch": 14,
+          "v": "5",
+          "label": "호세아 14:5"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "W. C. Wells (1814), An Essay on Dew, and Several Appearances Connected with It",
+          "url": "https://archive.org/download/b29347634/b29347634.pdf"
+        },
+        {
+          "name": "UC San Diego Library Special Collections — 웰스 『이슬에 관한 글』 해설",
+          "url": "https://libraries.ucsd.edu/speccoll/weather/b4163689.html"
+        },
+        {
+          "name": "The American Cyclopaedia, ‘Dew’ — 웰스의 양털 실험 요약",
+          "url": "https://chestofbooks.com/reference/American-Cyclopaedia-4/Dew.html"
+        },
+        {
+          "name": "플리니우스 『박물지』 31권 37장, 보스톡·라일리 번역",
+          "url": "https://peterburk.github.io/pliny/ChaptersHtml/31.%20Book%20XXXI.%20Remedies%20Derived%20From%20The%20Aquatic%20Production/37.%20Chap.%2037.-Methods%20Of%20Providing%20Against%20The%20Inconvenience%20Of%20Drinking%20Suspected%20Water..html"
+        },
+        {
+          "name": "FogQuest — 이스라엘 안개·이슬 관측 사업",
+          "url": "https://fogquest.org/?p=665"
+        },
+        {
+          "name": "위키미디어 공용: Dew on a leaf (Solar Police)",
+          "url": "https://commons.wikimedia.org/wiki/File:Dew_on_a_leaf.JPG"
+        }
+      ],
       "clip": "veo-17",
       "title": "기드온의 양털",
+      "meta": "사사 시대 · 타작마당",
+      "href": "exhibit/fleece.html",
+      "go": "그림으로 보기",
       "what": "밤새 양털에 맺힌 이슬을 짜면 물이 한 그릇 나와요.",
+      "story": "1814년 한 의사는 판자 위와 아래에 양털을 두고 밤새 이슬을 잰 뒤, 이슬이 하늘에서 떨어지는 비가 아니라는 걸 밝혔어요.",
       "ref": "사사기 6:38"
     },
     {
@@ -1135,22 +1500,93 @@
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
-        "영상"
+        "영상",
+        "그림 설명",
+        "실험"
       ],
-      "era": "",
-      "place": "",
+      "era": "구약 시대",
+      "place": "은 정련",
       "bible": [
         {
           "book": "psa",
           "ch": 12,
           "v": "6",
           "label": "시편 12:6"
+        },
+        {
+          "book": "jer",
+          "ch": 6,
+          "v": "29",
+          "label": "예레미야 6:29"
+        },
+        {
+          "book": "mal",
+          "ch": 3,
+          "v": "3",
+          "label": "말라기 3:3"
+        },
+        {
+          "book": "pro",
+          "ch": 17,
+          "v": "3",
+          "label": "잠언 17:3"
+        },
+        {
+          "book": "pro",
+          "ch": 25,
+          "v": "4",
+          "label": "잠언 25:4"
+        },
+        {
+          "book": "psa",
+          "ch": 66,
+          "v": "10",
+          "label": "시편 66:10"
+        },
+        {
+          "book": "pro",
+          "ch": 27,
+          "v": "21",
+          "label": "잠언 27:21"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "Wikipedia, Cupellation(회취법)",
+          "url": "https://en.wikipedia.org/wiki/Cupellation"
+        },
+        {
+          "name": "브리태니커 백과사전 3판(1797), ‘Cupellation’",
+          "url": "https://jimclifford.ca/early_encyclopedia_britannica/articles/1797/eb_3rd_1797_007472.html"
+        },
+        {
+          "name": "W. B. Dick, Encyclopedia of Practical Receipts and Processes, ‘Silver’(Cooley 인용) — 납은 구리의 16배",
+          "url": "https://chestofbooks.com/reference/Encyclopedia-Of-Practical-Receipts-And-Processes/Silver.html"
+        },
+        {
+          "name": "911Metallurgist, ‘Cupellation & Silver Assaying’ — 구리가 남은 은 알갱이",
+          "url": "https://www.911metallurgist.com/blog/cupellation-silver-assaying/"
+        },
+        {
+          "name": "Z. Yeivin, ‘The Mysterious Silver Hoard from Eshtemoa’(BAR 1987)",
+          "url": "https://library.biblicalarchaeology.org/article/the-mysterious-silver-hoard-from-eshtemoa/"
+        },
+        {
+          "name": "위키미디어 공용: Silver Hoard, Ekron, 7th Century BC (Gary Todd, CC0)",
+          "url": "https://commons.wikimedia.org/wiki/File:Silver_Hoard,_Ekron,_7th_Century_BC_(42499639944).jpg"
+        }
+      ],
       "clip": "veo-19",
       "title": "순은 한 방울",
+      "meta": "구약 시대 · 은 정련",
+      "href": "exhibit/silver.html",
+      "go": "그림으로 보기",
       "what": "뼈 재로 만든 접시에서 납은 스며들고, 깨끗한 은 한 방울만 남아요.",
+      "story": "옛 기록은 은에서 구리를 빼내려면 구리 무게의 10배쯤 되는 납이 있어야 한다고 적었어요. 납이 모자라면 은이 깨끗해지지 않아요.",
       "ref": "시편 12:6",
       "fast": "실제로는 몇십 분이 걸려요."
     },
@@ -1161,22 +1597,83 @@
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
-        "영상"
+        "영상",
+        "그림 설명",
+        "실험"
       ],
-      "era": "",
-      "place": "",
+      "era": "고대 근동",
+      "place": "향료의 길",
       "bible": [
         {
           "book": "mat",
           "ch": 2,
           "v": "11",
           "label": "마태복음 2:11"
+        },
+        {
+          "book": "exo",
+          "ch": 30,
+          "v": "34",
+          "label": "출애굽기 30:34"
+        },
+        {
+          "book": "exo",
+          "ch": 30,
+          "v": "7",
+          "label": "출애굽기 30:7"
+        },
+        {
+          "book": "lev",
+          "ch": 2,
+          "v": "1",
+          "label": "레위기 2:1"
+        },
+        {
+          "book": "jer",
+          "ch": 6,
+          "v": "20",
+          "label": "예레미야 6:20"
+        },
+        {
+          "book": "psa",
+          "ch": 141,
+          "v": "2",
+          "label": "시편 141:2"
         }
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "대한성서공회 개역한글",
+          "url": "https://www.bskorea.or.kr/bible/korbibReadpage.php"
+        },
+        {
+          "name": "Encyclopaedia Britannica, ‘frankincense’",
+          "url": "https://www.britannica.com/topic/frankincense"
+        },
+        {
+          "name": "메트로폴리탄 미술관, ‘Trade between Arabia and the Empires of Rome and Asia’ — 향료의 길",
+          "url": "https://www.metmuseum.org/en/essays/trade-between-arabia-and-the-empires-of-rome-and-asia"
+        },
+        {
+          "name": "플리니우스 『박물지』 12권 32장, 보스톡·라일리 번역 — 유향 거두기",
+          "url": "https://peterburk.github.io/pliny/ChaptersHtml/12.%20Book%20XII.%20The%20Natural%20History%20Of%20Trees/32.%20Chap.%2032.-Various%20Kinds%20Of%20Frankincense..html"
+        },
+        {
+          "name": "APS Gallery of Fluid Motion(2018) — 향 연기가 오르는 모습",
+          "url": "https://gfm.aps.org/meetings/dfd-2018/5b9c4e1bb8ac3105e5ac91dc"
+        },
+        {
+          "name": "위키미디어 공용: Limestone Incense Altar, Megiddo (Gary Todd, CC0)",
+          "url": "https://commons.wikimedia.org/wiki/File:Limestone_Incense_Altar,_Megiddo,_8th_Century_BC_(42500035834).jpg"
+        }
+      ],
       "clip": "veo-20",
       "title": "돌 분향단의 유향",
+      "meta": "고대 근동 · 향료의 길",
+      "href": "exhibit/incense.html",
+      "go": "그림으로 보기",
       "what": "숯불 위에서 유향이 녹아 하얀 향기 연기가 천천히 피어올라요.",
+      "story": "1세기 로마의 학자 플리니우스는 가장 더운 한여름에 유향나무 껍질에 상처를 내어 거둔 하얀 유향을 가장 좋은 것으로 꼽았어요.",
       "ref": "마태복음 2:11"
     },
     {
