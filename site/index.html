@@ -75,6 +75,7 @@ body.on-cover .brand{opacity:0;pointer-events:none}
 body.on-cover .nav a{color:rgba(239,230,210,.8)}
 body.on-cover .nav a[aria-current="page"]{color:var(--cloth);background:rgba(255,255,255,.1)}
 body.on-cover .kid{border-color:rgba(239,230,210,.35);color:var(--cloth)}
+@media (max-width:760px){body.on-cover .bar{background:color-mix(in srgb,var(--lapis) 90%,transparent);border-color:rgba(239,230,210,.10);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
 @media (min-width:761px){.nav{display:flex}.kid{margin-left:6px}.cover{min-height:min(calc(100svh - 24px),820px)}}
 
 /* 아래 탭(휴대폰) */
@@ -782,7 +783,7 @@ function dcT(t, s){ if (s < 3) return esc(t); const a = [...String(t)]; return `
 const cardImg = (id, c, lazy = true) => `<img${lazy ? ' loading="lazy"' : ''} decoding="async" src="${img(id)}" alt="" style="object-position:${c.cv[0]}% ${c.cv[1]}%">`;
 function card(id){
   const c = IX.cards[id], s = stageOf(id), n = IX.sets[c.set].cards.length;
-  return `<a class="kci" href="#c-${id}" data-kc="${id}"><span class="kc lv${s}${c.typ ? ' typ' : ''}"><span class="kc-in">${cardImg(id, c)}<span class="kc-cap">${c.typ ? '' : `<span class="kc-k">${esc(c.tag)}</span>`}<span class="kc-t">${dcT(c.t, s)}</span></span></span><span class="kc-no" aria-hidden="true">${c.no} / ${n}</span>${deco(s, first(c.t))}</span><span class="kci-q">${esc(P.kid ? c.kq : c.q)}</span></a>`;
+  return `<a class="kci" href="#c-${id}" data-kc="${id}"><span class="kc lv${s}${c.typ ? ' typ' : ''}"><span class="kc-in">${cardImg(id, c)}<span class="kc-cap">${c.typ ? '' : `<span class="kc-k">${esc(c.tag)}</span>`}<span class="kc-t">${dcT(c.t, s)}</span></span></span><span class="kc-no" aria-hidden="true">${IX.sets[c.set].cards.indexOf(id) + 1} / ${n}</span>${deco(s, first(c.t))}</span><span class="kci-q">${esc(P.kid ? c.kq : c.q)}</span></a>`;
 }
 function setCount(sid){ const s = IX.sets[sid], m = s.cards.length, n = s.cards.filter(id => stageOf(id)).length; return `<p class="set-n${n === m ? ' done' : ''}" data-sn="${sid}" aria-label="${m}장 가운데 ${n}장 모음"><b>${n}</b>/ ${m} 모음</p>`; }
 function mini(id, size = 'mini', style = ''){ const c = IX.cards[id], s = stageOf(id); return `<span class="kc${size === 'mid' ? '' : ' mini'} lv${s}" aria-hidden="true"${style ? ` style="${style}"` : ''}><span class="kc-in">${cardImg(id, c, size !== 'mid')}</span>${deco(s, first(c.t))}</span>`; }
@@ -1054,7 +1055,7 @@ function gotOrder(ids){
 }
 function place(id, isNew){
   const c = IX.cards[id], s = stageOf(id);
-  if (!s) return `<a class="pl" href="#c-${id}" aria-label="${esc(c.t)}, 아직 꽂지 않은 카드"><span class="pl-spot"><span class="pl-num" aria-hidden="true">${c.no}</span></span><span class="pl-t">${esc(c.t)}</span></a>`;
+  if (!s) return `<a class="pl" href="#c-${id}" aria-label="${esc(c.t)}, 아직 꽂지 않은 카드"><span class="pl-spot"><span class="pl-num" aria-hidden="true">${IX.sets[c.set].cards.indexOf(id) + 1}</span></span><span class="pl-t">${esc(c.t)}</span></a>`;
   const d = shortDate(gotDate(id));
   return `<a class="pl on${isNew ? ' new' : ''}" href="#c-${id}" aria-label="${esc(c.t)}, ${STAGES[s]} 카드${d ? `, ${d}에 꽂음` : ''}"><span class="pl-spot">${mini(id)}<i class="corners" aria-hidden="true"></i></span><span class="pl-t">${isNew ? '<em>새로</em>' : ''}${esc(c.t)}</span></a>`;
 }
