@@ -116,6 +116,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .sheet .tiny{margin:14px 0 0;font:12.5px/1.6 var(--sans);color:rgba(244,238,223,.55)}
 .sheet ul.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .sheet ul.facts li{position:relative;padding:12px 12px 12px 40px;border-radius:12px;background:rgba(244,238,223,.06);font:15.5px/1.75 var(--serif);color:var(--ink)}
+.sheet ul.facts li .fq{display:block;margin-bottom:4px;font:600 15px/1.55 var(--sans);color:var(--gold)}
 .sheet ul.facts li::before{content:attr(data-n);position:absolute;left:11px;top:13px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font:700 11.5px/1 var(--sans);background:rgba(214,180,106,.2);color:var(--gold)}
 .sheet .fbline{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:rgba(244,238,223,.06);font:13.5px/1.6 var(--sans);color:var(--ink2)}
 .sheet .fbbtn{margin-top:8px;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(214,180,106,.6);background:transparent;color:var(--gold);font:600 14px var(--sans);cursor:pointer}
@@ -1713,6 +1714,80 @@ const SHORTS = [
       {id: 'wm', kind: '그림', short: '위키미디어 공용 그림', t: '「Abraham et les trois Anges (Genesis 18:2)」 1904년 파리판 인쇄본(필립 메드허스트 소장) · 퍼블릭 도메인 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Abraham_et_les_trois_Anges_(Genesis_18_2)_%E2%80%A2_invenit_James_Tissot_%E2%80%A2_pinxit_James_Tissot_%E2%80%A2_excudit_Maurice_de_Brunoff_apud_Philip_de_Vere_%E2%80%A2_praesentat_Phillip_Medhurst..jpg', ul: '위키미디어 공용'}
     ],
     review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 유대 박물관의 소장 기록 쪽은 아직 직접 열어 보지 못했어요.'}
+  },
+  {
+    id: 'sinai', kick: '별과 모닥불 사이', title: '시나이 광야의 밤', meta: '출애굽기 19장 · 시내 산 앞 광야의 밤',
+    line: '이스라엘 백성이 셋째 날을 기다리던, 시내 산 앞 광야의 밤.',
+    audio: 'media/sinai-amb.mp3', audioNote: '소리를 켰어요 · 첫 장면과 굴 장면 소리는 AI가 만든 소리이고, 전시 그림과 사진이 나올 때는 소리를 비웠어요',
+    media: {
+      v12: {type: 'video', src: 'media/sinai-12.mp4', poster: 'media/sinai-12.webp', ai: true},
+      g3: {type: 'video', src: 'media/sinai-g3.mp4', poster: 'media/sinai-g3.webp', tag: '전시 그림'},
+      g5: {type: 'video', src: 'media/sinai-g5.mp4', poster: 'media/sinai-g5.webp', tag: '전시 그림'},
+      p7: {type: 'img', src: 'media/sinai-07.jpg', tag: '실제 사진'},
+      v8: {type: 'video', src: 'media/sinai-08.mp4', poster: 'media/sinai-08.webp', ai: true},
+      g9: {type: 'video', src: 'media/sinai-g9.mp4', poster: 'media/sinai-g9.webp', tag: '전시 그림'}
+    },
+    beats: [
+      {m: 'v12', d: 5.2, g: 1, t: '시내 산 앞 광야의 밤. 이스라엘 백성은 여기서 무엇을 기다렸을까요?'},
+      {m: 'v12', d: 8.2, g: 2, verse: true, t: '그들이 르비딤을 떠나 시내 광야에 이르러 그 광야에 장막을 치되 산 앞에 장막을 치니라', ref: '출애굽기 19장 2절 · 개역한글'},
+      {m: 'g5', d: 7, g: 3, t: '하나님은 백성에게 옷을 빨고 셋째 날을 기다리라고 하셨어요. 그날 시내 산에 내려오시겠다고요.'},
+      {m: 'g5', d: 7.5, g: 4, t: '셋째 날, 산에는 연기가 자욱하고 온 산이 크게 흔들렸어요. 하나님이 부르시자 모세가 산꼭대기로 올라갔어요.'},
+      {m: 'g3', d: 7, g: 5, t: '성경은 이 산을 ‘호렙’이라고도 불러요. 모세가 전에 불붙은 떨기나무를 본 ‘하나님의 산 호렙’이에요.'},
+      {m: 'g3', d: 7.5, g: 6, t: '가운데 바위산은 제벨 무사 산줄기의 북쪽 봉우리예요. 이 지역 전승에서는 이 봉우리를 ‘호렙’이라고 부르기도 해요.'},
+      {m: 'p7', d: 7.5, g: 7, fit: 'contain', k: 1.03, t: '제벨 무사 기슭의 성 카타리나 수도원이에요. 4세기 무렵부터 이 산을 시내 산으로 여겼지만, 확실하지는 않아요.'},
+      {m: 'v8', d: 7.5, g: 8, verse: true, t: '엘리야가 그곳 굴에 들어가 거기서 유하더니 여호와의 말씀이 저에게 임하여 이르시되 엘리야야 네가 어찌하여 여기 있느냐', ref: '열왕기상 19장 9절 · 개역한글'},
+      {m: 'g9', d: 6, g: 9, q: true, t: '지쳐서 호렙 산까지 온 엘리야가 들은 물음이에요. 오늘 밤, 나는 어디에 와 있나요?'}
+    ],
+    sum: '출애굽기 19장에서 이스라엘 백성은 시내 광야에 이르러 산 앞에 장막을 쳤어요. 하나님은 백성에게 옷을 빨고 셋째 날을 기다리라고 하셨고, 셋째 날 산에는 연기가 자욱하고 온 산이 크게 흔들렸어요. 하나님이 부르시자 모세는 산꼭대기로 올라갔어요. 성경은 이 산을 ‘호렙’이라고도 불러요. 모세가 전에 불붙은 떨기나무를 본 ‘하나님의 산 호렙’이에요. 쉼관 전시 「시나이 광야의 밤」은 백성이 진을 쳤던 곳으로 전해지는 라하 평원에서, 이 산으로 여겨지는 제벨 무사 쪽을 바라본 밤하늘이에요. 성경의 시내 산이 오늘날 어느 산인지는 확실하지 않지만, 4세기 무렵부터 제벨 무사가 그 산으로 여겨져 왔어요. 지쳐서 호렙 산 굴로 피한 엘리야도 이 산에서 “엘리야야 네가 어찌하여 여기 있느냐”라는 물음을 들었어요.',
+    links: [{l: '쉼관에서 밤하늘 보기 · 시나이 광야의 밤', u: 'https://christculture.net/exhibit/sinai.html'}, {l: '출애굽기 19장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/EXO/19'}],
+    refs: '성경: 출애굽기 3:1–2 · 19:1–2 · 19:18, 20 · 신명기 4:10–11 · 열왕기상 19:8–9, 11–12 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 전시 그림: 쉼관 「시나이 광야의 밤」의 밤하늘을 휴대폰 세로 화면으로 찍었어요(지형: SRTM 자료, 미국 지질조사국 제공 · Terrain Tiles(Mapzen, AWS 공개 데이터) · 별: 예일 밝은 별 목록 5판 · 은하수: NASA 고다드 우주비행센터 과학시각화스튜디오 #4851, Gaia DR2: ESA/Gaia/DPAC). · 사진: Joonas Plaan, 「Saint Catherine Sinai」(2008) · CC BY 2.0 · 위키미디어 공용 · 사진은 오른쪽 끝만 조금 잘랐어요.',
+    facts: [
+      {q: '이 사진은 진짜예요?', t: '사진은 아니에요. 쉼관 전시가 실제 자료로 그린 그림이에요. 산은 NASA가 우주왕복선에서 레이더로 잰 지형 자료(SRTM, 30m 간격)로 그리고, 30m보다 작은 바위의 잔결만 그림으로 보탰어요. 별 9,000여 개는 예일 밝은 별 목록에 적힌 실제 위치와 밝기로 찍었고, 은하수는 NASA의 별 지도(유럽우주국 가이아 위성 자료)로 그렸어요. 실제 하늘은 하루에 한 바퀴 돌지만, 여기서는 5분에 한 바퀴 돌게 했어요.', s: ['exh', 'srtm', 'bsc5', 'svs']},
+      {t: '가운데 봉우리의 이름은 라스 사프사파(‘버드나무 봉우리’)예요. 라하 평원 북쪽에서 남동쪽을 바라본 모습이라, 제벨 무사 꼭대기는 이 봉우리 뒤에 가려 보이지 않아요. 이 지역 전승에서는 뒤에 가려진 제벨 무사를 ‘시내 산’이라고 부르기도 해요.', s: ['exh']},
+      {t: '하나님은 산 둘레에 경계를 정하고, 백성이 산에 오르거나 경계를 넘지 말라고 하셨어요(출애굽기 19:12). 셋째 날 아침에는 우레와 번개와 빽빽한 구름이 산 위에 있고, 나팔 소리가 아주 커서 진에 있던 백성이 모두 떨었어요(19:16).', s: ['bible']},
+      {t: '모세는 훗날 그날 일을 ‘호렙 산에서 네 하나님 여호와 앞에 섰던 날’로 되돌아봐요(신명기 4:10).', s: ['exh', 'bible']},
+      {t: '성경의 시내 산이 어느 산인지는 확실하지 않아요. 브리태니커는 이스라엘 백성이 지난 길을 두고 학자들의 생각이 달라 확정할 수 없다고 해요. 학자들이 내놓은 후보지도 열 곳이 넘어요.', s: ['exh', 'brit']},
+      {t: '제벨 무사는 4세기에 이곳을 찾은 순례자 에게리아 때 이미 유력한 후보였어요. 하지만 그렇게 정한 고고학이나 역사의 근거는 없다는 평가도 있어요.', s: ['basjm']},
+      {t: '성 카타리나 수도원은 6세기에 산 북쪽 기슭에 세워졌고, 지금도 수도사들이 살아요. 브리태니커는 사람이 끊이지 않고 살아온 그리스도교 수도원 가운데 가장 오래된 곳일 것이라고 해요.', s: ['brit', 'card']},
+      {t: '엘리야는 사십 주 사십 야를 걸어 하나님의 산 호렙에 이르렀어요(열왕기상 19:8). 크고 강한 바람과 지진과 불이 지나간 뒤에 ‘세미한 소리’가 있었어요(19:11–12).', s: ['exh', 'bible', 'blb2']}
+    ],
+    basis: [
+      {g: 1, q: '시내 산 앞 광야의 밤. 이스라엘 백성은 여기서 무엇을 기다렸을까요?', s: ['exh', 'bible'],
+       t: '쉼관 전시 「시나이 광야의 밤」은 ‘이스라엘 백성이 진을 쳤던 곳으로 전해지는 라하 평원에서, 시나이 산으로 여겨지는 제벨 무사 쪽을 바라본 밤하늘’을 보여 줘요. 출애굽기 19:1–2는 이스라엘 자손이 애굽 땅에서 나온 지 석 달째에 시내 광야에 이르러 산 앞에 장막을 쳤다고 하고, 19:10–11은 백성이 셋째 날을 기다렸다고 해요(셋째 자막). 영상은 별이 가득한 밤, 높은 바위산 아래 광야에 장막이 늘어선 모습을 그린 AI 상상도예요. 사람과 짐승은 그리지 않았고, 산의 생김새는 실제 지형과 달라요.'},
+      {g: 2, q: '그들이 르비딤을 떠나 시내 광야에 이르러 그 광야에 장막을 치되 산 앞에 장막을 치니라 (출애굽기 19:2)', s: ['bible', 'blb'],
+       t: '개역한글 출애굽기 19장 2절이에요. Blue Letter Bible의 개역한글 본문, 사이트 66권 서가의 본문과 대조했어요. 영상 속 소리(밤바람, 멀리서 타는 모닥불 소리)는 AI가 영상과 함께 만든 것이에요.'},
+      {g: 3, q: '하나님은 백성에게 옷을 빨고 셋째 날을 기다리라고 하셨어요. 그날 시내 산에 내려오시겠다고요.', s: ['bible', 'exh'],
+       t: '출애굽기 19:10–11: “너는 백성에게로 가서 오늘과 내일 그들을 성결케 하며 그들로 옷을 빨고 예비하여 제삼일을 기다리게 하라 이는 제삼일에 나 여호와가 온 백성의 목전에 시내 산에 강림할 것임이니”(개역한글, 사이트 66권 서가와 대조). 전시의 ‘함께 읽기’도 이때를 ‘이스라엘 백성이 산기슭에 진을 치고 기다리던 셋째 날’로 소개해요. 화면은 전시의 밤하늘이고, 왼쪽 능선 위에서 봉우리 쪽으로 천천히 옮겨 가요(이 하늘을 어떻게 그렸는지는 ‘알고 보면’ 첫째).'},
+      {g: 4, q: '셋째 날, 산에는 연기가 자욱하고 온 산이 크게 흔들렸어요. 하나님이 부르시자 모세가 산꼭대기로 올라갔어요.', s: ['bible', 'exh'],
+       t: '출애굽기 19:18 “시내 산에 연기가 자욱하니 여호와께서 불 가운데서 거기 강림하심이라 그 연기가 옹기점 연기 같이 떠오르고 온 산이 크게 진동하며”, 19:20 “여호와께서 시내 산 곧 그 산꼭대기에 강림하시고 그리로 모세를 부르시니 모세가 올라 가매”(개역한글, 사이트 66권 서가와 대조). 전시의 ‘함께 읽기’에도 이 두 절이 있어요.'},
+      {g: 5, q: '성경은 이 산을 ‘호렙’이라고도 불러요. 모세가 전에 불붙은 떨기나무를 본 ‘하나님의 산 호렙’이에요.', s: ['bible', 'exh'],
+       t: '출애굽기 3:1–2: 모세가 장인 이드로의 양 무리를 치다가 ‘하나님의 산 호렙’에 이르렀고, 떨기나무에 불이 붙었으나 사라지지 않았어요(개역한글, 사이트 66권 서가와 대조). 전시의 ‘함께 읽기’는 신명기 4:10–11이 그날을 ‘호렙 산’에서 있었던 일로 되돌아보는 구절이며, 출애굽기의 시내 산과 같은 산이라고 적어요. 화면은 전시의 첫 하늘이에요.'},
+      {g: 6, q: '가운데 바위산은 제벨 무사 산줄기의 북쪽 봉우리예요. 이 지역 전승에서는 이 봉우리를 ‘호렙’이라고 부르기도 해요.', s: ['exh'],
+       t: '전시 「이 풍경에 대해」: 가운데 우뚝 선 바위산은 제벨 무사 산줄기의 북쪽 끝 봉우리(라스 사프사파, ‘버드나무 봉우리’)예요. 제벨 무사 꼭대기는 이 봉우리 뒤에 가려 보이지 않아요. 이 지역 전승에서는 이 봉우리를 ‘호렙’, 뒤에 가려진 제벨 무사를 ‘시내 산’이라고 부르기도 해요.'},
+      {g: 7, q: '제벨 무사 기슭의 성 카타리나 수도원이에요. 4세기 무렵부터 이 산을 시내 산으로 여겼지만, 확실하지는 않아요.', s: ['exh', 'brit', 'basjm', 'card', 'ph7', 'ccby2'],
+       t: '전시 「이 풍경에 대해」: 성경의 시내 산(호렙 산)이 오늘날 어느 산인지는 확실하지 않아요. 4세기 무렵부터 남부 시나이의 제벨 무사가 전통적으로 그 산으로 여겨져 왔고, 학자들이 내놓은 다른 후보지도 열 곳이 넘어요. BAS 도서관의 글도 4세기 순례자 에게리아가 찾아왔을 때 제벨 무사가 이미 유력한 후보였다고 해요. 브리태니커는 성 카타리나 수도원이 산의 북쪽 기슭에 있다고 적어요. 화면은 Joonas Plaan이 2008년에 찍은 수도원 사진이에요(CC BY 2.0, 위키미디어 공용). 오른쪽 끝의 자동차가 나오지 않게 조금 잘랐고, 키우지는 않았어요.'},
+      {g: 8, q: '엘리야가 그곳 굴에 들어가 거기서 유하더니 여호와의 말씀이 저에게 임하여 이르시되 엘리야야 네가 어찌하여 여기 있느냐 (열왕기상 19:9)', s: ['bible', 'blb2', 'exh'],
+       t: '개역한글 열왕기상 19장 9절이에요. Blue Letter Bible의 본문과 대조했고, 전시의 ‘함께 읽기’에도 같은 구절이 있어요. 영상은 별빛 아래 바위산 비탈의 작은 굴을 그린 AI 상상도이고, 사람은 그리지 않았어요. 영상 속 바람 소리도 AI가 만든 것이에요.'},
+      {g: 9, q: '지쳐서 호렙 산까지 온 엘리야가 들은 물음이에요. 오늘 밤, 나는 어디에 와 있나요?', s: ['exh', 'bible'],
+       t: '전시의 ‘함께 읽기’는 이 구절을 ‘지쳐서 호렙 산 굴로 피한 예언자 엘리야’의 장면으로 소개해요. 열왕기상 19:8은 엘리야가 사십 주 사십 야를 걸어 하나님의 산 호렙에 이르렀다고 해요. 마지막 물음은 함께 생각해 보자는 물음이에요. 화면은 처음과 같은 전시의 밤하늘이에요.'}
+    ],
+    ai: '첫 두 자막과 여덟째 자막의 영상은 AI 상상도예요. 별이 가득한 밤, 높은 바위산 아래 광야에 장막이 늘어선 모습과 바위산 비탈의 작은 굴은 상상이에요. 산의 생김새는 실제 지형과 달라요(실제 지형은 셋째 자막부터 나오는 전시 그림이에요). 장막의 생김새도 문장으로 알려 주었을 뿐이라 실제와 다를 수 있어요. 소리도 AI가 영상과 함께 만든 것이에요. 사람과 짐승은 그리지 않았어요. 나머지 자막은 전시 그림과 실제 사진이라 소리를 비웠어요.',
+    sources: [
+      {id: 'bible', kind: '성경', short: '출애굽기 19장 외', t: '출애굽기 3:1–2 · 19:1–2 · 19:18, 20 · 신명기 4:10–11 · 열왕기상 19:8–9, 11–12 (개역한글)'},
+      {id: 'blb', kind: '성경', short: '개역한글 대조(출애굽기)', t: 'Blue Letter Bible, 개역한글(KOR) 출애굽기 19장', u: 'https://www.blueletterbible.org/kor/exo/19/2/', ul: '본문'},
+      {id: 'blb2', kind: '성경', short: '개역한글 대조(열왕기상)', t: 'Blue Letter Bible, 개역한글(KOR) 열왕기상 19장', u: 'https://www.blueletterbible.org/kor/1ki/19/9/', ul: '본문'},
+      {id: 'exh', kind: '전시', short: '쉼관 전시', t: '처음 만나는 기독교 문화 · 쉼관 「시나이 광야의 밤」(전문가 검토를 기다리는 중)', u: 'https://christculture.net/exhibit/sinai.html', ul: '전시'},
+      {id: 'srtm', kind: '기관', short: 'SRTM 지형 자료', t: 'SRTM 지형 자료(미국 지질조사국 제공) · Terrain Tiles(Mapzen, AWS 공개 데이터)', u: 'https://registry.opendata.aws/terrain-tiles/', ul: '자료'},
+      {id: 'bsc5', kind: '기관', short: '예일 밝은 별 목록', t: '예일 밝은 별 목록 5판(Yale Bright Star Catalogue, BSC5)', u: 'https://tdc-www.harvard.edu/catalogs/bsc5.html', ul: '자료'},
+      {id: 'svs', kind: '기관', short: 'NASA 별 지도', t: 'NASA 고다드 우주비행센터 과학시각화스튜디오 #4851 「Deep Star Maps 2020」(Gaia DR2: ESA/Gaia/DPAC)', u: 'https://svs.gsfc.nasa.gov/4851', ul: '자료'},
+      {id: 'brit', kind: '백과', short: '브리태니커 시내 산', t: 'Encyclopaedia Britannica, 「Mount Sinai」', u: 'https://www.britannica.com/place/Mount-Sinai-mountain-Egypt', ul: '백과'},
+      {id: 'basjm', kind: '해설', short: 'BAS 「제벨 무사」 글', t: 'Biblical Archaeology Society 도서관, 「The Case for or Against Jebel Musa」', u: 'https://library.biblicalarchaeology.org/sidebar/the-case-for-or-against-jebel-musa', ul: '글'},
+      {id: 'card', kind: '카드', short: '카드 「성 카타리나 수도원」', t: '처음 만나는 기독교 문화 · 카드 「시나이 성 카타리나 수도원」', u: 'https://christculture.net/#c-egy-sinai', ul: '카드'},
+      {id: 'ph7', kind: '사진', short: '성 카타리나 수도원 사진', t: 'Joonas Plaan, 「Saint Catherine Sinai」(2008) · CC BY 2.0 · 위키미디어 공용(Flickr 원본)', u: 'https://commons.wikimedia.org/wiki/File:Saint_Catherine_Sinai.jpg', ul: '위키미디어 공용'},
+      {id: 'ccby2', kind: '사용 조건', short: 'CC BY 2.0', t: '크리에이티브 커먼즈 저작자표시 2.0', u: 'https://creativecommons.org/licenses/by/2.0/deed.ko', ul: '조건 보기'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-03', note: '자막마다 근거를 붙였어요. 성경 구절(출애굽기 19:2, 열왕기상 19:8–9)은 Blue Letter Bible의 개역한글 본문과 사이트 66권 서가로 대조했어요. 산과 별 이야기는 쉼관 전시의 ‘이 풍경에 대해’를 따랐고, 전시가 든 자료(SRTM, 예일 밝은 별 목록, NASA 별 지도)는 Claude가 이번에 다시 열어 보지는 않았어요. 시내 산의 자리와 성 카타리나 수도원은 브리태니커와 BAS 도서관의 글을 열어 확인했어요. 사진 설명은 위키미디어 공용의 설명을 따랐어요.'}
   }
 ];
 
@@ -2025,7 +2100,7 @@ function basisHTML(d){
   } else {
     h += `<p class="why">${esc(d.basisNote || '근거를 정리하고 있어요.')}</p>`;
   }
-  if (d.facts && d.facts.length) h += '<h3>\'알고 보면\'의 근거</h3><ol class="bs">' + d.facts.map((x, k) => `<li><span class="no">${k + 1}</span><div><p class="why" style="margin:0">${esc(x.t)}</p>${x.s && x.s.length ? `<p class="tags">${x.s.map(chip).join('')}</p>` : ''}</div></li>`).join('') + '</ol>';
+  if (d.facts && d.facts.length) h += '<h3>\'알고 보면\'의 근거</h3><ol class="bs">' + d.facts.map((x, k) => `<li><span class="no">${k + 1}</span><div><p class="why" style="margin:0">${x.q ? 'Q. ' + esc(x.q) + ' — ' : ''}${esc(x.t)}</p>${x.s && x.s.length ? `<p class="tags">${x.s.map(chip).join('')}</p>` : ''}</div></li>`).join('') + '</ol>';
   if (d.ai) h += `<h3>AI 상상도에 대해</h3><p class="why">${esc(d.ai)}</p>`;
   if (d.sources && d.sources.length) {
     h += '<h3>읽어 볼 자료</h3><ol class="src">' + d.sources.map(s => `<li><b class="k ${KIND[s.kind] || ''}">${esc(s.kind)}</b>${esc(s.t)}${s.u ? ` · <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.ul || '열기')} ↗</a>` : ''}</li>`).join('') + '</ol>';
@@ -2041,7 +2116,7 @@ function openSheet(p, g){
   const d = p.d; p.pause();
   $('#shK').textContent = d.kick; $('#shT').textContent = d.title; $('#shM').textContent = d.meta; $('#shS').textContent = d.sum;
   $('#shL').innerHTML = d.links.map(x => `<li><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a></li>`).join('');
-  $('#shF').innerHTML = d.facts && d.facts.length ? '<h3>알고 보면 더 재밌어요</h3><ul class="facts">' + d.facts.map((x, k) => `<li data-n="${k + 1}">${esc(x.t)}</li>`).join('') + '</ul>' : '';
+  $('#shF').innerHTML = d.facts && d.facts.length ? '<h3>알고 보면 더 재밌어요</h3><ul class="facts">' + d.facts.map((x, k) => `<li data-n="${k + 1}">${x.q ? `<b class="fq">Q. ${esc(x.q)}</b>` : ''}${esc(x.t)}</li>`).join('') + '</ul>' : '';
   $('#shB').innerHTML = basisHTML(d); $('#shD').open = false;
   const fbPart = () => { if (p.el.classList.contains('done')) return '끝 화면'; const b = d.beats[p.i] || {}; const s = [...(b.t || '')]; return '자막 ' + (p.i + 1) + (s.length ? ': ' + s.slice(0, 16).join('') + (s.length > 16 ? '…' : '') : ''); };
   $('#shFb').onclick = () => window.CCFeedback && CCFeedback.open({area: '모바일 숏츠', page: d.title, part: fbPart(), ver: '한 장면 시안 2026-12-02'});
