@@ -1255,15 +1255,20 @@ class Player {
   loop(){ cancelAnimationFrame(this.raf); const f = now => { this.tick(now); if (this.live) this.raf = requestAnimationFrame(f); }; this.last = performance.now(); this.raf = requestAnimationFrame(f); }
   pause(){ this.paused = true; this.el.classList.add('paused'); Object.values(this.vids).forEach(v => v.pause()); if (amb.dataset.k === this.d.id) amb.pause(); }
   /* 소리는 한 편 내내 이어지는 파일 하나예요. 자막이 넘어가도 되감지 않고, 0.8초 넘게 어긋날 때만 맞춰요.
-     되감은 뒤 1.5초는 다시 되감지 않아요(휴대폰은 되감은 뒤 소리가 다시 나기까지 시간이 걸려서, 바로 또 되감으면 같은 곳이 되풀이돼요). */
+     되감은 뒤 1.5초는 다시 되감지 않아요(휴대폰은 되감은 뒤 소리가 다시 나기까지 시간이 걸려서, 바로 또 되감으면 같은 곳이 되풀이돼요).
+     소리 파일은 통째로 받아 둔 것(audioFor)에서 틀어요. 아직 받는 중이면 조용히 기다렸다가, 다 받으면 맞는 곳부터 틀어요. */
   syncSound(force, hard){
     if (!soundOn || !this.d.audio || active !== this) return;
-    if (amb.dataset.k !== this.d.id) { amb.src = this.d.audio; amb.dataset.k = this.d.id; force = true; }
+    const e = audioFor(this.d);
+    if (!e.url) { if (amb.dataset.k) amb.pause(); return; }
+    if (amb.dataset.k !== this.d.id) { amb.src = e.url; amb.dataset.k = this.d.id; force = true; }
     const want = (this.starts[Math.max(0, this.i)] || 0) + this.t;
-    const seek = () => { try { amb.currentTime = (this.starts[Math.max(0, this.i)] || 0) + this.t; amb._seekAt = performance.now(); } catch (e) {} };
+    const seek = () => { const w = (this.starts[Math.max(0, this.i)] || 0) + this.t; if (!canSeek(w)) return; try { amb.currentTime = w; amb._seekAt = performance.now(); } catch (err) {} };
     const cool = !hard && amb._seekAt && performance.now() - amb._seekAt < 1500;
-    if (force || (!cool && !amb.seeking && Math.abs(amb.currentTime - want) > 0.8)) { if (amb.readyState >= 1) seek(); else amb.addEventListener('loadedmetadata', seek, {once: true}); }
-    if (this.paused || this.buf || this.el.classList.contains('done')) amb.pause(); else if (amb.paused) amb.play().catch(() => {});
+    if ((force || (!cool && !amb.seeking && Math.abs(amb.currentTime - want) > 0.8)) && amb.readyState >= 1) seek(); /* 아직 길이를 모르면, 알게 될 때(loadedmetadata) 다시 맞춰요 */
+    /* 맞는 곳으로 옮길 수 없으면(예전 방식으로 틀 때) 엉뚱한 곳을 되풀이하지 않게 조용히 둬요. */
+    const off = amb.readyState >= 1 && !amb.seeking && Math.abs(amb.currentTime - want) > 0.8 && !canSeek(want);
+    if (this.paused || this.buf || this.el.classList.contains('done') || off) amb.pause(); else if (amb.paused) amb.play().catch(() => {});
   }
   resume(){
     if (!this.live || this.el.classList.contains('done') || !$('#sheet').hidden) return;
@@ -1272,17 +1277,61 @@ class Player {
     if (cb && this.d.media[cb.m].type === 'video') this.vids[cb.m].play().catch(() => {});
     this.syncSound();
   }
-  enter(){ this.live = true; if (this.i < 0) this.go(0); this.loop(); this.resume(); const sb = $('.b-snd', this.el); if (sb && !soundOn) { sb.classList.remove('nudge'); void sb.offsetWidth; sb.classList.add('nudge'); } }
+  enter(){ this.live = true; if (this.i < 0) this.go(0); this.loop(); this.resume(); if (soundOn) prefetchAround(this); const sb = $('.b-snd', this.el); if (sb && !soundOn) { sb.classList.remove('nudge'); void sb.offsetWidth; sb.classList.add('nudge'); } }
   leave(){ this.live = false; this.pause(); cancelAnimationFrame(this.raf); }
   refit(){ if (this.cur && this.cur._fit) this.cur._fit(); }
 }
 
 let soundOn = false;
 const amb = new Audio(); amb.preload = 'auto';
+/* 소리 파일은 통째로 먼저 받아 두고(blob) 거기서 틀어요(12-02 16:11 사용자님 영상).
+   사이트(christculture.net, Cloudflare Pages)는 파일을 '중간부터 받기(Range)'를 해 주지 않아요. 그러면 휴대폰 브라우저는
+   다 받기 전엔 소리 위치를 옮기라고 해도 0초로 돌려 버려서, 소리를 중간에 켜면 맨 앞 1.5초가 계속 되풀이됐어요.
+   통째로 받아 둔 파일은 어디로든 바로 옮길 수 있어요. 한 편에 1MB 남짓이고, 소리를 켰을 때만 받아요. */
+const AUD = {};
+const SILENT = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+function audioFor(d){
+  let e = AUD[d.id];
+  if (!e) e = AUD[d.id] = {url: '', fail: 0, busy: false};
+  if (!e.url && !e.busy) {
+    if (e.fail >= 2) { e.url = d.audio; return e; } /* 두 번 못 받으면 예전처럼 주소에서 바로 틀어요 */
+    e.busy = true;
+    fetch(d.audio).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(b => { e.url = URL.createObjectURL(b); })
+      .catch(() => { e.fail++; })
+      .then(() => { e.busy = false; audioReady(d.id); });
+  }
+  return e;
+}
+function audioReady(id){
+  if (!soundOn || !active) return;
+  if (active.d.id === id) active.syncSound(true);
+  prefetchAround(active);
+}
+/* 지금 편 소리를 받았으면 다음 편 소리도 미리 받아요. 멀어진 편의 소리는 놓아줘요. */
+function prefetchAround(p){
+  const keep = new Set([p.idx - 1, p.idx, p.idx + 1].map(k => players[k] && players[k].d.id).filter(Boolean));
+  const cur = AUD[p.d.id];
+  if (cur && cur.url) { const nx = players[p.idx + 1]; if (nx && nx.d.audio) audioFor(nx.d); }
+  Object.keys(AUD).forEach(id => { const e = AUD[id]; if (!keep.has(id) && !e.busy && e.url.startsWith('blob:') && amb.dataset.k !== id) { URL.revokeObjectURL(e.url); delete AUD[id]; } });
+}
+amb.addEventListener('loadedmetadata', () => { if (soundOn && active && amb.dataset.k === active.d.id) active.syncSound(true); });
+function canSeek(t){ const r = amb.seekable; for (let k = 0; k < r.length; k++) if (t >= r.start(k) - 0.05 && t <= r.end(k) + 0.05) return true; return false; }
+/* 받아 둔 파일을 이 브라우저가 못 틀면, 그 편은 주소에서 바로 틀어요. */
+amb.addEventListener('error', () => {
+  const id = amb.dataset.k, e = AUD[id]; if (!id || !e || !e.url.startsWith('blob:')) return;
+  URL.revokeObjectURL(e.url); e.fail = 2; e.url = ''; amb.dataset.k = '';
+  if (active && active.d.id === id) active.syncSound(true);
+});
 function toggleSound(p){
   soundOn = !soundOn;
   document.querySelectorAll('.b-snd').forEach(b => { b.setAttribute('aria-pressed', String(soundOn)); $('span', b).textContent = b.dataset.l + (soundOn ? ' 켬' : ''); });
-  if (soundOn) { if (p.d.audio && amb.dataset.k !== p.d.id) { amb.src = p.d.audio; amb.dataset.k = p.d.id; } amb.play().catch(() => {}); p.syncSound(true); toast(p.d.audioNote || '소리를 켰어요'); }
+  if (soundOn) {
+    const e = p.d.audio ? audioFor(p.d) : null;
+    if (e && e.url) { if (amb.dataset.k !== p.d.id) { amb.src = e.url; amb.dataset.k = p.d.id; } amb.play().catch(() => {}); }
+    else { amb.src = SILENT; amb.dataset.k = ''; amb.play().catch(() => {}); } /* 누른 순간에 소리 길을 열어 둬요(아이폰은 누를 때만 소리를 허락해요) */
+    p.syncSound(true); prefetchAround(p); toast(p.d.audioNote || '소리를 켰어요');
+  }
   else { amb.pause(); toast('소리를 껐어요'); }
 }
 const players = SHORTS.map((d, i) => new Player(d, i));
