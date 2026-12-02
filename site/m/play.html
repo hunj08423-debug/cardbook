@@ -747,6 +747,86 @@ const SHORTS = [
     review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 전시 그림의 막대 길이는 원리를 보여 주는 그림이고 실제로 잰 값이 아니에요.'}
   },
   {
+    id: 'silver', kick: '고고과학관', title: '순은 한 방울', meta: '말라기 3장 · 회취법과 은 보물',
+    line: '숯불 위 재 접시에서 찌꺼기가 걷히고, 은 한 방울이 번쩍여요.',
+    audio: 'media/silver-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v12: {type: 'video', src: 'media/silver-12.mp4', poster: 'media/silver-12.webp', ai: true},
+      p3: {type: 'img', src: 'media/silver-03.jpg', tag: '실제 사진'},
+      p4: {type: 'img', src: 'media/silver-04.jpg', tag: '실제 사진'},
+      v5: {type: 'video', src: 'media/silver-05.mp4', poster: 'media/silver-05.webp', ai: true},
+      g6: {type: 'video', src: 'media/silver-g6.mp4', poster: 'media/silver-g6.webp', tag: '전시 그림'},
+      p7: {type: 'img', src: 'media/silver-07.jpg', tag: '실제 사진'},
+      g8: {type: 'video', src: 'media/silver-g8.mp4', poster: 'media/silver-g8.webp', tag: '전시 그림'},
+      v9: {type: 'video', src: 'media/silver-09.mp4', poster: 'media/silver-09.webp', ai: true}
+    },
+    beats: [
+      {m: 'v12', d: 6, g: 1, t: '숯불 위 잿빛 접시에서 녹은 금속이 점점 줄어들어요. 마지막엔 무엇이 남을까요?'},
+      {m: 'v12', d: 8, g: 2, verse: true, t: '그가 은을 연단하여 깨끗케 하는 자 같이 앉아서 레위 자손을 깨끗케 하되 금, 은 같이 그들을 연단하리니 …', ref: '말라기 3장 3절 · 개역한글'},
+      {m: 'p3', d: 7, g: 3, k: 1.05, t: '동전이 생기기 전에는 은을 저울에 달아 값을 치렀어요. 블레셋 성읍 에그론에서 나온 기원전 7세기 은 보물이에요.'},
+      {m: 'p4', d: 7, g: 4, k: 1.05, t: '유다 에스드모아에서 나온 은 조각에는 구리 같은 금속이 조금씩 섞여 있었어요. 무게는 같아도 은은 그만큼 적어요.'},
+      {m: 'v5', d: 7, g: 5, t: '정련공은 은에 납을 넣고 재 접시에서 960~1,000도로 달구며 풀무로 바람을 넣었어요.'},
+      {m: 'g6', d: 7, g: 6, t: '바람을 맞은 납은 산화납이 돼요. 산화납은 구리를 데리고 구멍 많은 재 접시 속으로 스며들어요.'},
+      {m: 'p7', d: 7.5, g: 7, fit: 'contain', k: 1.04, t: '16~18세기 영국의 뼈 재 접시예요. 성경 시대보다 훨씬 뒤지만, 이런 접시가 산화납을 빨아들였어요.'},
+      {m: 'g8', d: 7, g: 8, t: '무지갯빛 막이 어른거리다 걷히면 은이 번쩍 빛나요. 정련이 끝났다는 신호예요.'},
+      {m: 'v9', d: 6, q: true, t: '찌꺼기가 걷히자 깨끗한 은 한 방울이 남았어요. 내 마음에서 걷어 내고 싶은 것은 무엇인가요?'}
+    ],
+    sum: '옛 정련공은 구리가 섞인 은에 납을 넣고, 재로 만든 접시에서 달구며 풀무로 바람을 불어 넣었어요. 바람을 맞은 납은 산화납이 되어 구리를 데리고 재 접시 속으로 스며들고, 마지막 막이 걷히면 깨끗한 은 한 방울이 번쩍이며 남아요. 이 방법을 ‘회취법’이라고 해요. 말라기 3장 3절은 은을 연단하여 깨끗케 하는 사람에 빗대어 말해요.',
+    links: [{l: '고고과학관에서 그림으로 보기 · 납의 양을 골라 직접 정련해 보기', u: 'https://christculture.net/exhibit/silver.html'}, {l: '말라기 3장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/MAL/3'}],
+    refs: '성경: 말라기 3:3 · 시편 12:6 · 예레미야 6:29, 32:9 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 전시 그림: 고고과학관 「순은 한 방울과 회취법」의 실험 그림을 움직여 휴대폰 화면에 맞게 보여 줘요. · 사진: 에그론의 은 보물 · Gary Todd · CC0 / 에스드모아의 은 단지 · Chamberi · CC BY-SA 3.0 / 뼈 재 회취 접시 · The Portable Antiquities Scheme(Stuart Wyatt) · CC BY 2.0 · 모두 위키미디어 공용 · 사진은 화면에 맞게 잘라 썼어요.',
+    facts: [
+      {t: '‘회취법(灰吹法)’은 ‘재에 바람을 분다’는 뜻이에요. 사람들은 이른 청동기 시대부터, 납 광석을 녹여 얻은 납에서 은을 뽑아낼 때 이 방법을 썼어요.', s: ['exh', 'wiki']},
+      {t: '옛 기록은 구리를 빼내려면 구리 무게의 10배쯤 되는 납이 있어야 한다고 했고, 16배를 넣으라는 기록도 있어요. 납이 모자라면 납이 먼저 다 타 버려서 은 속에 구리가 남아요. 예레미야 6:29의 ‘그 불에 납이 살라져서 단련하는 자의 일이 헛되게 되느니라’도 이런 정련에 빗댄 말이에요.', s: ['eb2', 'dick', 'bible', 'exh']},
+      {t: '옛 정련공에게는 온도계가 없었어요. 1797년 『브리태니커 백과사전』은 녹은 금속 위로 여러 빛깔의 막이 떠올라 가장자리로 흘러가고, 마지막에 은 알갱이가 갑자기 환하게 빛나면 정련이 끝난 것이라고 적었어요.', s: ['eb2', 'm911a', 'exh']},
+      {t: '동전은 기원전 7세기 중반에야 처음 생겼어요. 그전에는 은을 저울에 달아서 값을 치렀어요. 예레미야도 밭값으로 은 17세겔을 달아 주었어요(예레미야 32:9).', s: ['met', 'bible', 'exh']},
+      {t: '시편 12편 6절은 여호와의 말씀을 ‘흙 도가니에 일곱번 단련한 은’에 빗대었어요. 여러 번 단련한 은처럼 순결하다는 말이에요.', s: ['bible', 'exh']},
+      {t: '말라기 3장 1~4절은 여러 교회가 함께 쓰는 개정 공동 성서정과(RCL)에서 대림절 둘째 주일(3년 주기 가운데 C해)과 2월 2일 주님 봉헌 축일에 읽는 본문이에요.', s: ['rcl']}
+    ],
+    basis: [
+      {g: 1, q: '숯불 위 잿빛 접시에서 녹은 금속이 점점 줄어들어요. 마지막엔 무엇이 남을까요?', s: ['exh', 'wiki'],
+       t: '고고과학관 전시: 숯불 위 재 접시에서 녹은 납이 산화납이 되어 접시 속으로 스며들면서 녹은 금속이 점점 작아지고, 마지막에 깨끗한 은 한 방울이 남아요. 녹은 산화납은 걷혀 나가거나 구멍 많은 접시·화덕 바닥에 스며들어요(위키백과 「Cupellation」). 화면의 작업장과 접시, 녹은 금속은 AI 상상도예요. 실제 정련에서는 풀무로 바람을 불어 넣었고, 옛 접시와 화덕의 모습도 다를 수 있어요.'},
+      {g: 2, q: '그가 은을 연단하여 깨끗케 하는 자 같이 앉아서 레위 자손을 깨끗케 하되 금, 은 같이 그들을 연단하리니 (말라기 3:3)', s: ['bible'],
+       t: '개역한글 말라기 3장 3절 앞부분이에요. 절의 뒷부분은 ‘그들이 의로운 제물을 나 여호와께 드릴 것이라’예요. 사이트 66권 서가의 본문과 대조했어요.'},
+      {g: 3, q: '동전이 생기기 전에는 은을 저울에 달아 값을 치렀어요. 블레셋 성읍 에그론에서 나온 기원전 7세기 은 보물이에요.', s: ['met', 'ph1', 'cc0', 'basor', 'basph', 'exh'],
+       t: '동전은 기원전 7세기 중반에 처음 생겼고, 그전에는 은덩이를 달아서 썼을 것으로 봐요(메트로폴리탄 미술관 「Ingot with Hittite hieroglyphs」 해설). 사진은 블레셋의 성읍 에그론(텔 미크네)에서 나온 기원전 7세기 은 보물로, 은 조각·은반지·귀걸이·구슬과 토기 단지예요(예루살렘 이스라엘 박물관, 위키미디어 공용 설명). 에그론에서는 1985·1988·1992년 발굴에서 이런 은 보물이 여러 묶음 나왔고, 에그론은 기원전 604년 느부갓네살에게 무너졌어요(BASOR 311 초록, 미국 성서고고학회 사진 해설). 사진: Gary Todd · CC0.'},
+      {g: 4, q: '유다 에스드모아에서 나온 은 조각에는 구리 같은 금속이 조금씩 섞여 있었어요. 무게는 같아도 은은 그만큼 적어요.', s: ['yeivin', 'ph2', 'ccbysa3', 'exh'],
+       t: '유다 산지의 에스드모아에서 은 조각이 가득 든 토기 단지 다섯 개가 나왔어요(기원전 10세기 말~8세기). 장신구를 일부러 잘라 단지의 좁은 입구로 넣은 것으로 보이고, 발굴자는 이 은에 구리 같은 다른 금속이 조금씩 섞여 있었다고 보고했어요(Z. Yeivin, Biblical Archaeology Review 1987). 다른 금속이 섞여 있으면 무게가 같아도 은은 그만큼 적어요(고고과학관 전시). 사진은 이스라엘 박물관에 있는 에스드모아의 은 단지와 은 조각이에요. 사진: Chamberi · CC BY-SA 3.0.'},
+      {g: 5, q: '정련공은 은에 납을 넣고 재 접시에서 960~1,000도로 달구며 풀무로 바람을 넣었어요.', s: ['wiki', 'eb2', 'exh'],
+       t: '은을 정련할 때는 960~1,000 °C까지 달구고 바람을 불어 넣었어요(위키백과 「Cupellation」). 옛 정련공은 구리가 섞인 은에 납을 넣고 재로 만든 접시나 화덕에서 녹였고, 바람이 꼭 필요했어요(『브리태니커 백과사전』 3판 1797 「Cupellation」, 고고과학관 전시). 화면의 손과 가죽 풀무, 화덕은 AI 상상도예요.'},
+      {g: 6, q: '바람을 맞은 납은 산화납이 돼요. 산화납은 구리를 데리고 구멍 많은 재 접시 속으로 스며들어요.', s: ['eh', 'wiki', 'eb1', 'dick', 'exh'],
+       t: '산화납은 구리 같은 다른 금속도 산화시켜 함께 빠져나가요(잉글리시 헤리티지 연구 보고서). 녹은 산화납은 구멍 많은 재 접시에 스며들고, 모래가 섞인 흙은 납과 엉겨 흡수를 막아서 접시는 뼈 재나 석회처럼 칼슘이 많은 재료로 만들었어요(위키백과, 『브리태니커』 1797 「Cupel」). 화면은 고고과학관 전시의 실험 그림을 움직인 것이에요. 납의 양(구리의 16배쯤)은 옛 기록을 바탕으로 골랐고(W. B. Dick, Cooley 인용), 그림 속 크기·색·빠르기는 실제로 잰 값이 아니에요.'},
+      {g: 7, q: '16~18세기 영국의 뼈 재 접시예요. 성경 시대보다 훨씬 뒤지만, 이런 접시가 산화납을 빨아들였어요.', s: ['ph3', 'ccby2', 'lm', 'eh', 'exh'],
+       t: '영국 PAS(유물 신고 제도) 기록 FindID 789134: 1550~1750년 무렵 뼈 재로 만든 회취 접시로, 위쪽이 얕게 오목하고 윗지름이 27.22mm예요(위키미디어 공용 설명. 기록에는 ‘금을 정련하는 데 쓰던’ 접시로 적혀 있어요). 회취 접시를 뼈 재로 만든 것은 런던 박물관 「Assaying cupel」 해설과 잉글리시 헤리티지 보고서에도 나와요. 사진: The Portable Antiquities Scheme(Stuart Wyatt) · CC BY 2.0.'},
+      {g: 8, q: '무지갯빛 막이 어른거리다 걷히면 은이 번쩍 빛나요. 정련이 끝났다는 신호예요.', s: ['eb2', 'm911a', 'exh'],
+       t: '『브리태니커 백과사전』 3판(1797) 「Cupellation」: 녹은 금속 위로 여러 빛깔의 막이 떠올라 가장자리로 흘러 재 접시에 스며들고, 마지막에 겉의 무지갯빛이 더 또렷해진 뒤 은 알갱이가 갑자기 환하게 빛나면 정련이 끝나요. 근대 분석법 책을 옮긴 911Metallurgist 글도 무지갯빛 띠가 사라지면 맑게 빛나는 방울이 남고, 깨끗한 은일수록 이 ‘번쩍’이 뚜렷하다고 적었어요(원래 책 이름은 확인하는 중). 화면은 전시 실험 그림을 움직인 것이에요.'}
+    ],
+    ai: '영상은 셋째·넷째·일곱째 자막(사진)과 여섯째·여덟째 자막(전시 그림)을 빼고 모두 AI 상상도예요. 숯불 위 잿빛 접시와 녹은 금속, 가죽 풀무를 누르는 손, 접시에 남은 은 한 방울은 상상이에요. 실제 정련의 접시와 화덕, 풀무 모습은 다를 수 있어요. 소리도 영상과 함께 AI가 만든 소리이고, 사진과 전시 그림이 나오는 동안에는 소리를 비웠어요.',
+    sources: [
+      {id: 'bible', kind: '성경', short: '말라기 3:3 외', t: '말라기 3:3 · 시편 12:6 · 예레미야 6:29, 32:9 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '고고과학관 전시', t: '처음 만나는 기독교 문화 · 고고과학관 「순은 한 방울과 회취법」(전문가 검토를 기다리는 중)', u: 'https://christculture.net/exhibit/silver.html', ul: '전시'},
+      {id: 'wiki', kind: '백과', short: '위키백과 회취법', t: 'Wikipedia, 「Cupellation」(2차 자료)', u: 'https://en.wikipedia.org/wiki/Cupellation', ul: '백과'},
+      {id: 'eh', kind: '기관', short: '잉글리시 헤리티지 보고서', t: 'English Heritage 연구 보고서(회취 접시 분석) · 영국 고고학 데이터 서비스', u: 'https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-1893-1/dissemination/pdf/englishh2-85121.pdf', ul: 'PDF'},
+      {id: 'lm', kind: '기관', short: '런던 박물관', t: 'London Museum, 「Assaying cupel」(85.428/3/1)', u: 'https://www.londonmuseum.org.uk/collections/v/object-906060/assaying-cupel', ul: '소장품 쪽'},
+      {id: 'eb1', kind: '백과', short: '브리태니커 1797 Cupel', t: 'Encyclopaedia Britannica 3판(1797), 「Cupel」', u: 'https://jimclifford.ca/early_encyclopedia_britannica/articles/1797/eb_3rd_1797_007471.html', ul: '항목'},
+      {id: 'eb2', kind: '백과', short: '브리태니커 1797 Cupellation', t: 'Encyclopaedia Britannica 3판(1797), 「Cupellation」', u: 'https://jimclifford.ca/early_encyclopedia_britannica/articles/1797/eb_3rd_1797_007472.html', ul: '항목'},
+      {id: 'dick', kind: '책', short: 'Dick의 공정 백과', t: 'W. B. Dick, 『Encyclopedia of Practical Receipts and Processes』, 「Silver」(Cooley 인용: 납은 구리의 16배)', u: 'https://chestofbooks.com/reference/Encyclopedia-Of-Practical-Receipts-And-Processes/Silver.html', ul: '본문'},
+      {id: 'm911a', kind: '해설', short: '911Metallurgist', t: '911Metallurgist, 「Cupellation」(근대 분석법 책 내용, 원래 책 이름은 밝혀져 있지 않음)', u: 'https://www.911metallurgist.com/blog/cupellation/', ul: '글'},
+      {id: 'met', kind: '기관', short: '메트로폴리탄 미술관', t: 'The Metropolitan Museum of Art, 「Ingot with Hittite hieroglyphs」(1989.281.16) 해설', u: 'https://www.metmuseum.org/art/collection/search/327405', ul: '소장품 쪽'},
+      {id: 'yeivin', kind: '해설', short: 'Yeivin 1987', t: 'Z. Yeivin, 「The Mysterious Silver Hoard from Eshtemoa」, Biblical Archaeology Review 13:6 (1987)', u: 'https://library.biblicalarchaeology.org/article/the-mysterious-silver-hoard-from-eshtemoa/', ul: '글'},
+      {id: 'basor', kind: '논문', short: 'BASOR 311', t: 'Bulletin of the American Schools of Oriental Research 311 (1998), 텔 미크네-에그론의 기원전 7세기 은 장신구 보물', u: 'https://www.journals.uchicago.edu/toc/basor/1998/311', ul: '목차'},
+      {id: 'basph', kind: '해설', short: '미국 성서고고학회 사진 해설', t: 'Biblical Archaeology Society 사진 해설(에그론, 기원전 604년)', u: 'https://library.biblicalarchaeology.org/?p=99109', ul: '해설'},
+      {id: 'rcl', kind: '기관', short: '개정 공동 성서정과', t: 'Vanderbilt Divinity Library, Revised Common Lectionary 「Sunday/Special Days Citation Index」(말라기 3:1–4)', u: 'https://lectionary.library.vanderbilt.edu/sunday-citations/', ul: '목록'},
+      {id: 'ph1', kind: '사진', short: '에그론 은 보물 사진', t: 'Gary Todd, 「Silver Hoard, Ekron, 7th Century BC」 · CC0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Silver_Hoard,_Ekron,_7th_Century_BC_(42499639944).jpg', ul: '위키미디어 공용'},
+      {id: 'ph2', kind: '사진', short: '에스드모아 은 단지 사진', t: 'Chamberi, 「Hoard silver jewelry. Eshtemoa. Israel Museum, Jerusalem」 · CC BY-SA 3.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Hoard_silver_jewelry._Eshtemoa._Israel_Museum,_Jerusalem.JPG', ul: '위키미디어 공용'},
+      {id: 'ph3', kind: '사진', short: '회취 접시 사진', t: 'The Portable Antiquities Scheme(Stuart Wyatt), 「An incomplete post medieval bone ash cupel … (FindID 789134)」 · CC BY 2.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:An_incomplete_post_medieval_bone_ash_cupel_dating_from_16th-18th_century,_used_for_refining_gold,_AD.1550-1750._(FindID_789134).jpg', ul: '위키미디어 공용'},
+      {id: 'cc0', kind: '사용 조건', short: 'CC0', t: '크리에이티브 커먼즈 CC0 1.0(퍼블릭 도메인 기증)', u: 'https://creativecommons.org/publicdomain/zero/1.0/deed.ko', ul: '조건 보기'},
+      {id: 'ccbysa3', kind: '사용 조건', short: 'CC BY-SA 3.0', t: '크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0', u: 'https://creativecommons.org/licenses/by-sa/3.0/deed.ko', ul: '조건 보기'},
+      {id: 'ccby2', kind: '사용 조건', short: 'CC BY 2.0', t: '크리에이티브 커먼즈 저작자표시 2.0', u: 'https://creativecommons.org/licenses/by/2.0/deed.ko', ul: '조건 보기'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 전시 그림의 크기·색·빠르기는 실제로 잰 값이 아니에요. 말라기 3:3과 함께 자주 들리는 ‘녹은 은에 얼굴이 비칠 때까지 지켜본다’는 이야기는 옛 야금 기록에서 근거를 찾지 못해 넣지 않았어요(전시와 같은 원칙). 911Metallurgist가 옮긴 근대 분석법 책의 원래 이름은 아직 확인하는 중이에요.'}
+  },
+  {
     id: "wenceslas",
     kick: "성탄 노래",
     title: "착한 임금 벤체슬라스",
@@ -1126,17 +1206,17 @@ class Player {
       requestAnimationFrame(() => requestAnimationFrame(() => this.cap.classList.add('in')));
     }
     this.bars.forEach((bar, k) => { bar.style.width = k < i ? '100%' : '0%'; });
-    this.syncSound(true);
+    this.syncSound(false, true);
   }
   next(){ if (this.el.classList.contains('done')) return; if (this.i < this.d.beats.length - 1) this.go(this.i + 1); else this.finish(); }
   prev(){ if (this.el.classList.contains('done')) { this.el.classList.remove('done'); this.go(this.d.beats.length - 1); this.resume(); return; } if (this.t > 1.5 || this.i === 0) this.go(this.i); else this.go(this.i - 1); }
   finish(){ this.bars.forEach(b => { b.style.width = '100%'; }); this.el.classList.add('done'); this.pause(); }
-  /* 인터넷이 느려 영상·사진·소리를 아직 불러오는 중이면, 자막 시계도 같이 기다려요(한 자막에 8초까지). */
+  /* 인터넷이 느려 영상·사진을 아직 불러오는 중이면, 자막 시계도 같이 기다려요(한 자막에 8초까지).
+     소리는 기다리지 않아요: 소리 때문에 시계를 세웠다가 풀 때마다 소리를 되감아서, 휴대폰에서 소리가 0.5~1초씩 되풀이됐어요(12-02 15:35 사용자님). */
   loading(){
     const b = this.d.beats[this.i], m = this.d.media[b.m];
     if (m.type === 'video') { const v = this.vids[b.m]; if (v && v.readyState < 3 && v.networkState === 2 && !v.ended) return 'v'; }
     else { const im = this.imgs[b.m]; if (im && !im._err && !(im.complete && im.naturalWidth)) return 'i'; }
-    if (soundOn && this.d.audio && active === this && amb.dataset.k === this.d.id && !amb.ended && amb.readyState < 3 && amb.networkState === 2) return 'a';
     return '';
   }
   /* 영상이 자막 시간보다 0.5초 넘게 앞서거나 뒤처지면 맞춰요. */
@@ -1146,7 +1226,8 @@ class Player {
     let k = this.i, e = this.t; while (k > 0 && this.d.beats[k - 1].m === b.m) { k--; e += durOf(this.d.beats[k]); }
     let want = e * (m.rate || 1);
     if (m.loop) want = want % v.duration; else if (want > v.duration - 0.1) return;
-    if (Math.abs(v.currentTime - want) > 0.5) { try { v.currentTime = want; } catch (err) {} }
+    if (v._seekAt && performance.now() - v._seekAt < 1500) return; /* 막 되감았으면 따라잡을 틈을 줘요 */
+    if (Math.abs(v.currentTime - want) > 0.5) { try { v.currentTime = want; v._seekAt = performance.now(); } catch (err) {} }
   }
   tick(now){
     const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
@@ -1156,31 +1237,33 @@ class Player {
       this.waited += dt;
       if (!this.buf) {
         this.buf = true; this.el.classList.add('buffering');
-        if (w !== 'a' && amb.dataset.k === this.d.id) amb.pause();
-        if (w === 'a') { const cb = this.d.beats[this.i]; if (this.d.media[cb.m].type === 'video') this.vids[cb.m].pause(); }
+        if (amb.dataset.k === this.d.id) amb.pause();
       }
       return;
     }
     if (this.buf) {
       this.buf = false; this.el.classList.remove('buffering');
       const cb = this.d.beats[this.i]; if (this.d.media[cb.m].type === 'video') this.vids[cb.m].play().catch(() => {});
-      this.syncVideo(); this.syncSound(true);
+      this.syncVideo(); this.syncSound();
     }
     if (!this.nbDone) { this.nbDone = true; if (this.nb) this.want(this.nb); if (this.i >= this.d.beats.length - 2) { const nx = players[this.idx + 1]; if (nx) nx.warm(); } }
     this.chk += dt; if (this.chk >= 0.5) { this.chk = 0; this.syncVideo(); this.syncSound(); }
     this.t += dt; const b = this.d.beats[this.i], D = durOf(b);
     this.bars[this.i].style.width = Math.min(100, this.t / D * 100) + '%';
-    if (this.t >= D) this.next();
+    if (this.t >= D) { const over = Math.min(0.1, this.t - D); this.next(); if (!this.el.classList.contains('done')) this.t = over; }
   }
   loop(){ cancelAnimationFrame(this.raf); const f = now => { this.tick(now); if (this.live) this.raf = requestAnimationFrame(f); }; this.last = performance.now(); this.raf = requestAnimationFrame(f); }
   pause(){ this.paused = true; this.el.classList.add('paused'); Object.values(this.vids).forEach(v => v.pause()); if (amb.dataset.k === this.d.id) amb.pause(); }
-  syncSound(force){
+  /* 소리는 한 편 내내 이어지는 파일 하나예요. 자막이 넘어가도 되감지 않고, 0.8초 넘게 어긋날 때만 맞춰요.
+     되감은 뒤 1.5초는 다시 되감지 않아요(휴대폰은 되감은 뒤 소리가 다시 나기까지 시간이 걸려서, 바로 또 되감으면 같은 곳이 되풀이돼요). */
+  syncSound(force, hard){
     if (!soundOn || !this.d.audio || active !== this) return;
     if (amb.dataset.k !== this.d.id) { amb.src = this.d.audio; amb.dataset.k = this.d.id; force = true; }
     const want = (this.starts[Math.max(0, this.i)] || 0) + this.t;
-    const seek = () => { try { amb.currentTime = want; } catch (e) {} };
-    if (force || Math.abs(amb.currentTime - want) > 0.35) { if (amb.readyState >= 1) seek(); else amb.addEventListener('loadedmetadata', seek, {once: true}); }
-    if (this.paused || this.el.classList.contains('done')) amb.pause(); else amb.play().catch(() => {});
+    const seek = () => { try { amb.currentTime = (this.starts[Math.max(0, this.i)] || 0) + this.t; amb._seekAt = performance.now(); } catch (e) {} };
+    const cool = !hard && amb._seekAt && performance.now() - amb._seekAt < 1500;
+    if (force || (!cool && !amb.seeking && Math.abs(amb.currentTime - want) > 0.8)) { if (amb.readyState >= 1) seek(); else amb.addEventListener('loadedmetadata', seek, {once: true}); }
+    if (this.paused || this.buf || this.el.classList.contains('done')) amb.pause(); else if (amb.paused) amb.play().catch(() => {});
   }
   resume(){
     if (!this.live || this.el.classList.contains('done') || !$('#sheet').hidden) return;
