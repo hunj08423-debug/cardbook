@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 장면 · 처음 만나는 기독교 문화</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* VOICE   hushed and cinematic, like a short film watched on a night bus
+   IDEA    a pocket film reel: one story per screen, captions you can read without sound
+   PICTURE the full-screen vertical scene itself (painting, engraving or AI film), moving slowly
+   COLOUR  night ink ground, warm paper-white captions, one lamp-gold accent
+   TYPE    Gowun Batang for captions and verses + IBM Plex Sans KR for controls
+   LAYOUT  phone: full bleed; laptop: the phone-sized reel centred with a short note beside it */
+:root{color-scheme:dark;--bg:#0B0E1A;--ink:#F4EEDF;--ink2:rgba(244,238,223,.72);--gold:#E7C77B;--line:rgba(244,238,223,.16);
+  --serif:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%;overflow:hidden}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:40px}
+.note{display:none}
+@media (min-width:900px){.note{display:block;width:300px}}
+.note h1{margin:0 0 6px;font:700 34px/1.12 var(--serif);letter-spacing:-.01em}
+.note p{margin:10px 0 0;color:var(--ink2);font:15px/1.7 var(--sans)}
+.note ul{margin:14px 0 0;padding:0;list-style:none;font:14.5px/1.7 var(--sans);color:var(--ink2)}
+.note li{padding:8px 0;border-top:1px solid var(--line)}
+.note b{color:var(--ink);font-weight:600}
+.phone{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+@media (min-width:600px) and (min-height:560px){.phone{width:min(430px,calc((100vh - 48px) * .5),calc(100vw - 48px));height:min(calc(100vh - 48px),900px);border-radius:30px;box-shadow:0 0 0 9px #161a2c,0 30px 90px rgba(0,0,0,.7)}}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.short{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.media{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.layer.on{opacity:1}
+.layer .pic{position:absolute;max-width:none;will-change:transform}
+.layer .blur{position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(24px) brightness(.38)}
+.layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kb{animation:kb var(--d,6s) linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(var(--k,1.06))}}
+.short.paused .kb{animation-play-state:paused}
+.dim{position:absolute;inset:0;background:rgba(5,7,14,.6);opacity:0;transition:opacity .7s}
+.short.verse .dim,.short.q .dim{opacity:1}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.5) 42%,transparent);pointer-events:none}
+.top{position:absolute;left:0;right:0;top:0;z-index:4;padding:12px 12px 34px;background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.34) 60%,transparent);pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#fff}
+.head{display:flex;align-items:center;gap:8px;margin-top:10px}
+.kick{font:600 12.5px/1.3 var(--sans);color:var(--gold);flex:none;white-space:nowrap}
+.ttl{font:700 15.5px/1.3 var(--serif);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai{margin-left:auto;font:600 11.5px/1 var(--sans);padding:6px 9px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.32);opacity:0;transition:opacity .4s;flex:none;white-space:nowrap}
+.short.ai-on .ai{opacity:1}
+.pz{display:none;flex:none;white-space:nowrap;margin-left:8px;font:600 11.5px/1 var(--sans);padding:6px 9px;border-radius:999px;background:rgba(0,0,0,.6);}
+.short.paused:not(.done):not(.holding) .pz{display:inline-block}
+.ld{display:none;flex:none;white-space:nowrap;margin-left:8px;font:600 11.5px/1 var(--sans);padding:6px 9px;border-radius:999px;background:rgba(0,0,0,.6);}
+.short.buffering:not(.paused) .ld{display:inline-block;animation:ldin 1.2s forwards}
+@keyframes ldin{0%,60%{opacity:0}100%{opacity:1}}
+.short.buffering .kb{animation-play-state:paused}
+.cap{position:absolute;left:0;right:68px;bottom:0;z-index:3;padding:0 18px 30px;pointer-events:none;transition:opacity .4s}
+.cap p{margin:0;font:400 20px/1.62 var(--serif);text-shadow:0 1px 14px rgba(0,0,0,.7);word-break:keep-all;overflow-wrap:break-word;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.cap p.in{opacity:1;transform:none}
+.mid{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:0 34px;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s}
+.short.verse .mid,.short.q .mid{opacity:1}
+.short.verse .cap,.short.q .cap,.short.done .cap,.short.done .mid{opacity:0}
+.mid .lab{display:block;margin-bottom:14px;font:600 13px/1 var(--sans);color:var(--gold)}
+.mid blockquote{margin:0;font:400 22px/1.78 var(--serif);word-break:keep-all}
+.mid small{display:block;margin-top:16px;font:500 13px/1.4 var(--sans);color:var(--gold)}
+.tap{position:absolute;left:0;right:0;top:64px;bottom:0;z-index:2}
+.rail{position:absolute;right:10px;bottom:28px;z-index:4;display:grid;gap:12px}
+.rail button{width:50px;border:0;border-radius:25px;background:rgba(0,0,0,.45);display:grid;justify-items:center;gap:3px;padding:9px 0 7px;font:600 11px/1 var(--sans);cursor:pointer}
+.rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail button[aria-pressed="true"]{color:var(--gold)}
+.rail button[aria-pressed="true"] svg{fill:var(--gold)}
+.rail .b-snd .w{display:none}
+.rail .b-snd[aria-pressed="true"] .w{display:inline}
+.rail .b-snd[aria-pressed="true"] .x{display:none}
+.end{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(5,7,14,.86);opacity:0;pointer-events:none;transition:opacity .45s}
+.short.done .end{opacity:1;pointer-events:auto}
+.end .box{width:100%;padding:0 30px;text-align:center}
+.end h2{margin:6px 0 8px;font:700 26px/1.25 var(--serif)}
+.end .line{margin:0 0 20px;font:17px/1.65 var(--serif);color:var(--ink2)}
+.end .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.end button,.sheet a.go{min-height:44px;border-radius:999px;padding:10px 18px;border:1px solid rgba(244,238,223,.34);background:transparent;font:600 14.5px var(--sans);cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.end button.main{background:var(--gold);border-color:var(--gold);color:#22180A}
+.end .cred{margin:22px 0 0;font:12.5px/1.6 var(--sans);color:var(--ink2)}
+.hint{position:absolute;left:50%;top:46%;z-index:6;transform:translate(-50%,-50%);width:max-content;max-width:86%;padding:10px 16px;border-radius:18px;background:rgba(0,0,0,.66);font:500 13.5px/1.55 var(--sans);text-align:center;transition:opacity .6s;pointer-events:none}
+.hint.off{opacity:0}
+.sheet{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;background:rgba(0,0,0,.45)}
+.sh-in{width:100%;max-height:78%;overflow:auto;padding:18px 20px 26px;border-radius:20px 20px 0 0;background:#151a2b;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.sh-x{float:right;min-height:40px;border:0;border-radius:999px;padding:8px 14px;background:rgba(244,238,223,.1);font:600 13.5px var(--sans);cursor:pointer}
+.sheet h2{margin:4px 0 2px;font:700 23px/1.3 var(--serif)}
+.sheet .meta{margin:0;color:var(--ink2);font:13.5px/1.6 var(--sans)}
+.sheet .sum{margin:14px 0 0;font:16.5px/1.8 var(--serif)}
+.sheet ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.sheet .refs,.sheet .cred{margin:16px 0 0;font:13px/1.65 var(--sans);color:var(--ink2)}
+.sheet .tiny{margin:14px 0 0;font:12.5px/1.6 var(--sans);color:rgba(244,238,223,.55)}
+.sheet ul.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sheet ul.facts li{position:relative;padding:12px 12px 12px 40px;border-radius:12px;background:rgba(244,238,223,.06);font:15.5px/1.75 var(--serif);color:var(--ink)}
+.sheet ul.facts li::before{content:attr(data-n);position:absolute;left:11px;top:13px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font:700 11.5px/1 var(--sans);background:rgba(214,180,106,.2);color:var(--gold)}
+.sheet .fbline{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:rgba(244,238,223,.06);font:13.5px/1.6 var(--sans);color:var(--ink2)}
+.sheet .fbbtn{margin-top:8px;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(214,180,106,.6);background:transparent;color:var(--gold);font:600 14px var(--sans);cursor:pointer}
+.sheet details.exp{margin:22px 0 0;border-top:1px solid rgba(244,238,223,.14);padding-top:6px}
+.sheet details.exp>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:600 13.5px/1.4 var(--sans);color:var(--ink2)}
+.sheet details.exp>summary::-webkit-details-marker{display:none}
+.sheet details.exp>summary::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin:0 4px 0 2px}
+.sheet details.exp[open]>summary::before{transform:rotate(45deg)}
+.sheet details.exp>summary small{font:500 12px/1.4 var(--sans);color:rgba(244,238,223,.5)}
+.rail button.b-snd[aria-pressed="true"]{color:var(--gold)}
+.rail button.b-snd.nudge{animation:nudge 1.6s ease-out 2}
+@keyframes nudge{0%{box-shadow:0 0 0 0 rgba(214,180,106,.7)}70%{box-shadow:0 0 0 12px rgba(214,180,106,0)}100%{box-shadow:0 0 0 0 rgba(214,180,106,0)}}
+.rail button.b-snd[aria-pressed="true"] svg{fill:none}
+.sheet h3{margin:22px 0 8px;font:700 15.5px/1.4 var(--sans);color:var(--gold)}
+.sheet ol.bs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sheet ol.bs>li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 10px 10px 8px;border-radius:12px;background:rgba(244,238,223,.05);scroll-margin-top:12px;transition:background .6s}
+.sheet ol.bs>li.flash{background:rgba(214,180,106,.22)}
+.sheet .no{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--sans);background:rgba(214,180,106,.18);color:var(--gold)}
+.sheet .q{margin:0;font:600 14px/1.55 var(--serif);color:var(--ink)}
+.sheet .why{margin:4px 0 0;font:14px/1.7 var(--sans);color:var(--ink2)}
+.sheet .tags{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.sheet .tags a,.sheet .tags span{font:600 11.5px/1 var(--sans);padding:6px 8px;border-radius:999px;border:1px solid rgba(244,238,223,.22);color:var(--ink);text-decoration:none}
+.sheet .k{font:700 10.5px/1 var(--sans);padding:3px 6px;border-radius:6px;margin-right:6px;background:rgba(244,238,223,.12);color:var(--ink2)}
+.sheet .k.paper{background:rgba(120,170,255,.18);color:#bcd3ff}
+.sheet .k.bible{background:rgba(214,180,106,.2);color:var(--gold)}
+.sheet .k.thing{background:rgba(150,210,160,.18);color:#bfe6c6}
+.sheet ol.src{margin:0;padding:0 0 0 20px;display:grid;gap:8px;font:13px/1.65 var(--sans);color:var(--ink2)}
+.sheet ol.src a{color:var(--ink);text-underline-offset:3px}
+.sheet .rv{margin:0;padding:12px;border-radius:12px;border:1px dashed rgba(244,238,223,.3);font:13.5px/1.7 var(--sans);color:var(--ink2)}
+.sheet .rv b{color:var(--ink)}
+.sheet .how{margin:12px 0 0;font:13px/1.7 var(--sans);color:var(--ink2)}
+.toast{position:absolute;left:50%;top:84px;z-index:9;transform:translateX(-50%);padding:9px 14px;border-radius:999px;background:rgba(21,26,43,.95);border:1px solid var(--line);font:500 13px/1.4 var(--sans);white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.back{position:absolute;left:10px;top:19px;z-index:7;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 13px 6px 10px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.28);color:var(--ink);font:600 13px/1 var(--sans);text-decoration:none;text-shadow:none}
+.phone.has-back .head{padding-left:72px}
+html.embed .note{display:none}
+@media (max-width:360px){.cap p{font-size:18.5px}.mid blockquote{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.kb{animation:none}.layer,.cap p,.mid{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="note">
+    <h1>한 장면 · 시안 3편</h1>
+    <p>휴대폰에서 열면 화면 가득 보여요. 소리 없이 자막만으로 보도록 만들었어요.</p>
+    <ul>
+      <li><b>위로 밀기</b> 다음 장면</li>
+      <li><b>화면 오른쪽 누르기</b> 다음 자막 · <b>왼쪽</b> 이전 자막</li>
+      <li><b>길게 누르기</b> 잠깐 멈춤</li>
+      <li><b>자세히</b> 알고 보면 더 재밌는 이야기와 사이트 링크. 맨 아래 접힌 칸에 근거(논문·자료)와 검토 상태가 있어요.</li>
+      <li><b>소리 · 노래</b> 오른쪽 단추로 켜고 꺼요(처음엔 꺼져 있어요). 실로암 편은 물소리·끌 소리, 벤체슬라스 편은 캐럴 합창이에요.</li>
+      <li>자막은 사이트 카드와 전시 쪽에 이미 있는 내용만 줄여 썼어요.</li>
+      <li>실로암 편: 자막마다 다른 컷(구글 Flow · Omni, AI 상상도). 네 번째 자막은 비문 진품 사진(실제 사진)이에요.</li>
+    </ul>
+    <p><a href="index.html" style="color:var(--gold)">← 휴대폰 첫 화면 보기</a></p>
+  </aside>
+  <div class="phone" id="phone">
+    <a class="back" id="back" href="index.html" hidden aria-label="목록으로 돌아가기">← 목록</a>
+    <div class="feed" id="feed" aria-label="한 장면 모음"></div>
+    <div class="hint" id="hint">위로 밀면 다음 장면 · 오른쪽을 누르면 다음 자막<br>꾹 누르고 있으면 잠깐 멈춰요</div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="sheet" id="sheet" hidden>
+      <div class="sh-in" role="dialog" aria-modal="true" aria-labelledby="shT">
+        <button class="sh-x" type="button" id="shX">닫기</button>
+        <p class="kick" id="shK"></p>
+        <h2 id="shT"></h2>
+        <p class="meta" id="shM"></p>
+        <p class="sum" id="shS"></p>
+        <div id="shF"></div>
+        <ul id="shL"></ul>
+        <p class="refs" id="shR"></p>
+        <p class="cred" id="shC"></p>
+        <p class="fbline">틀린 곳이나 고칠 점이 보이면 알려 주세요. 근거를 확인해서 고치고, 고친 기록도 남길게요.<br><button type="button" class="fbbtn" id="shFb">틀린 곳·의견 보내기</button></p>
+        <details class="exp" id="shD"><summary>근거와 검토 <small>· 논문과 자료 출처, 검토 상태</small></summary><div id="shB"></div></details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// 사이트판(christculture.net/m/): 영상은 R2 창고에서 불러요(2026-12-02).
+// 1080p가 기본, 데이터 절약 모드·느린 인터넷(2g·3g)이면 720p. 못 열면 다른 판으로 한 번 더 시도해요.
+const VBASE = (new URLSearchParams(location.search).get('vbase')) || 'https://media.christculture.net/m/';
+const VTIER = (() => { const c = navigator.connection; return (c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''))) ? 720 : 1080; })();
+function vsrc(src, t) { return VBASE + String(src).split('/').pop().replace(/\.mp4$/, '') + '-' + (t || VTIER) + '.mp4'; }
+{
+const SHORTS = [
+  {
+    id: 'siloam', kick: '고고과학관', title: '실로암 터널', meta: '기원전 700년 무렵 · 예루살렘',
+    line: '바위 속에서 서로 부르는 소리를 듣고 만난 물길.',
+    audio: 'media/siloam-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v1: {type: 'video', src: 'media/siloam-01.mp4', poster: 'media/siloam-01.webp', ai: true},
+      v2: {type: 'video', src: 'media/siloam-02.mp4', poster: 'media/siloam-02.webp', ai: true},
+      v3: {type: 'video', src: 'media/siloam-03.mp4', poster: 'media/siloam-03.webp', ai: true},
+      p4: {type: 'img', src: 'media/siloam-04.jpg', tag: '실제 사진'},
+      v5: {type: 'video', src: 'media/siloam-05.mp4', poster: 'media/siloam-05.webp', ai: true},
+      v67: {type: 'video', src: 'media/siloam-0607.mp4', poster: 'media/siloam-0607.webp', ai: true},
+      v8: {type: 'video', src: 'media/siloam-08.mp4', poster: 'media/siloam-08.webp', ai: true}
+    },
+    beats: [
+      {m: 'v1', d: 7, g: 1, t: '2,700년쯤 전, 예루살렘 사람들은 바위산 밑으로 물길을 팠어요.'},
+      {m: 'v2', d: 7, g: 2, t: '성 밖의 샘물을 성 안으로 끌어오려고요. 물길의 길이는 533m예요.'},
+      {m: 'v3', d: 7, g: 3, t: '일꾼들은 양쪽 끝에서 마주 보고 파 들어갔어요.'},
+      {m: 'p4', d: 7, g: 4, fit: 'contain', k: 1.04, t: '1880년, 터널 벽에서 옛 히브리 글자로 새긴 글이 발견됐어요.'},
+      {m: 'v5', d: 9, g: 5, t: '세 규빗(1.5m쯤)을 남기고 서로 부르는 소리를 들었고, 마침내 곡괭이와 곡괭이가 맞부딪쳤다고 적혀 있어요.'},
+      {m: 'v67', d: 8, g: 6, t: '곧게 팠다면 320m 남짓이었을 거예요. 왜 이렇게 굽었는지는 학자들 사이에서도 아직 생각이 갈려요.'},
+      {m: 'v67', d: 7, g: 7, verse: true, t: '…못과 수도를 만들어 물을 성중으로 인도하여 들인 일은…', ref: '열왕기하 20장 20절 · 개역한글'},
+      {m: 'v8', d: 8, q: true, t: '캄캄한 바위 속에서 소리만으로 서로를 찾는다면, 어떤 기분이었을까요?'}
+    ],
+    sum: '히스기야 왕 때 바위 밑으로 판 533m 물길이에요. 성 밖 샘물을 성 안으로 끌어왔어요. 두 무리가 양쪽 끝에서 파 들어가다, 서로 부르는 소리를 듣고 한가운데서 만났어요. 그 이야기가 터널 벽에 새겨져 있었어요.',
+    links: [{l: '고고과학관에서 그림으로 보기', u: 'https://christculture.net/exhibit/siloam-tunnel.html'}, {l: '직접 해 보기 · 시뮬레이터(PC에서 보기 좋아요)', u: 'https://christculture.net/science-labs/lab_01.html'}],
+    refs: '성경: 역대하 32:2–4, 30 · 열왕기하 20:20 · 요한복음 9:7 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 사진: 실로암 비문 진품, 이스탄불 고고학 박물관 · ywpark2003 · CC0 · 위키미디어 공용',
+    facts: [
+      {t: '비문을 찾은 사람은 열여섯 살 학생이었어요. 1880년 터널을 지나다 미끄러져 물에 빠졌는데, 일어나 보니 바위벽에 글자 같은 자국이 있었대요.', s: ['insc', 'cod']},
+      {t: '이 글에는 왕의 이름이 없어요. 공사를 자랑하는 왕의 글이 아니라, 두 무리가 바위 속에서 만난 순간을 적은 글이에요.', s: ['cod', 'rs2010']},
+      {t: '진품은 지금 튀르키예 이스탄불 고고학 박물관에 있어요. 발견될 때 이 땅을 오스만 제국이 다스렸기 때문이에요.', s: ['cod']},
+      {t: '533m를 흐르는 동안 두 끝의 높이 차이는 30cm쯤이에요. 이렇게 긴 굴을 중간에 구멍을 뚫지 않고 파려면 높낮이를 맞추는 기술이 필요했어요.', s: ['wikitunnel', 'frumkin2006']},
+      {t: '지금도 물이 흐르고, 사람들이 물을 헤치며 터널을 걸어서 지나가요. 물이 흘러드는 실로암 못은 요한복음 9장에도 나와요.', s: ['wh', 'basx', 'mfa', 'john']}
+    ],
+    basis: [
+      {g: 1, q: '2,700년쯤 전, 예루살렘 사람들은 바위산 밑으로 물길을 팠어요.', s: ['frumkin2003', 'reich2011'],
+       t: '터널 벽 회반죽에 섞인 식물 조각(방사성 탄소)과 터널 안 종유석(우라늄-토륨)으로 연대를 잰 논문은 기원전 700년 무렵으로 봐요. 터널 북쪽 끝 둘레를 발굴한 학자들은 이보다 수십 년 이른 기원전 8세기 초를 내놓았어요. 정확한 해는 아직 학자마다 달라요.'},
+      {g: 2, q: '성 밖의 샘물을 성 안으로 끌어오려고요. 물길의 길이는 533m예요.', s: ['kings', 'maeir'],
+       t: '성경은 히스기야가 기혼 샘물을 막아 다윗 성 서쪽으로 곧게 끌어들였다고 적어요. 기혼 샘에서 실로암 못까지 터널 길이는 533m로 알려져 있어요.'},
+      {g: 3, q: '일꾼들은 양쪽 끝에서 마주 보고 파 들어갔어요.', s: ['insc', 'rs2010', 'frumkin2006'],
+       t: '터널 벽에 새긴 글(실로암 비문)이 두 무리가 양쪽에서 파 들어가 만났다고 적어요. 터널 안 지질과 끌 자국을 살핀 논문도 두 무리가 만난 과정을 다뤄요.'},
+      {g: 4, q: '1880년, 터널 벽에서 옛 히브리 글자로 새긴 글이 발견됐어요.', s: ['insc'],
+       t: '1880년 터널 남쪽 끝 가까운 벽에서 발견됐어요. 옛 히브리 글자로 새겼어요. 진품은 지금 이스탄불 고고학 박물관에 있어요(목록 번호 2195 T). 화면의 사진은 그 진품을 찍은 사진이에요(ywpark2003, CC0, 위키미디어 공용). 돌 부분만 잘라 쓰고 대비를 조금 높였어요.'},
+      {g: 5, q: '세 규빗(1.5m쯤)을 남기고 서로 부르는 소리를 들었고, 마침내 곡괭이와 곡괭이가 맞부딪쳤다고 적혀 있어요.', s: ['insc', 'rs2010', 'cubit'],
+       t: '비문에 적힌 내용이에요. 규빗은 팔꿈치에서 가운뎃손가락 끝까지의 길이로, 대략 45~52cm로 봐요. 그래서 세 규빗을 1.5m쯤으로 옮겼어요.'},
+      {g: 6, q: '곧게 팠다면 320m 남짓이었을 거예요. 왜 이렇게 굽었는지는 학자들 사이에서도 아직 생각이 갈려요.', s: ['mfa', 'zeb', 'sneh', 'frumkin2006', 'shimron2011'],
+       t: '굽은 까닭을 두고 생각이 여럿이에요. 바위 속 자연 틈과 굴을 이어 따라갔다는 지질학자들의 생각이 있고, 그런 틈은 없었고 땅 위에서 보내는 소리 신호를 따라 길을 여러 번 고쳤다는 반론이 있어요. 두 쪽 다 논문으로 냈어요. 직선거리는 이스라엘 외교부 자료가 325m, 『Zondervan 성경 백과』가 1,090피트(약 332m)로 적어서 ‘320m 남짓’으로 썼어요. 원 논문(Frumkin·Shimron 2006)은 유료라 아직 직접 보지 못했어요.'},
+      {g: 7, q: '…못과 수도를 만들어 물을 성중으로 인도하여 들인 일은… (열왕기하 20:20)', s: ['kings'],
+       t: '개역한글 열왕기하 20장 20절이에요. 같은 일을 역대하 32장 30절도 적어요.'}
+    ],
+    ai: '영상은 네 번째 자막(비문 사진)만 빼고 모두 AI 상상도예요. 좁고 높은 바위 굴, 끌 자국, 열린 접시 모양 등잔은 자료를 참고했지만, 일꾼의 옷차림·머리 모양·몸짓은 상상이에요. 소리도 영상과 함께 AI가 만든 소리예요.',
+    sources: [
+      {id: 'kings', kind: '성경', short: '열왕기하·역대하', t: '열왕기하 20:20 · 역대하 32:2–4, 30 (개역한글)'},
+      {id: 'insc', kind: '유물', short: '실로암 비문', t: '실로암 비문(KAI 189) · 1880년 발견 · 이스탄불 고고학 박물관 소장(2195 T)', u: 'https://en.wikipedia.org/wiki/Siloam_inscription', ul: '위키백과(영어)'},
+      {id: 'frumkin2003', kind: '논문', short: 'Frumkin 외 2003', t: 'Frumkin·Shimron·Rosenbaum (2003). Radiometric dating of the Siloam Tunnel, Jerusalem. Nature 425: 169–171', u: 'https://doi.org/10.1038/nature01875', ul: '논문 쪽'},
+      {id: 'reich2011', kind: '논문', short: 'Reich·Shukron 2011', t: 'Reich·Shukron (2011). The Date of the Siloam Tunnel Reconsidered. Tel Aviv 38(2): 147–157', u: 'https://cris.haifa.ac.il/en/publications/the-date-of-the-siloam-tunnel-reconsidered/', ul: '요약'},
+      {id: 'frumkin2006', kind: '논문', short: 'Frumkin·Shimron 2006', t: 'Frumkin·Shimron (2006). Tunnel engineering in the Iron Age: Geoarchaeology of the Siloam Tunnel, Jerusalem. Journal of Archaeological Science 33(2): 227–237 · 요약만 봄(원문은 유료)', u: 'https://cris.huji.ac.il/en/publications/tunnel-engineering-in-the-iron-age-geoarchaeology-of-the-siloam-t/', ul: '요약'},
+      {id: 'sneh', kind: '논문', short: 'Sneh 외 2010', t: 'Sneh·Weinberger·Shalev (2010). The Why, How, and When of the Siloam Tunnel Reevaluated. BASOR(미국 동방학회 회보) 359: 57–65 · 권·쪽은 Maeir·Chadwick 해설의 주석으로 확인'},
+      {id: 'zeb', kind: '백과', short: 'Zondervan 성경 백과', t: '『Zondervan Encyclopedia of the Bible』 「Siloam」(직선거리 1,090피트, 실제로 판 길이 1,750피트) · 바이블게이트웨이', u: 'https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Siloam', ul: '백과'},
+      {id: 'shimron2011', kind: '논문', short: 'Shimron·Frumkin 2011', t: 'Shimron·Frumkin (2011). The Why, How and When of the Siloam Tunnel Reevaluated: A Reply to Sneh, Weinberger, and Shalev. BASOR 364: 53–60', u: 'https://cris.huji.ac.il/en/publications/the-why-how-and-when-of-the-siloam-tunnel-reevaluated-a-reply-to-/', ul: '요약'},
+      {id: 'rs2010', kind: '논문', short: 'Rendsburg·Schniedewind', t: 'Rendsburg·Schniedewind (2010). The Siloam Tunnel Inscription: Historical and Linguistic Perspectives. Israel Exploration Journal 60', u: 'https://jewishstudies.rutgers.edu/images/documents/faculty/Rendsburg/IEJ_Siloam.pdf', ul: 'PDF'},
+      {id: 'maeir', kind: '해설', short: 'Maeir·Chadwick 해설', t: 'Maeir·Chadwick. Regarding Recent Suggestions Redating the Siloam Tunnel. Bible History Daily(미국 성서고고학회)', u: 'https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/regarding-recent-suggestions-redating-the-siloam-tunnel/', ul: '글'},
+      {id: 'cubit', kind: '백과', short: '규빗', t: '위키백과 「Cubit」(규빗 길이)', u: 'https://en.wikipedia.org/wiki/Cubit', ul: '위키백과(영어)'},
+      {id: 'cod', kind: '해설', short: '다윗성 국립공원', t: 'City of David(다윗성 국립공원) 누리집, 실로암 비문 설명', u: 'https://cityofdavid.org.il/en/?p=50517', ul: '글'},
+      {id: 'wikitunnel', kind: '백과', short: '위키백과 실로암 터널', t: '위키백과 「Siloam tunnel」(길이·높이 차이)', u: 'https://en.wikipedia.org/wiki/Siloam_tunnel', ul: '위키백과(영어)'},
+      {id: 'wh', kind: '해설', short: 'World History', t: 'World History Encyclopedia, 「The Siloam Inscription from Jerusalem」', u: 'https://www.worldhistory.org/image/8766/the-siloam-inscription-from-jerusalem/', ul: '글'},
+      {id: 'basx', kind: '해설', short: 'BAS 터널 다시 보기', t: 'Bible History Daily(미국 성서고고학회), 「Hezekiah\'s Tunnel Reexamined」', u: 'https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/hezekiahs-tunnel-reexamined/', ul: '글'},
+      {id: 'mfa', kind: '해설', short: '이스라엘 외교부', t: '이스라엘 외교부, 「Jerusalem – Water Systems of Biblical Times」', u: 'https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Jerusalem%20-%20Water%20Systems%20of%20Biblical%20Times.aspx', ul: '글'},
+      {id: 'john', kind: '성경', short: '요한복음 9:7', t: '요한복음 9:7 (개역한글)'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '아직 전공자 검토를 받지 않았어요. 검토를 받으면 검토한 분과 날짜를 여기에 적고, 고친 곳도 함께 남겨요.'}
+  },
+  {
+    id: 'murex', kick: '고고과학관', title: '뿔고둥 보라색', meta: '사도행전 16장 · 지중해 바닷가',
+    line: '하얀 고둥 즙이 햇빛을 받아 보라색이 되기까지.',
+    audio: 'media/murex-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v1: {type: 'video', src: 'media/murex-01.mp4', poster: 'media/murex-01.webp', ai: true},
+      v2: {type: 'video', src: 'media/murex-02.mp4', poster: 'media/murex-02.webp', ai: true},
+      p3: {type: 'img', src: 'media/murex-03.jpg', tag: '실제 사진'},
+      v4: {type: 'video', src: 'media/murex-04.mp4', poster: 'media/murex-04.webp', ai: true},
+      p5: {type: 'img', src: 'media/murex-05.jpg', tag: '실제 사진'},
+      p6: {type: 'img', src: 'media/murex-06.jpg', tag: '실제 사진'},
+      v78: {type: 'video', src: 'media/murex-0708.mp4', poster: 'media/murex-0708.webp', ai: true, rate: 0.92},
+      v9: {type: 'video', src: 'media/murex-09.mp4', poster: 'media/murex-09.webp', ai: true}
+    },
+    beats: [
+      {m: 'v1', d: 6, g: 1, t: '바다 고둥에서 나온 하얀 즙이 햇빛을 받으면, 무슨 색이 될까요?'},
+      {m: 'v2', d: 7.5, g: 2, t: '노란색, 초록색을 거쳐 짙은 보라색이 돼요. 실제로는 햇빛 아래서 몇 분에 걸쳐 바뀌어요.'},
+      {m: 'p3', d: 7, g: 3, fit: 'contain', k: 1.05, t: '이 즙을 내던 고둥 가운데 하나, 줄무늬뿔고둥이에요. 길이는 4~10cm쯤이에요.'},
+      {m: 'v4', d: 8, g: 4, t: '따뜻한 독에 며칠 삭혀 녹인 염료에 양털을 담갔다 꺼내면, 공기를 만나 보라색으로 물들어요.'},
+      {m: 'p5', d: 7, g: 5, fit: 'contain', k: 1.04, t: '1909년 한 화학자가 고둥 1만 2천 마리에서 얻은 순수한 염료는 1.4g이었어요.'},
+      {m: 'p6', d: 7.5, g: 6, f: [55, 42], z: 1.25, k: 1.07, t: '3,000년 가까이 된 고둥 껍데기예요. 옆의 질그릇 조각에는 그때 묻은 보라색이 아직 남아 있어요.'},
+      {m: 'v78', d: 7, g: 7, verse: true, t: '두아디라 성의 자주 장사로서 하나님을 공경하는 루디아라 하는 한 여자가 들었는데…', ref: '사도행전 16장 14절 · 개역한글'},
+      {m: 'v78', d: 6, g: 8, t: '성경은 루디아를 ‘자주 장사’라고만 소개해요. 무엇으로 물들였는지는 나오지 않아요.'},
+      {m: 'v9', d: 7, q: true, t: '내 곁의 귀한 것에는, 보이지 않는 손길이 얼마나 들어 있을까요?'}
+    ],
+    sum: '옛 지중해 사람들이 가장 귀하게 여긴 보라색 염료는 바다에 사는 뿔고둥에서 얻었어요. 고둥의 하얀 즙은 햇빛을 받아 보라색이 돼요. 고둥 한 마리에서 나오는 양이 아주 적어서, 옷감을 물들이려면 수많은 고둥이 필요했어요. 사도행전에는 두아디라에서 온 ‘자주 장사’ 루디아가 나와요.',
+    links: [{l: '고고과학관에서 그림으로 보기 · 직접 물들여 보기', u: 'https://christculture.net/exhibit/murex.html'}, {l: '사도행전 16장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/ACT/16'}],
+    refs: '성경: 사도행전 16:14–15, 40 · 출애굽기 26:1 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 사진: 줄무늬뿔고둥 · H. Zell · CC BY-SA 3.0 / 세 가지 고둥과 물들인 천(오스트리아 빈 자연사박물관 전시) · U.Name.Me(사진)·TeKaBe(보정) · CC BY-SA 4.0 / 철기 시대 뿔고둥 껍데기와 질그릇 조각 · Aaadir · CC0 · 모두 위키미디어 공용 · 사진은 화면에 맞게 잘라 썼어요.',
+    facts: [
+      {t: '이스라엘 남쪽 사막의 팀나 골짜기, 3,000년쯤 전 구리를 녹이던 일터에서 고둥 염료로 물들인 천 조각이 나왔어요. 기원전 1000년 무렵의 것으로, 고둥이 사는 바다에서 300km 넘게 떨어진 곳이에요.', s: ['timna', 'tau']},
+      {t: '고둥 즙이 색을 바꾸는 동안 마늘 같은 고약한 냄새가 나요. 1세기의 지리학자 스트라본은 염색 일터가 많은 두로를 두고, 살기에는 불편하지만 그 솜씨 덕에 도시가 부유해졌다고 적었어요.', s: ['cooksey', 'strabo16']},
+      {t: '고둥 보라색 염료는 청바지 색을 내는 인디고와 아주 닮은 물질이에요. 다른 점은 ‘브로민’이라는 원자가 두 개 붙어 있다는 거예요. 녹인 염료를 햇빛에 두면 브로민이 떨어져 나가, 줄무늬뿔고둥 염료는 붉은 보라 대신 푸른 보라나 파란색이 돼요.', s: ['cooksey', 'tekhelet']},
+      {t: '출애굽기에 나오는 ‘청색’과 ‘자색’은 히브리 말로 ‘테켈렛’과 ‘아르가만’이에요. 많은 학자들이 두 색 모두 바다 고둥 염료였다고 봐요. 정확히 어떤 빛깔이었는지는 아직 다 밝혀지지 않았어요.', s: ['exod', 'timna']},
+      {t: '루디아의 고향 두아디라(지금의 튀르키예 서부)에서는 ‘염색공들’이 돈을 모아 세운 동상 받침돌이 여럿 나왔어요. 그 가운데 하나는 서기 50년 무렵, 루디아와 같은 시대의 것이에요.', s: ['agrw']},
+      {t: '자주색은 식물 뿌리로도 비슷하게 낼 수 있었어요. 스트라본은 같은 소아시아의 히에라볼리에서 ‘뿌리’로 물들인 양털이 바다 자주색에 견줄 만하다고 적었어요. 그래서 루디아가 판 옷감이 무엇으로 물들인 것이었는지는 학자마다 생각이 달라요.', s: ['strabo13']},
+      {t: '루디아와 그 집 사람들은 빌립보에서 바울의 말을 듣고 믿게 됐고, 루디아는 바울 일행을 자기 집에 머물게 했어요. 나중에 감옥에서 풀려난 바울과 실라도 루디아의 집에 들렀어요.', s: ['acts']}
+    ],
+    basis: [
+      {g: 1, q: '바다 고둥에서 나온 하얀 즙이 햇빛을 받으면, 무슨 색이 될까요?', s: ['cooksey', 'benk2013'],
+       t: '보라색 염료를 얻던 고둥은 지중해 바닷가 바위에 사는 뿔고둥 무리예요. 몸속의 작은 분비샘에 염료의 재료가 들어 있고, 여기서 나오는 즙은 처음에 하얘요. 1685년 콜(William Cole)이 이 즙이 햇빛을 받아 색이 바뀌는 모습을 지켜보고 기록으로 남겼어요. 화면의 고둥과 바위는 AI 상상도예요.'},
+      {g: 2, q: '노란색, 초록색을 거쳐 짙은 보라색이 돼요. 실제로는 햇빛 아래서 몇 분에 걸쳐 바뀌어요.', s: ['cooksey', 'benk2001', 'benk2013'],
+       t: '콜의 기록과 오늘날 연구를 따르면, 즙은 햇빛을 받아 노르스름한 색과 초록색, 파란색을 거쳐 보라색이 되고, 햇빛이 셀수록 빨리 바뀌어요. 자막에서는 파란 단계를 줄여 적었어요. 마지막 단계에서 햇빛이 물질을 쪼개 보라색 염료(6,6′-디브로모인디고)가 생겨요. 햇빛 없이 공기만으로 생기는 길도 있어요. 화면은 몇 분 동안의 변화를 8초 안팎으로 줄인 AI 상상도라, 색과 빠르기가 실제와 다를 수 있어요.'},
+      {g: 3, q: '이 즙을 내던 고둥 가운데 하나, 줄무늬뿔고둥이에요. 길이는 4~10cm쯤이에요.', s: ['hexwiki', 'tyrian', 'ph3', 'ccby3'],
+       t: '줄무늬뿔고둥(학명 헥사플렉스 트룽쿨루스)은 보라색 염료를 얻던 고둥 가운데 하나예요. 다른 둘은 볼리누스 브란다리스와 스트라모니타 하이마스토마예요. 껍데기 길이 4~10cm는 영어 위키백과를 따랐어요. 화면의 사진은 H. Zell이 찍은 껍데기 사진이에요(CC BY-SA 3.0, 위키미디어 공용). 흰 바탕을 조금 잘라 냈고, 고친 사진도 같은 조건으로 써요.'},
+      {g: 4, q: '따뜻한 독에 며칠 삭혀 녹인 염료에 양털을 담갔다 꺼내면, 공기를 만나 보라색으로 물들어요.', s: ['timna', 'cooksey'],
+       t: '보라색 염료는 물에 녹지 않아 그대로는 털실 속으로 들어가지 못해요. 그래서 따뜻한 알칼리 물이 담긴 독에서 며칠 삭혀 물에 녹는 모양으로 바꾼 뒤 양털을 담갔어요. 꺼낸 양털은 공기를 만나 다시 보라색으로 굳으며 털실 속에 자리를 잡아요. 50℃쯤에서 오래 삭히는 방법으로 다시 만들어 본 연구도 있어요. 녹은 염료의 빛깔(누런 연둣빛)은 원문과 한 번 더 대조하려고 해요. 바닷가 일터의 모습과 손, 소매는 AI 상상도예요.'},
+      {g: 5, q: '1909년 한 화학자가 고둥 1만 2천 마리에서 얻은 순수한 염료는 1.4g이었어요.', s: ['wolk', 'benk2013', 'ph5', 'ccby4'],
+       t: '고둥 한 마리에서 나오는 양이 아주 적어서, 옷감을 물들이려면 수많은 고둥이 필요했어요. 1909년 독일의 화학자 파울 프리들랜더가 이 염료가 어떤 물질인지 밝히려고 바다 고둥 1만 2천 마리를 모아, 순수한 염료 1.4g을 얻었어요. 100원짜리 동전 하나 무게의 4분의 1쯤이에요. 화면의 사진은 오스트리아 빈 자연사박물관의 전시를 U.Name.Me가 찍고 TeKaBe가 천 색을 밝게 보정한 판이에요(CC BY-SA 4.0, 위키미디어 공용). 아래쪽에 잘려 있던 설명판 조각을 덜어 냈어요. 설명판에는 고둥마다 낸 빛깔이 붉은 보라, 푸른 보라, 짙은 빨강으로 달랐다고 적혀 있어요.'},
+      {g: 6, q: '3,000년 가까이 된 고둥 껍데기예요. 옆의 질그릇 조각에는 그때 묻은 보라색이 아직 남아 있어요.', s: ['ph6', 'hexwiki'],
+       t: '사진 속 설명판에는 철기 시대 2기(기원전 10~7세기)의 뿔고둥 껍데기이고, 이스라엘 고대유물청(IAA)이 빌려준 것이라고 적혀 있어요. 지금부터 2,600~3,000년쯤 전이에요. 영어 위키백과는 이 사진을 고둥 껍데기와 보라색이 남은 그릇 조각으로 소개해요. 그릇 조각 겉에 점점이 보이는 보랏빛이 그 자국이에요. 어디서 나왔는지와 어느 박물관 전시인지는 아직 확인하지 못했어요. 사진: Aaadir, CC0, 위키미디어 공용. 오른쪽 그릇 조각 둘레만 잘라 썼어요.'},
+      {g: 7, q: '두아디라 성의 자주 장사로서 하나님을 공경하는 루디아라 하는 한 여자가 들었는데… (사도행전 16:14)', s: ['acts'],
+       t: '개역한글 사도행전 16장 14절 앞부분이에요. 사이트 66권 서가의 본문과 대조했어요. 뒤에는 ‘주께서 그 마음을 열어 바울의 말을 청종하게 하신지라’가 이어져요.'},
+      {g: 8, q: '성경은 루디아를 ‘자주 장사’라고만 소개해요. 무엇으로 물들였는지는 나오지 않아요.', s: ['acts', 'agrw', 'strabo13'],
+       t: '‘자주 장사’는 그리스 말 ‘포르퓌로폴리스’(자주 옷감을 파는 사람)를 옮긴 말이에요. 바다 고둥 염료였는지 식물 염료였는지 성경은 말하지 않아요. 같은 소아시아에서 식물 뿌리로도 비슷한 자주색을 냈다는 기록(스트라본)이 있어서, 학자마다 생각이 달라요. 화면의 돌방과 옷감은 AI 상상도이고, 루디아의 가게를 그린 것은 아니에요.'}
+    ],
+    ai: '영상은 셋째·다섯째·여섯째 자막(실제 사진)만 빼고 모두 AI 상상도예요. 고둥의 생김새, 즙의 색이 바뀌는 차례, 염료 독과 양털, 개어 쌓은 옷감은 자료를 참고했지만, 바닷가 일터의 모습과 손·소매, 방의 생김새는 상상이에요. 몇 분 걸리는 색 변화를 8초 안팎으로 줄였고, 실제 색과 빠르기는 다를 수 있어요. 소리도 영상과 함께 AI가 만든 소리예요(일곱째·여덟째 자막의 새소리 포함). 실제 사진이 나오는 동안에는 소리를 비웠어요.',
+    sources: [
+      {id: 'acts', kind: '성경', short: '사도행전 16장', t: '사도행전 16:14–15, 40 (개역한글)'},
+      {id: 'exod', kind: '성경', short: '출애굽기 26:1', t: '출애굽기 26:1 (개역한글) · ‘청색 자색 홍색실’'},
+      {id: 'timna', kind: '논문', short: 'Sukenik 외 2021', t: 'Sukenik 외 (2021). Early evidence of royal purple dyed textile from Timna Valley (Israel). PLOS ONE 16(1): e0245897', u: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245897', ul: '논문'},
+      {id: 'tau', kind: '기관', short: '텔아비브대 보도자료', t: '텔아비브대학교 보도자료(2021), 「A Glimpse into the Wardrobes of King David and King Solomon」', u: 'https://english.tau.ac.il/node/2740', ul: '글'},
+      {id: 'cooksey', kind: '논문', short: 'Cooksey 2001', t: 'Cooksey (2001). Tyrian Purple: 6,6′-Dibromoindigo and Related Compounds. Molecules 6(9): 736–769', u: 'https://www.doi.org/10.3390/60900736', ul: '논문'},
+      {id: 'benk2001', kind: '논문', short: 'Benkendorff 외 2001', t: 'Benkendorff·Bremner·Davis (2001). Indole Derivatives from the Egg Masses of Muricid Molluscs. Molecules 6(2): 70–78', u: 'https://www.mdpi.com/1420-3049/6/2/70', ul: '논문'},
+      {id: 'benk2013', kind: '논문', short: 'Benkendorff 2013', t: 'Benkendorff (2013). Natural Product Research in the Australian Marine Invertebrate Dicathais orbita. Marine Drugs 11(4): 1370–1398', u: 'https://www.mdpi.com/1660-3397/11/4/1370', ul: '논문'},
+      {id: 'wolk', kind: '논문', short: 'Wolk·Frimer 2010', t: 'Wolk·Frimer (2010). Preparation of Tyrian Purple (6,6′-Dibromoindigo): Past and Present. Molecules 15(8): 5473–5508', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6264235', ul: '논문'},
+      {id: 'strabo16', kind: '옛 책', short: '스트라본 16.2.23', t: '스트라본 『지리지』 16.2.23(두로) · H. L. Jones 영어 번역', u: 'https://www.livius.org/sources/content/strabo-of-amasia/tyre/', ul: 'Livius'},
+      {id: 'strabo13', kind: '옛 책', short: '스트라본 13.4.14', t: '스트라본 『지리지』 13.4.14(히에라볼리)', u: 'https://textbase.scriptorium.ro/strabo/the_geography_of_strabo/asia_4/chapter_iv/14', ul: '본문'},
+      {id: 'agrw', kind: '비문', short: '두아디라 염색공 비문', t: 'P. A. Harland, Associations in the Greco-Roman World, AGRW 129(TAM V 972), 「Honors by Dyers for a Priestess of the Augusti (ca. 50 CE)」', u: 'https://philipharland.com/greco-roman-associations/?p=210', ul: '글'},
+      {id: 'tekhelet', kind: '백과', short: '위키백과 테켈렛', t: '위키백과 「Tekhelet」(햇빛과 푸른빛, 오토 엘스너)', u: 'https://en.wikipedia.org/wiki/Tekhelet', ul: '위키백과(영어)'},
+      {id: 'tyrian', kind: '백과', short: '위키백과 티리언 퍼플', t: '위키백과 「Tyrian purple」(염료를 얻던 고둥)', u: 'https://en.wikipedia.org/wiki/Tyrian_purple', ul: '위키백과(영어)'},
+      {id: 'hexwiki', kind: '백과', short: '위키백과 줄무늬뿔고둥', t: '위키백과 「Hexaplex trunculus」(껍데기 길이, 사진 설명)', u: 'https://en.wikipedia.org/wiki/Hexaplex_trunculus', ul: '위키백과(영어)'},
+      {id: 'ph3', kind: '사진', short: '줄무늬뿔고둥 사진', t: 'H. Zell, 「Hexaplex trunculus 01」 · CC BY-SA 3.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Hexaplex_trunculus_01.JPG', ul: '위키미디어 공용'},
+      {id: 'ph5', kind: '사진', short: '빈 자연사박물관 전시 사진', t: 'U.Name.Me(사진)·TeKaBe(보정), 「Purple Purpur (retouched)」 · CC BY-SA 4.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Purple_Purpur_(retouched).jpg', ul: '위키미디어 공용'},
+      {id: 'ph6', kind: '사진', short: '철기 시대 껍데기 사진', t: 'Aaadir, 철기 시대 2기 뿔고둥 껍데기와 질그릇 조각(파일 이름은 히브리어) · CC0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:%D7%A7%D7%95%D7%A0%D7%9B%D7%99%D7%95%D7%AA_%D7%90%D7%A8%D7%92%D7%9E%D7%95%D7%A0%D7%99%D7%9D_%D7%9E%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%94%D7%91%D7%A8%D7%96%D7%9C_II_(%D7%9E%D7%90%D7%95%D7%AA_7-10_%D7%9C%D7%A4%D7%A0%D7%94%22%D7%A1).jpg', ul: '위키미디어 공용'},
+      {id: 'ccby3', kind: '사용 조건', short: 'CC BY-SA 3.0', t: '크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0', u: 'https://creativecommons.org/licenses/by-sa/3.0/deed.ko', ul: '조건 보기'},
+      {id: 'ccby4', kind: '사용 조건', short: 'CC BY-SA 4.0', t: '크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0', u: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ko', ul: '조건 보기'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 녹은 염료의 빛깔(누런 연둣빛)과 철기 시대 사진의 출토지·소장처는 아직 확인하는 중이에요.'}
+  },
+  {
+    id: 'wineskin', kick: '고고과학관', title: '새 포도주와 가죽 부대', meta: '마태복음 9장 · 1세기 이스라엘',
+    line: '새 포도주는 아직 살아 있어서, 늘어날 여유가 있는 그릇이 필요했어요.',
+    audio: 'media/wineskin-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v1: {type: 'video', src: 'media/wineskin-01.mp4', poster: 'media/wineskin-01.webp', ai: true},
+      p2: {type: 'img', src: 'media/wineskin-02.jpg', tag: '실제 사진'},
+      p3: {type: 'img', src: 'media/wineskin-03.jpg', tag: '실제 사진'},
+      v4: {type: 'video', src: 'media/wineskin-04.mp4', poster: 'media/wineskin-04.webp', ai: true},
+      v5: {type: 'video', src: 'media/wineskin-05.mp4', poster: 'media/wineskin-05.webp', ai: true},
+      v67: {type: 'video', src: 'media/wineskin-0607.mp4', poster: 'media/wineskin-0607.webp', ai: true, rate: 0.9333},
+      v89: {type: 'video', src: 'media/wineskin-0809.mp4', poster: 'media/wineskin-0809.webp', ai: true}
+    },
+    beats: [
+      {m: 'v1', d: 6, g: 1, t: '예수님은 새 포도주는 새 부대에 넣으라고 하셨어요. 왜 그래야 했을까요?'},
+      {m: 'p2', d: 7, g: 2, fit: 'contain', k: 1.05, t: '1,900년 가까이 된 진짜 가죽 물부대예요. 염소나 양 가죽을 통째로 벗겨 만들었어요.'},
+      {m: 'p3', d: 7, g: 3, f: [55, 40], z: 1, k: 1.06, t: '2,500년 전 페르시아 왕궁 벽에 새긴 사람이에요. 염소 가죽 부대를 메고 있어요.'},
+      {m: 'v4', d: 6.5, g: 4, t: '포도 껍질에 사는 효모가 즙의 단맛을 먹고, 알코올과 가스를 내놓아요.'},
+      {m: 'v5', d: 6.5, g: 5, t: '새 가죽은 부드러워서, 새 포도주가 가스를 내도 조금씩 늘어나며 버텨요.'},
+      {m: 'v67', d: 6, g: 6, t: '오래 쓴 가죽은 마르고 굳어서 더 늘어나지 못하고, 결국 갈라져요.'},
+      {m: 'v67', d: 9, g: 7, verse: true, t: '새 포도주를 낡은 가죽 부대에 넣지 아니하나니 그렇게 하면 부대가 터져 포도주도 쏟아지고 부대도 버리게 됨이라', ref: '마태복음 9장 17절 · 개역한글'},
+      {m: 'v89', d: 5, g: 8, verse: true, t: '새 포도주는 새 부대에 넣어야 둘이 다 보전되느니라', ref: '마태복음 9장 17절 · 개역한글'},
+      {m: 'v89', d: 7, q: true, t: '새것을 담으려면 그릇도 새로워야 한다면, 나에게 필요한 새 부대는 무엇일까요?'}
+    ],
+    sum: '예수님은 ‘새 포도주는 새 부대에 넣어야 둘이 다 보전된다’고 말씀하셨어요. 그 시절 가죽 부대는 물과 포도주를 담아 나르던 살림살이였어요. 아직 다 익지 않은 새 포도주는 가스를 내요. 새 가죽은 늘어나며 버티지만, 오래 써서 마르고 굳은 가죽은 갈라져요.',
+    links: [{l: '고고과학관에서 그림으로 보기 · 직접 끈 묶고 기다려 보기', u: 'https://christculture.net/exhibit/wineskin.html'}, {l: '마태복음 9장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/MAT/9'}],
+    refs: '성경: 마태복음 9:14–17 · 마가복음 2:22 · 누가복음 5:37–39 · 욥기 32:18–19 · 여호수아 9:4, 13 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 사진: ‘편지의 동굴’ 가죽 물부대(이스라엘 박물관) · Gary Todd · CC0 / 가죽 부대를 나르는 사람(페르세폴리스 부조, 리옹 미술관) · Marie-Lan Nguyen · CC BY 2.5 · 모두 위키미디어 공용 · 사진은 화면에 맞게 자르거나 줄여 썼어요.',
+    facts: [
+      {t: '‘편지의 동굴’에서는 바르 코크바의 편지 묶음이 가죽 물부대 속에 담긴 채 발견됐어요. 가죽 물부대는 물을 나르는 데만 쓰인 게 아니었어요.', s: ['cave', 'ilm']},
+      {t: '2019년 이스라엘 연구진은 옛 발효 음료 토기의 아주 작은 구멍 속에서 살아 있는 효모를 찾아냈어요. 그 효모를 되살려 맥주와 벌꿀술을 빚어 보기도 했는데, 그 가운데에는 5,000년쯤 된 토기도 있었어요.', s: ['aouizerat', 'phys']},
+      {t: '꽉 막힌 그릇 안에서 발효 가스는 생각보다 세게 밀어요. 오늘날 샴페인은 병 속에서 한 번 더 발효시키는데, 병 속 압력이 바깥 공기의 대여섯 배까지 올라가요. 옛 가죽 부대 속 포도주가 이만큼 세게 밀었다는 뜻은 아니에요.', s: ['oxford', 'umc']},
+      {t: '욥기에는 ‘새 가죽 부대가 터지게 됨 같구나’라는 말이 나와요. 숨구멍 없이 꽉 막아 두면 새 부대도 터질 만큼 부풀 수 있다는 거예요. 엘리후라는 젊은이가 할 말이 가득 차 터질 것 같은 마음을 빗댄 말이에요.', s: ['job', 'fausset']},
+      {t: '여호수아서에는 기브온 사람들이 먼 나라에서 온 것처럼 꾸미려고, 해어지고 찢어져서 기운 가죽 포도주 부대를 나귀에 싣고 왔다는 이야기가 나와요. 오래 쓴 부대는 그렇게 기워 썼어요.', s: ['josh']},
+      {t: '130년쯤 전 예루살렘에서도 물장수가 통가죽 부대에 물을 담아 날랐어요. 그 모습을 찍어 색을 입힌 근대 인쇄 사진(포토크롬)이 미국 의회도서관에 남아 있어요.', s: ['loc', 'umkc']},
+      {t: '가죽은 대부분 콜라겐이라는 단백질 실이 촘촘히 얽혀 만들어져요. 옛 가죽 유물을 연구하는 보존과학에서는, 가죽이 오랜 세월 산과 산소에 시달리면 콜라겐이 끊어지고 약해져 뻣뻣하고 잘 부스러진다고 설명해요.', s: ['dickinson', 'larsen']}
+    ],
+    basis: [
+      {g: 1, q: '예수님은 새 포도주는 새 부대에 넣으라고 하셨어요. 왜 그래야 했을까요?', s: ['mat', 'luke5'],
+       t: '마태복음 9:17, 마가복음 2:22, 누가복음 5:37–38에 나오는 말씀이에요. 마태복음에서는 요한의 제자들이 금식에 대해 묻자 예수님이 답하시며 이 말씀을 하셨어요(9:14–17). 화면의 새 부대와 낡은 부대는 AI 상상도예요.'},
+      {g: 2, q: '1,900년 가까이 된 진짜 가죽 물부대예요. 염소나 양 가죽을 통째로 벗겨 만들었어요.', s: ['ilm', 'aic', 'cave', 'bt', 'fausset', 'isbe', 'ph2'],
+       t: '사해 서쪽 골짜기 높은 절벽의 ‘편지의 동굴’에서 나온 가죽 물부대예요. 132–135년 무렵의 것으로, 지금은 예루살렘 이스라엘 박물관에 있어요. 메마르고 안정된 동굴이라 오래 남을 수 있었어요(박물관 보존 담당자들의 발표). 가죽 부대는 주로 염소나 양 한 마리의 가죽을 배를 가르지 않고 통째로 벗겨 무두질하고, 다리와 꼬리 쪽 구멍을 끈으로 묶고 목 쪽으로 넣고 따랐다고 성경 사전들이 설명해요. 사진: Gary Todd, CC0, 위키미디어 공용. 위아래를 조금 잘라 썼어요.'},
+      {g: 3, q: '2,500년 전 페르시아 왕궁 벽에 새긴 사람이에요. 염소 가죽 부대를 메고 있어요.', s: ['lyon', 'ph3', 'ccby25'],
+       t: '페르시아 페르세폴리스 왕궁의 큰 계단 벽에 새긴 시종 행렬 가운데 한 사람이에요. 기원전 5세기 초의 부조로, 지금은 프랑스 리옹 미술관에 있어요(소장 번호 B 1701). 미술관은 맥주나 포도주를 채운 염소 가죽 부대라고 설명해요. 사진으로는 부대를 어깨에 메고 부대 목을 손에 쥔 모습이에요. 사진: Marie-Lan Nguyen, CC BY 2.5, 위키미디어 공용. 화면에 맞게 줄여 썼어요.'},
+      {g: 4, q: '포도 껍질에 사는 효모가 즙의 단맛을 먹고, 알코올과 가스를 내놓아요.', s: ['exh'],
+       t: '포도 껍질에는 눈에 보이지 않는 효모가 붙어 살아서, 포도를 밟아 짠 즙은 그대로 두면 저절로 발효해요. 효모는 즙 속 당분을 먹고 알코올과 이산화탄소를 내놓아요. 처음 며칠은 거품이 세차게 일다가 차츰 잦아들지만, 다 익지 않은 새 포도주는 남은 단맛으로 가스를 조금씩 더 내요. 양조학의 기본 사실이에요. 화면의 포도즙 틀과 거품은 AI 상상도예요.'},
+      {g: 5, q: '새 가죽은 부드러워서, 새 포도주가 가스를 내도 조금씩 늘어나며 버텨요.', s: ['exh', 'dickinson'],
+       t: '가죽은 대부분 콜라겐이라는 단백질 실이 얽혀 만들어져요. 새로 무두질한 가죽은 부드러워서, 안에서 밀면 조금씩 늘어나며 힘을 받아 줘요. 화면은 AI 상상도이고, 실제로 얼마나 늘어나는지를 잰 값은 아니에요.'},
+      {g: 6, q: '오래 쓴 가죽은 마르고 굳어서 더 늘어나지 못하고, 결국 갈라져요.', s: ['dickinson', 'jalca', 'larsen'],
+       t: '오래 쓴 가죽은 마르고 굳어서 더 늘어날 여유가 없어요. 옛 가죽 유물을 연구하는 보존과학에서도, 가죽이 오랜 세월 산과 산소에 시달리면 콜라겐이 끊어지고 약해져 뻣뻣하고 잘 부스러진다고 설명해요. 다만 이 연구들은 박물관의 옛 가죽을 다룬 것이라, 옛 포도주 부대에도 꼭 같은지는 더 확인해야 해요. 화면에서 갈라진 틈으로 나오는 포도주는 거품으로만 그렸어요(AI 상상도).'},
+      {g: 7, q: '새 포도주를 낡은 가죽 부대에 넣지 아니하나니 그렇게 하면 부대가 터져 포도주도 쏟아지고 부대도 버리게 됨이라 (마태복음 9:17)', s: ['mat'],
+       t: '개역한글 마태복음 9장 17절 앞부분이에요. 사이트 66권 서가의 본문과 대조했어요. 마가복음 2:22와 누가복음 5:37–38에도 같은 말씀이 있어요.'},
+      {g: 8, q: '새 포도주는 새 부대에 넣어야 둘이 다 보전되느니라 (마태복음 9:17)', s: ['mat', 'luke5'],
+       t: '같은 절의 뒷부분이에요. 누가복음은 이어서 ‘묵은 포도주를 마시고 새 것을 원하는 자가 없나니 이는 묵은 것이 좋다 함이니라’(5:39)라는 말씀도 전해요.'}
+    ],
+    ai: '영상은 둘째·셋째 자막(실제 사진)만 빼고 모두 AI 상상도예요. 가죽 부대의 생김새는 ‘편지의 동굴’ 유물을 참고했어요(털 없는 매끈한 가죽, 목과 다리 쪽을 끈으로 묶음). 바깥 털을 남겼는지는 자료마다 달라서 털은 그리지 않았어요. 돌방, 포도즙 틀, 부대가 갈라지는 모습은 원리를 보여 주려는 상상이에요. 갈라진 부대에서 나오는 포도주는 아이들도 보기 편하게 거품으로만 그렸어요. 소리도 영상과 함께 AI가 만든 소리이고, 실제 사진이 나오는 동안에는 소리를 비웠어요.',
+    sources: [
+      {id: 'mat', kind: '성경', short: '마태복음 9:14–17', t: '마태복음 9:14–17 (개역한글) · 같은 말씀: 마가복음 2:22, 누가복음 5:37–38'},
+      {id: 'luke5', kind: '성경', short: '누가복음 5:37–39', t: '누가복음 5:37–39 (개역한글)'},
+      {id: 'job', kind: '성경', short: '욥기 32:18–19', t: '욥기 32:18–19 (개역한글)'},
+      {id: 'josh', kind: '성경', short: '여호수아 9:4, 13', t: '여호수아 9:4, 9:13 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '고고과학관 전시', t: '처음 만나는 기독교 문화 · 고고과학관 「새 포도주와 가죽 부대」(검수 보기에 근거와 상태를 적어 둠)', u: 'https://christculture.net/exhibit/wineskin.html', ul: '전시'},
+      {id: 'bt', kind: '사전', short: 'BiblicalTraining', t: 'BiblicalTraining Library, 「Wineskins」', u: 'https://www.biblicaltraining.org/library/wineskins', ul: '글'},
+      {id: 'fausset', kind: '사전', short: 'Fausset 인용 사전', t: 'Bible Dictionary of Animals, Plants and other Objects(Fausset 인용), 「Wineskin」', u: 'https://www.studylight.org/dictionaries/eng/apo/w/wineskin.html', ul: '글'},
+      {id: 'isbe', kind: '사전', short: 'ISBE(1915)', t: 'International Standard Bible Encyclopedia(1915), 「Wine-Skins」', u: 'https://www.studylight.org/encyclopedias/eng/isb/w/wine-skins.html', ul: '글'},
+      {id: 'ilm', kind: '기관', short: '이스라엘 박물관 보존 발표', t: '이스라엘 박물관 보존 담당자 발표문(ICOM 이스라엘), ‘편지의 동굴’ 가죽 물부대 두 점', u: 'https://icom.org.il/sites/default/files/files/AIC%20presentation%20text%20-%20%D7%94%D7%93%D7%A1%20%D7%A1%D7%A8%D7%99%20%D7%95%D7%A2%D7%99%D7%A8%D7%99%D7%AA%20%D7%9C%D7%91%20%D7%91%D7%99%D7%99%D7%98.pdf', ul: 'PDF'},
+      {id: 'aic', kind: '논문', short: 'Lev Beyth 외 (AIC)', t: 'Lev Beyth 외, 「The tell-tale conservation of two 2,000 year old leather water skins」, AIC Objects Specialty Group Postprints 25', u: 'https://resources.culturalheritage.org/osg-postprints/v25/beyth/', ul: '글'},
+      {id: 'cave', kind: '백과', short: '위키백과 편지의 동굴', t: '위키백과 「Cave of Letters」', u: 'https://en.wikipedia.org/wiki/Cave_of_Letters', ul: '위키백과(영어)'},
+      {id: 'lyon', kind: '소장 기록', short: '리옹 미술관', t: '리옹 미술관, 「Man carrying a goatskin」(Inv. B 1701)', u: 'https://www.mba-lyon.fr/en/fiche-oeuvre/man-carrying-goatskin', ul: '소장 기록'},
+      {id: 'oxford', kind: '사전', short: '옥스퍼드 와인 사전', t: 'The Oxford Companion to Wine, 「second fermentation」', u: 'https://app.ckbk.com/reference/wine05383c19s001e277e002e003/second-fermentation', ul: '글'},
+      {id: 'umc', kind: '기관', short: '샴페인 생산자 협회', t: 'Maisons de Champagne(UMC), 「Tirage or bottling the blended wine」', u: 'https://maisons-champagne.com/en/appellation/stages-in-winemaking/from-grape-must-to-still-wines/article/tirage-or-bottling-the-blended-wine', ul: '글'},
+      {id: 'dickinson', kind: '논문', short: 'Dickinson·High 2022', t: 'Dickinson·High (2022). The use of infrared spectroscopy and chemometrics to investigate deterioration in vegetable tanned leather. Heritage Science 10:65', u: 'https://link.springer.com/10.1186/s40494-022-00690-w', ul: '논문'},
+      {id: 'jalca', kind: '논문', short: 'Koochakzaei 외 2022', t: 'Koochakzaei·Mallakpour·Ahmadi (2022). Hybrid formulations for the treatment of acid degradation in historic vegetable-tanned leathers. JALCA 117(8): 330', u: 'https://journals.uc.edu/index.php/JALCA/article/download/5983/4844/7705', ul: 'PDF'},
+      {id: 'larsen', kind: '논문', short: 'Larsen 2008', t: 'Larsen (2008). The Chemical Degradation of Leather. CHIMIA 62: 899', u: 'https://doaj.org/article/e971bf291303472d890fa1c6cf942b16', ul: '논문'},
+      {id: 'aouizerat', kind: '논문', short: 'Aouizerat 외 2019', t: 'Aouizerat 외 (2019). Isolation and Characterization of Live Yeast Cells from Ancient Vessels as a Tool in Bio-Archaeology. mBio 10(2): e00388-19', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6495373', ul: '논문'},
+      {id: 'phys', kind: '기사', short: 'Phys.org(AP) 2019', t: 'Ben Zion, 「Israeli scientists brew beer with revived ancient yeasts」, phys.org(AP), 2019. 5. 22.', u: 'https://phys.org/news/2019-05-israeli-scientists-brew-beer-revived.pdf', ul: '기사'},
+      {id: 'loc', kind: '사진', short: '예루살렘 물장수 사진', t: '「Waterskin (Library of Congress) 1890-1900」 · 미국 의회도서관 소장(찍은 사람 모름) · 위키미디어 공용(화면에는 쓰지 않음)', u: 'https://commons.wikimedia.org/wiki/File:Waterskin_(Library_of_Congress)_1890-1900.jpg', ul: '위키미디어 공용'},
+      {id: 'umkc', kind: '소장 기록', short: '미주리대 캔자스시티 도서관', t: 'University of Missouri–Kansas City Library, 「Porteur d’eau de Jerusalem」(Photochrom Zürich 15117)', u: 'https://digital.library.umkc.edu/node/50546', ul: '소장 기록'},
+      {id: 'ph2', kind: '사진', short: '편지의 동굴 물부대 사진', t: 'Gary Todd, 「Leather Waterskin, Cave of the Letters, Judean Desert, 132-135 AD」 · CC0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Leather_Waterskin,_Cave_of_the_Letters,_Judean_Desert,_132-135_AD_(28349539727).jpg', ul: '위키미디어 공용'},
+      {id: 'ph3', kind: '사진', short: '리옹 부조 사진', t: 'Marie-Lan Nguyen, 「Carrier of a goatskin flask MBA Lyon InvB1701」 · CC BY 2.5 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Carrier_of_a_goatskin_flask_MBA_Lyon_InvB1701.jpg', ul: '위키미디어 공용'},
+      {id: 'ccby25', kind: '사용 조건', short: 'CC BY 2.5', t: '크리에이티브 커먼즈 저작자표시 2.5', u: 'https://creativecommons.org/licenses/by/2.5/deed.ko', ul: '조건 보기'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 오래된 가죽이 약해지는 연구가 옛 포도주 부대에도 꼭 맞는지, ‘편지의 동굴’ 유물의 발굴 보고서 대조는 아직 확인하는 중이에요.'}
+  },
+  {
+    id: 'flatbread', kick: '고고과학관', title: '누룩 없는 납작빵', meta: '출애굽기 12장 · 이집트를 떠나던 밤',
+    line: '기다릴 수 없던 밤, 부풀지 않은 반죽으로 구운 빵.',
+    audio: 'media/flatbread-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v12: {type: 'video', src: 'media/flatbread-12.mp4', poster: 'media/flatbread-12.webp', ai: true},
+      p3: {type: 'img', src: 'media/flatbread-03.jpg', tag: '실제 사진'},
+      v4: {type: 'video', src: 'media/flatbread-04.mp4', poster: 'media/flatbread-04.webp', ai: true},
+      p5: {type: 'img', src: 'media/flatbread-05.jpg', tag: '실제 사진'},
+      v6: {type: 'video', src: 'media/flatbread-06.mp4', poster: 'media/flatbread-06.webp', ai: true},
+      p7: {type: 'img', src: 'media/flatbread-07.jpg', tag: '실제 사진'},
+      v8: {type: 'video', src: 'media/flatbread-08.mp4', poster: 'media/flatbread-08.webp', ai: true},
+      v9: {type: 'video', src: 'media/flatbread-09.mp4', poster: 'media/flatbread-09.webp', ai: true}
+    },
+    beats: [
+      {m: 'v12', d: 6, g: 1, t: '반죽이 부풀기까지는 몇 시간이 걸렸어요. 그런데 기다릴 수 없는 밤이었다면요?'},
+      {m: 'v12', d: 7, g: 2, verse: true, t: '백성이 발교되지 못한 반죽 담은 그릇을 옷에 싸서 어깨에 메니라', ref: '출애굽기 12장 34절 · 개역한글'},
+      {m: 'p3', d: 7, g: 3, fit: 'contain', k: 1.05, t: '3,500년쯤 된 진짜 빵이에요. 이집트 무덤 바구니에서 나왔는데, 두께가 1.5cm로 납작해요.'},
+      {m: 'v4', d: 7, g: 4, t: '파는 효모가 없던 때라, 전날 반죽에서 떼어 둔 시큼한 반죽 ‘누룩’을 섞었어요.'},
+      {m: 'p5', d: 6.5, g: 5, f: [50, 45], z: 1, k: 1.08, t: '누룩 속 빵 효모를 현미경으로 본 모습이에요. 작은 싹이 돋아 떨어지며 수가 늘어요.'},
+      {m: 'v6', d: 8, g: 6, t: '효모가 당을 먹고 내뿜는 기체가 반죽에 갇혀, 몇 시간에 걸쳐 부풀어요.'},
+      {m: 'p7', d: 7, g: 7, fit: 'contain', k: 1.05, t: '100년쯤 전 팔레스타인의 진흙 화덕 ‘타분’이에요. 바닥의 달군 자갈 위에 반죽을 올려 구웠어요.'},
+      {m: 'v8', d: 6, g: 8, t: '누룩 없이 얇게 펴서 뜨겁게 구우면, 몇 분 만에 익어요.'},
+      {m: 'v9', d: 7, q: true, t: '오늘 밤 급히 떠나야 한다면, 나는 무엇을 챙길까요?'}
+    ],
+    sum: '이스라엘 백성은 이집트를 급히 떠나느라, 부풀지 않은 반죽으로 무교병을 구웠어요(출애굽기 12:39). 옛날에 빵을 부풀리려면 전날 남겨 둔 시큼한 반죽 ‘누룩’을 섞고 몇 시간을 기다려야 했어요. 누룩 없이 얇게 펴서 뜨겁게 구우면 몇 분 만에 익어요.',
+    links: [{l: '고고과학관에서 그림으로 보기 · 두 반죽에 시간을 흐르게 해 보기', u: 'https://christculture.net/exhibit/flatbread.html'}, {l: '출애굽기 12장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/EXO/12'}],
+    refs: '성경: 출애굽기 12:34, 39 · 레위기 2:4 · 열왕기상 19:6 · 마태복음 13:33 · 고린도전서 5:6 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 사진: 무덤 바구니의 빵(메트로폴리탄 미술관) · CC0 / 빵 효모 전자 현미경 사진 · Mogana Das Murtey · Patchamuthu Ramasamy · CC BY-SA 3.0 / 진흙 화덕 타분 · 구스타프 달만(1935년 출판) · 퍼블릭 도메인 · 모두 위키미디어 공용 · 사진은 화면에 맞게 잘라 썼어요.',
+    facts: [
+      {t: '요르단 북동쪽 ‘검은 사막’의 슈바이카 1 유적에서는 1만 4천 4백 년쯤 전 화덕 자리에서 까맣게 탄 음식 조각 24점이 나왔어요. 야생 곡식을 갈아 반죽해 구운, 부풀리지 않은 납작빵으로 봐요. 이 땅에서 농사가 시작되기보다 적어도 4,000년 앞서요.', s: ['arranz', 'ucl']},
+      {t: '1세기 로마의 학자 플리니우스도 빵을 구울 때 보통 ‘전날 남겨 둔 반죽’을 누룩으로 쓴다고 적었어요.', s: ['pliny']},
+      {t: '누룩 속에는 효모만 사는 게 아니에요. 반죽을 시큼하게 하는 유산균이 보통 효모보다 열 배에서 백 배쯤 많아요.', s: ['gobbetti', 'phys12', 'sour']},
+      {t: '튀니지 북부 시골의 진흙 화덕을 살펴본 연구에서는, 불을 피우고 30분쯤 달군 뒤 빵 12장을 안쪽 벽에 붙여 굽는 데 5분이면 충분했어요.', s: ['portillo']},
+      {t: '레위기 2:4의 ‘화덕’은 히브리 말로 ‘탄누르’예요. 히브리 성경에 열다섯 번 나오는데, 그 가운데 일곱 번이 빵 굽는 화덕이에요. 진흙으로 빚은 통 모양 화덕이에요.', s: ['bas', 'lev']},
+      {t: '열왕기상 19:6의 ‘숯불에 구운 떡’은 원문에서 ‘달군 돌의 우가’, 곧 달군 돌 위에 구운 둥근 빵이에요. 출애굽기 12:39의 ‘무교병’도 같은 말 ‘우가’를 써서 ‘누룩 없는 둥글납작한 빵들’이라고 해요.', s: ['bdb', 'kings', 'exo']},
+      {t: '예수님은 하늘나라를 ‘가루 서 말 속에 넣어 전부 부풀게 한 누룩’에 빗대셨어요. 가루 서 말은 오늘날 부피로 40리터 가까이 되는 많은 양이에요. 바울은 ‘적은 누룩이 온 덩어리에 퍼진다’는 말로 공동체에 퍼질 수 있는 잘못을 빗댔어요.', s: ['mat13', 'cor', 'leaven']}
+    ],
+    basis: [
+      {g: 1, q: '반죽이 부풀기까지는 몇 시간이 걸렸어요. 그런데 기다릴 수 없는 밤이었다면요?', s: ['sour', 'exh'],
+       t: '누룩을 넣은 반죽이 부풀기까지는 몇 시간, 길게는 밤새 걸려요. 걸리는 시간은 누룩의 양과 온도에 따라 달라요(전시 쪽 검수 보기). 화면의 집과 반죽 그릇, 손은 AI 상상도예요.'},
+      {g: 2, q: '백성이 발교되지 못한 반죽 담은 그릇을 옷에 싸서 어깨에 메니라 (출애굽기 12:34)', s: ['exo'],
+       t: '개역한글 출애굽기 12장 34절이에요. 사이트 66권 서가의 본문과 대조했어요. ‘발교되지 못한’은 부풀지 않은, 곧 누룩이 들지 않은 반죽이라는 뜻이에요. 12장 39절은 이 반죽으로 무교병을 구웠다고 적어요.'},
+      {g: 3, q: '3,500년쯤 된 진짜 빵이에요. 이집트 무덤 바구니에서 나왔는데, 두께가 1.5cm로 납작해요.', s: ['met', 'ph1'],
+       t: '이집트 테베에 있는 하트네페르와 라모세 부부의 무덤에서, 음식을 담은 바구니 안에 들어 있던 빵이에요. 기원전 1491~1473년 무렵의 것으로, 지름 16.5cm, 두께 1.5cm예요(메트로폴리탄 미술관 소장 기록, 36.3.74). 사진: 메트로폴리탄 미술관, CC0, 위키미디어 공용. 둘레의 빈 바탕을 조금 잘라 썼어요.'},
+      {g: 4, q: '파는 효모가 없던 때라, 전날 반죽에서 떼어 둔 시큼한 반죽 ‘누룩’을 섞었어요.', s: ['pliny', 'sour', 'exh'],
+       t: '옛날에는 따로 키워 파는 빵 효모가 없었어요(전시 쪽 검수 보기: 따로 키운 빵 효모는 19세기 후반부터 퍼짐). 그래서 전날 반죽에서 한 덩이를 떼어 두었다가 새 반죽에 섞었어요. 1세기 플리니우스도 『박물지』 18권 26장에 이렇게 적었어요. 화면의 손과 그릇은 AI 상상도예요.'},
+      {g: 5, q: '누룩 속 빵 효모를 현미경으로 본 모습이에요. 작은 싹이 돋아 떨어지며 수가 늘어요.', s: ['ph2', 'ccby3'],
+       t: '빵 효모(학명 사카로미케스 케레비시아이)를 전자 현미경으로 찍은 사진이에요. 동그란 세포에 작은 혹(싹)이 돋아 떨어지면서 수가 늘어요(위키미디어 공용 파일 설명). 사진: Mogana Das Murtey · Patchamuthu Ramasamy, CC BY-SA 3.0, 위키미디어 공용. 가운데를 잘라 크게 보여 줘요. 고친 사진도 같은 조건으로 써요.'},
+      {g: 6, q: '효모가 당을 먹고 내뿜는 기체가 반죽에 갇혀, 몇 시간에 걸쳐 부풀어요.', s: ['sour', 'gobbetti'],
+       t: '반죽 속에서 곡물의 녹말이 당으로 바뀌면, 효모가 그 당을 먹고 이산화탄소를 내뿜어요. 이 기체 방울이 반죽 속에 갇혀 반죽이 부풀어요. 유산균은 산을 만들어 반죽을 시큼하게 해요. 화면은 몇 시간을 8초로 줄인 AI 상상도예요.'},
+      {g: 7, q: '100년쯤 전 팔레스타인의 진흙 화덕 ‘타분’이에요. 바닥의 달군 자갈 위에 반죽을 올려 구웠어요.', s: ['ph3', 'tabwiki', 'ebeling'],
+       t: '바닥에 자갈을 깔고 그 위에 반죽을 올린 뒤, 뚜껑을 덮고 겉에 불(숯이나 마른 똥)을 덮어 굽는 화덕이에요. 독일 학자 구스타프 달만이 1935년에 펴낸 책에 실린 20세기 초 사진이에요(퍼블릭 도메인, 위키미디어 공용). 출처 쪽수는 아직 확인하지 못했어요. 이런 화덕을 언제부터 썼는지는 학자마다 생각이 달라요.'},
+      {g: 8, q: '누룩 없이 얇게 펴서 뜨겁게 구우면, 몇 분 만에 익어요.', s: ['portillo', 'exh'],
+       t: '누룩을 넣지 않으면 부풀기를 기다릴 필요가 없어요. 반죽을 얇게 펴서 뜨거운 화덕 벽이나 달군 돌에 올리면 열이 금세 속까지 들어가 몇 분 만에 익어요. 튀니지 북부 진흙 화덕 연구에서는 빵 12장을 굽는 데 5분이면 충분했어요. 이스라엘 백성이 실제로 어떻게 구웠는지는 성경에 자세히 나오지 않아요. 화면은 AI 상상도예요.'}
+    ],
+    ai: '영상은 셋째·다섯째·일곱째 자막(사진)만 빼고 모두 AI 상상도예요. 흙벽돌 집, 반죽 그릇, 화덕은 자료를 참고했지만, 손과 소매, 방의 생김새는 상상이에요. 이스라엘 백성이 무교병을 어떤 화덕에 구웠는지는 성경에 나오지 않아서, 화면의 자갈 화덕은 그 무렵 쓰였을 법한 한 가지 모습이에요. 반죽이 몇 시간 동안 부푸는 모습은 8초로 줄였어요. 소리도 영상과 함께 AI가 만든 소리이고, 사진이 나오는 동안에는 소리를 비웠어요.',
+    sources: [
+      {id: 'exo', kind: '성경', short: '출애굽기 12:34, 39', t: '출애굽기 12:34, 12:39 (개역한글)'},
+      {id: 'lev', kind: '성경', short: '레위기 2:4', t: '레위기 2:4 (개역한글)'},
+      {id: 'kings', kind: '성경', short: '열왕기상 19:6', t: '열왕기상 19:6 (개역한글)'},
+      {id: 'mat13', kind: '성경', short: '마태복음 13:33', t: '마태복음 13:33 (개역한글)'},
+      {id: 'cor', kind: '성경', short: '고린도전서 5:6', t: '고린도전서 5:6 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '고고과학관 전시', t: '처음 만나는 기독교 문화 · 고고과학관 「누룩 없는 납작빵」(검수 보기에 근거와 상태를 적어 둠)', u: 'https://christculture.net/exhibit/flatbread.html', ul: '전시'},
+      {id: 'met', kind: '소장 기록', short: '메트로폴리탄 미술관', t: 'The Metropolitan Museum of Art, 「Loaf of Bread」(36.3.74)', u: 'https://www.metmuseum.org/art/collection/search/571401', ul: '소장 기록'},
+      {id: 'pliny', kind: '옛 책', short: '플리니우스 『박물지』', t: '플리니우스 『박물지』 18권 26장 「The Various Kinds of Leaven」, J. Bostock·H. T. Riley 번역', u: 'https://peterburk.github.io/pliny/ChaptersHtml/18.%20Book%20XVIII.%20The%20Natural%20History%20Of%20Grain./26.%20Chap.%2026.%20(11)-The%20Various%20Kinds%20Of%20Leaven..html', ul: '본문'},
+      {id: 'sour', kind: '백과', short: '위키백과 사워도우', t: '위키백과 「Sourdough」(효모와 유산균, 발효 시간)', u: 'https://en.wikipedia.org/wiki/Sourdough', ul: '위키백과(영어)'},
+      {id: 'gobbetti', kind: '논문', short: 'Gobbetti 1998', t: 'Gobbetti (1998). The sourdough microflora: interactions of lactic acid bacteria and yeasts. Trends in Food Science & Technology 9: 267–274'},
+      {id: 'phys12', kind: '기사', short: 'Phys.org 2012', t: 'Phys.org (2012), Gobbetti 연구진의 이탈리아 사워도우 미생물 연구', u: 'https://phys.org/news/2012-02-microbiotas-characterized-traditional-italian-sourdough.html', ul: '기사'},
+      {id: 'portillo', kind: '논문', short: 'Portillo 외 2017', t: 'Portillo 외 (2017). An ethnoarchaeological study of livestock dung fuels from cooking installations in northern Tunisia. Quaternary International 431: 131–144', u: 'https://centaur.reading.ac.uk/69065', ul: '논문'},
+      {id: 'arranz', kind: '논문', short: 'Arranz-Otaegui 외 2018', t: 'Arranz-Otaegui 외 (2018). Archaeobotanical evidence reveals the origins of bread 14,400 years ago in northeastern Jordan. PNAS 115(31): 7925–7930', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6077754', ul: '논문'},
+      {id: 'ucl', kind: '기관', short: 'UCL 보도자료', t: 'University College London (2018), 「Bread predates agriculture by 4,000 years」', u: 'https://www.ucl.ac.uk/news/2018/jul/bread-predates-agriculture-4000-years', ul: '글'},
+      {id: 'bas', kind: '해설', short: 'Shafer-Elliott (BAS)', t: 'C. Shafer-Elliott, 「Biblical Bread: Baking Like the Ancient Israelites」, Biblical Archaeology Society', u: 'https://www.biblicalarchaeology.org/daily/ancient-cultures/daily-life-and-practice/biblical-bread-baking-like-the-ancient-israelites/', ul: '글'},
+      {id: 'bdb', kind: '사전', short: 'BDB 히브리어 사전', t: 'Brown-Driver-Briggs Hebrew Lexicon, H5692 ‘ugâ’', u: 'https://www.blueletterbible.org/lexicon/h5692/dby/wlc', ul: '사전'},
+      {id: 'ebeling', kind: '논문', short: 'Ebeling·Rogel 2015', t: 'Ebeling·Rogel (2015). The tabun and its misidentification in the archaeological record. Levant 47(3): 328–349'},
+      {id: 'tabwiki', kind: '백과', short: '위키백과 타분', t: '위키백과 「Tabun oven」', u: 'https://en.wikipedia.org/wiki/Tabun_oven', ul: '위키백과(영어)'},
+      {id: 'leaven', kind: '백과', short: '위키백과 누룩 비유', t: '위키백과 「Parable of the Leaven」(가루 서 말, 약 38리터 · 추정값)', u: 'https://en.wikipedia.org/wiki/Parable_of_the_Leaven', ul: '위키백과(영어)'},
+      {id: 'ph1', kind: '사진', short: '무덤 바구니의 빵 사진', t: '메트로폴리탄 미술관, 「Loaf of Bread MET 36.3.74」 · CC0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Loaf_of_Bread_MET_36.3.74_EGDP016119.jpg', ul: '위키미디어 공용'},
+      {id: 'ph2', kind: '사진', short: '빵 효모 사진', t: 'Mogana Das Murtey · Patchamuthu Ramasamy, 「Saccharomyces cerevisiae SEM」 · CC BY-SA 3.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Saccharomyces_cerevisiae_SEM.jpg', ul: '위키미디어 공용'},
+      {id: 'ph3', kind: '사진', short: '진흙 화덕 타분 사진', t: '구스타프 달만(1935년 출판), 「Tabun - 2」 · 퍼블릭 도메인 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Tabun_-_2.jpg', ul: '위키미디어 공용'},
+      {id: 'ccby3', kind: '사용 조건', short: 'CC BY-SA 3.0', t: '크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0', u: 'https://creativecommons.org/licenses/by-sa/3.0/deed.ko', ul: '조건 보기'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 타분 사진의 출처 쪽수와, 그런 화덕을 언제부터 썼는지는 아직 확인하는 중이에요.'}
+  },
+  {
+    id: 'ship', kick: '고고과학관', title: '바울이 탄 곡물선', meta: '사도행전 27장 · 1세기 지중해',
+    line: '사나운 북동풍에 열나흘을 떠밀려, 몰타 섬에 닿기까지.',
+    audio: 'media/ship-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v1: {type: 'video', src: 'media/ship-01.mp4', poster: 'media/ship-01.webp', ai: true},
+      m2: {type: 'video', src: 'media/ship-02.mp4', poster: 'media/ship-02.webp', tag: '전시 그림'},
+      v3: {type: 'video', src: 'media/ship-03.mp4', poster: 'media/ship-03.webp', ai: true},
+      v4: {type: 'video', src: 'media/ship-04.mp4', poster: 'media/ship-04.webp', ai: true},
+      m5: {type: 'video', src: 'media/ship-05.mp4', poster: 'media/ship-05.webp', tag: '전시 그림'},
+      m6: {type: 'video', src: 'media/ship-06.mp4', poster: 'media/ship-06.webp', tag: '전시 그림'},
+      v7: {type: 'video', src: 'media/ship-07.mp4', poster: 'media/ship-07.webp', ai: true},
+      v89: {type: 'video', src: 'media/ship-0809.mp4', poster: 'media/ship-0809.webp', ai: true}
+    },
+    beats: [
+      {m: 'v1', d: 7, g: 1, t: '죄수가 된 바울은 이집트에서 이탈리아로 밀을 싣고 가던 배를 탔어요. 이 배는 어떻게 몰타까지 갔을까요?'},
+      {m: 'm2', d: 7, g: 2, t: '가이사랴를 떠나 무라에서 이 곡물선으로 갈아탔어요. 바람이 맞지 않아 그레데 섬 ‘미항’까지 간신히 갔어요.'},
+      {m: 'v3', d: 7.5, g: 3, t: '다시 떠난 배에 ‘유라굴로’라는 사나운 북동풍이 몰아쳤어요. 배는 바람을 거슬러 가지 못하고 떠밀렸어요.'},
+      {m: 'v4', d: 6.5, g: 4, t: '사람들은 밧줄로 배 몸통을 둘러 감았어요. 남쪽 바다의 얕은 모래톱에 걸릴까 봐 두려웠거든요.'},
+      {m: 'm5', d: 8.5, g: 5, t: '19세기 학자 제임스 스미스는 하루 36해리쯤 떠밀렸다고 보았어요. 열나흘이면 약 480해리, 가우다에서 몰타까지와 비슷해요.'},
+      {m: 'm6', d: 6.5, g: 6, t: '열나흘째 밤, 추를 내려 물 깊이를 재 보니 스무 길, 조금 뒤에는 열다섯 길이었어요.'},
+      {m: 'v7', d: 7, g: 7, verse: true, t: '암초에 걸릴까 하여 고물로 닻 넷을 주고 날이 새기를 고대하더니', ref: '사도행전 27장 29절 · 개역한글'},
+      {m: 'v89', d: 7, g: 8, t: '날이 밝자 배는 부서졌지만, 헤엄치거나 널빤지를 붙잡고 276명이 모두 뭍에 올랐어요. 그 섬이 몰타였어요.'},
+      {m: 'v89', d: 6, q: true, t: '해도 별도 보이지 않는 날이 이어질 때, 나는 무엇을 붙잡고 기다릴까요?'}
+    ],
+    sum: '죄수가 된 바울은 로마로 가는 길에, 이집트의 밀을 이탈리아로 싣고 가던 알렉산드리아 배를 탔어요(사도행전 27:6, 38). 그레데 섬을 떠난 배는 ‘유라굴로’라는 사나운 북동풍에 열나흘 동안 떠밀렸고, 몰타(멜리데) 섬 앞바다에서 부서졌어요. 그래도 배에 탄 276명은 모두 뭍에 올랐어요.',
+    links: [{l: '고고과학관에서 그림으로 보기 · 시뮬레이터로 떠밀려 가 보기', u: 'https://christculture.net/exhibit/grain-ship.html'}, {l: '사도행전 27장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/ACT/27'}],
+    refs: '성경: 사도행전 27:1–44 · 28:1, 11–14 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 지도와 옆 그림: 처음 만나는 기독교 문화 고고과학관 「바울이 탄 곡물선」(해안선: Natural Earth · 퍼블릭 도메인). 뱃길은 대강 그렸고, 깊이와 거리는 알아보기 쉽게 바꿔 그렸어요.',
+    facts: [
+      {t: '27장 9절의 ‘금식하는 절기’는 가을의 속죄일이에요. 로마 시대에는 9월 중순부터 바다가 위험해졌고, 11월 11일부터 이듬해 3월 10일까지는 배를 거의 띄우지 않았어요.', s: ['ivp', 'ramsay', 'exh']},
+      {t: '바울은 이번 항해가 짐과 배뿐 아니라 목숨에도 큰 손해를 끼칠 거라고 말렸어요. 하지만 백부장은 선장과 선주의 말을 더 믿었어요(27:10–11).', s: ['act']},
+      {t: '바울이 탄 배가 얼마나 컸는지는 성경에 나오지 않아요. 100년쯤 뒤 그리스 작가 루키아노스가 아테네 항구에서 본 곡물선 ‘이시스’는 길이가 55m쯤(180피트)이었다고 해요.', s: ['jea', 'exh']},
+      {t: '배에 탄 사람은 모두 276명이었어요. 날이 새어 갈 때 다 함께 배불리 먹은 뒤, 밀을 바다에 버려 배를 가볍게 했어요(27:33–38).', s: ['act']},
+      {t: '‘스르디스’는 카르타고와 키레나이카 사이 아프리카 바다에 있던 두 곳의 이름이에요. 얕은 곳과 모래톱이 많아 배가 부서지기 쉬웠고, 사도행전 27:17은 그 가운데 동쪽 것을 가리킨다고 해요.', s: ['thayer']},
+      {t: '석 달 뒤, 일행은 그 섬에서 겨울을 난 다른 알렉산드리아 배를 타고 떠나, 이탈리아의 보디올 항구를 거쳐 로마로 갔어요(28:11–14).', s: ['act', 'exh']},
+      {t: '이 쪽의 지도와 옆 그림은 고고과학관 전시의 그림이에요. 해안선은 Natural Earth 지도 자료이고, 뱃길은 성경의 지명과 제임스 스미스의 계산을 따라 대강 그렸어요. 실제 뱃길과는 다를 수 있어요.', s: ['exh', 'ne']}
+    ],
+    basis: [
+      {g: 1, q: '죄수가 된 바울은 이집트에서 이탈리아로 밀을 싣고 가던 배를 탔어요. 이 배는 어떻게 몰타까지 갔을까요?', s: ['act', 'exh', 'jea'],
+       t: '사도행전 27장 1절과 6절: 바울은 다른 죄수들과 함께 백부장 율리오에게 맡겨져 이달리야로 가게 되었고, 무라에서 백부장이 ‘이달리야로 가려 하는 알렉산드리아 배’에 일행을 태웠어요. 27장 38절에는 이 배에 밀이 실려 있었다고 나와요. 알렉산드리아의 큰 배들이 이집트의 곡식을 로마로 날랐다는 것은 유대 백과사전의 「Alexandrian Ships」 항목을 따랐어요. 화면의 배와 바다는 AI 상상도예요.'},
+      {g: 2, q: '가이사랴를 떠나 무라에서 이 곡물선으로 갈아탔어요. 바람이 맞지 않아 그레데 섬 ‘미항’까지 간신히 갔어요.', s: ['act', 'exh', 'ne'],
+       t: '사도행전 27장 2–8절: 아드라뭇데노 배를 타고 떠나 이튿날 시돈에 닿았고, 바람이 거슬러 구브로 해안을 끼고 가서 루기아의 무라에 이르렀어요. 거기서 알렉산드리아 배로 갈아탔어요. 배가 더디 가 여러 날 만에 간신히 니도 맞은편에 이르렀고, 그레데 해안을 끼고 가서 ‘미항’이라는 곳에 간신히 닿았어요. 화면의 지도는 고고과학관 전시의 그림이에요(해안선: Natural Earth · 뱃길은 대강 그림).'},
+      {g: 3, q: '다시 떠난 배에 ‘유라굴로’라는 사나운 북동풍이 몰아쳤어요. 배는 바람을 거슬러 가지 못하고 떠밀렸어요.', s: ['act', 'exh', 'ramsay'],
+       t: '사도행전 27장 14–15절(개역한글): “얼마 못되어 섬 가운데로서 유라굴로라는 광풍이 대작하니 배가 밀려 바람을 맞추어 갈 수 없어 가는 대로 두고 쫓겨가다가”. 전시에서는 ‘유라굴로’를 사나운 북동풍으로 설명해요. 램지는 이 바람이 그레데 섬의 산에서 내리쳤다고 보았어요. 화면의 폭풍은 AI 상상도예요.'},
+      {g: 4, q: '사람들은 밧줄로 배 몸통을 둘러 감았어요. 남쪽 바다의 얕은 모래톱에 걸릴까 봐 두려웠거든요.', s: ['act', 'thayer', 'ramsay', 'exh'],
+       t: '사도행전 27장 17절(개역한글): “줄을 가지고 선체를 둘러 감고 스르디스에 걸릴까 두려워 연장을 내리고 그냥 쫓겨가더니”. 스르디스는 아프리카 바다의 얕은 모래톱이에요(세이어 사전). 램지는 제임스 스미스를 따라, 밧줄을 배 밑으로 돌려 가로로 감아 배의 널빤지가 벌어지지 않게 했다고 보았어요. 화면에서 밧줄을 당기는 모습은 AI 상상도예요.'},
+      {g: 5, q: '19세기 학자 제임스 스미스는 하루 36해리쯤 떠밀렸다고 보았어요. 열나흘이면 약 480해리, 가우다에서 몰타까지와 비슷해요.', s: ['exh', 'oxh', 'ramsay'],
+       t: '전시는 배를 오래 몰아 본 19세기 학자 제임스 스미스의 계산을 따랐어요. 옥스퍼드 『성경 공부 도움말』은 하루(24시간)에 36마일쯤, 열나흘째 밤까지 열사흘 반 동안 약 486마일을 떠밀렸고, 가우다(클라우다)에서 몰타의 바울 만까지는 곧은 거리로 480마일이라고 적었어요. 전시는 이 거리를 해리로 적었어요(1해리 약 1.85km). 지도는 고고과학관 전시의 그림이에요.'},
+      {g: 6, q: '열나흘째 밤, 추를 내려 물 깊이를 재 보니 스무 길, 조금 뒤에는 열다섯 길이었어요.', s: ['act', 'exh'],
+       t: '사도행전 27장 27–28절(개역한글): “열나흘째 되는 날 밤에 … 사공들이 어느 육지에 가까워지는 줄을 짐작하고 물을 재어보니 이십 길이 되고 조금 가다가 다시 재니 열다섯 길이라”. 전시는 스무 길을 약 37m, 열다섯 길을 약 27m로 적었어요. 화면은 고고과학관 전시의 옆 그림으로, 깊이와 거리는 알아보기 쉽게 바꿔 그린 것이에요.'},
+      {g: 7, q: '암초에 걸릴까 하여 고물로 닻 넷을 주고 날이 새기를 고대하더니 (사도행전 27:29)', s: ['act'],
+       t: '개역한글 사도행전 27장 29절이에요. 사이트 66권 서가의 본문과 대조했어요. ‘고물’은 배의 뒤쪽이에요. 화면의 밤바다와 닻줄은 AI 상상도예요.'},
+      {g: 8, q: '날이 밝자 배는 부서졌지만, 헤엄치거나 널빤지를 붙잡고 276명이 모두 뭍에 올랐어요. 그 섬이 몰타였어요.', s: ['act', 'exh'],
+       t: '사도행전 27장 39–44절: 날이 새자 경사진 해안이 있는 만이 보여 배를 그리로 몰았지만, ‘두 물이 합하여 흐르는 곳’에 걸려 이물(앞)은 박히고 고물(뒤)은 큰 물결에 깨졌어요. 헤엄칠 줄 아는 사람들이 먼저 뛰어내려 뭍으로 나가고, 남은 사람들은 널조각이나 배 물건에 의지하여 나가, 마침내 모두 뭍에 올랐어요. 배에 탄 사람은 276명이었어요(27:37). 28장 1절에서 그 섬이 ‘멜리데’라는 것을 알게 되는데, 오늘날의 몰타예요(전시). 화면은 AI 상상도예요.'}
+    ],
+    ai: '영상은 둘째·다섯째·여섯째 자막(전시 그림)만 빼고 모두 AI 상상도예요. 바울이 탄 배의 생김새와 크기는 성경에 나오지 않아서, 화면의 배는 상상으로 그린 한 가지 모습이에요. 밧줄을 당기는 모습, 밤바다의 닻줄, 부서진 배가 있는 만의 생김새도 상상이에요. 소리도 영상과 함께 AI가 만든 소리이고, 전시 그림이 나오는 동안에는 소리를 비웠어요.',
+    sources: [
+      {id: 'act', kind: '성경', short: '사도행전 27–28장', t: '사도행전 27:1–44, 28:1, 11–14 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '고고과학관 전시', t: '처음 만나는 기독교 문화 · 고고과학관 「바울이 탄 곡물선」(지도·옆 그림·시뮬레이터)', u: 'https://christculture.net/exhibit/grain-ship.html', ul: '전시'},
+      {id: 'oxh', kind: '해설', short: '옥스퍼드 성경 공부 도움말', t: 'Oxford Helps to the Study of the Bible(하루 36마일, 486마일, 가우다에서 바울 만까지 480마일)', u: 'https://www.ccel.org/ccel/oxford/helps.xxix.html', ul: '글'},
+      {id: 'ramsay', kind: '책', short: '램지 14장', t: 'W. M. Ramsay, 『St. Paul the Traveller and the Roman Citizen』 14장(제임스 스미스 『The Voyage and Shipwreck of St. Paul』을 따름)', u: 'https://www.ccel.org/ccel/ramsay/paul_roman.xvii.html', ul: '책'},
+      {id: 'jea', kind: '백과', short: '유대 백과사전', t: 'Jewish Encyclopedia, 「Alexandrian Ships」(루키아노스의 곡물선 이시스: 길이 180피트)', u: 'https://www.jewishencyclopedia.com/articles/1175-alexandrian-ships', ul: '백과'},
+      {id: 'ivp', kind: '주석', short: 'IVP 신약 주석', t: 'IVP New Testament Commentary, 사도행전 27:9–12 「Rejecting Apostolic Warning」(위험한 철: 9월 16일~11월 10일 · 뱃길 닫힘: 11월 11일~3월 10일)', u: 'https://www.biblegateway.com/resources/ivp-nt/Rejecting-Apostolic-Warning', ul: '주석'},
+      {id: 'thayer', kind: '사전', short: '세이어 사전', t: 'Thayer’s Greek Lexicon, Σύρτις(스르디스)', u: 'https://biblehub.com/greek/4950.htm', ul: '사전'},
+      {id: 'ne', kind: '지도 자료', short: 'Natural Earth', t: 'Natural Earth 1:50m 해안선 (퍼블릭 도메인)', u: 'https://www.naturalearthdata.com/', ul: '자료'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 표류 거리는 19세기 계산을 옮긴 것이고, 배의 생김새와 밧줄 감는 방법은 아직 확인하는 중이에요.'}
+  },
+  {
+    id: 'incense', kick: '고고과학관', title: '돌 분향단의 유향', meta: '마태복음 2장 · 고대 근동 향료의 길',
+    line: '동방 박사의 예물 유향, 나무의 하얀 진에서 향기로운 연기까지.',
+    audio: 'media/incense-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v12: {type: 'video', src: 'media/incense-12.mp4', poster: 'media/incense-12.webp', ai: true},
+      p3: {type: 'img', src: 'media/incense-03.jpg', tag: '실제 사진'},
+      v4: {type: 'video', src: 'media/incense-04.mp4', poster: 'media/incense-04.webp', ai: true},
+      p5: {type: 'img', src: 'media/incense-05.jpg', tag: '실제 사진'},
+      v6: {type: 'video', src: 'media/incense-06.mp4', poster: 'media/incense-06.webp', ai: true},
+      p7: {type: 'img', src: 'media/incense-07.jpg', tag: '실제 사진'},
+      v89: {type: 'video', src: 'media/incense-0809.mp4', poster: 'media/incense-0809.webp', ai: true}
+    },
+    beats: [
+      {m: 'v12', d: 6.5, g: 1, t: '동방 박사들은 아기 예수께 황금과 유향과 몰약을 드렸어요. 유향은 어디에서 온 걸까요?'},
+      {m: 'v12', d: 8, g: 2, verse: true, t: '집에 들어가 아기와 그 모친 마리아의 함께 있는 것을 보고 엎드려 아기께 경배하고 보배합을 열어 황금과 유향과 몰약을 예물로 드리니라', ref: '마태복음 2장 11절 · 개역한글'},
+      {m: 'p3', d: 7, g: 3, f: [52, 50], z: 1, k: 1.06, t: '오만 남쪽 도파르의 메마른 땅에서 자라는 유향나무예요. 유향은 이 나무의 진이에요.'},
+      {m: 'v4', d: 7.5, g: 4, t: '1세기 학자 플리니우스는 한여름에 껍질에 상처를 내어 거둔 하얀 유향을 가장 좋은 것으로 꼽았어요.'},
+      {m: 'p5', d: 6.5, g: 5, fit: 'contain', k: 1.05, t: '유향 알갱이 100g이에요. 히브리 말 ‘레보나’는 ‘하얗다’에서 나온 말이에요.'},
+      {m: 'v6', d: 7.5, g: 6, t: '유향은 낙타에 실려 ‘향료의 길’\u2060을 따라, 아라비아 남쪽 샤브와에서 지중해 가자까지 올라왔어요.'},
+      {m: 'p7', d: 7, g: 7, k: 1.05, t: '북이스라엘 메깃도에서 나온 기원전 8세기 돌 제단이에요. 박물관은 향을 피우던 분향 제단으로 소개해요.'},
+      {m: 'v89', d: 7, g: 8, t: '숯불에 올리면 진 속 기름이 날아가며 향기가 퍼지고, 하얀 연기가 곧게 오르다 소용돌이쳐요.'},
+      {m: 'v89', d: 6, q: true, t: '내 기도가 향처럼 오른다면, 어떤 말을 담고 싶나요?'}
+    ],
+    sum: '동방에서 온 박사들은 아기 예수께 황금과 유향과 몰약을 예물로 드렸어요(마태복음 2:11). 유향은 아라비아 남쪽과 아프리카 동쪽의 메마른 땅에서 자라는 나무의 진이에요. 껍질에 상처를 내어 거둔 진이 굳으면 알갱이가 되고, 낙타에 실려 먼 길을 왔어요. 숯불에 올리면 하얀 연기와 함께 향기가 퍼져요.',
+    links: [{l: '고고과학관에서 그림으로 보기 · 유향을 거두어 숯불에 올려 보기', u: 'https://christculture.net/exhibit/incense.html'}, {l: '마태복음 2장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/MAT/2'}],
+    refs: '성경: 마태복음 2:1, 11 · 출애굽기 30:1–3, 7–8, 34 · 레위기 2:1 · 예레미야 6:20 · 시편 141:2 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 사진: 유향나무 · Mauro Raffaelli · CC BY-SA 3.0 / 유향 알갱이 · 퍼블릭 도메인(찍은 사람 표시 없음) / 메깃도의 돌 제단(이스라엘 박물관) · Gary Todd · CC0 · 모두 위키미디어 공용 · 사진은 화면에 맞게 잘라 썼어요.',
+    facts: [
+      {t: '유향과 몰약은 아라비아 남쪽과 에티오피아, 소말리아에서 자라는 나무에서만 얻을 수 있었어요. 1세기 학자 플리니우스는 아라비아 말고는 유향이 나는 나라가 없다고 적었어요.', s: ['met', 'pliny']},
+      {t: '플리니우스는 ‘향료의 길’이 낙타가 쉬어 가는 65개 구간으로 나뉜다고 했어요. 유향은 아주 먼 남쪽 땅에서 여러 날 낙타에 실려 와야 하는 귀한 물건이었어요.', s: ['met', 'pliny']},
+      {t: '예레미야 6:20에도 ‘시바에서 유향’을 가져온다는 말이 나와요. 시바(스바)는 아라비아 남서쪽에 있던 나라로 여겨져요.', s: ['jer', 'exh']},
+      {t: '플리니우스는 방울처럼 동그랗게 매달려 굳은 유향을 ‘수컷 유향’이라고 불렀어요. 좋은 유향은 하얗고 크며, 잘 부서지고, 달군 숯 위에서 금방 불이 붙는다고 했어요.', s: ['pliny']},
+      {t: '우리말 ‘유향’은 한자로 ‘乳香’이라고 써요. ‘젖 유(乳)’ 자가 들어 있어요.', s: ['exh']},
+      {t: '출애굽기의 분향단은 조각목으로 만들어 정금으로 싼 네모난 단이었고, 단과 이어진 뿔이 있었어요(30:1–3). 그 위에서 아침과 저녁에 향기로운 향을 살랐어요(30:7–8). 땅속에서 나온 돌 제단은 그때 향을 피우던 그릇의 모양을 짐작하게 해 줘요.', s: ['exo', 'exh']},
+      {t: '거룩한 향을 만들 때도 유향을 섞었고(출애굽기 30:34), 곡식 예물 위에도 유향을 놓았어요(레위기 2:1). 시편 141:2은 기도를 분향에 빗대어 “나의 기도가 주의 앞에 분향함과 같이 되며”라고 해요.', s: ['exo', 'lev', 'psa']}
+    ],
+    basis: [
+      {g: 1, q: '동방 박사들은 아기 예수께 황금과 유향과 몰약을 드렸어요. 유향은 어디에서 온 걸까요?', s: ['mat', 'exh'],
+       t: '마태복음 2장 1절과 11절: 박사들이 ‘동방으로부터’ 예루살렘에 이르렀고, 아기를 찾아 엎드려 경배하며 보배합을 열어 황금과 유향과 몰약을 예물로 드렸어요. 화면의 보배합과 예물, 손과 소매는 AI 상상도예요. 박사들이 예물을 어떤 그릇에 담아 왔는지는 성경에 ‘보배합’이라고만 나와요.'},
+      {g: 2, q: '집에 들어가 아기와 그 모친 마리아의 함께 있는 것을 보고 엎드려 아기께 경배하고 보배합을 열어 황금과 유향과 몰약을 예물로 드리니라 (마태복음 2:11)', s: ['mat'],
+       t: '개역한글 마태복음 2장 11절이에요. 사이트 66권 서가의 본문과 대조했어요.'},
+      {g: 3, q: '오만 남쪽 도파르의 메마른 땅에서 자라는 유향나무예요. 유향은 이 나무의 진이에요.', s: ['ph2', 'ccby3', 'brit', 'exh'],
+       t: '오만 남쪽 도파르 지방 와디 다우카 자연공원의 유향나무(학명 보스웰리아 사크라)예요(위키미디어 공용 파일 설명, 2004년 사진). 유향은 쉽게 날아가는 기름이 든 나무진이고, 오늘날에도 오만·예멘·소말리아의 나무에서 얻어요(브리태니커). 사진: Mauro Raffaelli · CC BY-SA 3.0.'},
+      {g: 4, q: '1세기 학자 플리니우스는 한여름에 껍질에 상처를 내어 거둔 하얀 유향을 가장 좋은 것으로 꼽았어요.', s: ['pliny', 'exh'],
+       t: '플리니우스 『박물지』 12권 32장: 가장 더운 때 껍질이 얇고 진이 가득한 곳에 상처를 내면 기름진 거품 같은 진이 나와 천천히 굳어요. 여름에 거둔 것은 하얗고 가장 깨끗하며, 겨울에 상처를 내어 봄에 거둔 것은 붉은빛이 돌고 못하다고 했어요(전시 쪽 검수 보기). 화면에서 껍질에 상처를 내는 모습은 AI 상상도예요.'},
+      {g: 5, q: '유향 알갱이 100g이에요. 히브리 말 ‘레보나’는 ‘하얗다’에서 나온 말이에요.', s: ['ph3', 'strong', 'exh'],
+       t: '오만 도파르에서 난 유향 알갱이 100g 사진이에요(위키미디어 공용, 퍼블릭 도메인. 찍은 사람이 분명히 적혀 있지 않아 위키미디어가 Gaius Cornelius로 추정해요). 히브리 말 ‘레보나’(Strong 사전 H3828)는 ‘하얗다’(H3836)에서 나온 말이고, 유향이나 그 연기가 하얘서 붙은 이름일 것이라고 풀이해요.'},
+      {g: 6, q: '유향은 낙타에 실려 ‘향료의 길’을 따라, 아라비아 남쪽 샤브와에서 지중해 가자까지 올라왔어요.', s: ['met', 'pliny', 'exh'],
+       t: '메트로폴리탄 미술관 글 「Trade between Arabia and the Empires of Rome and Asia」: 유향과 몰약은 낙타에 실려 아라비아 남쪽의 샤브와에서 지중해 바닷가의 가자까지 옮겨졌어요. 화면의 낙타 행렬과 사람은 AI 상상도예요.'},
+      {g: 7, q: '북이스라엘 메깃도에서 나온 기원전 8세기 돌 제단이에요. 박물관은 향을 피우던 분향 제단으로 소개해요.', s: ['ph1', 'exh'],
+       t: '예루살렘 이스라엘 박물관에 있는 메깃도의 석회암 제단이에요. 위키미디어 공용 사진 설명이 박물관 설명을 옮겨 ‘분향 제단(Incense Altar), 메깃도, 기원전 8세기’라고 적었어요. 박물관의 소장 기록은 아직 직접 확인하지 못했어요. 사진: Gary Todd · CC0(2018년).'},
+      {g: 8, q: '숯불에 올리면 진 속 기름이 날아가며 향기가 퍼지고, 하얀 연기가 곧게 오르다 소용돌이쳐요.', s: ['brit', 'aps', 'exh'],
+       t: '유향에는 쉽게 날아가는 기름(정유)이 들어 있어, 데우면 이 기름이 공기 속으로 날아가 향기가 퍼지고 진은 녹으며 연기를 내요(브리태니커). 데워진 공기는 둘레보다 가벼워 연기를 싣고 올라가고, 바람이 없으면 처음엔 곧게 오르다 위에서 소용돌이치며 퍼져요(미국물리학회 Gallery of Fluid Motion 2018). 화면의 돌 제단과 숯불은 AI 상상도예요.'}
+    ],
+    ai: '영상은 셋째·다섯째·일곱째 자막(사진)만 빼고 모두 AI 상상도예요. 보배합과 예물, 손과 소매, 유향나무에 상처를 내는 모습, 낙타 행렬, 돌 제단 위의 숯불은 상상이에요. 화면의 돌 제단은 메깃도 제단처럼 네 모서리에 뿔이 있게 그렸지만, 실제 제단을 그대로 옮긴 것은 아니에요. 소리도 영상과 함께 AI가 만든 소리이고, 사진이 나오는 동안에는 소리를 비웠어요.',
+    sources: [
+      {id: 'mat', kind: '성경', short: '마태복음 2:1, 11', t: '마태복음 2:1, 2:11 (개역한글)'},
+      {id: 'exo', kind: '성경', short: '출애굽기 30장', t: '출애굽기 30:1–3, 7–8, 34 (개역한글)'},
+      {id: 'lev', kind: '성경', short: '레위기 2:1', t: '레위기 2:1 (개역한글)'},
+      {id: 'jer', kind: '성경', short: '예레미야 6:20', t: '예레미야 6:20 (개역한글)'},
+      {id: 'psa', kind: '성경', short: '시편 141:2', t: '시편 141:2 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '고고과학관 전시', t: '처음 만나는 기독교 문화 · 고고과학관 「돌 분향단의 유향」(검수 보기에 근거와 상태를 적어 둠)', u: 'https://christculture.net/exhibit/incense.html', ul: '전시'},
+      {id: 'brit', kind: '백과', short: '브리태니커 유향', t: 'Encyclopaedia Britannica, 「frankincense」', u: 'https://www.britannica.com/topic/frankincense', ul: '백과'},
+      {id: 'met', kind: '해설', short: '메트로폴리탄 미술관', t: 'The Metropolitan Museum of Art, 「Trade between Arabia and the Empires of Rome and Asia」(2000)', u: 'https://www.metmuseum.org/en/essays/trade-between-arabia-and-the-empires-of-rome-and-asia', ul: '글'},
+      {id: 'pliny', kind: '옛 책', short: '플리니우스 『박물지』', t: '플리니우스 『박물지』 12권 30·32장, J. Bostock·H. T. Riley 번역', u: 'https://peterburk.github.io/pliny/ChaptersHtml/12.%20Book%20XII.%20The%20Natural%20History%20Of%20Trees/32.%20Chap.%2032.-Various%20Kinds%20Of%20Frankincense..html', ul: '옛 책'},
+      {id: 'strong', kind: '사전', short: 'Strong 사전', t: 'Strong 히브리어 사전 H3828 ‘레보나’(H3836 ‘하얗다’에서 나옴)', u: 'https://biblehub.com/hebrew/3828.htm', ul: '사전'},
+      {id: 'aps', kind: '논문', short: '미국물리학회 2018', t: 'American Physical Society, Gallery of Fluid Motion(2018) · 향 연기가 오르는 모습', u: 'https://gfm.aps.org/meetings/dfd-2018/5b9c4e1bb8ac3105e5ac91dc', ul: '자료'},
+      {id: 'ph1', kind: '사진', short: '메깃도 돌 제단 사진', t: 'Gary Todd, 「Limestone Incense Altar, Megiddo, 8th Century BC」 · CC0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Limestone_Incense_Altar,_Megiddo,_8th_Century_BC_(42500035834).jpg', ul: '위키미디어 공용'},
+      {id: 'ph2', kind: '사진', short: '유향나무 사진', t: 'Mauro Raffaelli, 「Boswellia sacra in Wadi Dowkah (Dhofar)」 · CC BY-SA 3.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Boswellia_sacra_in_Wadi_Dowkah_(Dhofar).JPG', ul: '위키미디어 공용'},
+      {id: 'ph3', kind: '사진', short: '유향 알갱이 사진', t: '「Frankincense」 · 퍼블릭 도메인(찍은 사람 표시 없음) · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Frankincense.JPG', ul: '위키미디어 공용'},
+      {id: 'ccby3', kind: '사용 조건', short: 'CC BY-SA 3.0', t: '크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0', u: 'https://creativecommons.org/licenses/by-sa/3.0/deed.ko', ul: '조건 보기'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 메깃도 제단의 박물관 소장 기록과 유향 알갱이 사진을 찍은 사람은 아직 확인하는 중이에요.'}
+  },
+  {
+    id: 'scrolls', kick: '고고과학관', title: '사해사본을 읽는 빛', meta: '이사야 9장 · 사해사본과 근적외선',
+    line: '바래서 안 보이던 2,000년 전 글자, 눈에 안 보이는 빛으로 다시 읽어요.',
+    audio: 'media/scrolls-amb.mp3', audioNote: '소리를 켰어요 · 영상과 함께 AI가 만든 소리예요',
+    media: {
+      v12: {type: 'video', src: 'media/scrolls-12.mp4', poster: 'media/scrolls-12.webp', ai: true},
+      p3: {type: 'img', src: 'media/scrolls-03.jpg', tag: '실제 사진'},
+      v4: {type: 'video', src: 'media/scrolls-04.mp4', poster: 'media/scrolls-04.webp', ai: true},
+      g5: {type: 'video', src: 'media/scrolls-g5.mp4', poster: 'media/scrolls-g5.webp', tag: '전시 그림'},
+      g6: {type: 'video', src: 'media/scrolls-g6.mp4', poster: 'media/scrolls-g6.webp', tag: '전시 그림'},
+      p7: {type: 'img', src: 'media/scrolls-07.jpg', tag: '실제 사진'},
+      g8: {type: 'video', src: 'media/scrolls-g8.mp4', poster: 'media/scrolls-g8.webp', tag: '전시 그림'},
+      v9: {type: 'video', src: 'media/scrolls-09.mp4', poster: 'media/scrolls-09.webp', ai: true}
+    },
+    beats: [
+      {m: 'v12', d: 7, g: 1, t: '동굴에서 나온 2,000년 넘은 두루마리 조각. 까맣게 바랜 글자를 어떻게 다시 읽을까요?'},
+      {m: 'v12', d: 7.5, g: 2, verse: true, t: '흑암에 행하던 백성이 큰 빛을 보고 사망의 그늘진 땅에 거하던 자에게 빛이 비취도다', ref: '이사야 9장 2절 · 개역한글'},
+      {m: 'p3', d: 7, g: 3, k: 1.05, t: '1947~1956년 사해 북서쪽 쿰란 근처 동굴들에서 나온 두루마리 조각들, ‘사해사본’이에요.'},
+      {m: 'v4', d: 7.5, g: 4, t: '많은 조각은 양 같은 짐승의 가죽에 그을음으로 만든 검은\u00a0먹으로 썼어요. 세월이 흘러 가죽도 까맣게 바랬어요.'},
+      {m: 'g5', d: 6.5, g: 5, t: '보통 빛에서는 바랜 가죽도 검은\u00a0먹도 빛을 거의 다 삼켜서, 글자를 가려내기 어려워요.'},
+      {m: 'g6', d: 7.5, g: 6, t: '눈에 안 보이는 근적외선으로 찍으면 가죽은 밝게, 탄소로\u00a0된\u00a0먹은 검게 찍혀 글자가\u00a0드러나요.'},
+      {m: 'p7', d: 7, g: 7, k: 1.04, t: '66장이 모두 남은 ‘이사야서\u00a0큰\u00a0두루마리’는 예루살렘 이스라엘 박물관 ‘책의\u00a0전당’에 있어요.'},
+      {m: 'g8', d: 7, g: 8, t: '이스라엘 유물청은 구글과 함께 약 930개 사본의 조각들을 여러\u00a0빛으로 찍어 인터넷에 올리고\u00a0있어요.'},
+      {m: 'v9', d: 6, q: true, t: '어둠 속 글자가 빛을 만나 다시 읽혔어요. 나에게 빛이 된 말씀은 무엇인가요?'}
+    ],
+    sum: '1947년부터 1956년 사이, 사해 북서쪽 쿰란 근처 동굴들에서 2,000년이 넘은 두루마리 조각들이 나왔어요. 많은 조각은 양피지에 검은 먹으로 썼는데, 가죽이 까맣게 바래 글자가 보이지 않는 조각도 있어요. 눈에 안 보이는 근적외선으로 찍으면 가죽은 밝게, 탄소로 된 먹은 검게 찍혀 글자가 다시 드러나요.',
+    links: [{l: '고고과학관에서 그림으로 보기 · 빛을 바꿔 가며 글자 읽어 보기', u: 'https://christculture.net/exhibit/scroll-light.html'}, {l: '이사야 9장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/ISA/9'}, {l: '리언 레비 사해사본 디지털 도서관 · 실제 조각과 근적외선 사진', u: 'https://www.deadseascrolls.org.il/'}],
+    refs: '성경: 이사야 9:2, 1:1 (개역한글)',
+    cred: '영상과 소리: AI 상상도(구글 Flow로 만듦). 실제와 다를 수 있어요. · 전시 그림: 고고과학관 「사해사본을 읽는 빛」의 그림을 움직여 휴대폰 화면에 맞게 보여 줘요. · 사진: 쿰란 동굴 · Peter van der Sluijs · CC BY-SA 4.0 / 책의 전당(이스라엘 박물관) · Matthew Delaney · CC BY-SA 3.0 · 모두 위키미디어 공용 · 사진은 화면에 맞게 잘라 썼어요.',
+    facts: [
+      {t: '무지개의 여러 색은 빛의 파장이 서로 달라서 생겨요. 빨강보다 파장이 긴 빛은 사람 눈에 보이지 않는데, 이것을 적외선이라고 해요. 그중 빨강 바로 바깥의 빛이 근적외선이에요.', s: ['exh']},
+      {t: '사해사본 조각들을 처음 맞춰 보던 1950년대 학자들도 적외선 필름으로 사진을 찍어 남겼어요. 조각이 지금보다 덜 상했을 때 찍은 사진이라, 이 옛 사진은 지금도 연구에 쓰여요.', s: ['spie', 'than', 'exh']},
+      {t: '1990년대에 미국 항공우주국(NASA) 제트추진연구소의 그레고리 베어먼이 인공위성에서 쓰던 ‘다중분광 영상’ 기술을 사해사본에 써 보았어요. 거의 안 보이던 글자가 900nm 빛에서 또렷이 드러났어요.', s: ['jpl', 'pt', 'bearman', 'exh']},
+      {t: '사해사본에는 에스더서를 뺀 구약 모든 책의 조각이 들어 있어요.', s: ['iaafs', 'exh']},
+      {t: '‘이사야서 큰 두루마리’는 54단에 이사야서 66장이 모두 들어 있고, 길이가 7m 34cm예요. 지금까지 찾은 가장 온전한 성경 사본이에요.', s: ['imj', 'exh']},
+      {t: '전시 그림 속 글자는 이사야서 1장 1절 첫머리, ‘아모스의 아들 이사야의 이상’을 오늘날 쓰는 히브리 글자로 적은 것이에요.', s: ['isa', 'exh']}
+    ],
+    basis: [
+      {g: 1, q: '동굴에서 나온 2,000년 넘은 두루마리 조각. 까맣게 바랜 글자를 어떻게 다시 읽을까요?', s: ['exh', 'brit', 'jpl'],
+       t: '고고과학관 전시: 쿰란 근처 동굴들에서 2,000년이 넘은 두루마리 조각들이 나왔고, 어떤 조각은 가죽이 까맣게 바래 글자가 보이지 않아요. 미국 항공우주국 제트추진연구소(1993)도 오래되고 상한 조각은 검은 먹과 검게 바랜 가죽을 가려내기 어렵다고 적었어요. 화면의 벼랑과 동굴, 항아리, 빛줄기는 AI 상상도예요.'},
+      {g: 2, q: '흑암에 행하던 백성이 큰 빛을 보고 사망의 그늘진 땅에 거하던 자에게 빛이 비취도다 (이사야 9:2)', s: ['isa', 'imj'],
+       t: '개역한글 이사야 9장 2절이에요. 사이트 66권 서가의 본문과 대조했어요. 이사야서 큰 두루마리에는 66장이 모두 남아 있어서 이 대목도 들어 있어요(이스라엘 박물관 자료).'},
+      {g: 3, q: '1947~1956년 사해 북서쪽 쿰란 근처 동굴들에서 나온 두루마리 조각들, ‘사해사본’이에요.', s: ['ph1', 'ccby4', 'brit', 'britk', 'exh'],
+       t: '쿰란의 동굴 사진이에요(위키미디어 공용 파일 설명 「Cave in Qumran historical place bible scrolls」, 2017년 사진. 몇 번 동굴인지는 적혀 있지 않아요). 첫 사본은 1947년 사해 북서쪽 기슭 쿰란의 동굴에서 나왔어요(브리태니커). 사해사본은 쿰란 유적 근처, 사해 북서쪽 기슭의 동굴 열한 곳에서 나왔어요(브리태니커 학생판). 1956년까지 이어진 발견은 고고과학관 전시를 따랐어요. 사진: Peter van der Sluijs · CC BY-SA 4.0.'},
+      {g: 4, q: '많은 조각은 양 같은 짐승의 가죽에 그을음으로 만든 검은 먹으로 썼어요. 세월이 흘러 가죽도 까맣게 바랬어요.', s: ['jpl', 'pt', 'ghigo', 'exh'],
+       t: '제트추진연구소(1993): 사해사본은 양가죽 같은 재료에 쓴 조각 수천 개이고, 오래되고 발견 뒤 바깥 공기에 드러나 상한 조각은 검은 먹과 검게 바랜 가죽을 가려내기 어려워요. 사해사본에는 탄소 먹이 쓰였어요(Physics Today 2005, Ghigo 외). 화면의 조각과 장갑 낀 손은 AI 상상도이고, 조각에는 일부러 글자를 그리지 않았어요.'},
+      {g: 5, q: '보통 빛에서는 바랜 가죽도 검은 먹도 빛을 거의 다 삼켜서, 글자를 가려내기 어려워요.', s: ['spie', 'jpl', 'exh'],
+       t: 'Bearman(2008): 먹과 양피지가 빛을 되돌려 보내는 정도가 바뀌면서 둘의 대비가 줄어 읽기 어려워졌어요. 양피지가 어두워질수록 ‘한밤중에 검은 고양이 찾기’가 된다고 했어요. 화면은 고고과학관 전시 그림을 움직인 것이고, 막대 길이는 원리를 보여 주려고 그린 것이에요(실제로 잰 값이 아니에요).'},
+      {g: 6, q: '눈에 안 보이는 근적외선으로 찍으면 가죽은 밝게, 탄소로 된 먹은 검게 찍혀 글자가 드러나요.', s: ['pt', 'arxiv', 'iaa', 'exh'],
+       t: 'Physics Today(2005): 적외선 쪽 긴 파장에서는 탄소 먹은 그대로 어둡고 짐승 가죽은 밝아져 대비가 커져요. 2024년 연구도 이스라엘 유물청 사진에서 양피지는 파랑 빛에서 어둡고 근적외선에서 밝으며, 먹은 모든 빛에서 어둡다고 적었어요. 이스라엘 유물청도 근적외선으로 바래서 안 보이던 글자의 흔적을 되살린다고 밝혀요.'},
+      {g: 7, q: '66장이 모두 남은 ‘이사야서 큰 두루마리’는 예루살렘 이스라엘 박물관 ‘책의 전당’에 있어요.', s: ['ph2', 'ccby3', 'imj', 'imjs', 'exh'],
+       t: '예루살렘 이스라엘 박물관 ‘책의 전당’의 흰 지붕이에요(위키미디어 공용, 2014년 사진). 이사야서 큰 두루마리(1QIsaᵃ)는 54단에 66장이 모두 들어 있고 길이가 734cm이며, 이스라엘 박물관 ‘책의 전당’에 있어요(구글 아트 앤 컬처의 이스라엘 박물관 소장품 쪽과 이야기 쪽). 사진: Matthew Delaney · CC BY-SA 3.0.'},
+      {g: 8, q: '이스라엘 유물청은 구글과 함께 약 930개 사본의 조각들을 여러 빛으로 찍어 인터넷에 올리고 있어요.', s: ['iaa', 'bas', 'exh'],
+       t: '리언 레비 사해사본 디지털 도서관: 이스라엘 유물청이 구글 이스라엘 연구개발센터와 함께 사해사본 전체를 여러 파장의 빛으로 찍어 인터넷에 올리는 사업이에요. 약 930개 사본, 조각 수천 개를 찍어요(유물청 누리집 · 미국 성서고고학회). 화면의 작은 사진 여섯 장은 전시 그림이고, 실제 사진은 디지털 도서관에서 볼 수 있어요.'}
+    ],
+    ai: '영상은 셋째·일곱째 자막(사진)과 다섯째·여섯째·여덟째 자막(전시 그림)을 빼고 모두 AI 상상도예요. 사해 벼랑의 동굴과 그 안의 항아리, 빛줄기, 장갑 낀 손과 바랜 조각, 동굴 안에서 본 해돋이는 상상이에요. AI는 글자를 엉터리로 그리기 쉬워서, 화면 속 조각에는 일부러 글자를 그리지 않았어요. 사해사본 조각의 실제 사진은 이스라엘 유물청에 권리가 있어 싣지 않았어요(디지털 도서관 링크로 볼 수 있어요). 소리도 영상과 함께 AI가 만든 소리이고, 사진과 전시 그림이 나오는 동안에는 소리를 비웠어요.',
+    sources: [
+      {id: 'isa', kind: '성경', short: '이사야 9:2, 1:1', t: '이사야 9:2, 1:1 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '고고과학관 전시', t: '처음 만나는 기독교 문화 · 고고과학관 「사해사본을 읽는 빛」(전문가 검토를 기다리는 중)', u: 'https://christculture.net/exhibit/scroll-light.html', ul: '전시'},
+      {id: 'iaa', kind: '기관', short: '디지털 도서관', t: '이스라엘 유물청, 리언 레비 사해사본 디지털 도서관 「The Digital Library」', u: 'https://www.deadseascrolls.org.il/about-the-project/the-digital-library', ul: '누리집'},
+      {id: 'iaafs', kind: '기관', short: '디지털 도서관 대표 사본', t: '이스라엘 유물청, 리언 레비 사해사본 디지털 도서관 「Featured Scrolls」(에스더서를 뺀 모든 책)', u: 'https://www.deadseascrolls.org.il/featured-scrolls', ul: '누리집'},
+      {id: 'bas', kind: '해설', short: '미국 성서고고학회', t: 'Bible History Daily(미국 성서고고학회), 「Dead Sea Scrolls Online: IAA Expands Digital Library」(약 930개 사본)', u: 'https://www.biblicalarchaeology.org/daily/news/digital-dead-sea-scrolls-finally-available-online/', ul: '글'},
+      {id: 'imj', kind: '기관', short: '이스라엘 박물관', t: 'The Israel Museum, Jerusalem, 「The Great Isaiah Scroll MS A (1QIsa)」 · 구글 아트 앤 컬처(54단 · 66장 · 길이 734cm)', u: 'https://artsandculture.google.com/asset/the-great-isaiah-scroll-ms-a-1qisa-1st-century-bce-unknown/egE3f_wDueWd4A', ul: '소장품 쪽'},
+      {id: 'imjs', kind: '기관', short: '이스라엘 박물관 이야기', t: 'Google Arts & Culture · The Israel Museum, 「Discover the Secrets of the Dead Sea Scrolls」(책의 전당에 둔 이사야서 큰 두루마리)', u: 'https://artsandculture.google.com/story/discover-the-secrets-of-the-dead-sea-scrolls/mAVBYIU6bF6wDA', ul: '이야기'},
+      {id: 'brit', kind: '백과', short: '브리태니커', t: 'Encyclopaedia Britannica, 「Dead Sea Scrolls」', u: 'https://www.britannica.com/topic/Dead-Sea-Scrolls', ul: '백과'},
+      {id: 'britk', kind: '백과', short: '브리태니커 학생판', t: 'Britannica Kids(학생판), 「Dead Sea Scrolls」(동굴 열한 곳)', u: 'https://kids.britannica.com/students/article/Dead-Sea-Scrolls/273935', ul: '백과'},
+      {id: 'jpl', kind: '기관', short: 'NASA 제트추진연구소 1993', t: 'Jet Propulsion Laboratory(NASA), 「Infrared Imaging Reveals Details On Dead Sea Scrolls」(1993.11.20)', u: 'https://www.jpl.nasa.gov/news/infrared-imaging-reveals-details-on-dead-sea-scrolls/', ul: '보도자료'},
+      {id: 'pt', kind: '해설', short: 'Physics Today 2005', t: 'Physics Today, 「Infrared Illuminates Ancient Scrolls」(2005.6.1)', u: 'https://physicstoday.aip.org/news/infrared-illuminates-ancient-scrolls', ul: '글'},
+      {id: 'bearman', kind: '논문', short: 'Bearman·Spiro 1996', t: 'Bearman·Spiro (1996). Archaeological Applications of Advanced Imaging Techniques. The Biblical Archaeologist 59(1): 56–66', u: 'https://doi.org/10.2307/3210537', ul: '논문 쪽'},
+      {id: 'spie', kind: '해설', short: 'Bearman 2008', t: 'Gregory Bearman, 「Imaging the Dead Sea Scrolls for conservation purposes」, SPIE Newsroom(2008.12.29)', u: 'https://amp.spie.org/news/1448-imaging-the-dead-sea-scrolls-for-conservation-purposes', ul: '글'},
+      {id: 'than', kind: '해설', short: 'Hanneken 분광 영상', t: 'Todd Hanneken, 「Spectral Imaging」(1950년대 적외선 사진의 가치)', u: 'https://jubilees.stmarytx.edu/thanneken/2020/brill-thb-spectral.html', ul: '글'},
+      {id: 'arxiv', kind: '논문', short: 'arXiv 2024', t: 'Segmentation of Ink and Parchment in Dead Sea Scroll Fragments (arXiv:2411.10668, 2024)', u: 'https://arxiv.org/abs/2411.10668', ul: '논문'},
+      {id: 'ghigo', kind: '논문', short: 'Ghigo 외', t: 'Ghigo·Bonnerot·Buzi·Krutzsch·Hahn·Rabin, Manuscript Cultures 11(사해사본의 탄소 먹에 구리가 섞인 사례)', u: 'https://www.csmc.uni-hamburg.de/publications/mc/files/articles/mc11-ghigo-et-al.pdf', ul: 'PDF'},
+      {id: 'ph1', kind: '사진', short: '쿰란 동굴 사진', t: 'Peter van der Sluijs, 「Cave in Qumran historical place bible scrolls」 · CC BY-SA 4.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Cave_in_Qumran_historical_place_bible_scrolls.jpg', ul: '위키미디어 공용'},
+      {id: 'ph2', kind: '사진', short: '책의 전당 사진', t: 'Matthew Delaney, 「Shrine of the Book, Jerusalem」 · CC BY-SA 3.0 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Shrine_of_the_Book,_Jerusalem.jpg', ul: '위키미디어 공용'},
+      {id: 'ccby3', kind: '사용 조건', short: 'CC BY-SA 3.0', t: '크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0', u: 'https://creativecommons.org/licenses/by-sa/3.0/deed.ko', ul: '조건 보기'},
+      {id: 'ccby4', kind: '사용 조건', short: 'CC BY-SA 4.0', t: '크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0', u: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ko', ul: '조건 보기'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 전시 그림의 막대 길이는 원리를 보여 주는 그림이고 실제로 잰 값이 아니에요.'}
+  },
+  {
+    id: "wenceslas",
+    kick: "성탄 노래",
+    title: "착한 임금 벤체슬라스",
+    meta: "영국 · 1853년",
+    line: "봄꽃 노래 가락을 타고 전해진 겨울밤 이야기.",
+    audio: "media/wenceslas-song.mp3",
+    audioLabel: "노래",
+    audioNote: "노래를 켰어요 · 미국 육군 군악대 합창단의 「착한 임금 벤체슬라스」예요",
+    media: {p: {type: "img", src: "media/wenceslas.webp"}},
+    beats: [
+      {m: "p", f: [50, 40], z: 1, k: 1.04, g: 1, t: "눈 덮인 겨울밤을 노래하는 이 성탄 캐럴의 가락은, 원래 어느 계절의 노래였을까요?"},
+      {m: "p", f: [36, 19], z: 2.1, k: 1.06, g: 2, t: "성탄 다음 날 밤, 임금은 땔감을 줍는 가난한 농부를 보고 장작과 음식을 들고 나서요."},
+      {m: "p", f: [62, 26], z: 2.1, k: 1.06, g: 3, t: "거센 바람에 지친 시종에게, 임금은 자기 발자국을 밟으라고 해요."},
+      {m: "p", f: [50, 22], z: 1.5, k: 1.05, g: 4, t: "발자국을 밟자 땅에서 온기가 올라왔다고, 노래는 전해요."},
+      {m: "p", f: [50, 62], z: 1.45, k: 1.06, g: 5, t: "그런데 이 가락은 1582년 노래집에 실린 라틴어 봄 노래예요. 제목은 「꽃 피는 때가 왔네」."},
+      {m: "p", f: [50, 45], z: 1, k: 1.04, g: 6, t: "1853년, 영국의 존 메이슨 닐이 이 봄 가락에 완전히 새 노랫말을 붙였어요."},
+      {m: "p", q: true, d: 8.77, f: [50, 20], z: 1.25, k: 1.03, t: "사연을 알고 나서 다시 들으니 새롭게 들렸던 노래가 있나요?"}
+    ],
+    sum: "영국 성공회 사제 존 메이슨 닐이 노랫말을 쓰고, 토머스 헬모어와 함께 1853년에 처음 펴낸 캐럴이에요. 노래 속 임금은 10세기 보헤미아(지금의 체코)를 다스린 공작 바츨라프 1세예요.",
+    links: [
+      {l: "카드로 보기 · 착한 임금 벤체슬라스", u: "https://christculture.net/#c-carol-wenceslas"}
+    ],
+    refs: "성경: 사도행전 6–7장, 스데반 이야기 (개역한글)",
+    cred: "그림: 달지엘 형제 목판화(1879년 캐럴 책) · 퍼블릭 도메인 · 위키미디어 공용 · 노래: 미국 육군 군악대(The U.S. Army Band \"Pershing's Own\") 합창단, 2010년 무렵 녹음 · 미국 정부 저작물이라 퍼블릭 도메인 · 위키미디어 공용 · 다섯째 자막의 '봄 노래' 대목은 같은 가락을 피리·현악기 소리로 직접 연주해 만든 예시예요(악보: Rabanus Flavus 편곡 미디 파일, CC0). 1582년 당시의 연주는 아니에요.",
+    facts: [
+      {t: "노래 속 '임금'의 모델 바츨라프 1세는 921년부터 보헤미아(지금의 체코)를 다스렸지만, 살아 있을 때는 임금이 아니라 공작이었어요. 세상을 떠난 뒤 황제 오토 1세가 왕의 칭호를 내렸다고 전해서, 전설과 노래에서는 '임금'으로 불려요.", s: ["wen"]},
+      {t: "닐이 바탕으로 삼은 옛이야기에서는 이 일이 대림절에 일어나요. 닐은 날짜를 성탄 다음 날인 12월 26일로 옮기고, 이름이 있던 시종도 그냥 '시종'이라고만 불렀어요.", s: ["ha"]},
+      {t: "12월 26일은 서방 교회에서 스데반을 기억하는 날이에요. 스데반은 사도행전 6–7장에 나오는 사람으로, 교회 전통에서 '첫 순교자'라 불려요.", s: ["stephen", "acts"]},
+      {t: "봄 노래가 실린 『피아이 칸티오네스』는 1582년에 펴낸 라틴어 노래집이에요(74곡). 1853년 스웨덴에 있던 영국 외교관 고든이 이 책을 영국으로 가져와 닐에게 건넸고, 닐과 헬모어는 그해 책 속 가락 12곡에 노랫말을 붙여 펴냈어요.", s: ["pc", "ha"]},
+      {t: "1928년 『옥스퍼드 캐럴집』의 엮은이들은 이 노래를 닐의 '그다지 잘되지 않은 작품'이라 부르며, 차츰 안 부르게 되기를 바랐어요. 하지만 노래는 살아남아 지금도 성탄 무렵 널리 불려요.", s: ["gkw", "ha"]},
+      {t: "체코에서는 바츨라프의 축일인 9월 28일이 2000년부터 공휴일 '체코 국가의 날'이에요. 프라하 바츨라프 광장에는 말을 탄 그의 동상이 서 있고, 프라하 성 비투스 대성당에는 그의 무덤이 있는 경당이 있어요.", s: ["wen", "hrad"]}
+    ],
+    basis: [
+      {g: 1, q: "눈 덮인 겨울밤을 노래하는 이 성탄 캐럴의 가락은, 원래 어느 계절의 노래였을까요?", s: ["ha", "pc"], t: "가락은 1582년 라틴어 노래집 『피아이 칸티오네스』에 실린 봄 노래 「템푸스 아데스트 플로리둠」에서 왔어요. 답은 다섯째 자막에 있어요."},
+      {g: 2, q: "성탄 다음 날 밤, 임금은 땔감을 줍는 가난한 농부를 보고 장작과 음식을 들고 나서요.", s: ["cfc", "gkw", "ha"], t: "노랫말 1–3절 내용이에요. 1절은 '스데반 축일'(12월 26일) 밤, 가난한 사람이 겨울 땔감을 줍는 모습으로 시작해요. 2절에서 임금이 '저기 저 농부(Yonder peasant)'가 누구냐고 묻고, 3절에서 고기와 포도주, 소나무 장작을 가져오게 해요. 노랫말은 1853년 닐이 쓴 것으로 저작권이 끝났어요."},
+      {g: 3, q: "거센 바람에 지친 시종에게, 임금은 자기 발자국을 밟으라고 해요.", s: ["cfc", "gkw"], t: "노랫말 4절이에요. 시종이 밤이 더 어두워지고 바람이 거세져 더는 못 가겠다고 하자, 임금이 '내 발자국을 잘 보고 그대로 밟아라(Mark my footsteps)'라고 해요."},
+      {g: 4, q: "발자국을 밟자 땅에서 온기가 올라왔다고, 노래는 전해요.", s: ["cfc", "gkw"], t: "노랫말 5절이에요. 성인이 밟은 자리의 흙에서 온기가 났다고 노래해요(Heat was in the very sod). 실제로 있었던 일이라고 단정하지 않으려고 '노래는 전해요'라고 적었어요."},
+      {g: 5, q: "그런데 이 가락은 1582년 노래집에 실린 라틴어 봄 노래예요. 제목은 「꽃 피는 때가 왔네」.", s: ["ha", "pc", "gkw"], t: "가락은 1582년 독일 그라이프스발트에서 펴낸 라틴어 노래집 『피아이 칸티오네스』의 마지막 노래 「템푸스 아데스트 플로리둠(Tempus adest floridum)」이에요. 라틴어 노랫말은 꽃이 피어나고, 추위가 상하게 한 것을 따스함이 되살린다는 봄 노래예요. 「꽃 피는 때가 왔네」는 제목을 우리말로 옮긴 것이에요. 노래 자체는 13세기에 생겼다고 보는 해설도 있어요."},
+      {g: 6, q: "1853년, 영국의 존 메이슨 닐이 이 봄 가락에 완전히 새 노랫말을 붙였어요.", s: ["cfc", "ha", "gkw"], t: "닐이 노랫말을 쓰고 토머스 헬모어가 옛 가락을 맞춰, 1853년 런던 노벨로 출판사에서 펴낸 『성탄절 캐럴(Carols for Christmas-tide)』에 처음 실렸어요. 이듬해 나온 축약 성부판에서는 열한째 노래(37쪽)예요. 닐의 노랫말은 원래 라틴어 노랫말과 내용이 전혀 달라요."}
+    ],
+    sources: [
+      {id: "cfc", kind: "옛 책", short: "1853년 캐럴집", t: "Neale·Helmore, 『Carols for Christmas-tide』(런던: J. Alfred Novello, 1853 초판) · 링크는 1854년 축약 성부판 스캔(열한째 노래, 37쪽)", u: "https://hymnologyarchive.squarespace.com/s/Neale-CarolsforChristmasTide-Condensed1854.pdf", ul: "PDF"},
+      {id: "ha", kind: "해설", short: "Hymnology Archive", t: "Hymnology Archive(찬송가 역사 자료실), 「Good King Wenceslas」", u: "https://www.hymnologyarchive.com/good-king-wenceslas", ul: "글"},
+      {id: "gkw", kind: "백과", short: "위키백과 캐럴", t: "위키백과 「Good King Wenceslas」(1928년 『옥스퍼드 캐럴집』의 평가 포함)", u: "https://en.wikipedia.org/wiki/Good_King_Wenceslas", ul: "위키백과(영어)"},
+      {id: "pc", kind: "백과", short: "위키백과 피아이 칸티오네스", t: "위키백과 「Piae Cantiones」(1582년 노래집과 영국으로 건너간 과정)", u: "https://en.wikipedia.org/wiki/Piae_Cantiones", ul: "위키백과(영어)"},
+      {id: "wen", kind: "백과", short: "위키백과 바츨라프 1세", t: "위키백과 「Wenceslaus I, Duke of Bohemia」(오토 1세가 왕의 칭호를 내렸다는 내용은 『가톨릭 백과사전』(1912)을 따름)", u: "https://en.wikipedia.org/wiki/Wenceslaus_I,_Duke_of_Bohemia", ul: "위키백과(영어)"},
+      {id: "hrad", kind: "기관", short: "프라하 성", t: "프라하 성 공식 누리집, 「St. Vitus Cathedral」(성 바츨라프 경당과 무덤)", u: "https://hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/st.-vitus-cathedral-10330", ul: "글"},
+      {id: "stephen", kind: "기관", short: "바티칸 성인 달력", t: "바티칸 시국 누리집, 「December 26: Saint Stephen, Protomartyr」(12월 26일 스데반 축일)", u: "https://vaticanstate.va/en/state-and-government/general-informations/saint-of-the-day/3330-december-26-saint-stephen-protomartyr.html", ul: "글"},
+      {id: "acts", kind: "성경", short: "사도행전 6–7장", t: "사도행전 6:5, 7:59–60 (개역한글)"},
+      {id: "img", kind: "그림", short: "달지엘 형제 목판화", t: "달지엘 형제 목판화, 1879년 캐럴 책 · 퍼블릭 도메인", u: "https://commons.wikimedia.org/wiki/File:Good_King_Wenceslas.jpg", ul: "위키미디어 공용"},
+      {id: "rec", kind: "음원", short: "미 육군 군악대 녹음", t: "U.S. Army Band, 「Good King Wenceslaus」(합창) · 퍼블릭 도메인", u: "https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Good_King_Wenceslaus.ogg", ul: "위키미디어 공용"},
+      {id: "midi", kind: "음원", short: "미디 악보", t: "Rabanus Flavus(Peter Gerloff) 편곡, 「Good King Wenceslas.mid」(2021) · CC0 · 봄 노래 대목을 직접 연주해 만들 때 쓴 악보", u: "https://commons.wikimedia.org/wiki/File:Good_King_Wenceslas.mid", ul: "위키미디어 공용"}
+    ],
+    review: {state: "전문가 검토 전 시안", checked: "2026-12-02", note: "자막마다 근거를 붙였어요. 노랫말은 1853년 닐이 쓴 것(저작권 만료)이고, 성경 구절은 사이트의 개역한글 본문과 대조했어요."}
+  },
+  {
+    id: 'annunciation',
+    kick: '별과 모닥불 사이',
+    title: '수태고지',
+    meta: '누가복음 1장',
+    line: '천사는 사람이 아니라, 방 안에 선 한 줄기 빛.',
+    media: {p: {type: 'img', src: 'media/annunciation.jpg'}},
+    beats: [
+      {m: 'p', fit: 'contain', k: 1.03, g: 1, t: '그림 제목은 「수태고지」. 천사가 마리아에게 소식을 전하는 장면인데, 천사는 어디 있을까요?'},
+      {m: 'p', f: [12, 45], z: 1, k: 1.06, g: 2, t: '왼쪽에 선 한 줄기 빛이 천사예요. 화가는 천사를 사람의 모습 대신 빛으로 그렸어요.'},
+      {m: 'p', verse: true, f: [30, 45], z: 1, k: 1.04, g: 3, t: '그에게 들어가 가로되 은혜를 받은 자여 평안할지어다 주께서 너와 함께 하시도다 하니', ref: '누가복음 1장 28절 · 개역한글'},
+      {m: 'p', f: [67, 45], z: 1.1, k: 1.07, g: 4, t: '침대에 앉은 마리아는 후광도 화려한 옷도 없이, 구겨진 옷차림의 앳된 소녀예요.'},
+      {m: 'p', verse: true, f: [67, 33], z: 1.4, k: 1.04, g: 5, t: '처녀가 그 말을 듣고 놀라 이런 인사가 어찌함인고 생각하매', ref: '누가복음 1장 29절 · 개역한글'},
+      {m: 'p', verse: true, f: [66, 52], z: 1.3, k: 1.04, g: 6, t: '마리아가 가로되 주의 계집종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라', ref: '누가복음 1장 38절 · 개역한글'},
+      {m: 'p', fit: 'contain', k: 1.03, g: 7, t: '미국 화가 헨리 오사와 태너가 1897년 팔레스타인을 여행하고 돌아와 이듬해 그린 그림이에요. 지금은 필라델피아 미술관에 있어요.'},
+      {m: 'p', q: true, fit: 'contain', k: 1.02, t: '뜻밖의 소식 앞에서, 나는 무엇이라고 대답할까요?'}
+    ],
+    sum: '누가복음 1장, 천사 가브리엘이 나사렛의 마리아에게 찾아와 아들을 낳으리라는 소식을 전하는 장면이에요. 미국 화가 헨리 오사와 태너(1859–1937)는 천사를 한 줄기 빛으로, 마리아를 구겨진 옷차림의 앳된 소녀로 그렸어요(1898년).',
+    links: [
+      {l: '그림 앞의 말씀에서 크게 보기 · 수태고지', u: 'https://christculture.net/exhibit/annunciation.html'},
+      {l: '누가복음 1장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/LUK/1'}
+    ],
+    refs: '성경: 누가복음 1:26–38 (개역한글)',
+    cred: '그림: 헨리 오사와 태너, 「수태고지」(1898), 필라델피아 미술관 · 위키미디어 공용(Google Art Project), 퍼블릭 도메인 · 그림은 화면에 맞게 잘라 보여 줘요.',
+    facts: [
+      {t: '태너는 이 그림을 1898년 파리 살롱전에 냈고, 이듬해인 1899년 필라델피아 미술관이 사들였어요. 미국의 미술관에 들어간 그의 첫 작품이에요.', s: ['pma']},
+      {t: '그림은 크기가 가로 181cm, 세로 144.8cm로 꽤 커요. 캔버스에 유화로 그렸어요.', s: ['pma', 'pmaedu']},
+      {t: '그의 성경 그림이 파리 살롱에서 상을 받자, 파리에 살던 한 부유한 미국인이 이집트와 팔레스타인 여행 비용을 대 주었어요. 이 그림은 그 여행에서 돌아와 그렸어요.', s: ['pmaedu', 'exh']},
+      {t: '스미스소니언 미국 미술관에는 이 그림을 위해 먼저 그린 작은 습작(나무판에 유화, 21.5×27.4cm)이 있어요.', s: ['saam']},
+      {t: '태너는 아프리카 감리교 감독교회(AME) 목사의 아들로, 성경 이야기를 많이 그렸어요.', s: ['pma']}
+    ],
+    basis: [
+      {g: 1, q: '그림 제목은 「수태고지」. 천사가 마리아에게 소식을 전하는 장면인데, 천사는 어디 있을까요?', s: ['exh', 'pma', 'luke'],
+       t: '미술관 소장 기록의 제목(The Annunciation)을 우리말로 옮겼어요. ‘수태고지’는 천사 가브리엘이 마리아에게 아들을 낳으리라는 소식을 알린 일을 가리켜요(누가복음 1:26–38).'},
+      {g: 2, q: '왼쪽에 선 한 줄기 빛이 천사예요. 화가는 천사를 사람의 모습 대신 빛으로 그렸어요.', s: ['exh'],
+       t: '그림을 직접 보고 쓴 설명이에요. 전시 설명도 “천사를 사람의 모습 대신, 방 안에 선 한 줄기 빛으로 그렸어요”라고 적었어요.'},
+      {g: 3, q: '그에게 들어가 가로되 은혜를 받은 자여 평안할지어다 주께서 너와 함께 하시도다 하니 (누가복음 1:28)', s: ['luke'],
+       t: '개역한글 누가복음 1장 28절이에요. 사이트 66권 서가의 본문과 대조했어요. 바로 앞 26–27절은 천사 가브리엘이 갈릴리 나사렛의 마리아에게 보내졌다고 해요.'},
+      {g: 4, q: '침대에 앉은 마리아는 후광도 화려한 옷도 없이, 구겨진 옷차림의 앳된 소녀예요.', s: ['exh'],
+       t: '그림을 직접 보고 쓴 설명이에요. 전시 설명: “마리아를 후광이나 화려한 옷 없이, 구겨진 옷차림의 앳된 소녀로 그렸어요.”'},
+      {g: 5, q: '처녀가 그 말을 듣고 놀라 이런 인사가 어찌함인고 생각하매 (누가복음 1:29)', s: ['luke'],
+       t: '개역한글 누가복음 1장 29절이에요. 이어지는 30절에서 천사는 “마리아여 무서워 말라”라고 말해요.'},
+      {g: 6, q: '마리아가 가로되 주의 계집종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라 (누가복음 1:38)', s: ['luke'],
+       t: '개역한글 누가복음 1장 38절, 이 이야기의 마지막 대답이에요.'},
+      {g: 7, q: '미국 화가 헨리 오사와 태너가 1897년 팔레스타인을 여행하고 돌아와 이듬해 그린 그림이에요. 지금은 필라델피아 미술관에 있어요.', s: ['exh', 'pma', 'wm'],
+       t: '필라델피아 미술관 소장 기록: 1898년, 캔버스에 유화, 144.8×181cm, 1899년 W. P. 윌스태치 기금으로 구입(W1899-1-1). 미술관 설명도 1897년 이집트와 팔레스타인 여행에서 파리로 돌아온 뒤 곧 그렸다고 해요.'}
+    ],
+    sources: [
+      {id: 'luke', kind: '성경', short: '누가복음 1장', t: '누가복음 1:26–38 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '그림 앞의 말씀 전시', t: '처음 만나는 기독교 문화 · 제3관 그림 앞의 말씀 「수태고지」', u: 'https://christculture.net/exhibit/annunciation.html', ul: '전시'},
+      {id: 'pma', kind: '소장 기록', short: '필라델피아 미술관', t: 'Henry Ossawa Tanner, 「The Annunciation」, 1898, 캔버스에 유화, 144.8×181cm · 필라델피아 미술관(W1899-1-1)', u: 'https://philamuseum.org/collection/object/104384', ul: '소장 기록'},
+      {id: 'pmaedu', kind: '해설', short: '필라델피아 미술관 교육 자료', t: '필라델피아 미술관 교육 자료 「The Annunciation」(PDF)', u: 'https://legacyweb.philamuseum.org/doc_downloads/education/object_resources/104384.pdf', ul: '자료'},
+      {id: 'saam', kind: '소장 기록', short: '스미스소니언 습작', t: 'Henry Ossawa Tanner, 「Study for the Annunciation」, 1898년 무렵, 나무판에 유화 · 스미스소니언 미국 미술관(1983.95.187)', u: 'https://americanart.si.edu/node/33352', ul: '소장 기록'},
+      {id: 'wm', kind: '그림', short: '위키미디어 공용 그림', t: 'Henry Ossawa Tanner, 「The Annunciation」 · Google Art Project · 퍼블릭 도메인 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner,_American_(active_France)_-_The_Annunciation_-_Google_Art_Project.jpg', ul: '위키미디어 공용'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요.'}
+  },
+  {
+    id: "shepherds",
+    kick: "별과 모닥불 사이",
+    title: "양치기 언덕",
+    meta: "누가복음 2장",
+    line: "작게 모인 목자들, 길게 선 천사들.",
+    media: {p: {type: "img", src: "media/tanner.jpg"}},
+    beats: [
+      {m: "p", fit: "contain", k: 1.03, g: 1, t: "그림 제목은 「목자들에게 나타난 천사들」. 그런데 목자들은 어디 있을까요?"},
+      {m: "p", f: [83, 84], z: 2, k: 1.07, g: 2, t: "그림 오른쪽 아래, 작게 모여 있는 사람들이 목자들이에요."},
+      {m: "p", verse: true, f: [83, 84], z: 2, k: 1.04, g: 3, t: "그 지경에 목자들이 밖에서 밤에 자기 양떼를 지키더니", ref: "누가복음 2장 8절 · 개역한글"},
+      {m: "p", f: [20, 45], z: 1.15, k: 1.06, g: 4, t: "왼쪽에 길게 선 하얀 모습들이 천사들이에요."},
+      {m: "p", verse: true, f: [20, 45], z: 1.15, k: 1.04, g: 5, t: "주의 사자가 곁에 서고 주의 영광이 저희를 두루 비취매 크게 무서워하는지라", ref: "누가복음 2장 9절 · 개역한글"},
+      {m: "p", verse: true, f: [50, 30], z: 1, k: 1.04, g: 6, t: "천사가 이르되 무서워 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라", ref: "누가복음 2장 10절 · 개역한글"},
+      {m: "p", fit: "contain", k: 1.03, g: 7, t: "미국 화가 헨리 오사와 태너가 1910년 무렵 그린 그림이에요. 지금은 미국 스미스소니언 미국 미술관에 있어요."},
+      {m: "p", q: true, fit: "contain", k: 1.02, t: "이 밤을 그린다면, 어떤 빛으로 그리고 싶나요?"}
+    ],
+    sum: "누가복음 2장, 밤에 양떼를 지키던 목자들에게 천사가 나타나 아기가 태어난 소식을 전하는 장면이에요. 미국 화가 헨리 오사와 태너(1859–1937)가 1910년 무렵 그렸어요.",
+    links: [
+      {l: "누가복음 2장 전체 읽기 · 66권 서가", u: "https://christculture.net/bible/#book/LUK/2"},
+      {l: "같은 화가의 「수태고지」 · 그림 앞의 말씀", u: "https://christculture.net/exhibit/annunciation.html"}
+    ],
+    refs: "성경: 누가복음 2:8–14 (개역한글)",
+    cred: "그림: 헨리 오사와 태너, 「목자들에게 나타난 천사들」(1910년 무렵), 스미스소니언 미국 미술관 · 자유 이용",
+    facts: [
+      {t: "그림을 보는 우리는 천사들 뒤쪽 언덕에 서 있어요. 그래서 목자들은 저 아래 멀리, 아주 작게 보여요.", s: ["sh"]},
+      {t: "천사가 여럿이에요. 누가복음 2장 13절에도 천사가 소식을 전하자 '홀연히 허다한 천군이 그 천사와 함께' 나타났다고 적혀 있어요.", s: ["luke"]},
+      {t: "그림 전체가 푸른빛이에요. 태너는 이 무렵 눈에 보이는 모습을 그대로 옮기기보다, 색과 빛으로 분위기를 전하는 상징주의 화풍으로 그렸어요.", s: ["sh"]},
+      {t: "태너는 성경 그림을 그리려고 1897년 팔레스타인(성지)을 직접 여행했어요. 그때 본 해 질 녘 유다 언덕의 빛이 이 그림의 풍경에 담겼다고 보는 해설이 있어요.", s: ["sh"]},
+      {t: "아버지는 아프리카 감리교 감독교회(AME)의 목사로, 나중에 이 교회의 감독이 됐어요. 어머니 세라는 노예로 태어나 '지하 철도'(노예 탈출을 돕던 비밀 길)를 거쳐 북쪽으로 왔어요.", s: ["nga", "saamb"]},
+      {t: "미국에서 차별과 싸우면서는 화가로 크기 어렵다고 여긴 태너는 1891년 프랑스 파리로 건너가 평생 그곳에서 일했어요. 1897년 그의 「나사로의 부활」은 파리 살롱전에서 메달을 받았고, 프랑스 정부가 사들였어요(지금 오르세 미술관).", s: ["saamb", "nga"]}
+    ],
+    basis: [
+      {g: 1, q: "그림 제목은 「목자들에게 나타난 천사들」. 그런데 목자들은 어디 있을까요?", s: ["saam"], t: "스미스소니언 미국 미술관 소장 기록의 제목(Angels Appearing before the Shepherds)을 우리말로 옮겼어요. 1910년 무렵 캔버스에 그린 유화이고, 크기는 65.3×81.1cm예요."},
+      {g: 2, q: "그림 오른쪽 아래, 작게 모여 있는 사람들이 목자들이에요.", s: ["saam", "sh"], t: "그림을 직접 보고 쓴 설명이에요. 미술 해설(스마트히스토리)도 보는 사람이 천사들 뒤에 서서 '저 아래 멀리 있는 목자들'을 내려다본다고 설명해요."},
+      {g: 3, q: "그 지경에 목자들이 밖에서 밤에 자기 양떼를 지키더니 (누가복음 2:8)", s: ["luke"], t: "개역한글 누가복음 2장 8절이에요. 사이트 66권 서가의 본문과 대조했어요."},
+      {g: 4, q: "왼쪽에 길게 선 하얀 모습들이 천사들이에요.", s: ["saam", "sh"], t: "그림을 직접 보고 쓴 설명이에요. 천사들을 희고 길쭉한 모습으로 흐릿하게 그렸어요. 스마트히스토리는 이 천사를 '여러 모습이 겹쳐진(multi-formed)' 천사라고 설명해요."},
+      {g: 5, q: "주의 사자가 곁에 서고 주의 영광이 저희를 두루 비취매 크게 무서워하는지라 (누가복음 2:9)", s: ["luke"], t: "개역한글 누가복음 2장 9절이에요."},
+      {g: 6, q: "천사가 이르되 무서워 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라 (누가복음 2:10)", s: ["luke"], t: "개역한글 누가복음 2장 10절이에요."},
+      {g: 7, q: "미국 화가 헨리 오사와 태너가 1910년 무렵 그린 그림이에요. 지금은 미국 스미스소니언 미국 미술관에 있어요.", s: ["saam", "saamb"], t: "미술관 소장 기록: 1910년 무렵, 노먼 로빈스 부부 기증(소장 번호 1983.95.195). 미술관은 이 그림을 '자유 이용(퍼블릭 도메인)'으로 공개해요. 화면의 그림이 그 공개 이미지예요. 태너는 1859년 미국 피츠버그에서 태어나 1937년 파리에서 세상을 떠났어요."}
+    ],
+    sources: [
+      {id: "saam", kind: "소장 기록", short: "스미스소니언 미국 미술관", t: "Henry Ossawa Tanner, 「Angels Appearing before the Shepherds」, 1910년 무렵, 캔버스에 유화, 65.3×81.1cm · 스미스소니언 미국 미술관(노먼 로빈스 부부 기증, 1983.95.195) · 자유 이용", u: "https://americanart.si.edu/node/32836", ul: "소장 기록"},
+      {id: "sh", kind: "해설", short: "스마트히스토리", t: "Smarthistory, 「Henry Ossawa Tanner, Angels Appearing before the Shepherds」(미술사 해설)", u: "https://smarthistory.org/?p=1895", ul: "글"},
+      {id: "saamb", kind: "해설", short: "미술관 화가 소개", t: "스미스소니언 미국 미술관, 화가 소개 「Henry Ossawa Tanner」", u: "https://americanart.si.edu/node/8291", ul: "글"},
+      {id: "nga", kind: "해설", short: "미국 국립미술관", t: "미국 국립미술관(National Gallery of Art), 화가 소개 「Henry Ossawa Tanner」", u: "https://www.nga.gov/artists/1919-henry-ossawa-tanner", ul: "글"},
+      {id: "luke", kind: "성경", short: "누가복음 2장", t: "누가복음 2:8–14 (개역한글)"}
+    ],
+    review: {state: "전문가 검토 전 시안", checked: "2026-12-02", note: "자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요."}
+  },
+  {
+    id: 'mamre',
+    kick: '별과 모닥불 사이',
+    title: '마므레 상수리나무 그늘',
+    meta: '창세기 18장',
+    line: '낯선 길손 셋을 맞으며, 말은 낮추고 대접은 크게.',
+    media: {p: {type: 'img', src: 'media/mamre.jpg'}},
+    beats: [
+      {m: 'p', fit: 'contain', k: 1.03, g: 1, t: '그림 제목은 「아브라함과 세 천사」. 그런데 아브라함은 왜 땅에 엎드려 있을까요?'},
+      {m: 'p', f: [44, 65], z: 1, k: 1.07, g: 2, t: '줄무늬 옷을 입고 엎드린 사람이 아브라함이에요. 장막 밖에는 낯선 길손 셋이 서 있어요.'},
+      {m: 'p', verse: true, fit: 'contain', k: 1.04, g: 3, t: '눈을 들어 본즉 사람 셋이 맞은편에 섰는지라 그가 그들을 보자 곧 장막 문에서 달려나가 영접하며 몸을 땅에 굽혀', ref: '창세기 18장 2절 · 개역한글'},
+      {m: 'p', verse: true, f: [36, 40], z: 1.1, k: 1.05, g: 4, t: '물을 조금 가져오게 하사 당신들의 발을 씻으시고 나무 아래서 쉬소서', ref: '창세기 18장 4절 · 개역한글'},
+      {m: 'p', fit: 'contain', k: 1.04, g: 5, t: '‘떡을 조금’이라더니, 고운 가루 세 스아로 떡을 굽게 하고 송아지까지 잡았어요. 말은 낮추고 대접은 크게 했어요.'},
+      {m: 'p', f: [14, 55], z: 1, k: 1.06, g: 6, t: '그림을 보는 우리는 장막 안쪽에 있어요. 사라도 장막 문 뒤에서 ‘아들이 있으리라’는 말을 들었어요.'},
+      {m: 'p', fit: 'contain', k: 1.03, g: 7, t: '프랑스 화가 제임스 티소가 1896~1902년 무렵 그린 그림이에요. 지금은 미국 뉴욕 유대 박물관에 있어요.'},
+      {m: 'p', q: true, fit: 'contain', k: 1.02, t: '낯선 손님이 찾아온다면, 나는 무엇을 내어놓을까요?'}
+    ],
+    sum: '창세기 18장, 한낮에 장막 문에 앉아 있던 아브라함에게 낯선 사람 셋이 찾아와요. 아브라함은 달려 나가 땅에 엎드려 맞고, ‘물 조금, 떡 조금’이라 말하고는 고운 가루 세 스아와 송아지로 크게 대접해요. 프랑스 화가 제임스 티소(1836–1902)가 1896~1902년 무렵 그렸어요.',
+    links: [
+      {l: '쉼관에서 그림 크게 보기 · 마므레 상수리나무 그늘', u: 'https://christculture.net/exhibit/mamre.html'},
+      {l: '창세기 18장 전체 읽기 · 66권 서가', u: 'https://christculture.net/bible/#book/GEN/18'}
+    ],
+    refs: '성경: 창세기 13:18 · 18:1–12 · 19:1 · 21:6 (개역한글)',
+    cred: '그림: 제임스 티소, 「아브라함과 세 천사」(1896–1902년 무렵), 뉴욕 유대 박물관 · 이미지: 1904년 파리판 구약 성경 그림책 인쇄본(필립 메드허스트 소장), 위키미디어 공용, 퍼블릭 도메인 · 그림은 화면에 맞게 잘라 보여 줘요.',
+    facts: [
+      {t: '세 스아는 몇 사람이 한 끼에 먹기엔 터무니없이 많은 가루예요. 아브라함은 ‘떡을 조금’ 가져오겠다고 해 놓고, 그 가루로 떡을 굽게 하고 송아지까지 잡았어요(6–7절).', s: ['exh', 'gen']},
+      {t: '손님들이 먹는 동안 아브라함은 같이 앉지 않고, 나무 아래 곁에 서 있었어요(8절).', s: ['exh', 'gen']},
+      {t: '사라의 웃음은 이야기 속에 남아요. 이듬해 태어난 아들의 이름 ‘이삭’은 ‘웃다’라는 말과 이어져 있고, 사라는 아이를 낳고 “하나님이 나로 웃게 하시니”라고 말해요(21장 6절).', s: ['exh', 'gen']},
+      {t: '본문은 이 손님들을 ‘사람 셋’이라고 불러요(2절). 다음 장에서는 그중 둘을 ‘두 천사’라고 해요(19장 1절).', s: ['exh', 'gen']},
+      {t: '마므레는 헤브론에 있던 상수리나무 수풀이에요. 아브라함은 이곳에 장막을 치고 살았어요(13장 18절).', s: ['exh', 'gen']},
+      {t: 'A4 종이보다 조금 작은 판지(19.8×28.8cm)에 불투명 수채 물감(구아슈)으로 그린 그림이에요. 화가가 세상을 떠나고 2년 뒤인 1904년, 파리에서 구약 성경 그림책으로 묶여 나왔어요.', s: ['exh', 'ar']},
+      {t: '티소는 그리스도의 생애를 그린 그림들로 큰 사랑을 받은 뒤, 1896년부터 세상을 떠날 때까지 구약 성경 장면을 그렸어요. 창세기부터 예언서까지 이어지는 이 그림들은 지금 뉴욕 유대 박물관에 있어요.', s: ['exh', 'jm']}
+    ],
+    basis: [
+      {g: 1, q: '그림 제목은 「아브라함과 세 천사」. 그런데 아브라함은 왜 땅에 엎드려 있을까요?', s: ['exh', 'ar'],
+       t: '그림의 영어 제목(Abraham and the Three Angels)을 우리말로 옮겼어요(전시 · 아트 리소스 기록). 아브라함이 땅에 엎드린 모습은 그림을 직접 보고 쓴 설명이에요.'},
+      {g: 2, q: '줄무늬 옷을 입고 엎드린 사람이 아브라함이에요. 장막 밖에는 낯선 길손 셋이 서 있어요.', s: ['exh'],
+       t: '그림을 직접 보고 쓴 설명이에요. 앞쪽 양탄자 위에 줄무늬 겉옷을 입은 사람이 두 손을 들고 엎드려 있고, 장막 기둥 너머로 흰 옷을 입고 지팡이를 든 세 사람이 서 있어요. 전시 설명도 “아브라함이 낯선 길손 셋을 맞으며 땅에 엎드려요”라고 적었어요.'},
+      {g: 3, q: '눈을 들어 본즉 사람 셋이 맞은편에 섰는지라 그가 그들을 보자 곧 장막 문에서 달려나가 영접하며 몸을 땅에 굽혀 (창세기 18:2)', s: ['gen'],
+       t: '개역한글 창세기 18장 2절이에요. 사이트 66권 서가의 본문과 대조했어요. 바로 앞 1절은 이 일이 ‘오정 즈음’, 곧 한낮에 아브라함이 장막 문에 앉아 있을 때였다고 해요.'},
+      {g: 4, q: '물을 조금 가져오게 하사 당신들의 발을 씻으시고 나무 아래서 쉬소서 (창세기 18:4)', s: ['gen'],
+       t: '개역한글 창세기 18장 4절이에요. 이어지는 5절에서 아브라함은 “내가 떡을 조금 가져오리니”라고 말해요.'},
+      {g: 5, q: '‘떡을 조금’이라더니, 고운 가루 세 스아로 떡을 굽게 하고 송아지까지 잡았어요. 말은 낮추고 대접은 크게 했어요.', s: ['gen', 'exh'],
+       t: '창세기 18장 5–8절: “떡을 조금 가져오리니”라고 한 뒤, 사라에게 고운 가루 세 스아로 떡을 만들게 하고(6절), 기름지고 좋은 송아지를 잡게 하고(7절), 버터와 우유와 함께 대접했어요(8절). ‘말은 낮추고 대접은 크게’는 전시의 설명이에요.'},
+      {g: 6, q: '그림을 보는 우리는 장막 안쪽에 있어요. 사라도 장막 문 뒤에서 ‘아들이 있으리라’는 말을 들었어요.', s: ['gen', 'exh'],
+       t: '그림이 장막 안에서 밖을 내다보는 자리에서 그려졌다는 것은 그림을 직접 보고 쓴 설명이에요. 창세기 18장 10절: 손님이 “네 아내 사라에게 아들이 있으리라” 하자 “사라가 그 뒤 장막 문에서 들었더라”. 화가가 사라의 자리에서 그렸다는 기록은 확인하지 못했어요.'},
+      {g: 7, q: '프랑스 화가 제임스 티소가 1896~1902년 무렵 그린 그림이에요. 지금은 미국 뉴욕 유대 박물관에 있어요.', s: ['exh', 'ar', 'jm', 'wm'],
+       t: '판지에 구아슈, 19.8×28.8cm, 제이컵 시프의 상속인들이 기증(소장 번호 X1952-98)이에요(아트 리소스 기록). 화면의 이미지는 1904년 파리판 그림책 인쇄본을 찍은 것으로, 위키미디어 공용에 퍼블릭 도메인으로 올라 있어요.'}
+    ],
+    sources: [
+      {id: 'gen', kind: '성경', short: '창세기 18장', t: '창세기 13:18, 18:1–12, 19:1, 21:6 (개역한글)'},
+      {id: 'exh', kind: '전시', short: '쉼관 전시', t: '처음 만나는 기독교 문화 · 쉼관 「마므레 상수리나무 그늘」', u: 'https://christculture.net/exhibit/mamre.html', ul: '전시'},
+      {id: 'ar', kind: '소장 기록', short: '아트 리소스 기록', t: 'James Tissot, 「Abraham and the Three Angels」, 1896–1902년 무렵, 판지에 구아슈, 19.8×28.8cm, 뉴욕 유대 박물관(X1952-98) · Art Resource 기록', u: 'https://www.artres.com/archive/-2UNTWA53EWU.html', ul: '기록'},
+      {id: 'jm', kind: '기관', short: '뉴욕 유대 박물관', t: '뉴욕 유대 박물관, 「Tissot and the Bible」 전시 소개', u: 'https://thejewishmuseum.org/exhibitions/tissot-and-the-bible/', ul: '글'},
+      {id: 'wm', kind: '그림', short: '위키미디어 공용 그림', t: '「Abraham et les trois Anges (Genesis 18:2)」 1904년 파리판 인쇄본(필립 메드허스트 소장) · 퍼블릭 도메인 · 위키미디어 공용', u: 'https://commons.wikimedia.org/wiki/File:Abraham_et_les_trois_Anges_(Genesis_18_2)_%E2%80%A2_invenit_James_Tissot_%E2%80%A2_pinxit_James_Tissot_%E2%80%A2_excudit_Maurice_de_Brunoff_apud_Philip_de_Vere_%E2%80%A2_praesentat_Phillip_Medhurst..jpg', ul: '위키미디어 공용'}
+    ],
+    review: {state: '전문가 검토 전 시안', checked: '2026-12-02', note: '자막마다 근거를 붙였어요. 성경 구절은 사이트의 개역한글 본문과 대조했어요. 유대 박물관의 소장 기록 쪽은 아직 직접 열어 보지 못했어요.'}
+  }
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const feed = $('#feed');
+const QS = new URLSearchParams(location.search);
+const FROM = (QS.get('from') || '').replace(/[^a-z]/g, '').slice(0, 8);
+const EMBED = QS.get('embed') === '1';
+const START = Math.max(0, SHORTS.findIndex(x => x.id === QS.get('s')));
+if (EMBED) document.documentElement.classList.add('embed');
+if (FROM && !EMBED) {
+  const b = $('#back');
+  b.href = FROM === 'list' ? 'index.html?view=list' : 'index.html';
+  b.hidden = false; $('#phone').classList.add('has-back');
+  b.addEventListener('click', e => { let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {} if (same && history.length > 1) { e.preventDefault(); history.back(); } });
+}
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('hanjang-saved') || '{}') || {}; } catch (e) { saved = {}; }
+const durOf = b => b.d || Math.min(9, Math.max(3.8, 2.4 + [...b.t].length * 0.085));
+const ICON = {
+  more: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  snd: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+  save: '<svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>'
+};
+let toastT = 0;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+
+function place(img, box, f, z, fit){
+  const W = box.clientWidth || 1, H = box.clientHeight || 1, w = img.naturalWidth || 1, h = img.naturalHeight || 1;
+  const fx = (f ? f[0] : 50) / 100, fy = (f ? f[1] : 50) / 100;
+  let s, left, top;
+  if (fit === 'contain') {
+    s = Math.min(W / w, H * 0.7 / h);
+    left = (W - w * s) / 2; top = Math.max(70, (H * 0.84 - h * s) / 2);
+  } else {
+    s = Math.max(W / w, H / h) * (z || 1);
+    left = Math.min(0, Math.max(W - w * s, W / 2 - fx * w * s));
+    top = Math.min(0, Math.max(H - h * s, H * 0.44 - fy * h * s));
+  }
+  Object.assign(img.style, {width: w * s + 'px', height: h * s + 'px', left: left + 'px', top: top + 'px', transformOrigin: `${fx * w * s}px ${fy * h * s}px`});
+}
+
+class Player {
+  constructor(d, idx){
+    this.d = d; this.idx = idx; this.i = -1; this.t = 0; this.paused = true; this.live = false; this.raf = 0; this.last = 0; this.imgs = {}; this.vids = {}; this.cur = null;
+    this.starts = []; d.beats.reduce((a, b) => { this.starts.push(a); return a + durOf(b); }, 0);
+    const el = this.el = document.createElement('section');
+    el.className = 'short paused'; el.setAttribute('aria-label', d.title);
+    el.innerHTML = `<div class="media"></div><div class="dim"></div><div class="scrim"></div>
+      <div class="top"><div class="bars">${d.beats.map(() => '<i><b></b></i>').join('')}</div>
+        <div class="head"><span class="kick">${esc(d.kick)}</span><span class="ttl">${esc(d.title)}</span><span class="pz">멈춤</span><span class="ld">불러오는 중</span><span class="ai">AI 상상도</span></div></div>
+      <div class="cap"><p></p></div>
+      <div class="mid"><div><span class="lab"></span><blockquote></blockquote><small></small></div></div>
+      <div class="tap" aria-hidden="true"></div>
+      <div class="rail">
+        <button type="button" class="b-more" aria-label="${esc(d.title)} 자세히 보기">${ICON.more}<span>자세히</span></button>
+        ${d.audio ? `<button type="button" class="b-snd" data-l="${esc(d.audioLabel || '소리')}" aria-pressed="${soundOn}" aria-label="${esc(d.audioLabel || '소리')} 켜고 끄기">${ICON.snd}<span>${esc(d.audioLabel || '소리')}${soundOn ? ' 켬' : ''}</span></button>` : ''}
+        <button type="button" class="b-save" aria-pressed="${!!saved[d.id]}" aria-label="${esc(d.title)} 카드 책에 담기">${ICON.save}<span>담기</span></button>
+      </div>
+      <div class="end"><div class="box"><span class="kick">${esc(d.kick)}</span><h2>${esc(d.title)}</h2>${d.line ? `<p class="line">${esc(d.line)}</p>` : '<p class="line"></p>'}
+        <div class="row"><button type="button" class="main b-next">${idx < SHORTS.length - 1 ? '다음 장면' : '처음 장면으로'}</button><button type="button" class="b-again">다시 보기</button><button type="button" class="b-more2">자세히</button></div>
+        <p class="cred">${esc(d.cred)}</p></div></div>`;
+    this.media = $('.media', el); this.bars = [...el.querySelectorAll('.bars b')]; this.cap = $('.cap p', el);
+    Object.entries(d.media).forEach(([k, m]) => {
+      /* 처음부터 모두 받지 않아요. 지금 보는 컷과 바로 다음 컷만 먼저 받아요(want). */
+      if (m.type === 'img') { const im = new Image(); im.decoding = 'async'; im.onerror = () => { im._err = true; }; this.imgs[k] = im; }
+      else {
+        const v = document.createElement('video');
+        v.muted = true; v.defaultMuted = true; v.loop = !!m.loop; v.playsInline = true; v.preload = 'none';
+        v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+        v.style.objectPosition = m.pos || '50% 50%';
+        v.addEventListener('loadedmetadata', () => { v.playbackRate = m.rate || 1; });
+        this.vids[k] = v;
+      }
+    });
+    this.bind();
+  }
+  bind(){
+    const el = this.el, tap = $('.tap', el);
+    let down = 0, hold = false, timer = 0, x = 0;
+    const endHold = () => { hold = false; el.classList.remove('holding'); this.resume(); };
+    tap.addEventListener('pointerdown', e => { down = performance.now(); x = e.clientX; hold = false; clearTimeout(timer); timer = setTimeout(() => { hold = true; el.classList.add('holding'); hideHint(); this.pause(); }, 280); });
+    tap.addEventListener('pointerup', () => { clearTimeout(timer); if (!down) return; down = 0; if (hold) { endHold(); return; } const r = tap.getBoundingClientRect(); if (x - r.left < r.width * 0.33) this.prev(); else this.next(); hideHint(); });
+    tap.addEventListener('pointercancel', () => { clearTimeout(timer); down = 0; if (hold) endHold(); });
+    tap.addEventListener('selectstart', e => e.preventDefault());
+    tap.addEventListener('contextmenu', e => e.preventDefault());
+    $('.b-more', el).onclick = () => openSheet(this);
+    const sb = $('.b-snd', el); if (sb) sb.onclick = () => toggleSound(this);
+    $('.b-more2', el).onclick = () => openSheet(this);
+    $('.b-save', el).onclick = e => {
+      const on = !saved[this.d.id]; if (on) saved[this.d.id] = 1; else delete saved[this.d.id];
+      try { localStorage.setItem('hanjang-saved', JSON.stringify(saved)); } catch (err) {}
+      e.currentTarget.setAttribute('aria-pressed', String(on));
+      toast(on ? '카드 책에 담았어요 · 시안이라 이 브라우저에만 남아요' : '담기를 풀었어요');
+    };
+    $('.b-again', el).onclick = () => { this.el.classList.remove('done'); this.i = -1; this.media.innerHTML = ''; this.go(0); this.resume(); };
+    $('.b-next', el).onclick = () => { const nx = players[this.idx + 1] || players[0]; nx.el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+  }
+  want(k){
+    const m = this.d.media[k]; if (!m) return;
+    if (m.type === 'img') { const im = this.imgs[k]; if (!im.getAttribute('src')) im.src = m.src; return; }
+    const v = this.vids[k];
+    if (m.poster && !v.getAttribute('poster')) v.poster = m.poster;
+    if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = vsrc(m.src); v.addEventListener('error', () => { if (!v._alt) { v._alt = 1; v.src = vsrc(m.src, VTIER === 1080 ? 720 : 1080); } }); } else if (v.preload !== 'auto') v.preload = 'auto';
+  }
+  warm(){ const b = this.d.beats[0]; if (b) this.want(b.m); }
+  layer(b){
+    this.want(b.m);
+    const m = this.d.media[b.m], L = document.createElement('div');
+    L.className = 'layer';
+    if (m.type === 'img') {
+      const src = this.imgs[b.m];
+      if (b.fit === 'contain') { const bg = document.createElement('img'); bg.className = 'blur'; bg.alt = ''; bg.src = m.src; L.appendChild(bg); }
+      const im = document.createElement('img'); im.className = 'pic'; im.alt = ''; im.src = m.src; L.appendChild(im);
+      const fitNow = () => { place(im, this.media, b.f, b.z, b.fit); };
+      if (src.complete && src.naturalWidth) { im.width = src.naturalWidth; fitNow(); } else src.addEventListener('load', () => fitNow(), {once: true});
+      im.addEventListener('load', fitNow, {once: true});
+      im.style.setProperty('--d', durOf(b) + 2 + 's'); im.style.setProperty('--k', b.k || 1.05);
+      if (!reduce) im.classList.add('kb');
+      L._fit = fitNow;
+    } else {
+      const v = this.vids[b.m];
+      L.appendChild(v);
+      try { v.currentTime = 0; } catch (e) {}
+      const total = this.d.beats.filter(x => x.m === b.m).reduce((a, x) => a + durOf(x), 0);
+      v.style.setProperty('--d', total + 2 + 's'); v.style.setProperty('--k', m.k || 1.03);
+      v.classList.remove('kb'); void v.offsetWidth; if (!reduce) v.classList.add('kb');
+    }
+    return L;
+  }
+  go(i){
+    const d = this.d, b = d.beats[i], prevB = this.i >= 0 ? d.beats[this.i] : null;
+    this.i = i; this.t = 0; this.waited = 0; this.chk = 0;
+    const el = this.el, m = d.media[b.m];
+    el.classList.toggle('verse', !!b.verse); el.classList.toggle('q', !!b.q);
+    const tag = m.ai ? 'AI 상상도' : (m.tag || '');
+    el.classList.toggle('ai-on', !!tag); $('.ai', el).textContent = tag;
+    const same = prevB && prevB.m === b.m && m.type === 'video';
+    const keep = prevB && prevB.m === b.m && m.type === 'img' && (b.verse || b.q) && !b.fit && prevB.f && b.f && prevB.f[0] === b.f[0] && prevB.f[1] === b.f[1] && prevB.z === b.z;
+    if (!same && !keep) {
+      const L = this.layer(b), old = [...this.media.children];
+      this.media.appendChild(L); this.cur = L;
+      requestAnimationFrame(() => requestAnimationFrame(() => L.classList.add('on')));
+      setTimeout(() => old.forEach(o => { if (o !== L && o.parentNode) o.remove(); }), 1100);
+    }
+    if (m.type === 'video' && !this.paused) this.vids[b.m].play().catch(() => {});
+    const nb = d.beats.slice(i + 1).find(x => x.m !== b.m);
+    this.nb = nb ? nb.m : null; this.nbDone = false; /* 지금 컷이 준비되면 그때 다음 컷을 받아요(tick) */
+    if (b.verse || b.q) {
+      $('.mid .lab', el).textContent = b.q ? '생각해 보기' : '성경에서';
+      $('.mid blockquote', el).textContent = b.t;
+      $('.mid small', el).textContent = b.ref || '';
+      this.cap.textContent = ''; this.cap.classList.remove('in');
+    } else {
+      this.cap.classList.remove('in'); this.cap.textContent = b.t;
+      requestAnimationFrame(() => requestAnimationFrame(() => this.cap.classList.add('in')));
+    }
+    this.bars.forEach((bar, k) => { bar.style.width = k < i ? '100%' : '0%'; });
+    this.syncSound(true);
+  }
+  next(){ if (this.el.classList.contains('done')) return; if (this.i < this.d.beats.length - 1) this.go(this.i + 1); else this.finish(); }
+  prev(){ if (this.el.classList.contains('done')) { this.el.classList.remove('done'); this.go(this.d.beats.length - 1); this.resume(); return; } if (this.t > 1.5 || this.i === 0) this.go(this.i); else this.go(this.i - 1); }
+  finish(){ this.bars.forEach(b => { b.style.width = '100%'; }); this.el.classList.add('done'); this.pause(); }
+  /* 인터넷이 느려 영상·사진·소리를 아직 불러오는 중이면, 자막 시계도 같이 기다려요(한 자막에 8초까지). */
+  loading(){
+    const b = this.d.beats[this.i], m = this.d.media[b.m];
+    if (m.type === 'video') { const v = this.vids[b.m]; if (v && v.readyState < 3 && v.networkState === 2 && !v.ended) return 'v'; }
+    else { const im = this.imgs[b.m]; if (im && !im._err && !(im.complete && im.naturalWidth)) return 'i'; }
+    if (soundOn && this.d.audio && active === this && amb.dataset.k === this.d.id && !amb.ended && amb.readyState < 3 && amb.networkState === 2) return 'a';
+    return '';
+  }
+  /* 영상이 자막 시간보다 0.5초 넘게 앞서거나 뒤처지면 맞춰요. */
+  syncVideo(){
+    const b = this.d.beats[this.i], m = this.d.media[b.m]; if (m.type !== 'video') return;
+    const v = this.vids[b.m]; if (!v || v.readyState < 2 || v.seeking || !isFinite(v.duration)) return;
+    let k = this.i, e = this.t; while (k > 0 && this.d.beats[k - 1].m === b.m) { k--; e += durOf(this.d.beats[k]); }
+    let want = e * (m.rate || 1);
+    if (m.loop) want = want % v.duration; else if (want > v.duration - 0.1) return;
+    if (Math.abs(v.currentTime - want) > 0.5) { try { v.currentTime = want; } catch (err) {} }
+  }
+  tick(now){
+    const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
+    if (this.paused || !this.live) return;
+    const w = this.loading();
+    if (w && this.waited < 8) {
+      this.waited += dt;
+      if (!this.buf) {
+        this.buf = true; this.el.classList.add('buffering');
+        if (w !== 'a' && amb.dataset.k === this.d.id) amb.pause();
+        if (w === 'a') { const cb = this.d.beats[this.i]; if (this.d.media[cb.m].type === 'video') this.vids[cb.m].pause(); }
+      }
+      return;
+    }
+    if (this.buf) {
+      this.buf = false; this.el.classList.remove('buffering');
+      const cb = this.d.beats[this.i]; if (this.d.media[cb.m].type === 'video') this.vids[cb.m].play().catch(() => {});
+      this.syncVideo(); this.syncSound(true);
+    }
+    if (!this.nbDone) { this.nbDone = true; if (this.nb) this.want(this.nb); if (this.i >= this.d.beats.length - 2) { const nx = players[this.idx + 1]; if (nx) nx.warm(); } }
+    this.chk += dt; if (this.chk >= 0.5) { this.chk = 0; this.syncVideo(); this.syncSound(); }
+    this.t += dt; const b = this.d.beats[this.i], D = durOf(b);
+    this.bars[this.i].style.width = Math.min(100, this.t / D * 100) + '%';
+    if (this.t >= D) this.next();
+  }
+  loop(){ cancelAnimationFrame(this.raf); const f = now => { this.tick(now); if (this.live) this.raf = requestAnimationFrame(f); }; this.last = performance.now(); this.raf = requestAnimationFrame(f); }
+  pause(){ this.paused = true; this.el.classList.add('paused'); Object.values(this.vids).forEach(v => v.pause()); if (amb.dataset.k === this.d.id) amb.pause(); }
+  syncSound(force){
+    if (!soundOn || !this.d.audio || active !== this) return;
+    if (amb.dataset.k !== this.d.id) { amb.src = this.d.audio; amb.dataset.k = this.d.id; force = true; }
+    const want = (this.starts[Math.max(0, this.i)] || 0) + this.t;
+    const seek = () => { try { amb.currentTime = want; } catch (e) {} };
+    if (force || Math.abs(amb.currentTime - want) > 0.35) { if (amb.readyState >= 1) seek(); else amb.addEventListener('loadedmetadata', seek, {once: true}); }
+    if (this.paused || this.el.classList.contains('done')) amb.pause(); else amb.play().catch(() => {});
+  }
+  resume(){
+    if (!this.live || this.el.classList.contains('done') || !$('#sheet').hidden) return;
+    this.paused = false; this.el.classList.remove('paused');
+    const cb = this.d.beats[this.i];
+    if (cb && this.d.media[cb.m].type === 'video') this.vids[cb.m].play().catch(() => {});
+    this.syncSound();
+  }
+  enter(){ this.live = true; if (this.i < 0) this.go(0); this.loop(); this.resume(); const sb = $('.b-snd', this.el); if (sb && !soundOn) { sb.classList.remove('nudge'); void sb.offsetWidth; sb.classList.add('nudge'); } }
+  leave(){ this.live = false; this.pause(); cancelAnimationFrame(this.raf); }
+  refit(){ if (this.cur && this.cur._fit) this.cur._fit(); }
+}
+
+let soundOn = false;
+const amb = new Audio(); amb.preload = 'auto';
+function toggleSound(p){
+  soundOn = !soundOn;
+  document.querySelectorAll('.b-snd').forEach(b => { b.setAttribute('aria-pressed', String(soundOn)); $('span', b).textContent = b.dataset.l + (soundOn ? ' 켬' : ''); });
+  if (soundOn) { if (p.d.audio && amb.dataset.k !== p.d.id) { amb.src = p.d.audio; amb.dataset.k = p.d.id; } amb.play().catch(() => {}); p.syncSound(true); toast(p.d.audioNote || '소리를 켰어요'); }
+  else { amb.pause(); toast('소리를 껐어요'); }
+}
+const players = SHORTS.map((d, i) => new Player(d, i));
+players.forEach(p => feed.appendChild(p.el));
+if (START > 0) feed.scrollTop = players[START].el.offsetTop;
+let active = null;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const p = players.find(x => x.el === e.target); if (!p) return;
+  if (e.isIntersecting && e.intersectionRatio >= 0.6) { if (active && active !== p) active.leave(); active = p; p.enter(); }
+  else if (active === p && e.intersectionRatio < 0.4) { p.leave(); active = null; }
+}), {root: feed, threshold: [0, 0.4, 0.6, 1]});
+players.forEach(p => io.observe(p.el));
+
+const ro = new ResizeObserver(() => players.forEach(p => p.refit()));
+ro.observe(feed);
+
+const KIND = {'성경': 'bible', '유물': 'thing', '논문': 'paper'};
+function basisHTML(d){
+  const S = {}; (d.sources || []).forEach((s, i) => { S[s.id] = Object.assign({n: i + 1}, s); });
+  const chip = id => { const s = S[id]; if (!s) return ''; const lab = `<b class="k ${KIND[s.kind] || ''}">${esc(s.kind)}</b>${esc(s.short)}`; return s.u ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">${lab} ↗</a>` : `<span>${lab}</span>`; };
+  let h = '<h3 style="margin-top:8px">자막마다 근거</h3>';
+  if (d.basis && d.basis.length) {
+    h += '<ol class="bs">' + d.basis.map(x => `<li id="bs-${x.g}"><span class="no">${x.g}</span><div><p class="q">${esc(x.q)}</p><p class="why">${esc(x.t)}</p>${x.s && x.s.length ? `<p class="tags">${x.s.map(chip).join('')}</p>` : ''}</div></li>`).join('') + '</ol>';
+  } else {
+    h += `<p class="why">${esc(d.basisNote || '근거를 정리하고 있어요.')}</p>`;
+  }
+  if (d.facts && d.facts.length) h += '<h3>\'알고 보면\'의 근거</h3><ol class="bs">' + d.facts.map((x, k) => `<li><span class="no">${k + 1}</span><div><p class="why" style="margin:0">${esc(x.t)}</p>${x.s && x.s.length ? `<p class="tags">${x.s.map(chip).join('')}</p>` : ''}</div></li>`).join('') + '</ol>';
+  if (d.ai) h += `<h3>AI 상상도에 대해</h3><p class="why">${esc(d.ai)}</p>`;
+  if (d.sources && d.sources.length) {
+    h += '<h3>읽어 볼 자료</h3><ol class="src">' + d.sources.map(s => `<li><b class="k ${KIND[s.kind] || ''}">${esc(s.kind)}</b>${esc(s.t)}${s.u ? ` · <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.ul || '열기')} ↗</a>` : ''}</li>`).join('') + '</ol>';
+  }
+  const r = d.review || {};
+  h += `<h3>검토 상태</h3><p class="rv"><b>${esc(r.state || '전문가 검토 전')}</b> · 마지막 확인 ${esc(r.checked || '')}<br>${esc(r.note || '')}</p>`;
+  h += `<p class="fbline" style="margin-top:12px">이 분야를 공부하셨나요? 근거나 해석에 대한 검토 의견을 보내 주시면 큰 도움이 돼요.<br><button type="button" class="fbbtn" id="shFb2">검토 의견 보내기</button></p>`;
+  h += `<p class="how">${esc(HOW)}</p>`;
+  return h;
+}
+const HOW = '만드는 방식 · 성경 기록과 유물, 논문, 미술관·도서관 자료를 바탕으로 만들어요. 학자들 사이에 생각이 갈리는 곳은 한쪽으로 정하지 않고 갈린다고 적어요. 전공자분들의 검토를 받아 계속 고쳐 나가려고 해요. 틀린 곳은 \'틀린 곳·의견 보내기\'로 알려 주세요(받는 곳: askjihun@gmail.com).';
+function openSheet(p, g){
+  const d = p.d; p.pause();
+  $('#shK').textContent = d.kick; $('#shT').textContent = d.title; $('#shM').textContent = d.meta; $('#shS').textContent = d.sum;
+  $('#shL').innerHTML = d.links.map(x => `<li><a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a></li>`).join('');
+  $('#shF').innerHTML = d.facts && d.facts.length ? '<h3>알고 보면 더 재밌어요</h3><ul class="facts">' + d.facts.map((x, k) => `<li data-n="${k + 1}">${esc(x.t)}</li>`).join('') + '</ul>' : '';
+  $('#shB').innerHTML = basisHTML(d); $('#shD').open = false;
+  const fbPart = () => { if (p.el.classList.contains('done')) return '끝 화면'; const b = d.beats[p.i] || {}; const s = [...(b.t || '')]; return '자막 ' + (p.i + 1) + (s.length ? ': ' + s.slice(0, 16).join('') + (s.length > 16 ? '…' : '') : ''); };
+  $('#shFb').onclick = () => window.CCFeedback && CCFeedback.open({area: '모바일 숏츠', page: d.title, part: fbPart(), ver: '한 장면 시안 2026-12-02'});
+  const fb2 = $('#shFb2'); if (fb2) fb2.onclick = () => window.CCFeedback && CCFeedback.open({area: '모바일 숏츠', page: d.title, part: fbPart(), kind: ['출처·근거'], role: '관련 분야 전공자·연구자', ver: '한 장면 시안 2026-12-02'});
+  $('#shR').textContent = d.refs ? d.refs.replace(/^성경: /, '성경에서 함께 읽기: ') : ''; $('#shR').hidden = !d.refs; $('#shC').textContent = d.cred;
+  $('#sheet').hidden = false; $('.sh-in').scrollTop = 0; $('#shX').focus({preventScroll: true});
+  if (g) { $('#shD').open = true; const it = $('#bs-' + g); if (it) { requestAnimationFrame(() => { it.scrollIntoView({block: 'start'}); it.classList.add('flash'); setTimeout(() => it.classList.remove('flash'), 1600); }); } }
+}
+function closeSheet(){ $('#sheet').hidden = true; if (active) active.resume(); }
+$('#shX').onclick = closeSheet;
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+
+let hinted = false;
+function hideHint(){ if (hinted) return; hinted = true; $('#hint').classList.add('off'); }
+setTimeout(hideHint, 5000);
+feed.addEventListener('scroll', hideHint, {passive: true});
+
+document.addEventListener('keydown', e => {
+  if (!$('#sheet').hidden) { if (e.key === 'Escape') closeSheet(); return; }
+  if (!active) return;
+  const k = players.indexOf(active);
+  if (e.key === 'ArrowRight') { active.next(); hideHint(); }
+  else if (e.key === 'ArrowLeft') active.prev();
+  else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); (players[k + 1] || active).el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+  else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); (players[k - 1] || active).el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+  else if (e.key === ' ') { e.preventDefault(); if (active.paused) active.resume(); else active.pause(); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) amb.pause(); if (!active) return; if (document.hidden) active.pause(); else active.resume(); });
+}
+</script>
+<script src="feedback.js?v=1" defer></script>
+<script src="../review-notice.js?v=1" defer></script>
+</body>
+</html>

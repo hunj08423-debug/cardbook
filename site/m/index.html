@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>한 장면 · 처음 만나는 기독교 문화</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* 휴대폰 첫 화면 · B 진열장 (2026-12-02 사용자님이 고름)
+   휴대폰: 쪽 전체가 그대로 내려가요(주소창이 접히도록). PC: 가운데 휴대폰 틀 안에서 내려가요. */
+:root{color-scheme:dark;--bg:#0B0E1A;--ink:#F4EEDF;--ink2:rgba(244,238,223,.72);--ink3:rgba(244,238,223,.5);--gold:#E7C77B;--line:rgba(244,238,223,.16);--card:#141a2c;
+  --serif:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+button,a{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.note{display:none}
+.phone{position:relative;background:var(--bg);min-height:100vh}
+@media (min-width:600px) and (min-height:560px){
+  html,body{height:100%;overflow:hidden}
+  .stage{height:100%;display:flex;align-items:center;justify-content:center;gap:40px}
+  .phone{width:min(430px,calc((100vh - 48px) * .5),calc(100vw - 48px));height:min(calc(100vh - 48px),900px);min-height:0;overflow:hidden;border-radius:30px;box-shadow:0 0 0 9px #161a2c,0 30px 90px rgba(0,0,0,.7);transform:translateZ(0)}
+  .scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+}
+@media (min-width:900px) and (min-height:560px){.note{display:block;width:300px}}
+.note h1{margin:0 0 6px;font:700 30px/1.15 var(--serif)}
+.note p{margin:10px 0 0;color:var(--ink2);font:15px/1.7 var(--sans)}
+.note ul{margin:14px 0 0;padding:0;list-style:none;font:14.5px/1.7 var(--sans);color:var(--ink2)}
+.note li{padding:8px 0;border-top:1px solid var(--line)}
+.note b{color:var(--ink)}
+.note a{color:var(--gold)}
+/* 머리 */
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px 10px 16px;background:rgba(11,14,26,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{display:grid;gap:3px;text-decoration:none}
+.logo b{font:700 20px/1 var(--serif)}
+.logo small{font:500 11.5px/1 var(--sans);color:var(--ink3);white-space:nowrap}
+.hd .sp{flex:1}
+.hd h2{margin:0;font:700 18px/1.2 var(--serif)}
+.pill{flex:none;min-height:38px;display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(244,238,223,.06);font:600 13px var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill.gold{border-color:rgba(231,199,123,.55);color:var(--gold)}
+.notice{margin:12px 16px 0;padding:10px 12px;border-radius:12px;background:rgba(231,199,123,.1);border:1px solid rgba(231,199,123,.25);font:13px/1.6 var(--sans);color:var(--ink2)}
+.notice b{color:var(--gold)}
+/* 오늘의 한 장면 */
+.hero{position:relative;display:block;margin:14px 16px 0;height:min(64vh,460px);border-radius:18px;overflow:hidden;text-decoration:none;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.25) 50%,rgba(0,0,0,.1))}
+.hero .in{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}
+.hero .k{font:600 12.5px/1 var(--sans);color:var(--gold)}
+.hero h3{margin:8px 0 6px;font:700 26px/1.25 var(--serif)}
+.hero p{margin:0 0 12px;font:15px/1.65 var(--serif);color:var(--ink2)}
+.hero .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;background:var(--gold);color:#22180A;font:700 15px var(--sans)}
+.hero .meta{margin-left:10px;font:500 12.5px var(--sans);color:var(--ink2)}
+.lab{position:absolute;left:12px;top:12px;z-index:2;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.6);font:600 11.5px/1 var(--sans)}
+.aib{position:absolute;right:7px;top:8px;z-index:2;padding:4px 6px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);font:600 9.5px/1 var(--sans);white-space:nowrap}
+.aib.big{right:12px;top:12px;padding:5px 9px;font-size:11.5px}
+/* 갈래 줄 */
+.row{margin:24px 0 0}
+.row .rh{display:flex;align-items:baseline;gap:8px;margin:0 12px 10px 16px}
+.row h3{margin:0;font:700 17px/1.3 var(--serif)}
+.row .rh small{font:500 12px var(--sans);color:var(--ink3)}
+.row .rh .all{margin-left:auto;align-self:center;min-height:36px;display:inline-flex;align-items:center;padding:4px 6px;border:0;background:none;color:var(--gold);font:600 13px var(--sans);cursor:pointer}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tcard{position:relative;display:block;flex:none;width:128px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#2a2f45,#141827);text-decoration:none;border:0;padding:0;cursor:pointer;text-align:left;scroll-snap-align:start}
+.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tcard::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1) 55%,transparent)}
+.tcard .tt{position:absolute;left:9px;right:9px;bottom:9px;z-index:2;font:700 14px/1.35 var(--serif);word-break:keep-all}
+.tcard .tm{display:block;margin-top:3px;font:500 11px/1.3 var(--sans);color:var(--ink2)}
+.tcard .bd{position:absolute;left:8px;top:8px;z-index:2;padding:4px 7px;border-radius:999px;background:rgba(231,199,123,.85);color:#22180A;font:600 10.5px/1 var(--sans)}
+.tcard.soon img{filter:grayscale(.7) brightness(.55)}
+.tcard.more{display:grid;place-items:center;text-align:center;background:rgba(244,238,223,.06);border:1px dashed rgba(231,199,123,.45)}
+.tcard.more::after{display:none}
+.tcard.more b{display:block;font:700 22px/1.2 var(--serif);color:var(--gold)}
+.tcard.more span{display:block;margin-top:6px;font:600 13px/1.4 var(--sans)}
+.wide{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px 16px 0;min-height:50px;border-radius:14px;border:1px solid rgba(231,199,123,.45);background:rgba(231,199,123,.08);color:var(--gold);font:600 15px var(--sans);cursor:pointer;width:calc(100% - 32px)}
+/* 골라서 보기 */
+.lhd{position:sticky;top:0;z-index:5;background:rgba(11,14,26,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-bottom:10px}
+.lhd .hd{position:static;border:0;background:none;padding-bottom:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font:600 13.5px var(--sans);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cnt{margin:12px 16px 0;font:13px/1.5 var(--sans);color:var(--ink3)}
+.list{margin:10px 16px 0;display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;background:var(--card);text-decoration:none;border:0;width:100%;text-align:left;cursor:pointer}
+.item .tcard{width:64px;border-radius:10px}
+.item .tcard::after{display:none}
+.item .x b{display:block;font:700 16px/1.35 var(--serif)}
+.item .x span{display:block;margin-top:3px;font:13px/1.5 var(--sans);color:var(--ink2)}
+.item .x em{font-style:normal;color:var(--gold);font-size:12px}
+.item.soon{opacity:.55}
+/* 보는 법 */
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;background:rgba(0,0,0,.5)}
+.sheet .in{width:100%;max-height:82%;overflow:auto;padding:16px 0 22px;border-radius:20px 20px 0 0;background:#151a2b}
+.sheet h3{margin:0 16px 10px;font:700 19px/1.3 var(--serif);display:flex;align-items:center}
+.sheet h3 .sp{flex:1}
+.how{margin:0 16px;padding:14px 16px;border-radius:14px;background:var(--card)}
+.how ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font:14px/1.6 var(--sans);color:var(--ink2)}
+.how li{display:flex;gap:10px;align-items:flex-start}
+.how li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(231,199,123,.16);color:var(--gold);font:700 13px/1 var(--sans);font-style:normal}
+.how b{color:var(--ink)}
+/* 꼬리 */
+.ft{margin:28px 16px 0;padding:14px 0 34px;border-top:1px solid var(--line);font:13px/1.7 var(--sans);color:var(--ink3)}
+.ft p{margin:0 0 8px}
+.ft a{color:var(--ink2)}
+.btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;margin:4px 6px 4px 0;padding:8px 16px;border-radius:999px;border:1px solid rgba(244,238,223,.34);background:transparent;font:600 14px var(--sans);cursor:pointer;text-decoration:none}
+.hero h3,.hero p,.notice,.ft p,.item .x b,.item .x span,.how li span,.cnt{word-break:keep-all;overflow-wrap:break-word}
+.toast{position:fixed;left:50%;bottom:24px;z-index:30;transform:translateX(-50%);padding:9px 14px;border-radius:999px;background:rgba(21,26,43,.96);border:1px solid var(--line);font:500 13px/1.4 var(--sans);white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="note">
+    <h1>휴대폰 첫 화면 · B 진열장</h1>
+    <p>휴대폰으로 들어왔을 때의 첫 화면이에요. 2026-12-02에 B 진열장으로 정했어요.</p>
+    <ul>
+      <li><b>오늘의 한 장면</b> 맨 위에 크게. 교회력 절기에 맞춰 바뀌어요(대림절·성탄 절기엔 성탄 편이 날마다 번갈아). 절기가 아닐 땐 다른 편이 날마다 돌아가요.</li>
+      <li><b>갈래 줄</b> 고고과학관 · 성탄 노래 · 별과 모닥불 사이. 줄마다 8편까지 보이고, 넘으면 줄 끝에 '더보기'가 생겨요.</li>
+      <li><b>골라서 보기</b> 맨 위 단추나 '더보기'로 열어요. 갈래 단추로 골라 목록으로 봐요. 편이 30편쯤 넘으면 '성경 순서로 보기'와 찾기 칸을 더해요.</li>
+      <li>흐린 썸네일은 '곧 나와요'예요. 사이트에 쓰려고 만들어 둔 Flow 영상에서 뽑았어요(AI 상상도).</li>
+      <li>실제 주소는 christculture.net/m/ 으로 할 생각이에요(지금 PC 사이트는 그대로).</li>
+    </ul>
+  </aside>
+  <div class="phone" id="phone">
+    <div class="scroll" id="scroll">
+      <section id="vHome" aria-label="첫 화면"></section>
+      <section id="vList" aria-label="골라서 보기" hidden></section>
+    </div>
+    <div class="sheet" id="howSheet" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="howT"><h3 id="howT">이렇게 봐요<span class="sp"></span><button type="button" class="pill" id="howX">닫기</button></h3><div class="how" id="howBox"></div></div></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</div>
+<script>
+{
+/* 편 목록. ready: 재생 화면(play.html)에 있는 편. soon: 곧 나와요(썸네일만). */
+const GROUPS = [
+  {id: 'arch', t: '고고과학관'},
+  {id: 'carol', t: '성탄 노래'},
+  {id: 'journey', t: '별과 모닥불 사이'}
+];
+const ITEMS = [
+  {id: 'siloam', g: 'arch', t: '실로암 터널', line: '바위 속에서 서로 부르는 소리를 듣고 만난 물길.', dur: 60, how: 'AI 상상도 영상 · 소리', ai: true, th: 'media/thumbs/siloam.webp'},
+  {id: 'wenceslas', g: 'carol', season: 'christmas', t: '착한 임금 벤체슬라스', line: '봄꽃 노래 가락을 타고 전해진 겨울밤 이야기.', dur: 45, how: '옛 그림 · 노래', th: 'media/thumbs/wenceslas.webp'},
+  {id: 'annunciation', g: 'journey', season: 'christmas', t: '수태고지', line: '천사는 사람이 아니라, 방 안에 선 한 줄기 빛.', dur: 50, how: '그림', th: 'media/thumbs/annunciation.webp'},
+  {id: 'shepherds', g: 'journey', season: 'christmas', t: '양치기 언덕', line: '작게 모인 목자들, 길게 선 천사들.', dur: 45, how: '그림', th: 'media/thumbs/shepherds.webp'},
+  {id: 'wineskin', g: 'arch', t: '새 포도주와 가죽 부대', line: '새 포도주는 아직 살아 있어서, 늘어날 여유가 있는 그릇이 필요했어요.', dur: 60, how: 'AI 상상도 영상 · 실제 사진 · 소리', ai: true, th: 'media/thumbs/wineskin.webp'},
+  {id: 'murex', g: 'arch', t: '뿔고둥 보라색', line: '하얀 고둥 즙이 햇빛을 받아 보라색이 되기까지.', dur: 63, how: 'AI 상상도 영상 · 실제 사진 · 소리', ai: true, th: 'media/thumbs/murex.webp'},
+  {id: 'flatbread', g: 'arch', t: '누룩 없는 납작빵', line: '기다릴 수 없던 밤, 부풀지 않은 반죽으로 구운 빵.', dur: 62, how: 'AI 상상도 영상 · 실제 사진 · 소리', ai: true, th: 'media/thumbs/flatbread.webp'},
+  {id: 'ship', g: 'arch', t: '바울이 탄 곡물선', line: '사나운 북동풍에 열나흘을 떠밀려, 몰타 섬에 닿기까지.', dur: 63, how: 'AI 상상도 영상 · 전시 지도 · 소리', ai: true, th: 'media/thumbs/ship.webp'},
+  {id: 'incense', g: 'arch', season: 'christmas', t: '돌 분향단의 유향', line: '동방 박사의 예물 유향, 나무의 하얀 진에서 향기로운 연기까지.', dur: 63, how: 'AI 상상도 영상 · 실제 사진 · 소리', ai: true, th: 'media/thumbs/incense.webp'},
+  {id: 'scrolls', g: 'arch', season: 'christmas', t: '사해사본을 읽는 빛', line: '바래서 안 보이던 2,000년 전 글자, 눈에 안 보이는 빛으로 다시 읽어요.', dur: 63, how: 'AI 상상도 영상 · 실제 사진 · 전시 그림 · 소리', ai: true, th: 'media/thumbs/scrolls.webp'},
+  {id: 'mamre', g: 'journey', t: '마므레 상수리나무 그늘', line: '낯선 길손 셋을 맞으며, 말은 낮추고 대접은 크게.', dur: 53, how: '그림', th: 'media/thumbs/mamre.webp'}
+];
+/* 오늘의 한 장면: 교회력 절기에 맞춰 골라요. 절기에 맞는 편이 여럿이면 날마다 돌아가며 보여 줘요.
+   1월 6일 주현절에는 동방 박사의 예물을 다룬 유향 편을 보여 줘요.
+   절기가 아닐 때는 절기 표시가 없는 편 가운데서 날마다 돌아가요. 주소에 ?date=2026-12-26 을 붙이면 그날 모습을 미리 볼 수 있어요. */
+function adventSunday(y){ const x = new Date(y, 11, 25), w = x.getDay(); return new Date(y, 11, 25 - (w === 0 ? 28 : 21 + w)); }
+function pickToday(now){
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const n = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 864e5);
+  const ready = ITEMS.filter(x => !x.soon);
+  const pool = tag => ready.filter(x => (x.season || '') === tag);
+  const turn = (list, label) => list.length ? {it: list[n % list.length], label} : null;
+  const y = day.getFullYear(), m = day.getMonth(), d = day.getDate(), byId = id => ready.find(x => x.id === id);
+  let r = null;
+  if (m === 11 && d === 24 && byId('shepherds')) r = {it: byId('shepherds'), label: '성탄 전야'};
+  else if (m === 11 && d === 25 && byId('shepherds')) r = {it: byId('shepherds'), label: '성탄절'};
+  else if (m === 11 && d === 26 && byId('wenceslas')) r = {it: byId('wenceslas'), label: '성탄 절기'};
+  else if (m === 0 && d === 6 && byId('incense')) r = {it: byId('incense'), label: '주현절'};
+  else if (day >= adventSunday(y) && (m === 10 || (m === 11 && d < 24))) r = turn(pool('christmas'), '대림절');
+  else if ((m === 11 && d > 26) || (m === 0 && d <= 5)) r = turn(pool('christmas'), '성탄 절기');
+  return r || turn(pool(''), '') || {it: ready[0], label: ''};
+}
+const QD = new URLSearchParams(location.search).get('date');
+const TODAY = pickToday(QD && /^\d{4}-\d{2}-\d{2}$/.test(QD) ? new Date(QD + 'T12:00:00') : new Date());
+const ROW_MAX = 8; /* 줄마다 보여 줄 편 수. 넘으면 '더보기' */
+const HOWUL = `<ul>
+  <li><i>↑</i><span><b>위로 밀면</b> 다음 장면이에요.</span></li>
+  <li><i>→</i><span><b>화면 오른쪽을 누르면</b> 다음 자막, 왼쪽은 이전 자막이에요.</span></li>
+  <li><i>❚❚</i><span><b>꾹 누르고 있으면</b> 잠깐 멈춰요. 손을 떼면 이어서 봐요.</span></li>
+  <li><i>i</i><span><b>자세히</b>에는 알고 보면 더 재밌는 이야기가 있어요. 소리는 오른쪽 단추로 켜요.</span></li>
+  <li><i>←</i><span>왼쪽 위 <b>'← 목록'</b>을 누르면 이 화면으로 돌아와요.</span></li>
+</ul>`;
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const len = s => s >= 60 ? Math.round(s / 60) + '분' : s + '초';
+const gName = id => (GROUPS.find(g => g.id === id) || {}).t || '';
+const inGroup = id => ITEMS.filter(x => x.g === id).sort((a, b) => (a.soon ? 1 : 0) - (b.soon ? 1 : 0));
+const playHref = (id, from) => `play.html?s=${encodeURIComponent(id)}&from=${from}`;
+const framed = () => matchMedia('(min-width:600px) and (min-height:560px)').matches;
+const scroller = () => framed() ? $('#scroll') : (document.scrollingElement || document.documentElement);
+let toastT = 0;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
+
+function card(it){
+  const meta = it.soon ? '곧 나와요' : len(it.dur);
+  const inner = `${it.th ? `<img src="${esc(it.th)}" alt="" loading="lazy">` : ''}${it.soon ? '<span class="bd">곧 나와요</span>' : ''}${it.ai ? '<span class="aib">AI 상상도</span>' : ''}<span class="tt">${esc(it.t)}<span class="tm">${esc(meta)}</span></span>`;
+  return it.soon ? `<button type="button" class="tcard soon" data-soon="${esc(it.t)}" aria-label="${esc(it.t)} · 곧 나와요">${inner}</button>`
+    : `<a class="tcard" href="${playHref(it.id, 'home')}" aria-label="${esc(it.t)} 보기, ${esc(meta)}">${inner}</a>`;
+}
+function item(it){
+  const thumb = `<span class="tcard${it.soon ? ' soon' : ''}">${it.th ? `<img src="${esc(it.th)}" alt="" loading="lazy">` : ''}</span>`;
+  const sub = it.soon ? `<em>곧 나와요</em> · ${esc(gName(it.g))}${it.ai ? ' · AI 상상도 영상' : ''}` : `${esc(gName(it.g))} · ${len(it.dur)} · ${esc(it.how)}`;
+  const x = `<span class="x"><b>${esc(it.t)}</b><span>${sub}</span></span>`;
+  return it.soon ? `<button type="button" class="item soon" data-soon="${esc(it.t)}">${thumb}${x}</button>` : `<a class="item" href="${playHref(it.id, 'list')}">${thumb}${x}</a>`;
+}
+const FOOT = page => `<div class="ft">
+  <p>아직 전문가 검수 전이에요. 성경 기록과 유물, 논문을 바탕으로 만들었고, 편마다 '자세히' 맨 아래에 근거를 밝혀 두었어요. 'AI 상상도'라고 적힌 그림과 영상은 실제 모습과 다를 수 있어요.</p>
+  <p>관련 분야 전공자분들의 검토를 받아 계속 고쳐 나가요. 의견: <a href="mailto:askjihun@gmail.com">askjihun@gmail.com</a></p>
+  <button type="button" class="btn" data-feedback data-fb-area="모바일 숏츠" data-fb-page="${esc(page)}" data-fb-part="${esc(page)}" data-fb-ver="모바일 첫 화면 시안 2026-12-02">틀린 곳·의견 보내기</button><a class="btn" href="https://christculture.net/" target="_blank" rel="noopener">카드·전시 전체 보기 ↗</a>
+</div>`;
+
+function renderHome(){
+  const t = TODAY.it;
+  const rows = GROUPS.map(g => {
+    const all = inGroup(g.id); if (!all.length) return '';
+    const ready = all.filter(x => !x.soon).length, soon = all.length - ready;
+    const over = all.length > ROW_MAX;
+    const shown = over ? all.slice(0, ROW_MAX - 1) : all;
+    const more = over ? `<button type="button" class="tcard more" data-list="${g.id}" aria-label="${esc(g.t)} ${all.length - shown.length}편 더 보기"><span><b>+${all.length - shown.length}편</b><span>더보기 ›</span></span></button>` : '';
+    return `<div class="row"><div class="rh"><h3>${esc(g.t)}</h3><small>${ready}편${soon ? ' · 곧 ' + soon + '편' : ''}</small>${over ? `<button type="button" class="all" data-list="${g.id}">전체 ›</button>` : ''}</div><div class="rail">${shown.map(card).join('')}${more}</div></div>`;
+  }).join('');
+  $('#vHome').innerHTML = `<div class="hd"><a class="logo" href="index.html"><b>한 장면</b><small>처음 만나는 기독교 문화</small></a><span class="sp"></span><button type="button" class="pill gold" data-list="all">골라서 보기</button><button type="button" class="pill" data-how>보는 법</button></div>
+  <div class="notice"><b>검수 전</b> · 아직 전문가 검수를 받지 않았어요. 틀린 곳은 맨 아래에서 알려 주세요.</div>
+  <a class="hero" href="${playHref(t.id, 'home')}"><img src="${esc(t.th)}" alt=""><span class="lab">오늘의 한 장면${TODAY.label ? ' · ' + esc(TODAY.label) : ''}</span>${t.ai ? '<span class="aib big">AI 상상도</span>' : ''}<span class="in"><span class="k">${esc(gName(t.g))}</span><h3>${esc(t.t)}</h3><p>${esc(t.line)}</p><span class="go">▶ 보기</span><span class="meta">${len(t.dur)} · ${esc(t.how)}</span></span></a>
+  ${rows}
+  <button type="button" class="wide" data-list="all">모든 편 골라서 보기 ›</button>
+  ${FOOT('모바일 첫 화면')}`;
+}
+function chips(sel){ return [{id: 'all', t: '전체'}, ...GROUPS].map(g => `<button type="button" aria-pressed="${g.id === sel}" data-g="${g.id}">${esc(g.t)}</button>`).join(''); }
+function renderList(g){
+  if (g !== 'all' && !GROUPS.some(x => x.id === g)) g = 'all';
+  const list = (g === 'all' ? ITEMS.slice() : ITEMS.filter(x => x.g === g)).sort((a, b) => (a.soon ? 1 : 0) - (b.soon ? 1 : 0));
+  const ready = list.filter(x => !x.soon).length, soon = list.length - ready;
+  $('#vList').innerHTML = `<div class="lhd"><div class="hd"><button type="button" class="pill" id="lBack">← 첫 화면</button><h2>골라서 보기</h2><span class="sp"></span></div><div class="chips" id="lChips">${chips(g)}</div></div>
+  <p class="cnt">${g === 'all' ? '모든 갈래' : esc(gName(g))} · ${ready}편${soon ? ' · 곧 나와요 ' + soon + '편' : ''}</p>
+  <div class="list">${list.map(item).join('')}</div>
+  ${FOOT('골라서 보기')}`;
+  return g;
+}
+
+/* 화면 바꾸기: ?view=list&g=arch 처럼 주소에 남겨서, 휴대폰의 '뒤로'와 재생 화면의 '← 목록'이 제자리로 돌아오게 해요. */
+let view = 'home', homeY = 0;
+const listURL = g => '?view=list' + (g && g !== 'all' ? '&g=' + g : '');
+function paint(v, g, y){
+  if (view === 'home' && v !== 'home') homeY = scroller().scrollTop;
+  view = v;
+  $('#vHome').hidden = v !== 'home'; $('#vList').hidden = v !== 'list';
+  if (v === 'list') g = renderList(g || 'all');
+  const to = y != null ? y : (v === 'home' ? homeY : 0);
+  requestAnimationFrame(() => { scroller().scrollTop = to; });
+  return g;
+}
+function openList(g){ g = paint('list', g); history.pushState({v: 'list', g, fromHome: true}, '', listURL(g)); }
+function setChip(g){ const st = history.state || {}; g = paint('list', g); history.replaceState({v: 'list', g, fromHome: !!st.fromHome}, '', listURL(g)); }
+function backHome(){ const st = history.state || {}; if (st.fromHome) history.back(); else { paint('home'); history.replaceState({v: 'home'}, '', 'index.html'); } }
+addEventListener('popstate', e => { const st = e.state || {v: 'home'}; paint(st.v === 'list' ? 'list' : 'home', st.g); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-soon]'); if (s) { toast(s.dataset.soon + ' · 곧 나와요'); return; }
+  const l = e.target.closest('[data-list]'); if (l) { openList(l.dataset.list); return; }
+  const c = e.target.closest('#lChips button'); if (c) { setChip(c.dataset.g); return; }
+  if (e.target.closest('#lBack')) { backHome(); return; }
+  if (e.target.closest('[data-how]')) { $('#howSheet').hidden = false; return; }
+  if (e.target.id === 'howSheet' || e.target.closest('#howX')) $('#howSheet').hidden = true;
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#howSheet').hidden) $('#howSheet').hidden = true; });
+
+/* 재생 화면에 갔다가 '뒤로'로 돌아왔을 때, 내려가 있던 자리 그대로 (첫 화면 · 갈래마다 따로 기억) */
+const KEY = 'hanjang-pos';
+const posKey = () => view === 'home' ? 'home' : 'list:' + ((history.state && history.state.g) || 'all');
+function readPos(){ try { return JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (err) { return {}; } }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('pagehide', () => { try { const pos = readPos(); pos[posKey()] = scroller().scrollTop; if (view !== 'home') pos.home = homeY; sessionStorage.setItem(KEY, JSON.stringify(pos)); } catch (err) {} });
+
+$('#howBox').innerHTML = HOWUL;
+renderHome();
+const QS = new URLSearchParams(location.search);
+let pos = {};
+try { const nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.type === 'back_forward') pos = readPos(); } catch (err) {}
+if (QS.get('view') === 'list') { const st = history.state || {}; const g = renderList(QS.get('g') || 'all'); paint('list', g, pos['list:' + g] || 0); homeY = pos.home || 0; history.replaceState({v: 'list', g, fromHome: !!st.fromHome}, '', listURL(g)); }
+else { homeY = pos.home || 0; paint('home', null, homeY); history.replaceState({v: 'home'}, ''); }
+}
+</script>
+<script src="feedback.js?v=1" defer></script>
+<script src="../review-notice.js?v=1" defer></script>
+</body>
+</html>
