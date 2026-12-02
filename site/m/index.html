@@ -178,12 +178,18 @@ const ITEMS = [
   {id: 'kinnor', g: 'arch', t: '다윗의 수금', line: '줄 하나에서 어떻게 높은 소리와 낮은 소리가 날까요?', dur: 63, how: 'AI 상상도 영상 · 실제 사진 · 전시 그림 · 소리', ai: true, th: 'media/thumbs/kinnor.webp'},
   {id: 'papyrus', g: 'arch', t: '파피루스와 양피지', line: '바울이 꼭 가져오라고 한 ‘가죽 종이’는 무엇일까요?', dur: 63, how: 'AI 상상도 영상 · 전시 그림 · 실제 사진', ai: true, th: 'media/thumbs/papyrus.webp'},
   {id: 'shekel', g: 'arch', t: '세겔 분동과 저울', line: '‘세겔’은 원래 돈이 아니라 무엇이었을까요?', dur: 63, how: 'AI 상상도 영상 · 전시 그림 · 실제 사진', ai: true, th: 'media/thumbs/shekel.webp'},
+  {id: 'olive', g: 'arch', season: 'lent', t: '올리브 기름틀', line: '‘겟세마네’라는 이름에는 무슨 뜻이 있을까요?', dur: 63, how: 'AI 상상도 영상 · 전시 그림 · 실제 사진', ai: true, th: 'media/thumbs/olive.webp'},
   {id: 'mamre', g: 'journey', t: '마므레 상수리나무 그늘', line: '낯선 길손 셋을 맞으며, 말은 낮추고 대접은 크게.', dur: 53, how: '그림', th: 'media/thumbs/mamre.webp'}
 ];
 /* 오늘의 한 장면: 교회력 절기에 맞춰 골라요. 절기에 맞는 편이 여럿이면 날마다 돌아가며 보여 줘요.
    1월 6일 주현절에는 동방 박사의 예물을 다룬 유향 편을 보여 줘요.
+   사순절(재의 수요일부터)과 고난주간(종려주일부터)에는 'lent' 표시가 있는 편을, 성목요일에는 겟세마네가 나오는 올리브 기름틀 편을 보여 줘요(12-03 사용자님).
+   부활절은 해마다 바뀌어서 그레고리력 계산법(서방 교회 날짜)으로 셈해요.
    절기가 아닐 때는 절기 표시가 없는 편 가운데서 날마다 돌아가요. 주소에 ?date=2026-12-26 을 붙이면 그날 모습을 미리 볼 수 있어요. */
 function adventSunday(y){ const x = new Date(y, 11, 25), w = x.getDay(); return new Date(y, 11, 25 - (w === 0 ? 28 : 21 + w)); }
+function easterSunday(y){ const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+  h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), t = h + l - 7 * m + 114;
+  return new Date(y, Math.floor(t / 31) - 1, (t % 31) + 1); }
 function pickToday(now){
   const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const n = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 864e5);
@@ -198,6 +204,12 @@ function pickToday(now){
   else if (m === 0 && d === 6 && byId('incense')) r = {it: byId('incense'), label: '주현절'};
   else if (day >= adventSunday(y) && (m === 10 || (m === 11 && d < 24))) r = turn(pool('christmas'), '대림절');
   else if ((m === 11 && d > 26) || (m === 0 && d <= 5)) r = turn(pool('christmas'), '성탄 절기');
+  if (!r) {
+    const ez = easterSunday(y), from = k => new Date(ez.getFullYear(), ez.getMonth(), ez.getDate() + k);
+    if (+day === +from(-3) && byId('olive')) r = {it: byId('olive'), label: '성목요일'};
+    else if (day >= from(-7) && day < ez) r = turn(pool('lent'), '고난주간');
+    else if (day >= from(-46) && day < from(-7)) r = turn(pool('lent'), '사순절');
+  }
   return r || turn(pool(''), '') || {it: ready[0], label: ''};
 }
 const QD = new URLSearchParams(location.search).get('date');
