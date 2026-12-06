@@ -648,6 +648,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .flip-in{transition:none}.gfx,.gfx .kc.gfx-k{transition:none}.gfx.on .gfx-card,.gfx.on .gfx-card .corners,.gfx.on .gfx-t,.gfx.on .gfx-s,.gfx.on .gfx-b{animation:none;opacity:1}.gfx.on .gfx-card::after{display:none}.gfx.on .gfx-card{transform:rotate(-2.2deg)}}
 </style>
 <script src="review-notice.js?v=1" defer data-review-notice></script>
+<script src="review/card.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1350,7 +1351,9 @@ function drawCard(c, chd){
     ${see ? `<p class="rub">더 둘러보기</p><ul class="links">${see}</ul>` : ''}
     ${it && it.ln && it.ln.length ? `<ul class="links">${it.ln.map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)}</a></li>`).join('')}</ul>` : ''}
     ${srcList([...(c.src || []), ...((it && it.src) || [])])}
+    <div id="rvSlot"></div>
   </div>`;
+  if (window.cardReview) window.cardReview(c.id, $('#rvSlot'));
   $$('[data-go]', panel).forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
   const sc = c.scenes || [], box = $('#story'), im = $('#shImg');
   let i = 0;

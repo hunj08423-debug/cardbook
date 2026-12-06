@@ -27,3 +27,12 @@ site/ambient-mods/raw/
 site/science-labs/qa-logs/
 _retired/
 site/data/story-links-draft.json
+
+# 검수 서버를 내 컴퓨터에서 시험할 때 생기는 파일 (2026-12-06)
+.wrangler/
+node_modules/
+.dev.vars
+
+# 전공자께 여쭐 질문은 공개하지 않아요(운영자 화면 ‘질문 넣기’로 넣어요) (2026-12-06)
+_검수질문/
+worker/review/questions.json

@@ -1,6 +1,12 @@
 {
-  // 클라우드플레어 Workers가 site 폴더를 그대로 홈페이지로 보여 줘요
+  // 클라우드플레어 Workers가 site 폴더를 그대로 홈페이지로 보여 줘요.
+  // site 폴더에 없는 주소 가운데 /api/review/ 로 오는 요청만 worker/index.js가 받아요(전공자 검수 서버, 설명은 REVIEW.md).
   "name": "cardbook",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site", "binding": "ASSETS" },
+  // 검수 답을 두는 Cloudflare D1 데이터베이스예요. database_id는 비밀값이 아니에요.
+  "d1_databases": [
+    { "binding": "REVIEW_DB", "database_name": "cardbook-review", "database_id": "b2116cb3-3b18-4eb6-be12-14b36dee96fd" }
+  ]
 }
