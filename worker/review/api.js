@@ -11,6 +11,7 @@
 //           POST admin/invite · admin/invite/revoke · admin/question · admin/check
 //           POST admin/questions/import   질문 넣기(먼저 확인만 해 볼 수도 있어요)
 //           GET  admin/questions/export   질문 모두 내려받기(백업)
+//  한 장면  hj/...  ·  admin/hj/...   휴대폰 영상(site/m) 검수 — 자세한 것은 hj.js
 //
 // 질문, 답, 개인 정보(이름·메일)는 Cloudflare D1(REVIEW_DB)에만 두고, 공개 저장소에는 승인한 결과만 올려요.
 import { Stop, json, nowIso, kstDate, clip, oneLine, randCode } from './util.js';
@@ -18,16 +19,9 @@ import { REVIEWS, replaceText, revertText, countIn, sentencesWith, addLine, remo
 import { readFile, commitChanges, branchOf, ghRaw, ghError, commitUrl } from './github.js';
 import { isAdmin, makeCookie, clearCookie, sha256hex, sameText } from './auth.js';
 
-export const FIELDS = {
-  history: '교회사',
-  east: '동방 교회 전통',
-  liturgy: '전례학',
-  art: '미술사',
-  bible: '성서학',
-  culture: '문화신학',
-  music: '교회 음악',
-  food: '음식 문화사'
-};
+import { FIELDS } from './fields.js';
+import { handleHj, handleHjAdmin, ensureHj } from './hj.js';
+export { FIELDS };
 
 // ---------- 데이터베이스 ----------
 const SCHEMA = [
@@ -178,11 +172,19 @@ export async function handleReview(request, env, ctx, url) {
     if (path === 'second/view' && request.method === 'POST') return json(await secondView(env, db, body, url));
     if (path === 'second/decide' && request.method === 'POST') return json(await secondDecide(env, db, body, url));
     if (path === 'admin/login' && request.method === 'POST') return await adminLogin(env, db, body, request);
+    if (path.startsWith('hj/')) {
+      await ensureHj(db);
+      return await handleHj(path.slice(3), request, env, ctx, url, db, body);
+    }
     if (path === 'admin/logout' && request.method === 'POST') return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
 
     if (path.startsWith('admin/')) {
       if (request.headers.get('x-review') !== '1') throw new Stop('잘못된 요청이에요.', 400);
       if (!(await isAdmin(request, env))) throw new Stop('운영자 로그인이 필요해요.', 401, 'login');
+      if (path.startsWith('admin/hj/')) {
+        await ensureHj(db);
+        return await handleHjAdmin(path.slice(9), request, env, ctx, url, db, body);
+      }
       if (path === 'admin/state' && request.method === 'GET') return json(await adminState(env, db, url));
       if (request.method === 'POST') {
         if (path === 'admin/preview') return json(await adminPreview(env, db, body));
