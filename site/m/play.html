@@ -2145,6 +2145,7 @@ function openSheet(p, g){
   $('#shR').textContent = d.refs ? d.refs.replace(/^성경: /, '성경에서 함께 읽기: ') : ''; $('#shR').hidden = !d.refs; $('#shC').textContent = d.cred;
   $('#sheet').hidden = false; $('.sh-in').scrollTop = 0; $('#shX').focus({preventScroll: true});
   if (g) { $('#shD').open = true; const it = $('#bs-' + g); if (it) { requestAnimationFrame(() => { it.scrollIntoView({block: 'start'}); it.classList.add('flash'); setTimeout(() => it.classList.remove('flash'), 1600); }); } }
+  if (window.HJrv) HJrv.sheet(p, g);
 }
 function closeSheet(){ $('#sheet').hidden = true; if (active) active.resume(); }
 $('#shX').onclick = closeSheet;
@@ -2166,9 +2167,12 @@ document.addEventListener('keydown', e => {
   else if (e.key === ' ') { e.preventDefault(); if (active.paused) active.resume(); else active.pause(); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) amb.pause(); if (!active) return; if (document.hidden) active.pause(); else active.resume(); });
+/* 검수(rv.js)와 잇는 곳: 검수자 링크로 들어온 분께는 '검수' 단추와 검수 칸을, 누구에게나 '근거와 검토'에 전공자 검토 상태를 보여 줘요. */
+window.HJ = {SHORTS, players, get active(){ return active; }, openSheet, closeSheet, toast, esc};
 }
 </script>
 <script src="feedback.js?v=1" defer></script>
+<script src="rv.js?v=1" defer></script>
 <script src="../review-notice.js?v=1" defer></script>
 </body>
 </html>
