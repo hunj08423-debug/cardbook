@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko" data-kid="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#131519">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-32.png" sizes="32x32" type="image/png">
+<title>요하네스 케플러 · 밤의 서재 — 질문하는 지성들</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="night-study.css?v=1">
+<style>
+/* 케플러 서재에만 쓰는 '세 가지 규칙' 상자 (2026-12-06, 카시니 서재와 같은 모양) */
+.ns-how { margin: 6px 0 30px; padding: 18px 20px 16px; border: 1px solid var(--ns-rule-brass); border-radius: 8px; background: var(--ns-brass-soft); }
+.ns-how-k { display: block; margin-bottom: 10px; font: 700 12.5px/1.3 var(--ns-sans); letter-spacing: .04em; color: var(--ns-brass-hi); }
+.ns-how ol { margin: 0; padding: 0; list-style: none; counter-reset: nshow; }
+.ns-how li { position: relative; margin: 0 0 10px; padding-left: 34px; font: 400 15.5px/1.75 var(--ns-sans); color: var(--ns-ink); counter-increment: nshow; }
+.ns-how li::before { content: counter(nshow); position: absolute; left: 0; top: 2px; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--ns-brass); color: var(--ns-brass-hi); font: 700 12.5px/21px var(--ns-sans); text-align: center; }
+.ns-how li b { color: #F7F2E6; font-weight: 700; margin-right: 4px; }
+.ns-how-note { margin: 4px 0 0; font: 400 13.5px/1.7 var(--ns-sans); color: var(--ns-ink2); }
+@media (max-width: 520px) { .ns-how { padding: 16px 14px 14px; } .ns-how li { font-size: 15px; padding-left: 30px; } }
+</style>
+</head>
+<body>
+<header class="ns-topbar">
+  <div class="ns-wrap ns-topbar-in">
+    <nav class="ns-crumbs" aria-label="경로 이동">
+      <a href="../index.html#home" data-keep-kid>← 카드 책으로</a>
+      <span class="ns-crumb-sep" aria-hidden="true">·</span>
+      <a href="index.html" data-keep-kid>밤의 서재</a>
+      <span class="ns-crumb-sep ns-crumb-hide-sm" aria-hidden="true">·</span>
+      <span class="ns-crumb-cur ns-crumb-hide-sm">케플러</span>
+    </nav>
+    <div class="ns-top-acts">
+      <button type="button" class="ns-kid-btn" id="nsKidBtn" aria-pressed="false">쉽게 읽기</button>
+      <button type="button" class="ns-top-cinema-btn" data-open-cinema>▶ 전체 화면으로 몰입하기</button>
+    </div>
+  </div>
+</header>
+<nav class="ns-thinker-nav" aria-label="밤의 서재 이동"><div class="ns-wrap ns-thinker-strip"><a class="ns-tlink" href="index.html" data-keep-kid>서재 표지</a><a class="ns-tlink" href="augustine.html" data-keep-kid><small>I</small><span>아우구스티누스</span></a><a class="ns-tlink" href="kepler.html" data-keep-kid aria-current="page"><small>II</small><span>케플러</span></a><a class="ns-tlink" href="pascal.html" data-keep-kid><small>III</small><span>파스칼</span></a><a class="ns-tlink" href="cassini.html" data-keep-kid><small>IV</small><span>카시니</span></a><a class="ns-tlink" href="boyle.html" data-keep-kid><small>V</small><span>보일</span></a><a class="ns-tlink" href="maxwell.html" data-keep-kid><small>VI</small><span>맥스웰</span></a></div></nav>
+
+<main>
+  <!-- 1단: 실제 비율 궤도 그림·AI 상상도 화보 & 전체 화면 몰입 진입 -->
+  <section class="ns-hero">
+    <div class="ns-wrap ns-hero-grid">
+      <div>
+        <p class="ns-eyebrow">1600–1609년 프라하 · 화성과 씨름한 날들과 『신천문학』</p>
+        <h1 class="ns-title">요하네스 케플러</h1>
+        <p class="ns-sub">행성은 완전한 원을 그린다는 오랜 믿음을, 보름달 너비의 4분의 1만 한 어긋남 앞에서 내려놓은 천문학자. 신학자가 되려던 그는 천문학에서도 하나님이 찬미받으신다고 고백했습니다.</p>
+        <div class="ns-lead-box">
+          <p class="ns-only-adult">루터파 목회자를 꿈꾸던 케플러는 뜻하지 않게 수학 교사가 되었고, 티코 브라헤의 정밀한 관측 기록을 이어받아 화성의 길과 씨름했습니다. 가장 잘 맞춘 원 궤도도 관측과 8분 어긋나자 그는 그 작은 차이를 버리지 않았고, 마침내 행성이 타원을 그리며 태양에 가까울수록 빨리 돈다는 법칙을 찾아냈습니다. 마녀로 고발된 어머니를 끝까지 변호했고, 양심에 걸리는 신조에 서명하지 않아 성찬에서 제외되는 아픔도 견뎠습니다.</p>
+          <p class="ns-only-kid">케플러는 화성이 하늘을 도는 길을 맞추려고 몇 해 동안 계산을 고치고 또 고쳤어요. 아주 작은 차이도 그냥 넘기지 않은 덕분에, 행성이 동그라미가 아니라 살짝 길쭉한 타원을 그리며 돈다는 걸 알아냈답니다. 마녀로 몰린 어머니를 지키려고 재판을 끝까지 도운 아들이기도 했어요.</p>
+        </div>
+        <div class="ns-hero-actions">
+          <button type="button" class="ns-cinema-cta" data-open-cinema>
+            <span>▶ 전체 화면으로 몰입하기</span>
+          </button>
+          <span class="ns-cinema-meta">암실 클로즈업 감상 · 다섯 장면 · 약 38초</span>
+        </div>
+      </div>
+
+      <div class="ns-showcase-stack">
+        <div class="ns-plate-tabs" role="tablist" aria-label="궤도 그림과 AI 상상도 전환"><button type="button" class="ns-plate-tab" role="tab" data-plate-tab="orbit" aria-selected="true">화성의 타원 궤도와 8분 (실제 비율 그림)</button><button type="button" class="ns-plate-tab" role="tab" data-plate-tab="ai" aria-selected="false">촛불 아래 계산 책상 (AI 상상도)</button></div>
+        <div class="ns-formula-slate copperplate" data-plate-fig="orbit"><div class="ns-formula-kicker"><span>ASTRONOMIA NOVA · 1609</span><span>이 안내서가 계산해 그린 그림</span></div><div class="ns-formula-svg-wrap"><svg viewBox="0 0 860 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="실제 이심률로 그린 화성의 타원 궤도. 태양은 한가운데가 아니라 한쪽 초점에 있고, 같은 시간 동안 태양과 화성을 잇는 선이 휩쓰는 넓이는 태양 가까이에서나 멀리에서나 같다. 오른쪽에는 8분이 보름달 너비의 4분의 1쯤이라는 비교 그림이 있다.">
+<defs><linearGradient id="kphBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A1815"/><stop offset="100%" stop-color="#100F0D"/></linearGradient><radialGradient id="kphSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6D8"/><stop offset="55%" stop-color="#F2C46E"/><stop offset="100%" stop-color="#C98F3A"/></radialGradient><radialGradient id="kphMoon" cx="40%" cy="38%" r="65%"><stop offset="0%" stop-color="#F4EFE2"/><stop offset="100%" stop-color="#BDB6A6"/></radialGradient></defs>
+<rect width="860" height="540" rx="6" fill="url(#kphBg)"/>
+<rect x="14" y="14" width="832" height="512" rx="4" fill="none" stroke="#B8925A" stroke-opacity="0.34"/>
+<line x1="101.0" y1="285.0" x2="499.0" y2="285.0" stroke="#EDE8DC" stroke-opacity="0.14" stroke-dasharray="3 5"/>
+<circle cx="300.0" cy="285.0" r="2.4" fill="#857E70"/>
+<path d="M317.3,285.0 L477.4,337.4 L478.1,334.8 L478.8,332.3 L479.5,329.7 L480.1,327.1 L480.7,324.5 L481.2,322.0 L481.8,319.3 L482.2,316.7 L482.7,314.1 L483.1,311.5 L483.4,308.9 L483.8,306.2 L484.1,303.6 L484.3,300.9 L484.5,298.3 L484.7,295.6 L484.8,293.0 L484.9,290.3 L485.0,287.7 L485.0,285.0 L485.0,282.3 L484.9,279.7 L484.8,277.0 L484.7,274.4 L484.5,271.7 L484.3,269.1 L484.1,266.4 L483.8,263.8 L483.4,261.1 L483.1,258.5 L482.7,255.9 L482.2,253.3 L481.8,250.7 L481.2,248.0 L480.7,245.5 L480.1,242.9 L479.5,240.3 L478.8,237.7 L478.1,235.2 L477.4,232.6 Z" fill="#E5B86C" fill-opacity="0.30" stroke="#E5B86C" stroke-opacity="0.8" stroke-width="1.2"/>
+<path d="M317.3,285.0 L120.3,241.3 L119.8,243.4 L119.3,245.6 L118.8,247.7 L118.4,249.9 L118.0,252.1 L117.6,254.3 L117.2,256.4 L116.9,258.6 L116.6,260.8 L116.3,263.0 L116.1,265.2 L115.8,267.4 L115.6,269.6 L115.5,271.8 L115.3,274.0 L115.2,276.2 L115.1,278.4 L115.1,280.6 L115.0,282.8 L115.0,285.0 L115.0,287.2 L115.1,289.4 L115.1,291.6 L115.2,293.8 L115.3,296.0 L115.5,298.2 L115.6,300.4 L115.8,302.6 L116.1,304.8 L116.3,307.0 L116.6,309.2 L116.9,311.4 L117.2,313.6 L117.6,315.7 L118.0,317.9 L118.4,320.1 L118.8,322.3 L119.3,324.4 L119.8,326.6 L120.3,328.7 Z" fill="#E5B86C" fill-opacity="0.30" stroke="#E5B86C" stroke-opacity="0.8" stroke-width="1.2"/>
+<ellipse cx="300.0" cy="285.0" rx="185.00" ry="184.19" fill="none" stroke="#D8B57D" stroke-width="2.2"/>
+<circle cx="317.3" cy="285.0" r="13" fill="url(#kphSun)"/>
+<circle cx="477.4" cy="232.6" r="7" fill="#C7684A"/>
+<text x="317.3" y="321.0" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="600">태양</text>
+<text x="461.0" y="212.7" text-anchor="end" fill="#F3D48C" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="600">가까울 때 빠르게</text>
+<text x="139.0" y="212.7" fill="#F3D48C" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="600">멀 때 느리게</text>
+<text x="300.0" y="513.2" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="21" font-weight="700">같은 시간 동안 휩쓴 넓이는 같다</text>
+<line x1="570" y1="96" x2="570" y2="500" stroke="#EDE8DC" stroke-opacity="0.10"/>
+<text x="705" y="120" text-anchor="middle" fill="#D8B57D" font-family="Georgia, serif" font-size="44" font-weight="700">8′</text>
+<text x="705" y="150" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="600">원 궤도 모형과 관측의 어긋남</text>
+<circle cx="705" cy="250" r="62.0" fill="url(#kphMoon)" fill-opacity="0.92"/>
+<rect x="643.0" y="330.0" width="32.0" height="10" rx="2" fill="#E5B86C"/>
+<line x1="643.0" y1="324.0" x2="767.0" y2="324.0" stroke="#B9B2A3" stroke-opacity="0.6"/>
+<text x="705" y="368.0" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="600">보름달 너비의 약 4분의 1</text>
+</svg></div><p class="ns-formula-note">화성 궤도를 실제 이심률(0.093)로 그렸어요. 두 부채꼴은 모두 화성 공전 주기의 12분의 1(약 57일) 동안의 몫이라 넓이가 같아요. 오른쪽은 원 궤도 모형과 티코 관측의 어긋남 8분(8′)을 보름달 너비(약 31′)와 견준 그림이에요.</p></div><figure class="ns-plate-fig" data-plate-fig="ai" hidden><div class="ns-plate-stage"><img src="../assets/study/kepler-ai-desk.webp" alt="AI 상상도: 촛불 아래 궤도 그림이 그려진 종이와 컴퍼스가 놓인 책상" loading="lazy" decoding="async"></div><figcaption class="ns-plate-cap">AI 상상도 · 구글 Veo로 만든 영상의 한 장면이에요. 실제 사진이 아니고, 케플러의 실제 책상이나 원고를 그린 것도 아니에요.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2단: 세 가지 규칙 + 본편 서사 -->
+  <section class="ns-essay-sec">
+    <div class="ns-wrap">
+      <article class="ns-reading-col">
+        <h2 class="ns-sec-h2">8분을 버리지 않은 사람</h2>
+        <div class="ns-how">
+          <span class="ns-how-k">케플러가 찾은 세 가지 규칙</span>
+          <ol>
+            <li><b>타원</b>행성은 태양을 한 초점에 둔 타원을 그리며 돌아요. (1609년 『신천문학』)</li>
+            <li><b>같은 시간, 같은 넓이</b>태양과 행성을 잇는 선은 같은 시간 동안 같은 넓이를 휩쓸어요. 그래서 태양에 가까울 때 더 빨리 돌아요. (1609년 『신천문학』)</li>
+            <li><b>주기와 거리</b>공전 주기를 제곱한 값은 태양까지 평균 거리를 세제곱한 값에 비례해요. (1619년 『세계의 조화』)</li>
+          </ol>
+          <p class="ns-how-note">8분(8′)은 각도 1도를 60으로 나눈 ‘분’이 여덟 개 모인 아주 작은 각도로, 보름달 너비의 4분의 1쯤이에요.</p>
+        </div>
+        <div class="ns-prose ns-only-adult">
+          <p>요하네스 케플러(1571–1630)는 독일 남서부의 바일데어슈타트에서 태어났습니다. 어려서 앓은 천연두로 눈과 손이 약해졌지만, 어머니가 높은 곳에 데리고 올라가 보여 준 1577년의 큰 혜성과, 1580년 밖으로 불려 나가 본 붉은 월식을 그는 오래 기억했습니다. 튀빙겐에서 루터파 목회자가 되려고 신학을 공부하던 그는, 스승 미하엘 메스틀린에게서 태양이 우주의 중심이라는 코페르니쿠스의 생각을 배웠습니다.</p><p>1594년, 공부를 다 마치기도 전에 그는 오스트리아 그라츠의 개신교 학교 수학 교사로 보내졌습니다. 목회자의 길을 접는 아쉬움은 컸지만, 이듬해 행성 궤도의 비밀을 풀었다고 믿은 그는 스승에게 신학자가 되고 싶었으나 이제 자기 수고로 천문학에서도 하나님이 찬미받으신다고 편지를 썼습니다. 1600년, 가톨릭으로 개종하기를 거부한 그는 가족과 함께 그라츠에서 쫓겨나 프라하에서 덴마크 천문학자 티코 브라헤와 일하게 되었습니다. 이듬해 티코가 세상을 떠나자 케플러는 황제 루돌프 2세의 궁정 수학자 자리를 잇고, 티코가 남긴 정밀한 관측 기록으로 일했습니다.</p><p>그가 붙든 문제는 화성의 길이었습니다. 원과 고른 운동을 엮은 모형을 고치고 또 고치며, 그는 『신천문학』에 이 지루한 계산을 적어도 일흔 번 되풀이했다고 적었습니다. 가장 잘 맞춘 원 궤도 모형도 티코의 관측과 8분 어긋났습니다. 관측이 10분 아래로 내려가지 못했던 프톨레마이오스라면 눈감을 수 있는 차이였지만, 케플러는 하나님께서 티코라는 부지런한 관측자를 주셨으니 그 선물을 감사히 받아야 한다며 이 8분을 버리지 않았습니다. 그리고 이 8분을 무시할 수 없었기에 바로 그것이 천문학 전체를 새로 짜는 길을 열었다고 썼습니다.</p><p>1605년 무렵까지 이어진 이 씨름 끝에 그는 화성이 태양을 한 초점에 둔 타원을 그리며 태양에 가까울수록 빨리 돈다는 것을 찾아냈고, 1609년 『신천문학』으로 펴냈습니다. 그 머리말에서 그는 지구가 움직인다는 말이 성경과 어긋날까 걱정하는 경건한 독자들에게, 성경은 사람을 가르치려는 목적이 아닌 평범한 일들을 말할 때 사람이 알아듣도록 사람의 방식으로 말한다고 답했습니다. 지구가 둥글다는 것을 부정한 락탄티우스도, 지구 반대편에 사람이 산다는 것을 부정한 아우구스티누스도 거룩한 성인이지만 자기에게는 진리가 더 거룩하다고, 교회의 스승들을 향한 존경을 거두지 않으면서 덧붙였습니다.</p><p>1611년 그는 아내와 어린 아들을 잃었고, 이듬해 린츠로 옮겼습니다. 그곳에서 그는 루터파 신앙고백인 『일치 신조』의 성찬 교리에 끝내 서명하지 않았고, 린츠의 목사는 그를 성찬에서 제외했습니다. 고향 뷔르템베르크의 교회 당국도 이 결정을 거두지 않았습니다. 가톨릭으로 개종하지도, 양심에 걸리는 조항에 서명하지도 않은 그는 어느 쪽에서도 온전히 받아들여지지 못했습니다.</p><p>1615년에는 고향 레온베르크에서 어머니 카타리나가 이웃과의 다툼 끝에 마녀로 고발되었습니다. 1620년 8월 일흔이 넘은 어머니가 붙잡혀 14개월 가까이 갇히자, 케플러는 직접 뷔르템베르크로 가서 변론을 도왔습니다. 1621년 9월 말 어머니는 고문 도구 앞에 세워졌지만 끝내 자백하지 않았고, 10월 초 풀려났습니다. 어머니는 이듬해 4월 세상을 떠났습니다.</p><p>그사이에도 그는 1619년 『세계의 조화』에 공전 주기와 거리의 법칙(제3법칙)을 담았고, 1627년 티코의 관측을 바탕으로 한 『루돌프 표』를 펴냈습니다. 30년 전쟁이 한창이던 1630년, 가지고 있던 채권의 이자를 받으러 레겐스부르크에 갔던 그는 열병으로 11월 15일 숨을 거두었습니다. 그의 무덤은 몇 해 뒤 전쟁 통에 사라졌지만, 그가 직접 지었다는 묘비명은 남아 있습니다. “나는 하늘을 쟀으나, 이제 땅의 그림자를 잰다. 마음은 하늘에 있었으나, 몸의 그림자는 여기 누워 있다.”</p>
+        </div>
+        <div class="ns-prose ns-only-kid">
+          <p>요하네스 케플러(1571–1630)는 독일에서 태어났어요. 어릴 때 천연두를 앓아 눈이 나빠졌지만, 엄마가 높은 곳에 데리고 올라가 보여 준 커다란 혜성과 붉게 물든 월식을 오래 기억했어요. 그리고 커서는 교회 목사님이 되려고 신학을 공부했답니다.</p><p>그런데 공부를 다 마치기도 전에 다른 나라의 학교에서 수학을 가르치게 되었어요. 처음엔 아쉬웠지만, 케플러는 곧 별과 행성을 공부하면서도 하나님을 찬양할 수 있다는 걸 깨닫고 선생님께 편지를 썼어요.</p><p>케플러는 덴마크의 천문학자 티코 브라헤가 아주 꼼꼼히 적어 둔 화성 관측 기록을 이어받았어요. 화성의 길을 동그라미로 맞추려고 같은 계산을 일흔 번도 넘게 다시 했지만, 가장 잘 맞춘 동그라미도 관측과 아주 조금, 보름달 너비의 4분의 1만큼 어긋났어요. 다른 사람이라면 “이 정도면 됐어” 했겠지만, 케플러는 그 작은 차이를 그냥 넘기지 않았어요.</p><p>그 덕분에 케플러는 행성이 살짝 길쭉한 타원을 그리며 돌고, 태양에 가까울 때는 더 빨리 달린다는 것을 알아냈어요. 케플러는 성경이 사람들이 알아듣기 쉬운 말로 말해 준다고 믿었고, 존경하는 옛 선생님들보다도 참된 것을 더 소중히 여겼어요.</p><p>케플러에게는 힘든 일도 많았어요. 사랑하는 아내와 어린 아들을 잃었고, 마음에 걸리는 신앙 고백에 이름을 쓰지 않아 교회에서 성찬에 함께하지 못하게 되었어요. 엄마가 억울하게 마녀로 몰려 1년 넘게 갇히자, 케플러는 직접 달려가 재판을 도왔고 엄마는 마침내 풀려났어요.</p><p>케플러는 1630년에 세상을 떠났어요. 무덤은 전쟁 통에 사라졌지만, 그가 지었다는 묘비명이 전해요. “나는 하늘을 쟀으나, 이제 땅의 그림자를 잰다.”</p>
+        </div>
+
+        <blockquote class="ns-pullquote">
+          <p class="ns-only-adult">나는 신학자가 되고 싶었습니다. 오랫동안 마음이 괴로웠지요. 그런데 보십시오, 이제 나의 수고로 천문학에서도 하나님께서 찬미를 받으십니다.”</p>
+          <p class="ns-only-kid">나는 목사님 같은 신학자가 되고 싶었어요. 오랫동안 마음이 괴로웠지요. 그런데 보세요, 이제 내가 하는 별 공부로도 하나님께서 찬양을 받으세요.”</p>
+          <cite>— 요하네스 케플러가 튀빙겐의 스승 미하엘 메스틀린에게 보낸 편지, 1595년 10월 3일 (『케플러 전집』 13권, 편지 23)</cite>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3단: 열린 원탁 비교 + 빈 의자 질문 + 깊이 읽기 서랍 -->
+  <section class="ns-reflect-sec">
+    <div class="ns-wrap">
+      <div class="ns-reading-col">
+        <div class="ns-roundtable-head">
+          <span>OPEN ROUNDTABLE · 서로를 침범하지 않는 두 갈래 물음</span>
+          <h2>열린 원탁 위의 대화</h2>
+        </div>
+
+        <div class="ns-roundtable">
+          <div class="ns-rt-col">
+            <span class="ns-rt-label">자연과 수식이 묻는 것</span>
+            <p class="ns-rt-q ns-only-adult">보름달 너비의 4분의 1밖에 안 되는 8분의 어긋남은, 어떻게 ‘완전한 원’이라는 오랜 믿음을 무너뜨리고 타원과 넓이의 법칙을 드러냈을까?</p>
+            <p class="ns-rt-q ns-only-kid">아주 작은 차이 하나를 그냥 넘기지 않으면, 우리는 하늘에 대해 무엇을 새로 알게 될까?</p>
+          </div>
+          <div class="ns-rt-col">
+            <span class="ns-rt-label">삶과 신앙이 묻는 것</span>
+            <p class="ns-rt-q ns-only-adult">신학자의 길을 접고 천문학자가 된 그가 천문학에서도 하나님이 찬미받으신다고 고백했듯, 뜻밖에 서게 된 우리의 자리는 어떤 소명이 될 수 있을까?</p>
+            <p class="ns-rt-q ns-only-kid">내가 꿈꾸던 일이 아니어도, 지금 하는 일로 하나님을 기쁘시게 할 수 있을까?</p>
+          </div>
+        </div>
+
+        <div class="ns-empty-chair">
+          <span class="ns-empty-chair-k">독자에게 남겨 두는 빈 의자</span>
+          <p class="ns-only-adult">“아름답다고 믿어 온 설명과 작은 숫자 하나가 어긋날 때, 그리고 억울한 이웃이 고발당할 때, 나는 그 작은 차이와 그 사람 곁을 끝까지 지킬 수 있을까요?”</p>
+          <p class="ns-only-kid">“작은 차이라도 그냥 넘기지 않는 마음, 억울한 사람 곁을 끝까지 지키는 마음은 어디에서 올까요?”</p>
+        </div>
+
+        <details class="ns-drawer" id="nsPrimaryDrawer">
+          <summary>
+            <span class="ns-drawer-sum-left">
+              <svg class="ns-drawer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span>1차 사료 원문 대조와 시대 맥락 깊이 읽기</span>
+            </span>
+            <span class="ns-drawer-hint"></span>
+          </summary>
+          <div class="ns-drawer-body">
+            <div class="ns-orig-compare">
+              <div class="ns-orig-col">
+                <span>라틴어 원문 · 케플러가 스스로 지었다는 묘비명</span>
+                <p style="white-space:pre-line">Mensus eram coelos, nunc terrae metior umbras.
+Mens coelestis erat, corporis umbra iacet.</p>
+              </div>
+              <div class="ns-orig-col ko">
+                <span>우리말 대조 번역</span>
+                <p style="white-space:pre-line">나는 하늘을 쟀으나, 이제 땅의 그림자를 잰다.
+마음은 하늘에 있었으나, 몸의 그림자는 여기 누워 있다.</p>
+              </div>
+            </div>
+
+            <div class="ns-deep-block"><h3>8분, 하나님의 선물로 받은 어긋남</h3><p>『신천문학』 19장에서 케플러는 프톨레마이오스가 관측에서 10분 아래로 내려가지 못했다고 적습니다. 그 정도의 관측이라면 8분은 오차 속에 묻히는 차이입니다. 그러나 케플러는 하나님의 선하심이 가장 부지런한 관측자 티코 브라헤를 보내 주었고, 바로 그 관측에서 이 8분의 어긋남이 드러났으니 이 선물을 감사히 받아 써야 한다고 말합니다. 8분을 대수롭지 않게 여겼다면 모형을 조금 손보고 넘어갈 수 있었겠지만, 무시할 수 없었기에 그 8분이 천문학 전체를 새로 짜는 길을 열었다는 것이 그의 고백입니다.</p><p>그 결과로 찾은 화성의 타원은 원과 거의 구별되지 않습니다. 화성 궤도의 짧은반지름은 긴반지름보다 0.4%쯤 짧을 뿐이어서, 지름 20센티미터로 그리면 둘의 차이는 0.4밀리미터 남짓, 연필 선 굵기 정도입니다(이 안내서의 계산). 그 작은 차이를 붙든 정직함이 행성 운동의 법칙을 열었습니다.</p></div><div class="ns-deep-block"><h3>성경은 사람의 말로 말한다</h3><p>1609년 『신천문학』 머리말은 17세기에 케플러의 글 가운데 가장 널리 읽힌 대목이었습니다. 그는 우리가 실제로는 그렇지 않다는 걸 알면서도 날마다 눈에 보이는 대로 말하듯, 성경도 자연을 가르치려는 것이 아닌 일상의 일을 말할 때 사람의 눈에 보이는 대로 말한다고 풀었습니다. 그리고 거룩한 교부들에 대한 존경과 자연에 대한 증명을 나란히 놓으며, 신학에서는 권위의 무게를, 자연철학에서는 이성의 무게를 따져야 한다고 했습니다.</p><p>그가 아우구스티누스를 ‘거룩한 성인’이라 부르면서도 진리가 더 거룩하다고 쓴 대목은, 이 서재의 첫 번째 방에서 만나는 아우구스티누스 자신의 당부, 곧 자연에 대해 모르는 말을 성경의 뜻이라고 우기지 말라는 경고와 멀리서 이어집니다.</p></div><div class="ns-deep-block"><h3>어머니의 재판과 성찬대 앞의 양심</h3><p>1615년 레온베르크의 한 유리공 아내가 카타리나 케플러가 준 쓴 음료를 마시고 병이 났다며 고발한 일은 곧 마녀재판으로 번졌습니다. 1620년 8월 7일 새벽 붙잡힌 카타리나는 400일 넘게 갇혔습니다. 케플러는 변호인을 세우고 직접 변론서를 준비했습니다. 1621년 9월 말 사형 집행인이 고문 도구를 보이며 겁을 주는 절차에서도 카타리나는 자백하지 않았고, 뷔르템베르크 공작은 자백을 거부한 것이 무죄의 증거라며 10월 초 풀어 주었습니다.</p><p>같은 시기 케플러는 교회 안에서도 홀로 서 있었습니다. 『일치 신조』의 성찬 조항에 동의할 수 없다며 서명을 거절하자, 린츠의 감독 목사 다니엘 히츨러는 1612년부터 그를 성찬에서 제외했습니다. 케플러는 튀빙겐의 신학자이자 오랜 벗 마티아스 하펜레퍼에게 중재를 부탁했지만, 하펜레퍼는 1619년 조건 없는 서명을 요구하며 성찬을 허락하지 말라고 조언했습니다. 양심을 지킨 대가로 그는 오랫동안 성찬에서 멀어져 있어야 했습니다.</p></div>
+
+            <div class="ns-biblio">
+              <h4>근거 1차 사료 및 참고 문헌</h4>
+              <ul><li>Johannes Kepler, Astronomia nova, Heidelberg, 1609 (William H. Donahue 영역, New Astronomy, Cambridge University Press, 1992).</li><li>Kepler to Michael Maestlin, 3 October 1595, Johannes Kepler Gesammelte Werke, Bd. 13, Brief 23.</li><li>Max Caspar, Kepler, C. Doris Hellman 영역, New York: Dover, 1993.</li><li>Owen Gingerich, &#x27;Kepler, Johannes&#x27;, Dictionary of Scientific Biography, Vol. 7, 1973 (<a href="https://mathshistory.st-andrews.ac.uk/DSB/Kepler.pdf" target="_blank" rel="noopener">세인트앤드루스 대학교 수학사 자료실 사본</a>).</li><li>세인트앤드루스 대학교 수학사 자료실, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/quotations" target="_blank" rel="noopener">Johannes Kepler – Quotations</a> (J. V. Field 번역).</li><li>Ulinka Rublack, The Astronomer and the Witch: Johannes Kepler’s Fight for his Mother, Oxford University Press, 2015.</li><li>APS News, <a href="https://www.aps.org/apsnews/2015/08/kepler-mother-imprisoned-witchcraft" target="_blank" rel="noopener">August 1620: Kepler’s Mother Imprisoned for Witchcraft</a> (2015).</li><li><a href="https://inters.pusc.it/node/1591" target="_blank" rel="noopener">A short treatise of biblical exegesis in “Astronomia Nova”</a> (INTERS, 교황청 성십자가 대학교).</li><li>Encyclopaedia Britannica, &#x27;Johannes Kepler&#x27;.</li></ul>
+              <h4 style="margin-top:16px">함께 펼쳐 볼 카드 책 이야기</h4>
+              <div class="ns-related-cards"><a class="ns-rel-pill" href="../index.html#hub?focus=sci-meridian" data-keep-kid>볼로냐 산 페트로니오 대성당의 자오선 →</a></div>
+            </div>
+          </div>
+        </details>
+
+        <nav class="ns-pager" aria-label="이전 및 다음 서재">
+          <a class="ns-pager-a prev" href="augustine.html" data-keep-kid><small>← 이전 서재 · 415년경</small><b>아우구스티누스</b></a>
+          <a class="ns-pager-a next" href="pascal.html" data-keep-kid><small>다음 서재 · 1654년 →</small><b>블레즈 파스칼</b></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 전체 화면 몰입 극장 (100vw × 100dvh · 여백/헤더 제로 암실 모드) -->
+<div class="ns-cinema" id="nsCinema" role="dialog" aria-modal="true" aria-label="요하네스 케플러 전체 화면 몰입 감상" hidden>
+  <div class="ns-cin-top">
+    <span class="ns-cin-label">밤의 서재 · 요하네스 케플러 (1600–1609)</span>
+    <div class="ns-cin-top-right">
+      <button type="button" class="ns-cin-amb" data-amb="rain" aria-pressed="false">창가 빗소리</button>
+      <button type="button" class="ns-cin-amb" data-amb="fire" aria-pressed="false">서재 장작불</button>
+      <button type="button" class="ns-cin-close" id="nsCinClose">닫기 (Esc)</button>
+    </div>
+  </div>
+
+  <div class="ns-cin-stage">
+    <div class="ns-cin-viewport">
+      <div class="ns-cin-canvas" id="nsCinCanvas"></div>
+    </div>
+    <div class="ns-cin-vignette" aria-hidden="true"></div>
+  </div>
+
+  <div class="ns-cin-bottom">
+    <div class="ns-cin-sub-box" aria-live="polite">
+      <span class="ns-cin-sub-k" id="nsCinSubK"></span>
+      <p class="ns-cin-sub" id="nsCinSub"></p>
+    </div>
+    <div class="ns-cin-bar">
+      <div class="ns-cin-steps" id="nsCinSteps"></div>
+      <div class="ns-cin-ctrls">
+        <button type="button" class="ns-cin-btn" id="nsCinPrev" aria-label="이전 장면">← 이전</button>
+        <button type="button" class="ns-cin-btn" id="nsCinPlay">일시정지</button>
+        <button type="button" class="ns-cin-btn" id="nsCinNext" aria-label="다음 장면">다음 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<template id="svg-kepler-orbit"><svg viewBox="0 0 860 596" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="실제 이심률로 그린 화성의 타원 궤도. 태양은 한가운데가 아니라 한쪽 초점에 있고, 같은 시간 동안 태양과 화성을 잇는 선이 휩쓰는 넓이는 태양 가까이에서나 멀리에서나 같다. 오른쪽에는 8분이 보름달 너비의 4분의 1쯤이라는 비교 그림이 있다.">
+<defs><linearGradient id="kpfBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A1815"/><stop offset="100%" stop-color="#100F0D"/></linearGradient><radialGradient id="kpfSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6D8"/><stop offset="55%" stop-color="#F2C46E"/><stop offset="100%" stop-color="#C98F3A"/></radialGradient><radialGradient id="kpfMoon" cx="40%" cy="38%" r="65%"><stop offset="0%" stop-color="#F4EFE2"/><stop offset="100%" stop-color="#BDB6A6"/></radialGradient></defs>
+<rect width="860" height="596" rx="6" fill="url(#kpfBg)"/>
+<rect x="14" y="14" width="832" height="568" rx="4" fill="none" stroke="#B8925A" stroke-opacity="0.34"/>
+<text x="430" y="44" text-anchor="middle" fill="#D8B57D" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="2.4">ASTRONOMIA NOVA · PRAGA 1609</text>
+<text x="430" y="64" text-anchor="middle" fill="#9E9686" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12">화성 궤도를 실제 이심률(0.093)로 그린 그림 · 이 안내서가 계산해 그렸어요</text>
+<line x1="101.0" y1="285.0" x2="499.0" y2="285.0" stroke="#EDE8DC" stroke-opacity="0.14" stroke-dasharray="3 5"/>
+<circle cx="300.0" cy="285.0" r="2.4" fill="#857E70"/>
+<path d="M317.3,285.0 L477.4,337.4 L478.1,334.8 L478.8,332.3 L479.5,329.7 L480.1,327.1 L480.7,324.5 L481.2,322.0 L481.8,319.3 L482.2,316.7 L482.7,314.1 L483.1,311.5 L483.4,308.9 L483.8,306.2 L484.1,303.6 L484.3,300.9 L484.5,298.3 L484.7,295.6 L484.8,293.0 L484.9,290.3 L485.0,287.7 L485.0,285.0 L485.0,282.3 L484.9,279.7 L484.8,277.0 L484.7,274.4 L484.5,271.7 L484.3,269.1 L484.1,266.4 L483.8,263.8 L483.4,261.1 L483.1,258.5 L482.7,255.9 L482.2,253.3 L481.8,250.7 L481.2,248.0 L480.7,245.5 L480.1,242.9 L479.5,240.3 L478.8,237.7 L478.1,235.2 L477.4,232.6 Z" fill="#E5B86C" fill-opacity="0.30" stroke="#E5B86C" stroke-opacity="0.8" stroke-width="1.2"/>
+<path d="M317.3,285.0 L120.3,241.3 L119.8,243.4 L119.3,245.6 L118.8,247.7 L118.4,249.9 L118.0,252.1 L117.6,254.3 L117.2,256.4 L116.9,258.6 L116.6,260.8 L116.3,263.0 L116.1,265.2 L115.8,267.4 L115.6,269.6 L115.5,271.8 L115.3,274.0 L115.2,276.2 L115.1,278.4 L115.1,280.6 L115.0,282.8 L115.0,285.0 L115.0,287.2 L115.1,289.4 L115.1,291.6 L115.2,293.8 L115.3,296.0 L115.5,298.2 L115.6,300.4 L115.8,302.6 L116.1,304.8 L116.3,307.0 L116.6,309.2 L116.9,311.4 L117.2,313.6 L117.6,315.7 L118.0,317.9 L118.4,320.1 L118.8,322.3 L119.3,324.4 L119.8,326.6 L120.3,328.7 Z" fill="#E5B86C" fill-opacity="0.30" stroke="#E5B86C" stroke-opacity="0.8" stroke-width="1.2"/>
+<ellipse cx="300.0" cy="285.0" rx="185.00" ry="184.19" fill="none" stroke="#D8B57D" stroke-width="2.2"/>
+<circle cx="317.3" cy="285.0" r="13" fill="url(#kpfSun)"/>
+<circle cx="477.4" cy="232.6" r="7" fill="#C7684A"/>
+<text x="317.3" y="321.0" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600">태양</text>
+<text x="461.0" y="212.7" text-anchor="end" fill="#F3D48C" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600">가까울 때 빠르게</text>
+<text x="139.0" y="212.7" fill="#F3D48C" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600">멀 때 느리게</text>
+<text x="300.0" y="505.2" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="16" font-weight="700">같은 시간 동안 휩쓴 넓이는 같다</text>
+<text x="300.0" y="529.2" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5">두 부채꼴은 모두 화성 공전 주기의 12분의 1(약 57일) 동안의 몫이에요</text>
+<text x="300.0" y="549.2" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5">타원과 원의 차이는 0.4%뿐 · 태양은 한가운데에서 9.3% 비켜 있어요</text>
+<line x1="570" y1="96" x2="570" y2="556" stroke="#EDE8DC" stroke-opacity="0.10"/>
+<text x="705" y="112" text-anchor="middle" fill="#D8B57D" font-family="Georgia, serif" font-size="34" font-weight="700">8′</text>
+<text x="705" y="136" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600">원 궤도 모형과 관측의 어긋남</text>
+<circle cx="705" cy="250" r="62.0" fill="url(#kpfMoon)" fill-opacity="0.92"/>
+<rect x="643.0" y="330.0" width="32.0" height="10" rx="2" fill="#E5B86C"/>
+<line x1="643.0" y1="324.0" x2="767.0" y2="324.0" stroke="#B9B2A3" stroke-opacity="0.6"/>
+<text x="705" y="368.0" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600">보름달 너비의 약 4분의 1</text>
+<text x="705" y="392.0" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5">보름달 지름 약 31′ · 1°의 60분의 1이 1′</text>
+<text x="705" y="424.0" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5">프톨레마이오스의 관측: 10′ 아래로는 어려움</text>
+<text x="705" y="444.0" text-anchor="middle" fill="#D8B57D" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5">티코의 관측: 8′을 버릴 수 없을 만큼 정밀</text>
+</svg></template>
+<script>window.STUDY_DATA = {"slug": "kepler", "name": "요하네스 케플러", "cinema": [{"kicker": "AI 상상도 · 프라하의 밤, 창밖의 붉은 화성", "img": "../assets/study/kepler-ai-window.webp", "alt": "AI 상상도: 촛불이 켜진 책상 위 계산 종이와 창밖의 붉은 별", "cam": {"ox": 30, "oy": 30, "s0": 1.0, "s1": 1.0, "tx0": 0.6, "ty0": 0, "tx1": -0.6, "ty1": 0}, "durMs": 7400, "text": "1600년, 개종을 거부해 그라츠에서 쫓겨난 케플러는 프라하에서 티코 브라헤의 정밀한 화성 관측 기록과 마주했습니다. (AI로 만든 상상 장면이에요.)", "kid": "그라츠에서 쫓겨난 케플러는 프라하에서 티코 브라헤가 적어 둔 화성 관측 기록을 만났어요. (AI로 만든 상상 그림이에요.)"}, {"kicker": "8분 · 보름달 너비의 4분의 1만 한 어긋남", "svgId": "svg-kepler-orbit", "cam": {"ox": 82, "oy": 42, "s0": 1.12, "s1": 1.3, "tx0": 0, "ty0": 0, "tx1": 0, "ty1": -2}, "durMs": 7800, "text": "가장 잘 맞춘 원 궤도 모형도 티코의 관측과 8분 어긋났습니다. 케플러는 하나님께서 티코라는 부지런한 관측자를 주셨으니 그 선물을 감사히 받아야 한다며 이 차이를 버리지 않았습니다.", "kid": "가장 잘 맞춘 동그라미 길도 관측과 아주 조금, 보름달 너비의 4분의 1만큼 어긋났어요. 케플러는 그 작은 차이를 그냥 넘기지 않았어요."}, {"kicker": "같은 시간, 같은 넓이 · 실제 이심률로 그린 화성 궤도", "svgId": "svg-kepler-orbit", "cam": {"ox": 34, "oy": 50, "s0": 1.0, "s1": 1.16, "tx0": 0, "ty0": 0, "tx1": 0, "ty1": 0}, "durMs": 7800, "text": "화성은 태양을 한 초점에 둔 타원을 그리며, 태양에 가까울수록 빨리 돕니다. 같은 시간 동안 태양과 화성을 잇는 선이 휩쓰는 넓이는 늘 같습니다.", "kid": "화성은 살짝 길쭉한 타원을 그리며 돌고, 태양에 가까울 때는 더 빨리 달려요."}, {"kicker": "AI 상상도 · 적어도 일흔 번 되풀이한 계산", "img": "../assets/study/kepler-ai-desk.webp", "alt": "AI 상상도: 촛불 아래 궤도 그림이 그려진 종이와 컴퍼스", "cam": {"ox": 45, "oy": 70, "s0": 1.0, "s1": 1.0, "tx0": 0, "ty0": 0.6, "tx1": 0, "ty1": -0.6}, "durMs": 7400, "text": "그는 『신천문학』에 이 지루한 계산을 적어도 일흔 번 되풀이했다고 적었습니다. 그 끈기가 행성 운동의 법칙을 열었습니다. (AI로 만든 상상 장면이에요.)", "kid": "케플러는 같은 계산을 일흔 번도 넘게 다시 했대요. (AI로 만든 상상 그림이에요.)"}, {"kicker": "빈 의자에 남겨 두는 질문", "img": "../assets/study/kepler-ai-window.webp", "alt": "AI 상상도: 창밖의 붉은 별과 촛불", "cam": {"ox": 24, "oy": 22, "s0": 1.0, "s1": 1.0, "tx0": -0.6, "ty0": 0, "tx1": 0.6, "ty1": 0}, "durMs": 7600, "text": "아름답다고 믿어 온 설명과 작은 숫자 하나가 어긋날 때, 그리고 억울한 이웃이 고발당할 때, 우리는 그 작은 차이와 그 사람 곁을 끝까지 지킬 수 있을까요?", "kid": "작은 차이라도 그냥 넘기지 않는 마음, 억울한 사람 곁을 끝까지 지키는 마음은 어디에서 올까요?"}]};</script>
+<script defer src="night-study.js?v=1"></script>
+</body>
+</html>
