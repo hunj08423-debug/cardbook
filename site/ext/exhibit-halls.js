@@ -206,7 +206,8 @@
       '과학자이자 철학자였던 그리스도인들의 서재예요. 무엇을 알아냈는지와 함께, 무엇 때문에 밤새 고민했는지도 만나 봐요.',
       groupHTML('열린 서재') +
       `<div class="xh-grid">${hubPick(PEOPLE_OPEN, 'open').map(it => cardHTML(it)).join('')}</div>` +
-      groupHTML('곧 열릴 서재', '‘미리 해 보기’ 실험은 화면 속 설명이 아직 어려워요.') +
+      // '미리 해 보기' 실험이 남아 있을 때만 안내 글을 붙여요 (2026-12-06, 케플러·카시니·보일 서재를 열면서)
+      groupHTML('곧 열릴 서재', PEOPLE_SOON.some(it => it.tryHref) ? '‘미리 해 보기’ 실험은 화면 속 설명이 아직 어려워요.' : '') +
       `<div class="xh-grid is-compact">${hubPick(PEOPLE_SOON, 'soon').map(it => cardHTML(it, { compact: true, badge: '준비 중' })).join('')}</div>` +
       moreHTML('people', '사람관'));
 

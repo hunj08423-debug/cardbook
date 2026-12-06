@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko" data-kid="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#131519">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-32.png" sizes="32x32" type="image/png">
+<title>로버트 보일 · 밤의 서재 — 질문하는 지성들</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="night-study.css?v=1">
+<style>
+/* 보일 서재에만 쓰는 'J자 관 실험' 상자 (2026-12-06, 카시니·케플러 서재와 같은 모양) */
+.ns-how { margin: 6px 0 30px; padding: 18px 20px 16px; border: 1px solid var(--ns-rule-brass); border-radius: 8px; background: var(--ns-brass-soft); }
+.ns-how-k { display: block; margin-bottom: 10px; font: 700 12.5px/1.3 var(--ns-sans); letter-spacing: .04em; color: var(--ns-brass-hi); }
+.ns-how ol { margin: 0; padding: 0; list-style: none; counter-reset: nshow; }
+.ns-how li { position: relative; margin: 0 0 10px; padding-left: 34px; font: 400 15.5px/1.75 var(--ns-sans); color: var(--ns-ink); counter-increment: nshow; }
+.ns-how li::before { content: counter(nshow); position: absolute; left: 0; top: 2px; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--ns-brass); color: var(--ns-brass-hi); font: 700 12.5px/21px var(--ns-sans); text-align: center; }
+.ns-how li b { color: #F7F2E6; font-weight: 700; margin-right: 4px; }
+.ns-how-note { margin: 4px 0 0; font: 400 13.5px/1.7 var(--ns-sans); color: var(--ns-ink2); }
+@media (max-width: 520px) { .ns-how { padding: 16px 14px 14px; } .ns-how li { font-size: 15px; padding-left: 30px; } }
+</style>
+</head>
+<body>
+<header class="ns-topbar">
+  <div class="ns-wrap ns-topbar-in">
+    <nav class="ns-crumbs" aria-label="경로 이동">
+      <a href="../index.html#home" data-keep-kid>← 카드 책으로</a>
+      <span class="ns-crumb-sep" aria-hidden="true">·</span>
+      <a href="index.html" data-keep-kid>밤의 서재</a>
+      <span class="ns-crumb-sep ns-crumb-hide-sm" aria-hidden="true">·</span>
+      <span class="ns-crumb-cur ns-crumb-hide-sm">보일</span>
+    </nav>
+    <div class="ns-top-acts">
+      <button type="button" class="ns-kid-btn" id="nsKidBtn" aria-pressed="false">쉽게 읽기</button>
+      <button type="button" class="ns-top-cinema-btn" data-open-cinema>▶ 전체 화면으로 몰입하기</button>
+    </div>
+  </div>
+</header>
+<nav class="ns-thinker-nav" aria-label="밤의 서재 이동"><div class="ns-wrap ns-thinker-strip"><a class="ns-tlink" href="index.html" data-keep-kid>서재 표지</a><a class="ns-tlink" href="augustine.html" data-keep-kid><small>I</small><span>아우구스티누스</span></a><a class="ns-tlink" href="kepler.html" data-keep-kid><small>II</small><span>케플러</span></a><a class="ns-tlink" href="pascal.html" data-keep-kid><small>III</small><span>파스칼</span></a><a class="ns-tlink" href="cassini.html" data-keep-kid><small>IV</small><span>카시니</span></a><a class="ns-tlink" href="boyle.html" data-keep-kid aria-current="page"><small>V</small><span>보일</span></a><a class="ns-tlink" href="maxwell.html" data-keep-kid><small>VI</small><span>맥스웰</span></a></div></nav>
+
+<main>
+  <!-- 1단: J자 관 실험 그림·AI 상상도 화보 & 전체 화면 몰입 진입 -->
+  <section class="ns-hero">
+    <div class="ns-wrap ns-hero-grid">
+      <div>
+        <p class="ns-eyebrow">1659–1662년 옥스퍼드 · 공기 펌프와 J자 유리관</p>
+        <h1 class="ns-title">로버트 보일</h1>
+        <p class="ns-sub">보이지 않는 공기에도 용수철 같은 힘이 있다는 것을 숫자로 보여 준 실험가. 물려받은 재산으로 여러 나라 말의 성경을 펴내는 일을 도운 평신도였습니다.</p>
+        <div class="ns-lead-box">
+          <p class="ns-only-adult">영국에서 손꼽히는 부자 집안의 막내아들 보일은, 10대 초반 제네바에서 겪은 무서운 천둥 번개 속에서 남은 삶을 더 경건하게 쓰겠다고 서원했습니다. 로버트 훅과 함께 만든 공기 펌프와 J자 유리관으로 공기를 누르는 힘과 부피가 반비례한다는 것을 측정표로 보여 주었고, 사제가 되라는 권유도 왕립학회 회장 자리도 사양한 채 성경을 여러 언어로 펴내는 일을 후원했습니다.</p>
+          <p class="ns-only-kid">보일은 J자 모양 유리관에 수은을 부어 공기를 꾹 눌러 보았어요. 누르는 힘을 두 배로 하면 공기의 부피가 반으로 줄어든다는 걸 숫자로 보여 주었지요. 부자 집안에서 태어난 그는 물려받은 돈으로 여러 나라 사람들이 자기 말로 성경을 읽을 수 있게 돕기도 했답니다.</p>
+        </div>
+        <div class="ns-hero-actions">
+          <button type="button" class="ns-cinema-cta" data-open-cinema>
+            <span>▶ 전체 화면으로 몰입하기</span>
+          </button>
+          <span class="ns-cinema-meta">암실 클로즈업 감상 · 다섯 장면 · 약 38초</span>
+        </div>
+      </div>
+
+      <div class="ns-showcase-stack">
+        <div class="ns-plate-tabs" role="tablist" aria-label="실험 그림과 AI 상상도 전환"><button type="button" class="ns-plate-tab" role="tab" data-plate-tab="jtube" aria-selected="true">J자 관 실험 두 장면 (1662년 측정표)</button><button type="button" class="ns-plate-tab" role="tab" data-plate-tab="ai" aria-selected="false">촛불 아래 유리관 (AI 상상도)</button></div>
+        <div class="ns-formula-slate copperplate" data-plate-fig="jtube"><div class="ns-formula-kicker"><span>SPRING OF THE AIR · 1662</span><span>숫자는 보일의 표에서 · 그림은 이 안내서</span></div><div class="ns-formula-svg-wrap"><svg viewBox="0 0 860 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보일의 J자 관 실험. 처음에는 양쪽 수은 높이가 같고 짧은 쪽에 공기 48칸이 갇혀 있다. 긴 쪽에 수은을 더 부어 높이 차가 29와 16분의 11인치가 되자, 갇힌 공기는 24칸으로 반이 되었다. 이때 공기를 누르는 힘은 대기 29와 16분의 2인치에 수은 높이 차를 더한 58과 16분의 13인치로 처음의 거의 두 배였다.">
+<defs><linearGradient id="byhBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A1815"/><stop offset="100%" stop-color="#100F0D"/></linearGradient><linearGradient id="byhHg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8E959C"/><stop offset="45%" stop-color="#E6EAEE"/><stop offset="100%" stop-color="#7C838A"/></linearGradient><linearGradient id="byhAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9CC3E0" stop-opacity="0.55"/><stop offset="100%" stop-color="#9CC3E0" stop-opacity="0.25"/></linearGradient><marker id="byhAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9 z" fill="#D8B57D"/></marker></defs>
+<rect width="860" height="540" rx="6" fill="url(#byhBg)"/>
+<rect x="14" y="14" width="832" height="512" rx="4" fill="none" stroke="#B8925A" stroke-opacity="0.34"/>
+<text x="255.0" y="48" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="20" font-weight="700">① 처음</text>
+<path d="M199.0,323.6 L199.0,370 A56.0,56.0 0 0 0 311.0,370 L311.0,323.6 L289.0,323.6 L289.0,370 A34.0,34.0 0 0 1 221.0,370 L221.0,323.6 Z" fill="url(#byhHg)"/>
+<rect x="289.0" y="161.0" width="22" height="162.6" fill="url(#byhAir)"/>
+<path d="M199.0,70 L199.0,370 A56.0,56.0 0 0 0 311.0,370 L311.0,170 A11.0,11.0 0 0 0 289.0,170 L289.0,370 A34.0,34.0 0 0 1 221.0,370 L221.0,70" fill="none" stroke="#EDE8DC" stroke-opacity="0.75" stroke-width="2"/>
+<line x1="317.0" y1="170.0" x2="317.0" y2="323.6" stroke="#9CC3E0" stroke-width="2"/>
+<text x="325.0" y="251.8" fill="#BFD9EC" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700">갇힌 공기 48칸</text>
+<line x1="183.0" y1="323.6" x2="289.0" y2="323.6" stroke="#D8B57D" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="181.0" y="328.6" text-anchor="end" fill="#D8B57D" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700">높이가 같아요</text>
+<text x="255.0" y="440.0" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="15" font-weight="400">누르는 힘 = 대기 압력만</text>
+<text x="255.0" y="463.0" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="15" font-weight="600">수은 기둥 29 2/16인치만큼</text>
+<text x="635.0" y="48" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="20" font-weight="700">② 긴 쪽에 수은을 더 부으면</text>
+<path d="M579.0,151.8 L579.0,370 A56.0,56.0 0 0 0 691.0,370 L691.0,246.8 L669.0,246.8 L669.0,370 A34.0,34.0 0 0 1 601.0,370 L601.0,151.8 Z" fill="url(#byhHg)"/>
+<rect x="669.0" y="161.0" width="22" height="85.8" fill="url(#byhAir)"/>
+<path d="M579.0,70 L579.0,370 A56.0,56.0 0 0 0 691.0,370 L691.0,170 A11.0,11.0 0 0 0 669.0,170 L669.0,370 A34.0,34.0 0 0 1 601.0,370 L601.0,70" fill="none" stroke="#EDE8DC" stroke-opacity="0.75" stroke-width="2"/>
+<line x1="697.0" y1="170.0" x2="697.0" y2="246.8" stroke="#9CC3E0" stroke-width="2"/>
+<text x="705.0" y="213.4" fill="#BFD9EC" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700">갇힌 공기 24칸</text>
+<line x1="569.0" y1="151.8" x2="569.0" y2="246.8" stroke="#D8B57D" stroke-width="2"/>
+<line x1="563.0" y1="151.8" x2="601.0" y2="151.8" stroke="#D8B57D" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="563.0" y1="246.8" x2="669.0" y2="246.8" stroke="#D8B57D" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="561.0" y="195.3" text-anchor="end" fill="#D8B57D" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700">수은 높이 차</text>
+<text x="561.0" y="215.3" text-anchor="end" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17">29 11/16인치</text>
+<text x="635.0" y="440.0" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="15" font-weight="400">누르는 힘 = 대기 + 수은 높이 차</text>
+<text x="635.0" y="463.0" text-anchor="middle" fill="#F3D48C" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="15" font-weight="700">58 13/16인치 · 거의 두 배</text>
+<text x="430" y="510" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="22" font-weight="700">누르는 힘이 두 배가 되면, 공기의 부피는 반이 된다</text>
+</svg></div><p class="ns-formula-note">숫자는 보일이 1662년 책에 실은 측정표의 48칸·24칸 줄에서 옮겼어요. 관의 길이 비율은 원리를 보여 주려고 단순하게 그렸어요. ‘칸’은 짧은 관에 같은 간격으로 새긴 눈금이에요.</p></div><figure class="ns-plate-fig" data-plate-fig="ai" hidden><div class="ns-plate-stage"><img src="../assets/study/boyle-ai-jtube.webp" alt="AI 상상도: 나무판에 세운 J자 유리관과 촛불, 펼친 책" loading="lazy" decoding="async"></div><figcaption class="ns-plate-cap">AI 상상도 · 구글 Veo로 만든 영상의 한 장면이에요. 실제 사진이 아니고, 보일의 실제 관(한쪽이 짧고 막힌 J자 관)과도 모양이 달라요.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2단: J자 관 실험 + 본편 서사 -->
+  <section class="ns-essay-sec">
+    <div class="ns-wrap">
+      <article class="ns-reading-col">
+        <h2 class="ns-sec-h2">공기의 용수철과 자기 말로 읽는 성경</h2>
+        <div class="ns-how">
+          <span class="ns-how-k">J자 관 실험은 이렇게 해요</span>
+          <ol>
+            <li><b>관 세우기</b>한쪽은 길고 열려 있고, 다른 쪽은 짧고 막힌 J자 유리관을 세워요.</li>
+            <li><b>공기 가두기</b>수은을 조금 부어 짧은 쪽에 공기를 가둬요. 보일은 공기 기둥의 길이를 같은 간격의 눈금으로 쟀어요(처음 48칸).</li>
+            <li><b>누르기</b>긴 쪽에 수은을 더 부으면, 높아진 수은 기둥의 무게가 갇힌 공기를 눌러요.</li>
+            <li><b>재기</b>공기가 24칸, 곧 반이 되었을 때 누르는 힘(대기 + 수은 높이 차)은 처음의 거의 두 배였어요. 누르는 힘과 부피를 곱한 값이 늘 비슷하다는 것, 이것이 보일의 법칙이에요.</li>
+          </ol>
+          <p class="ns-how-note">보일은 측정표에 실제로 잰 값과, 이 규칙대로라면 나와야 할 값을 나란히 적어 누구나 비교해 볼 수 있게 했어요.</p>
+        </div>
+        <div class="ns-prose ns-only-adult">
+          <p>로버트 보일(1627–1691)은 아일랜드 리스모어 성에서 코크 백작 리처드 보일의 열넷째 아이이자 일곱째 아들로 태어났습니다. 영국에서 손꼽히는 부자 집안이었지만 어머니는 그가 세 살 때 세상을 떠났고, 열두 살에 형과 함께 유럽 여행길에 올라 스위스 제네바에서 공부했습니다.</p><p>그곳에서 무서운 천둥 번개를 겪은 그는 앞으로 더해질 삶을 더 경건하고 조심스럽게 쓰겠다고 서원했습니다. 겁에 질려 한 약속만으로는 모자라다고 여긴 그는, 위험이 지나간 맑은 날 그 서원을 다시 엄숙하게 되풀이하고 그날을 자기 회심의 날로 삼았다고 자서전에 적었습니다.</p><p>1644년 영국으로 돌아온 그는 도싯의 스탈브리지 영지에 실험실을 차렸고, 1650년대 중반 옥스퍼드로 옮겨 1659년 젊은 로버트 훅과 함께 공기 펌프를 완성했습니다. 이듬해 펴낸 『공기의 탄성에 관한 새로운 물리·역학 실험』에서 그는 공기를 빼낸 유리 그릇 속에서 일어나는 일들을 차례로 기록했습니다.</p><p>1662년, 이 책의 둘째 판에 덧붙인 반론문에서 그는 J자 유리관 실험으로 공기를 누르는 힘과 공기의 부피가 반비례한다는 것을 측정표와 함께 보여 주었습니다. 오늘날 ‘보일의 법칙’이라 부르는 규칙입니다. 그는 이 생각을 먼저 짐작한 리처드 타우늘리의 이름도 밝혀 적었습니다.</p><p>보일은 실험실 밖에서도 바빴습니다. 1660년 왕립학회를 세운 사람 가운데 하나였고, 1662년부터는 뉴잉글랜드 복음 전파 회사의 총재로 북아메리카 원주민 선교를 이끌었습니다. 이 회사의 후원으로 1663년 북아메리카에서 처음 인쇄된 성경인 존 엘리엇의 매사추세츠어 성경이 나왔습니다.</p><p>그는 아일랜드어·웨일스어 성경과 원주민 말 성경의 재판(1685–1686), 터키어 신약, 말레이어로 옮긴 복음서와 사도행전(1677)의 인쇄비를 혼자 또는 함께 댔습니다. 사람들이 자기 말로 성경을 읽게 하는 일에 물려받은 재산을 쓴 것입니다.</p><p>그는 높은 자리를 여러 번 사양했습니다. 성공회 사제가 되라는 권유를 받았지만, 평신도로 남아야 신앙과 과학이 어울린다는 자신의 변호가 더 힘을 얻으리라 여겼습니다. 1680년 왕립학회 회장으로 뽑혔을 때도 취임에 필요한 서약에 양심이 걸려 사양했습니다. 1668년부터는 런던에서 누나 캐서린(레이널러 자작부인)의 집에 살며 실험과 글쓰기를 이어 갔습니다.</p><p>1691년 12월 말 런던에서 세상을 떠난 그는 유언으로 해마다 50파운드를 남겨, 기독교 신앙을 변증하는 설교를 한 해에 여덟 번 열게 했습니다. 다만 그리스도인들 사이의 논쟁으로는 내려가지 말라는 조건을 달았습니다. ‘보일 강연’이라 불리는 이 강좌는 오랫동안 끊겼다가 2004년부터 다시 열리고 있습니다.</p>
+        </div>
+        <div class="ns-prose ns-only-kid">
+          <p>로버트 보일(1627–1691)은 아일랜드의 큰 성에서 태어났어요. 아주 부자 집안이었지만, 세 살 때 엄마를 잃었어요. 열두 살에는 형과 함께 멀리 스위스로 공부하러 떠났답니다.</p><p>그곳에서 보일은 무서운 천둥 번개를 만났어요. 겁에 질린 보일은 앞으로의 삶을 하나님께 더 정성껏 드리겠다고 약속했고, 날이 맑아진 뒤에도 그 약속을 다시 했어요.</p><p>어른이 된 보일은 실험실을 차리고, 로버트 훅과 함께 유리 그릇 속 공기를 빼내는 공기 펌프를 만들었어요. 그리고 J자 모양 유리관에 수은을 부어 공기를 눌러 보았지요. 누르는 힘을 두 배로 하면 공기의 부피가 반이 된다는 걸 알아냈어요. 이것을 ‘보일의 법칙’이라고 불러요.</p><p>보일은 실험 결과를 표로 꼼꼼히 적어서, 다른 사람도 똑같이 해 보고 확인할 수 있게 했어요. 먼저 비슷한 생각을 한 사람의 이름도 숨기지 않고 밝혔답니다.</p><p>보일은 물려받은 돈으로 여러 나라 사람들이 자기 말로 성경을 읽을 수 있게 도왔어요. 아일랜드 말, 웨일스 말, 북아메리카 원주민의 말, 터키 말, 말레이 말로 된 성경이 그의 도움으로 나왔지요.</p><p>사람들은 보일에게 교회의 성직자가 되라고, 과학자 모임의 회장이 되라고 권했지만 그는 사양했어요. 그리고 세상을 떠나면서 남긴 돈으로, 신앙을 설명하는 강연이 해마다 열리게 했어요. 그 강연은 지금도 열리고 있답니다.</p>
+        </div>
+
+        <blockquote class="ns-pullquote">
+          <p class="ns-only-adult">이제부터 그의 삶에 더해질 날들은 모두 더 경건하게, 더 조심스럽게 쓰여야 한다.”</p>
+          <p class="ns-only-kid">이제부터 내게 주어질 날들은 모두 하나님께 더 정성껏, 더 조심스럽게 쓰겠습니다.”</p>
+          <cite>— 로버트 보일이 제네바의 천둥 번개 속에서 한 서원, 자서전 「필라레투스의 어린 시절 이야기」에서 (보일은 자기 이야기를 필라레투스라는 이름의 3인칭으로 적었어요)</cite>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3단: 열린 원탁 비교 + 빈 의자 질문 + 깊이 읽기 서랍 -->
+  <section class="ns-reflect-sec">
+    <div class="ns-wrap">
+      <div class="ns-reading-col">
+        <div class="ns-roundtable-head">
+          <span>OPEN ROUNDTABLE · 서로를 침범하지 않는 두 갈래 물음</span>
+          <h2>열린 원탁 위의 대화</h2>
+        </div>
+
+        <div class="ns-roundtable">
+          <div class="ns-rt-col">
+            <span class="ns-rt-label">자연과 수식이 묻는 것</span>
+            <p class="ns-rt-q ns-only-adult">보이지 않는 공기에도 용수철 같은 탄성이 있다는 것을, 유리관과 수은 몇 숟가락으로 어떻게 숫자로 보여 줄 수 있을까?</p>
+            <p class="ns-rt-q ns-only-kid">눈에 안 보이는 공기를 누르면 어떤 일이 생길까? 그걸 어떻게 잴 수 있을까?</p>
+          </div>
+          <div class="ns-rt-col">
+            <span class="ns-rt-label">삶과 신앙이 묻는 것</span>
+            <p class="ns-rt-q ns-only-adult">물려받은 재산으로 낯선 말의 성경을 펴낸 그처럼, 우리가 받은 것은 누구의 언어로 옮겨질 수 있을까?</p>
+            <p class="ns-rt-q ns-only-kid">내가 가진 것으로 다른 나라 친구들이 하나님의 말씀을 자기 말로 읽도록 도울 수 있을까?</p>
+          </div>
+        </div>
+
+        <div class="ns-empty-chair">
+          <span class="ns-empty-chair-k">독자에게 남겨 두는 빈 의자</span>
+          <p class="ns-only-adult">“높은 자리와 이름을 사양해야 더 정직하게 말할 수 있는 순간, 나는 무엇을 내려놓을 수 있을까요?”</p>
+          <p class="ns-only-kid">“나에게 좋은 것을 내려놓고 다른 사람을 도울 용기는 어디에서 올까요?”</p>
+        </div>
+
+        <details class="ns-drawer" id="nsPrimaryDrawer">
+          <summary>
+            <span class="ns-drawer-sum-left">
+              <svg class="ns-drawer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span>1차 사료 원문 대조와 시대 맥락 깊이 읽기</span>
+            </span>
+            <span class="ns-drawer-hint"></span>
+          </summary>
+          <div class="ns-drawer-body">
+            <div class="ns-orig-compare">
+              <div class="ns-orig-col">
+                <span>1662년 측정표 일부 · A Defence of the Doctrine touching the Spring and Weight of the Air</span>
+                <p style="white-space:pre-line">A 48 · B 00 · D 29 2/16 · E 29 2/16
+A 24 · B 29 11/16 · D 58 13/16 · E 58 2/8</p>
+              </div>
+              <div class="ns-orig-col ko">
+                <span>우리말 풀이</span>
+                <p style="white-space:pre-line">A 짧은 관에 갇힌 공기의 눈금 칸 수 · B 긴 관 수은이 더 높이 올라간 만큼(인치) · D 대기 압력(29 2/16인치)을 더한 실제 누르는 힘 · E 부피와 누르는 힘이 반비례한다면 나와야 할 값
+공기가 48칸에서 24칸으로 반이 되자, 실제로 잰 힘(D)은 58 13/16인치로 규칙대로 셈한 58 2/8인치와 거의 같았어요.</p>
+              </div>
+            </div>
+
+            <div class="ns-deep-block"><h3>잰 값과 셈한 값을 나란히 적은 정직함</h3><p>보일은 1662년 『공기의 탄성과 무게에 관한 학설 변호』(리누스 반박)에 공기 기둥이 48칸에서부터 점점 줄어드는 동안의 측정값을 표로 실었습니다. 그는 실제로 잰 값(D) 옆에 ‘부피와 누르는 힘이 반비례한다면’ 나와야 할 값(E)을 나란히 적어, 독자가 둘의 작은 차이까지 직접 견주어 볼 수 있게 했습니다. 같은 실험을 다른 사람도 되풀이해 확인할 수 있도록 과정을 자세히 적는 것은 그가 평생 지킨 방식이었습니다.</p><p>이 규칙을 먼저 짐작한 사람은 따로 있었습니다. 보일은 랭커셔의 리처드 타우늘리가 이 관계를 먼저 제안했다고 책에 밝혔고, 프랑스에서는 1676년 에듬 마리오트가 따로 같은 규칙을 밝혀 지금도 ‘보일-마리오트 법칙’이라고 부르기도 합니다.</p></div><div class="ns-deep-block"><h3>평신도로 남은 변증가</h3><p>보일은 성공회 사제가 되라는 권유를 받았지만 받아들이지 않았습니다. 사제가 아닌 평신도가 신앙과 과학이 서로 어울린다고 말할 때 사람들이 더 귀 기울이리라고 여겼기 때문입니다. 제네바의 회심 뒤로 그는 맹세하는 일을 평생 꺼렸고, 1680년 왕립학회 회장으로 뽑혔을 때도 취임 서약 때문에 자리를 사양했습니다.</p><p>그의 유언으로 시작된 보일 강연은 해마다 여덟 번의 설교로 기독교 신앙을 변증하되, 그리스도인들 사이의 논쟁에는 끼어들지 말라는 조건을 달았습니다. 강연은 한동안 끊겼다가 2004년부터 런던에서 다시 열리고 있습니다.</p></div><div class="ns-deep-block"><h3>자기 말로 읽는 성경</h3><p>1662년 새 특허장을 받은 뉴잉글랜드 복음 전파 회사의 첫 총재가 된 보일은 북아메리카 원주민 선교를 후원했습니다. 이 회사의 후원으로 존 엘리엇이 원주민 말인 매사추세츠어로 옮긴 성경이 1663년에 나왔는데, 북아메리카에서 처음 인쇄된 성경이었습니다.</p><p>19세기 『영국 인명사전』은 보일이 원주민 말·아일랜드어·웨일스어 성경(1685–1686), 터키어 신약, 말레이어 복음서와 사도행전(1677, 옥스퍼드)의 인쇄비를 혼자 또는 함께 댔다고 적습니다. 실험실에서 공기의 무게를 재던 그는, 사람들이 하나님의 말씀을 자기 말로 읽게 하는 일에도 같은 정성을 쏟았습니다.</p></div>
+
+            <div class="ns-biblio">
+              <h4>근거 1차 사료 및 참고 문헌</h4>
+              <ul><li>Robert Boyle, New Experiments Physico-Mechanicall, Touching the Spring of the Air, and its Effects, Oxford, 1660.</li><li>Robert Boyle, A Defence of the Doctrine touching the Spring and Weight of the Air … against the Objections of Franciscus Linus, London, 1662 (<a href="https://content.www.wellcomecollection.org/works/jr4274v8" target="_blank" rel="noopener">웰컴 컬렉션 소장본</a>).</li><li>Michael Hunter, &#x27;Boyle, Robert (1627–1691)&#x27;, Oxford Dictionary of National Biography, 2004 (<a href="https://mathshistory.st-andrews.ac.uk/DNB/Boyle.html" target="_blank" rel="noopener">세인트앤드루스 대학교 수학사 자료실 사본</a>).</li><li>Agnes Mary Clerke, &#x27;Boyle, Robert&#x27;, Dictionary of National Biography, Vol. 6, 1886 (<a href="https://en.wikisource.org/wiki/Boyle,_Robert_(DNB00)" target="_blank" rel="noopener">위키문헌</a>).</li><li>Charles Webster, &#x27;The Discovery of Boyle&#x27;s Law, and the Concept of the Elasticity of Air in the Seventeenth Century&#x27;, Archive for History of Exact Sciences 2 (1965).</li><li>Stanford Encyclopedia of Philosophy, &#x27;Robert Boyle&#x27;.</li><li>Gresham College, <a href="https://www.gresham.ac.uk/node/12102" target="_blank" rel="noopener">The Boyle Lecture 2010: The Legacy of Robert Boyle – then and now</a>.</li><li>Encyclopaedia Britannica, &#x27;Robert Boyle&#x27;.</li></ul>
+              <h4 style="margin-top:16px">함께 펼쳐 볼 카드 책 이야기</h4>
+              <div class="ns-related-cards"><a class="ns-rel-pill" href="../index.html#hub?focus=sci-meridian" data-keep-kid>볼로냐 산 페트로니오 대성당의 자오선 →</a></div>
+            </div>
+          </div>
+        </details>
+
+        <nav class="ns-pager" aria-label="이전 및 다음 서재">
+          <a class="ns-pager-a prev" href="cassini.html" data-keep-kid><small>← 이전 서재 · 1655년</small><b>조반니 도메니코 카시니</b></a>
+          <a class="ns-pager-a next" href="maxwell.html" data-keep-kid><small>다음 서재 · 1874–1876년 →</small><b>제임스 클러크 맥스웰</b></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 전체 화면 몰입 극장 (100vw × 100dvh · 여백/헤더 제로 암실 모드) -->
+<div class="ns-cinema" id="nsCinema" role="dialog" aria-modal="true" aria-label="로버트 보일 전체 화면 몰입 감상" hidden>
+  <div class="ns-cin-top">
+    <span class="ns-cin-label">밤의 서재 · 로버트 보일 (1659–1662)</span>
+    <div class="ns-cin-top-right">
+      <button type="button" class="ns-cin-amb" data-amb="rain" aria-pressed="false">창가 빗소리</button>
+      <button type="button" class="ns-cin-amb" data-amb="fire" aria-pressed="false">서재 장작불</button>
+      <button type="button" class="ns-cin-close" id="nsCinClose">닫기 (Esc)</button>
+    </div>
+  </div>
+
+  <div class="ns-cin-stage">
+    <div class="ns-cin-viewport">
+      <div class="ns-cin-canvas" id="nsCinCanvas"></div>
+    </div>
+    <div class="ns-cin-vignette" aria-hidden="true"></div>
+  </div>
+
+  <div class="ns-cin-bottom">
+    <div class="ns-cin-sub-box" aria-live="polite">
+      <span class="ns-cin-sub-k" id="nsCinSubK"></span>
+      <p class="ns-cin-sub" id="nsCinSub"></p>
+    </div>
+    <div class="ns-cin-bar">
+      <div class="ns-cin-steps" id="nsCinSteps"></div>
+      <div class="ns-cin-ctrls">
+        <button type="button" class="ns-cin-btn" id="nsCinPrev" aria-label="이전 장면">← 이전</button>
+        <button type="button" class="ns-cin-btn" id="nsCinPlay">일시정지</button>
+        <button type="button" class="ns-cin-btn" id="nsCinNext" aria-label="다음 장면">다음 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<template id="svg-boyle-jtube"><svg viewBox="0 0 860 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보일의 J자 관 실험. 처음에는 양쪽 수은 높이가 같고 짧은 쪽에 공기 48칸이 갇혀 있다. 긴 쪽에 수은을 더 부어 높이 차가 29와 16분의 11인치가 되자, 갇힌 공기는 24칸으로 반이 되었다. 이때 공기를 누르는 힘은 대기 29와 16분의 2인치에 수은 높이 차를 더한 58과 16분의 13인치로 처음의 거의 두 배였다.">
+<defs><linearGradient id="byfBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A1815"/><stop offset="100%" stop-color="#100F0D"/></linearGradient><linearGradient id="byfHg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8E959C"/><stop offset="45%" stop-color="#E6EAEE"/><stop offset="100%" stop-color="#7C838A"/></linearGradient><linearGradient id="byfAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9CC3E0" stop-opacity="0.55"/><stop offset="100%" stop-color="#9CC3E0" stop-opacity="0.25"/></linearGradient><marker id="byfAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9 z" fill="#D8B57D"/></marker></defs>
+<rect width="860" height="580" rx="6" fill="url(#byfBg)"/>
+<rect x="14" y="14" width="832" height="552" rx="4" fill="none" stroke="#B8925A" stroke-opacity="0.34"/>
+<text x="430" y="42" text-anchor="middle" fill="#D8B57D" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" letter-spacing="2">A DEFENCE OF THE DOCTRINE TOUCHING THE SPRING AND WEIGHT OF THE AIR · 1662</text>
+<text x="430" y="62" text-anchor="middle" fill="#9E9686" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12">숫자는 보일의 1662년 측정표에서 옮겼어요 · 관의 길이 비율은 원리를 보여 주려고 단순하게 그렸어요</text>
+<text x="255.0" y="88" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="16" font-weight="700">① 처음</text>
+<path d="M199.0,363.6 L199.0,410 A56.0,56.0 0 0 0 311.0,410 L311.0,363.6 L289.0,363.6 L289.0,410 A34.0,34.0 0 0 1 221.0,410 L221.0,363.6 Z" fill="url(#byfHg)"/>
+<rect x="289.0" y="201.0" width="22" height="162.6" fill="url(#byfAir)"/>
+<path d="M199.0,110 L199.0,410 A56.0,56.0 0 0 0 311.0,410 L311.0,210 A11.0,11.0 0 0 0 289.0,210 L289.0,410 A34.0,34.0 0 0 1 221.0,410 L221.0,110" fill="none" stroke="#EDE8DC" stroke-opacity="0.75" stroke-width="2"/>
+<line x1="317.0" y1="210.0" x2="317.0" y2="363.6" stroke="#9CC3E0" stroke-width="2"/>
+<text x="325.0" y="291.8" fill="#BFD9EC" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="700">갇힌 공기 48칸</text>
+<line x1="183.0" y1="363.6" x2="289.0" y2="363.6" stroke="#D8B57D" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="181.0" y="368.6" text-anchor="end" fill="#D8B57D" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="700">높이가 같아요</text>
+<text x="255.0" y="480.0" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400">누르는 힘 = 대기 압력만</text>
+<text x="255.0" y="500.5" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5" font-weight="600">수은 기둥 29 2/16인치만큼</text>
+<text x="635.0" y="88" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="16" font-weight="700">② 긴 쪽에 수은을 더 부으면</text>
+<path d="M579.0,191.8 L579.0,410 A56.0,56.0 0 0 0 691.0,410 L691.0,286.8 L669.0,286.8 L669.0,410 A34.0,34.0 0 0 1 601.0,410 L601.0,191.8 Z" fill="url(#byfHg)"/>
+<rect x="669.0" y="201.0" width="22" height="85.8" fill="url(#byfAir)"/>
+<path d="M579.0,110 L579.0,410 A56.0,56.0 0 0 0 691.0,410 L691.0,210 A11.0,11.0 0 0 0 669.0,210 L669.0,410 A34.0,34.0 0 0 1 601.0,410 L601.0,110" fill="none" stroke="#EDE8DC" stroke-opacity="0.75" stroke-width="2"/>
+<line x1="697.0" y1="210.0" x2="697.0" y2="286.8" stroke="#9CC3E0" stroke-width="2"/>
+<text x="705.0" y="253.4" fill="#BFD9EC" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="700">갇힌 공기 24칸</text>
+<line x1="569.0" y1="191.8" x2="569.0" y2="286.8" stroke="#D8B57D" stroke-width="2"/>
+<line x1="563.0" y1="191.8" x2="601.0" y2="191.8" stroke="#D8B57D" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="563.0" y1="286.8" x2="669.0" y2="286.8" stroke="#D8B57D" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="561.0" y="235.3" text-anchor="end" fill="#D8B57D" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5" font-weight="700">수은 높이 차</text>
+<text x="561.0" y="255.3" text-anchor="end" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13.5">29 11/16인치</text>
+<text x="635.0" y="480.0" text-anchor="middle" fill="#B9B2A3" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400">누르는 힘 = 대기 + 수은 높이 차</text>
+<text x="635.0" y="500.5" text-anchor="middle" fill="#F3D48C" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12.5" font-weight="700">58 13/16인치 · 거의 두 배</text>
+<text x="430" y="550" text-anchor="middle" fill="#F5F0E4" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700">누르는 힘이 두 배가 되면, 공기의 부피는 반이 된다</text>
+</svg></template>
+<script>window.STUDY_DATA = {"slug": "boyle", "name": "로버트 보일", "cinema": [{"kicker": "AI 상상도 · 촛불 아래 J자 유리관", "img": "../assets/study/boyle-ai-jtube.webp", "alt": "AI 상상도: 나무판에 세운 J자 유리관과 촛불, 펼친 책", "cam": {"ox": 20, "oy": 40, "s0": 1.0, "s1": 1.0, "tx0": 0.6, "ty0": 0, "tx1": -0.6, "ty1": 0}, "durMs": 7400, "text": "1662년, 보일은 한쪽이 짧고 막힌 J자 유리관에 수은을 부어 그 안에 갇힌 공기를 눌러 보았습니다. (AI로 만든 상상 장면이에요.)", "kid": "보일은 J자 모양 유리관에 수은을 부어 공기를 꾹 눌러 보았어요. (AI로 만든 상상 그림이에요.)"}, {"kicker": "① 처음 · 양쪽 수은 높이가 같을 때", "svgId": "svg-boyle-jtube", "cam": {"ox": 22, "oy": 52, "s0": 1.05, "s1": 1.22, "tx0": 0, "ty0": 0, "tx1": 0, "ty1": 0}, "durMs": 7600, "text": "처음에는 양쪽 수은 높이가 같아서, 짧은 관에 갇힌 공기 48칸을 누르는 힘은 대기 압력, 곧 수은 기둥 29 2/16인치만큼뿐이었습니다.", "kid": "처음에는 양쪽 수은 높이가 같았어요. 짧은 관에는 공기가 48칸만큼 갇혀 있었지요."}, {"kicker": "② 수은을 더 부으면 · 1662년 보일의 측정표에서", "svgId": "svg-boyle-jtube", "cam": {"ox": 70, "oy": 52, "s0": 1.05, "s1": 1.22, "tx0": 0, "ty0": 0, "tx1": 0, "ty1": 0}, "durMs": 8000, "text": "긴 쪽에 수은을 부어 높이 차가 29 11/16인치가 되자, 공기는 24칸으로 반이 되었습니다. 그때 누르는 힘은 58 13/16인치로, 처음의 거의 두 배였습니다.", "kid": "긴 쪽에 수은을 더 부었더니 공기가 24칸으로 반이 되었어요. 누르는 힘은 거의 두 배였어요."}, {"kicker": "자기 말로 읽는 성경", "img": "../assets/study/boyle-ai-jtube.webp", "alt": "AI 상상도: 촛불 옆에 펼친 책과 깃펜", "cam": {"ox": 60, "oy": 75, "s0": 1.0, "s1": 1.0, "tx0": -0.6, "ty0": 0, "tx1": 0.6, "ty1": 0}, "durMs": 7600, "text": "물려받은 재산으로 그는 아일랜드어·웨일스어 성경, 북아메리카 원주민 말 성경, 터키어 신약, 말레이어 복음서를 펴내는 데 힘을 보탰습니다. (AI로 만든 상상 장면이에요.)", "kid": "보일은 물려받은 돈으로 여러 나라 사람들이 자기 말로 성경을 읽을 수 있게 도왔어요. (AI로 만든 상상 그림이에요.)"}, {"kicker": "빈 의자에 남겨 두는 질문", "svgId": "svg-boyle-jtube", "cam": {"ox": 50, "oy": 92, "s0": 1.18, "s1": 1.02, "tx0": 0, "ty0": -3, "tx1": 0, "ty1": 0}, "durMs": 7400, "text": "높은 자리와 이름을 사양해야 더 정직하게 말할 수 있는 순간, 우리는 무엇을 내려놓을 수 있을까요?", "kid": "나에게 좋은 것을 내려놓고 다른 사람을 도울 용기는 어디에서 올까요?"}]};</script>
+<script defer src="night-study.js?v=1"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "about": "특집 전시(사람관·고고과학관·쉼관)의 카드 목록이에요. 카드를 고치거나 더할 때는 이 파일 한 곳만 고치면 돼요. ext/exhibit-halls.js 가 이 파일을 읽어서 카드를 그려요.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
   "fields": {
     "id": "카드 이름표 (영문, 겹치면 안 돼요)",
     "hall": "관: people 사람관 · arch 고고과학관 · rest 쉼관",
@@ -60,7 +60,7 @@
       "id": "pascal",
       "hall": "people",
       "group": "open",
-      "hub": 2,
+      "hub": 3,
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
@@ -89,7 +89,7 @@
       "id": "maxwell",
       "hall": "people",
       "group": "open",
-      "hub": 3,
+      "hub": 6,
       "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
@@ -117,9 +117,9 @@
     {
       "id": "cassini",
       "hall": "people",
-      "group": "soon",
-      "hub": 1,
-      "status": "준비 중",
+      "group": "open",
+      "hub": 4,
+      "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
         "서재",
@@ -137,17 +137,19 @@
       "alt": "성당 천장 구멍으로 들어온 햇빛이 바닥 줄 위에 떨어지는 그림",
       "clip": "veo-08",
       "face": "face-cassini.webp",
+      "href": "study/cassini.html",
+      "go": "서재 들어가기",
       "tryHref": "science-labs/lab_14.html",
-      "tryLabel": "미리 해 보기",
+      "tryLabel": "미리 해 보기 · 설명은 아직 어려워요",
       "what": "성당 바닥에 긴 줄을 긋고, 천장의 작은 구멍으로 들어온 햇빛을 재던 천문학자예요.",
       "story": "성당 하나가 통째로 커다란 해시계가 되었어요. 그 햇빛으로 한 해의 길이를 쟀어요."
     },
     {
       "id": "kepler",
       "hall": "people",
-      "group": "soon",
+      "group": "open",
       "hub": 2,
-      "status": "준비 중",
+      "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
         "서재",
@@ -164,17 +166,19 @@
       "alt": "타원 궤도를 도는 행성 실험 화면",
       "clip": "veo-09",
       "face": "face-kepler.webp",
+      "href": "study/kepler.html",
+      "go": "서재 들어가기",
       "tryHref": "science-labs/lab_18.html",
-      "tryLabel": "미리 해 보기",
+      "tryLabel": "미리 해 보기 · 설명은 아직 어려워요",
       "what": "행성이 동그라미가 아니라 조금 길쭉한 타원을 그리며 돈다는 것을 찾아냈어요.",
       "story": "화성의 길을 맞추려고 몇 해 동안 계산을 고치고 또 고쳤어요. 마녀로 몰린 어머니를 구하려고 재판을 몇 해 동안 돕기도 했어요."
     },
     {
       "id": "boyle",
       "hall": "people",
-      "group": "soon",
-      "hub": 3,
-      "status": "준비 중",
+      "group": "open",
+      "hub": 5,
+      "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
         "서재",
@@ -191,8 +195,10 @@
       "alt": "J자 유리관 공기 실험 화면",
       "clip": "veo-22",
       "face": "face-boyle.webp",
+      "href": "study/boyle.html",
+      "go": "서재 들어가기",
       "tryHref": "science-labs/lab_19.html",
-      "tryLabel": "미리 해 보기",
+      "tryLabel": "미리 해 보기 · 설명은 아직 어려워요",
       "what": "공기를 누르면 부피가 줄어든다는 것을 실험으로 보여 준 과학자예요.",
       "story": "물려받은 재산을 들여 성경을 여러 나라 말로 옮겨 펴내는 일을 도왔어요."
     },
