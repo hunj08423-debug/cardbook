@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- 2026-12-10 · 지훈님 08:15 '별과 모닥불은 마음에 안 든다, 아까 했던 시안(캔버스)이 훨씬 낫다 — 웹 디자인만 잘' · Claude
+     성경 장면 카드 쪽. 별과 모닥불(../index.html)과 따로 두었어요. 자료는 ../data/scenes/, 그림은 ../assets/scenes/ 를 써요. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성경 장면 카드 · 처음 만나는 기독교 문화</title>
+<meta name="description" content="성경 장마다 그 장면과 이어지는 사본·유물·이웃 나라의 기록을, 출처와 함께 보여 주는 장면 카드(시안).">
+<meta name="theme-color" content="#14263D">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/scenes.css?v=2">
+<script src="../../review-notice.js?v=1" defer data-review-notice></script>
+</head>
+<body class="scp">
+<a class="scp-skip" href="#scpCards">카드로 바로 가기</a>
+<header class="scp-top">
+  <a class="scp-home" href="../../">처음 만나는 기독교 문화</a>
+  <span class="scp-sep" aria-hidden="true">/</span>
+  <span class="scp-here">성경 장면 카드</span>
+  <label class="scp-pick">
+    <span class="scp-vh">장 고르기</span>
+    <select id="scpPick" aria-label="장 고르기"></select>
+  </label>
+</header>
+
+<div class="scp-wrap">
+  <nav class="scp-index" id="scpIndex" aria-label="이 장의 장면"></nav>
+  <main class="scp-main" id="scpMain">
+    <div class="scp-chapter" id="scpChapter"></div>
+    <div class="scp-cards" id="scpCards" tabindex="-1"></div>
+    <nav class="scp-pager" id="scpPager" aria-label="앞뒤 장"></nav>
+  </main>
+</div>
+
+<footer class="scp-foot">
+  <p>장면 카드는 시안이에요. 카드의 문장마다 근거가 된 쪽을 하나씩 직접 열어 확인했지만, 전문가 검수는 아직이에요. 학자들 의견이 갈리는 것은 한쪽으로 정하지 않고 그렇다고 적었어요.</p>
+  <p>틀린 곳을 찾으셨다면 알려 주세요 · <a href="mailto:askjihun@gmail.com">askjihun@gmail.com</a></p>
+</footer>
+
+<script type="module" src="../js/scenes-page.js?v=1"></script>
+</body>
+</html>
