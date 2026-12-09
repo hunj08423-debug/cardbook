@@ -1,0 +1,255 @@
+/* ============================================================================
+   성경 장면 카드 모양 (scenes.css)
+   2026-12-10 · 지훈님 08:15 '별과 모닥불은 마음에 안 든다, 아까 했던 시안(캔버스 카드)이 훨씬 낫다 — 웹 디자인만 잘' · Claude
+   - 카드 안쪽은 캔버스 시안 그대로: 밝은 종이 바탕(#F5F7F9), 장면마다 다른 머리 띠 색(--tone),
+     그림 바탕(--tint), 제목·머리 글은 고운바탕, 본문은 IBM Plex Sans KR.
+   - 웹에서는 PC에서 왼쪽에 장면 목록을 붙여 두고, 휴대폰에서는 그 목록이 위쪽 가로 줄이 돼요.
+   - 그림은 자르지 않고 통째로 보여 줘요(2026-11-30 지훈님: 잘린 그림은 갑갑하다).
+   ============================================================================ */
+
+.scp {
+  --ink: #18222E;
+  --ink-2: #2B3A48;
+  --mute: #4A5866;
+  --rule: #C9D6E2;
+  --page: #E9EEF2;
+  --paper: #F5F7F9;
+  --link: #1D5FA8;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+.scp a { color: var(--link); }
+.scp a:hover { color: #123F73; }
+.scp :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+.scp-vh, .scp-skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.scp-skip:focus { position: fixed; top: 8px; left: 8px; z-index: 99; background: #fff; padding: 8px 12px; border-radius: 6px; }
+
+/* ---- 맨 위 줄 ---- */
+.scp-top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 24px;
+  background: rgba(233, 238, 242, 0.94);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #D3DCE4;
+  font-size: 14px;
+}
+.scp-home { color: var(--mute) !important; text-decoration: none; }
+.scp-home:hover { color: var(--ink) !important; text-decoration: underline; }
+.scp-sep { color: #9AA8B5; }
+.scp-here { font-weight: 600; color: var(--ink); }
+.scp-pick { margin-left: auto; }
+.scp-pick select {
+  font: inherit; font-size: 14px; color: var(--ink);
+  padding: 6px 30px 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: #fff;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+
+/* ---- 틀 ---- */
+.scp-wrap {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 720px);
+  gap: 48px;
+  justify-content: center;
+  padding: 36px 24px 72px;
+}
+.scp-index { position: sticky; top: 76px; align-self: start; max-height: calc(100dvh - 100px); overflow: auto; }
+.scp-index-head { margin: 0 0 12px; font-family: "Gowun Batang", serif; font-size: 18px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; }
+.scp-index-head span { font-family: "IBM Plex Sans KR", sans-serif; font-size: 13px; font-weight: 400; color: var(--mute); }
+.scp-index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.scp-index a {
+  display: grid; grid-template-columns: 3.7em 1fr; column-gap: 8px; align-items: baseline;
+  padding: 8px 10px 8px 12px; border-radius: 8px;
+  border-left: 3px solid var(--tone);
+  color: var(--ink-2) !important; text-decoration: none; font-size: 14px; line-height: 1.45;
+}
+.scp-index a small { color: var(--mute); font-size: 12px; font-variant-numeric: tabular-nums; }
+.scp-index a:hover { background: rgba(255, 255, 255, 0.6); }
+.scp-index a.is-on { background: #fff; color: var(--ink) !important; font-weight: 600; box-shadow: inset 0 0 0 1px #D3DCE4; }
+
+.scp-chapter h1 { margin: 0; font-family: "Gowun Batang", serif; font-size: 40px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+.scp-chapter-note { margin: 10px 0 28px; color: var(--mute); font-size: 14px; line-height: 1.6; }
+.scp-badge {
+  display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 999px;
+  border: 1px solid #B9C7D4; color: var(--ink-2); font-size: 12.5px; background: #fff;
+}
+.scp-empty { color: var(--mute); }
+.scp-cards { display: flex; flex-direction: column; gap: 40px; outline: none; }
+
+.scp-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; }
+.scp-page {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; min-width: 160px;
+  border: 1px solid var(--rule); border-radius: 10px; background: #fff; text-decoration: none;
+  font-family: "Gowun Batang", serif; font-size: 17px; font-weight: 700; color: var(--ink) !important;
+}
+.scp-page small { font-family: "IBM Plex Sans KR", sans-serif; font-size: 12px; font-weight: 400; color: var(--mute); }
+.scp-page.is-next { text-align: right; margin-left: auto; }
+
+.scp-foot { max-width: 1000px; margin: 0 auto; padding: 24px 24px 48px; border-top: 1px solid #D3DCE4; color: var(--mute); font-size: 13px; line-height: 1.7; }
+.scp-foot p { margin: 0 0 6px; }
+
+/* ---- 카드 (캔버스 시안 그대로) ---- */
+.sc-card {
+  background: var(--paper, #F5F7F9);
+  border: 1px solid #D3DCE4;
+  border-radius: 14px;
+  overflow: hidden;
+  scroll-margin-top: 76px;
+}
+.sc-head { background: var(--tone); color: #fff; padding: 32px 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.sc-kick { margin: 0; font-size: 13px; line-height: 1.5; color: var(--kick); letter-spacing: 0.02em; display: flex; justify-content: space-between; gap: 12px; }
+.sc-no { font-variant-numeric: tabular-nums; opacity: 0.85; }
+.sc-title { margin: 0; font-family: "Gowun Batang", serif; font-size: 34px; line-height: 1.3; font-weight: 700; }
+.sc-lead { margin: 0; font-family: "Gowun Batang", serif; font-size: 18px; line-height: 1.8; color: var(--lead); }
+.sc-head-links { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; line-height: 1.5; }
+.sc-head-links a, .sc-link-btn { color: var(--kick) !important; text-decoration: underline; text-underline-offset: 3px; }
+.sc-link-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+
+.sc-pic { margin: 0; background: var(--tint); padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.sc-frame {
+  position: relative; width: 100%;
+  max-width: min(100%, var(--w, 100%), calc(68dvh * var(--r)));
+  margin: 0 auto; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.35);
+}
+.sc-frame.is-drawing { background: #E3D2B3; max-width: min(100%, 560px); }
+.sc-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sc-frame.is-small { max-width: min(100%, 300px, var(--w, 100%), calc(46dvh * var(--r))); }
+.sc-frame.is-zoom { max-width: min(100%, calc(70dvh * var(--r))); background: #0b131e; }
+.sc-mark {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--tone, #14263D); font-size: 13px; font-weight: 600; line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.sc-zoom-btn {
+  align-self: flex-start; cursor: pointer;
+  background: var(--tone); color: #fff; border: 0; border-radius: 999px;
+  padding: 8px 16px; font: 600 13px/1.4 "IBM Plex Sans KR", sans-serif;
+}
+.sc-zoom-btn:hover { filter: brightness(1.12); }
+.sc-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sc-keys li { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.sc-keys li b {
+  flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; transform: translateY(3px);
+  background: var(--tone); color: #fff; font-size: 11.5px; font-weight: 600;
+}
+.sc-keys strong { font-weight: 600; color: var(--ink); }
+.sc-cap { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.sc-pic-links { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; }
+
+.sc-body { padding: 28px 32px 26px; display: flex; flex-direction: column; gap: 28px; }
+.sc-sec { display: flex; flex-direction: column; gap: 12px; }
+.sc-sec h3, .sc-more h3 { margin: 0; font-family: "Gowun Batang", serif; font-size: 22px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+.sc-sec > p { margin: 0; font-size: 16px; line-height: 1.75; }
+.sc-view { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.sc-view p { margin: 0; font-size: 15px; line-height: 1.7; }
+.sc-view .sc-label { font-size: 14.5px; line-height: 1.5; font-weight: 600; color: var(--tone); }
+.sc-view.is-box { border-left: 4px solid var(--tone); }
+.sc-rows { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 12px 18px; }
+.sc-rows-label { margin: 0 0 6px; font-size: 13.5px; color: var(--mute); }
+.sc-rows ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sc-rows li { font-size: 15px; line-height: 1.6; }
+.sc-rows li b { color: var(--tone); font-weight: 600; }
+.sc-note { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--mute); }
+.sc-fig { margin: 0; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.sc-fig .sc-cap { text-align: center; max-width: 36em; }
+.sc-ask { background: var(--tone); color: #fff; border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.sc-ask-label { margin: 0; font-size: 13px; color: var(--kick); }
+.sc-ask-q { margin: 0; font-family: "Gowun Batang", serif; font-size: 19px; line-height: 1.7; }
+.sc-again { display: flex; flex-direction: column; gap: 6px; }
+.sc-again-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--mute); }
+.sc-again p:last-child { margin: 0; font-family: "Gowun Batang", serif; font-size: 18px; line-height: 1.75; }
+.sc-more ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; }
+
+.sc-how { border-top: 1px solid var(--rule); padding-top: 22px; }
+.sc-how summary {
+  list-style: none; cursor: pointer;
+  display: block; text-align: center;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+  padding: 12px 16px; font-size: 15.5px; font-weight: 600; color: var(--tone);
+}
+.sc-how summary::-webkit-details-marker { display: none; }
+.sc-how summary:hover { border-color: var(--tone); }
+.sc-how[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.sc-how-body { background: #fff; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 8px 8px; padding: 16px 18px 6px; }
+.sc-how-intro { margin: 0 0 14px; font-size: 13.5px; line-height: 1.65; color: var(--mute); }
+.sc-how-sub { margin: 6px 0 10px; font-family: "Gowun Batang", serif; font-size: 17px; font-weight: 700; }
+.sc-srcs { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; }
+.sc-src { padding: 12px 0; border-top: 1px solid #E1E8EE; scroll-margin-top: 90px; }
+.sc-src:first-child { border-top: 0; padding-top: 0; }
+.sc-src p { margin: 0 0 4px; font-size: 14px; line-height: 1.65; }
+.sc-src-kind { font-size: 12.5px !important; color: var(--mute); }
+.sc-src-kind b {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-right: 8px;
+  border-radius: 5px; background: var(--tone); color: #fff; font-size: 11.5px;
+}
+.sc-src-links { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+.sc-foot { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--mute); }
+
+/* ---- 크게 보기 (시안의 '크게 보기' 판처럼 어두운 판) ---- */
+.sc-zoom-open, .sc-zoom-open body { overflow: hidden; }
+.sc-zoom { position: fixed; inset: 0; z-index: 60; background: rgba(8, 14, 22, 0.78); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.sc-zoom-sheet {
+  position: relative; width: min(1120px, 100%); max-height: calc(100dvh - 40px); overflow: auto;
+  background: #0F1B2A; color: #fff; border-radius: 14px; padding: 18px;
+}
+.sc-zoom-close {
+  position: absolute; top: 12px; right: 12px; z-index: 2; cursor: pointer;
+  background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px;
+  padding: 6px 14px; font: 500 13px/1.4 "IBM Plex Sans KR", sans-serif;
+}
+.sc-zoom-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(240px, 2fr); gap: 20px; align-items: start; }
+.sc-zoom-pic { display: flex; flex-direction: column; gap: 8px; }
+.sc-zoom-cap { margin: 0; font-size: 13px; line-height: 1.6; color: #BFD3E6; }
+.sc-zoom-side { display: flex; flex-direction: column; gap: 12px; padding-top: 38px; }
+.sc-zoom-title { margin: 0; font-family: "Gowun Batang", serif; font-size: 19px; font-weight: 700; }
+.sc-keys.is-dark li { color: #E8F0F7; font-size: 14px; }
+.sc-keys.is-dark li b { background: #fff; color: #14263D; }
+.sc-keys.is-dark strong { color: #fff; }
+.sc-zoom-credit { margin: 0; font-size: 12px; line-height: 1.55; color: #BFD3E6; }
+.sc-zoom .sc-mark { color: #14263D; }
+
+/* ---- 휴대폰·좁은 화면 ---- */
+@media (max-width: 960px) {
+  .scp-top { padding: 10px 14px; font-size: 13px; }
+  .scp-sep, .scp-here { display: none; }
+  .scp-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 56px; }
+  .scp-index {
+    position: sticky; top: 49px; z-index: 20; max-height: none; overflow: visible;
+    background: rgba(233, 238, 242, 0.96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #D3DCE4;
+  }
+  .scp-index-head { display: none; }
+  .scp-index ol { flex-direction: row; gap: 6px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; }
+  .scp-index ol::-webkit-scrollbar { display: none; }
+  .scp-index li { flex: 0 0 auto; }
+  .scp-index a { display: flex; gap: 6px; white-space: nowrap; padding: 6px 10px; border-left-width: 3px; background: rgba(255, 255, 255, 0.55); font-size: 13px; }
+  .scp-main { padding: 22px 12px 0; }
+  .scp-chapter h1 { font-size: 30px; }
+  .scp-chapter-note { margin-bottom: 20px; }
+  .scp-cards { gap: 28px; }
+  .sc-card { scroll-margin-top: 104px; }
+  .sc-head { padding: 26px 20px 22px; }
+  .sc-title { font-size: 28px; }
+  .sc-lead { font-size: 16.5px; }
+  .sc-pic { padding: 14px 14px 18px; }
+  .sc-body { padding: 22px 20px 22px; gap: 24px; }
+  .sc-sec h3, .sc-more h3 { font-size: 20px; }
+  .sc-sec > p { font-size: 15.5px; }
+  .sc-zoom { padding: 8px; }
+  .sc-zoom-body { grid-template-columns: 1fr; }
+  .sc-zoom-side { padding-top: 0; }
+  .scp-pager { padding: 0 2px; }
+  .scp-page { min-width: 0; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
