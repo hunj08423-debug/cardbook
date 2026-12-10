@@ -124,7 +124,8 @@ export function sentencesWith(file, raw, text, max = 4) {
 
 // ---------- 검수 기록 파일 ----------
 // { v: 1, about: '...', cards: { 카드id: { lines: [ {id, date, q, what, kind, who, second, from, to, text} ] } },
-//   shorts: { 편id: { lines: [ {id, date, beat, g, kind, what, from, to, who, srcs, text} ] } } }
+//   shorts: { 편id: { lines: [ {id, date, beat, g, kind, what, from, to, who, srcs, text} ] } },
+//   scenes: { 장면id: { lines: [ 한 장면과 같은 모양 ] } } }   ← 2026-12-10 장면 카드 검수(sc.js)가 더함 · Claude
 // kind: 'edit'(고침) | 'confirm'(지금 문장이 맞다고 확인) · 한 장면은 'both'(두 가지를 함께 적음) | 'wording'(표현만 다듬음)도 있어요
 
 const ABOUT = '전공자 검수 기록이에요. 검수 서버(worker/review)가 승인할 때마다 고쳐 써요. 손으로 고칠 때는 이 모양을 지켜 주세요.';
@@ -138,6 +139,8 @@ function readReviews(raw) {
   const out = { v: 1, about: ABOUT, cards: (o.cards && typeof o.cards === 'object') ? o.cards : {} };
   // 한 장면(휴대폰 영상) 검수 기록도 같은 파일에 둬요. 카드 쪽을 고칠 때 지워지지 않게 그대로 옮겨 적어요.
   if (o.shorts && typeof o.shorts === 'object' && !Array.isArray(o.shorts)) out.shorts = o.shorts;
+  // 2026-12-10 · 지훈님 07:40 '검수 기능을 지난번처럼 틀로' · 장면 카드 검수 기록(scenes)도 같은 파일에 두고, 다른 쪽을 고칠 때 지워지지 않게 옮겨 적어요(Claude)
+  if (o.scenes && typeof o.scenes === 'object' && !Array.isArray(o.scenes)) out.scenes = o.scenes;
   return out;
 }
 
@@ -177,6 +180,26 @@ export function removeShortLine(raw, id, lineId) {
   if (c) {
     c.lines = (Array.isArray(c.lines) ? c.lines : []).filter(x => x.id !== lineId);
     if (!c.lines.length) delete o.shorts[id];
+  }
+  return dumpReviews(o);
+}
+
+// 장면 카드 기록(장면 카드 한 장마다) · 2026-12-10 · 지훈님 07:40 '검수 기능을 지난번처럼 틀로' · Claude
+export function addSceneLine(raw, id, line) {
+  const o = readReviews(raw);
+  const all = o.scenes = o.scenes || {};
+  const c = all[id] = all[id] || { lines: [] };
+  c.lines = (Array.isArray(c.lines) ? c.lines : []).filter(x => x.id !== line.id);
+  c.lines.push(line);
+  return dumpReviews(o);
+}
+
+export function removeSceneLine(raw, id, lineId) {
+  const o = readReviews(raw);
+  const c = o.scenes && o.scenes[id];
+  if (c) {
+    c.lines = (Array.isArray(c.lines) ? c.lines : []).filter(x => x.id !== lineId);
+    if (!c.lines.length) delete o.scenes[id];
   }
   return dumpReviews(o);
 }

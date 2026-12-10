@@ -12,6 +12,7 @@
 //           POST admin/questions/import   질문 넣기(먼저 확인만 해 볼 수도 있어요)
 //           GET  admin/questions/export   질문 모두 내려받기(백업)
 //  한 장면  hj/...  ·  admin/hj/...   휴대폰 영상(site/m) 검수 — 자세한 것은 hj.js
+//  장면 카드 sc/... · admin/sc/...   성경 장면 카드(site/bible/scenes) 검수 — 자세한 것은 sc.js (2026-12-10 · 지훈님 07:40 · Claude)
 //
 // 질문, 답, 개인 정보(이름·메일)는 Cloudflare D1(REVIEW_DB)에만 두고, 공개 저장소에는 승인한 결과만 올려요.
 import { Stop, json, nowIso, kstDate, clip, oneLine, randCode } from './util.js';
@@ -21,6 +22,7 @@ import { isAdmin, makeCookie, clearCookie, sha256hex, sameText } from './auth.js
 
 import { FIELDS } from './fields.js';
 import { handleHj, handleHjAdmin, ensureHj } from './hj.js';
+import { handleSc, handleScAdmin, ensureSc } from './sc.js'; // 2026-12-10 · 장면 카드 검수(지훈님 07:40 '검수 기능을 지난번처럼 틀로') · Claude
 export { FIELDS };
 
 // ---------- 데이터베이스 ----------
@@ -176,6 +178,10 @@ export async function handleReview(request, env, ctx, url) {
       await ensureHj(db);
       return await handleHj(path.slice(3), request, env, ctx, url, db, body);
     }
+    if (path.startsWith('sc/')) {
+      await ensureSc(db);
+      return await handleSc(path.slice(3), request, env, ctx, url, db, body);
+    }
     if (path === 'admin/logout' && request.method === 'POST') return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
 
     if (path.startsWith('admin/')) {
@@ -184,6 +190,10 @@ export async function handleReview(request, env, ctx, url) {
       if (path.startsWith('admin/hj/')) {
         await ensureHj(db);
         return await handleHjAdmin(path.slice(9), request, env, ctx, url, db, body);
+      }
+      if (path.startsWith('admin/sc/')) {
+        await ensureSc(db);
+        return await handleScAdmin(path.slice(9), request, env, ctx, url, db, body);
       }
       if (path === 'admin/state' && request.method === 'GET') return json(await adminState(env, db, url));
       if (request.method === 'POST') {

@@ -127,6 +127,9 @@ async function route() {
     paintIndex(doc);
     paintPager();
     watch(doc);
+    // 검수(rv-scene.js)가 지금 그린 장을 알 수 있게 (2026-12-10 · 지훈님 '검수 기능을 지난번처럼 틀로' · Claude)
+    window.SCENES_NOW = { doc, root: $("#scpCards") };
+    window.dispatchEvent(new CustomEvent("scenes:chapter", { detail: window.SCENES_NOW }));
     if (!(want && want.scene)) window.scrollTo(0, 0);
   }
   if (want && want.scene) goScene(want.scene, false);
