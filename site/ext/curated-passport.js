@@ -121,6 +121,60 @@
     return kv === '1' || kv === 'true' || kv === 'yes';
   }
 
+  /* 2026-12-12 지훈 님 요청 — 그림과 질문 노트(note.christculture.net)의 [쉽게 읽기]로 카드를 열면(주소 끝 ?kid=1)
+     '아이와 함께'가 켜진 채로, 눌러도 꺼지지 않았어요.
+     까닭: 주소에 kid=1이 계속 남아 있어서, 화면이 새로 그려질 때마다(단추를 눌러 끌 때도) 아래 감시 코드가 아이 모드를 다시 켰어요.
+     이제 kid=1은 들어올 때 처음 한 번만 따르고 주소에서 지워요. 그다음부터는 '아이와 함께' 단추로 켜고 끌 수 있어요.
+     (데이터가 늦게 와서 첫 화면이 늦게 뜨면, 아이 모드가 실제로 켜질 때까지만 기다려요 — urlKidPending) */
+  let urlKidPending = false;
+
+  function stripKidFromUrl() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      let hash = location.hash || '';
+      let hashHadKid = false;
+      const qIdx = hash.indexOf('?');
+      if (qIdx >= 0) {
+        const hp = new URLSearchParams(hash.slice(qIdx + 1));
+        if (hp.has('kid')) {
+          hp.delete('kid');
+          const hq = hp.toString();
+          hash = hash.slice(0, qIdx) + (hq ? '?' + hq : '');
+          hashHadKid = true;
+        }
+      }
+      if (!sp.has('kid') && !hashHadKid) return;
+      sp.delete('kid');
+      const q = sp.toString();
+      history.replaceState(history.state, '', `${location.pathname}${q ? '?' + q : ''}${hash}`);
+    } catch (e) {}
+  }
+
+  function consumeKidFromUrl() {
+    if (wantsKidFromUrl()) {
+      urlKidPending = true;
+      stripKidFromUrl();
+    }
+    if (urlKidPending) activateKidModeSilently();
+  }
+
+  /* 2026-12-12 지훈 님 요청 — 같은 까닭으로 아이용 산책 코스(kidAuto: '아이와 함께 떠나는 겨울 식탁과 선물')에서도
+     코스 막대가 다시 붙을 때마다 아이 모드를 다시 켜서 끌 수 없었어요. 아이용 코스는 이 탭에서 그 코스를 처음 열 때 한 번만 켜요. */
+  const KIDAUTO_DONE_SS = 'pilgrim-kidauto-done-v1';
+  let kidAutoDoneMem = '';
+
+  function kidAutoPending(course) {
+    if (!course || !course.kidAuto) return false;
+    let done = kidAutoDoneMem;
+    try { done = sessionStorage.getItem(KIDAUTO_DONE_SS) || done; } catch (e) {}
+    return done !== course.id;
+  }
+
+  function markKidAutoDone(course) {
+    kidAutoDoneMem = course.id;
+    try { sessionStorage.setItem(KIDAUTO_DONE_SS, course.id); } catch (e) {}
+  }
+
   function isKidActive() {
     if (IS_DEEP) return document.body.classList.contains('kid');
     const kb = document.getElementById('kid') || document.getElementById('kidBtn');
@@ -136,11 +190,13 @@
       const kb = document.getElementById('kid');
       if (kb && !document.body.classList.contains('kid')) kb.click();
       else if (!kb) document.body.classList.add('kid');
+      urlKidPending = false; // 2026-12-12 지훈 님 요청 — 한 번 켰으면 다시 켜지 않아요(위 consumeKidFromUrl 설명)
       return;
     }
     if (IS_BEYOND) {
       const kb = document.getElementById('kidBtn');
       if (kb && kb.getAttribute('aria-pressed') !== 'true') kb.click();
+      urlKidPending = false; // 2026-12-12 지훈 님 요청 — 같은 까닭
       return;
     }
     try {
@@ -154,10 +210,11 @@
     const syncMainKidBtn = () => {
       const kb = document.getElementById('kid');
       if (!kb) return false;
-      if (kb.getAttribute('aria-pressed') === 'true') return true;
+      if (kb.getAttribute('aria-pressed') === 'true') { urlKidPending = false; return true; } // 2026-12-12 지훈 님 요청 — 이미 켜져 있으면 기다리기 끝
       const viewReady = !!(document.getElementById('front') || document.querySelector('#view > *') || !document.getElementById('sheet')?.hidden);
       if (!viewReady) return false;
       kb.click();
+      urlKidPending = false; // 2026-12-12 지훈 님 요청 — 한 번 켰으면 끝. 그 뒤 단추로 끄면 꺼진 채로 둬요
       const tst = document.getElementById('toast');
       if (tst) tst.classList.remove('on');
       return true;
@@ -483,7 +540,8 @@
    * 4. 산책 스텝 이동 URL 빌더 & 하단 이어 걷기 바
    * ========================================================================= */
   function buildStepHref(course, stepObj, forceKid) {
-    const useKid = forceKid != null ? forceKid : (course.kidAuto || isKidActive());
+    // 2026-12-12 지훈 님 요청 — 아이용 코스도 처음 한 번만 아이 모드로. 그 뒤로는 지금 켜져 있는지만 따라가요(위 kidAutoPending 설명)
+    const useKid = forceKid != null ? forceKid : (kidAutoPending(course) || isKidActive());
     const qs = new URLSearchParams();
     qs.set('course', course.id);
     qs.set('step', String(stepObj.step));
@@ -499,7 +557,7 @@
   function navigateCourseStepInPlaceIfMain(ev, course, stepObj) {
     if (IS_DEEP || IS_BEYOND || stepObj.hasDeep) return;
     ev.preventDefault();
-    const useKid = course.kidAuto || isKidActive();
+    const useKid = kidAutoPending(course) || isKidActive(); // 2026-12-12 지훈 님 요청 — 같은 까닭
     const qs = new URLSearchParams(location.search);
     qs.set('course', course.id);
     qs.set('step', String(stepObj.step));
@@ -573,7 +631,8 @@
     }
 
     const { course, stepNo, stepObj } = ctx;
-    if (course.kidAuto) activateKidModeSilently();
+    // 2026-12-12 지훈 님 요청 — 예전엔 막대가 붙을 때마다 아이 모드를 다시 켰어요. 이제 이 탭에서 이 코스를 처음 열 때 한 번만 켜요
+    if (kidAutoPending(course)) { markKidAutoDone(course); activateKidModeSilently(); }
 
     try {
       sessionStorage.setItem(ACTIVE_COURSE_SS, JSON.stringify({ course: course.id, step: stepNo }));
@@ -641,7 +700,11 @@
     bar.querySelectorAll('[data-cs-step]').forEach(a => {
       const targetStep = course.steps[parseInt(a.dataset.csStep, 10) - 1];
       if (targetStep) {
-        a.addEventListener('click', ev => navigateCourseStepInPlaceIfMain(ev, course, targetStep));
+        a.addEventListener('click', ev => {
+          // 2026-12-12 지훈 님 요청 — 누르는 순간의 '아이와 함께' 상태로 주소를 다시 만들어요(코스 중에 끄면 다음 이야기도 꺼진 채로 가요)
+          a.setAttribute('href', buildStepHref(course, targetStep));
+          navigateCourseStepInPlaceIfMain(ev, course, targetStep);
+        });
       }
     });
   }
@@ -1427,9 +1490,8 @@
     document.body.classList.toggle('is-main-site', !IS_DEEP && !IS_BEYOND);
     normalizeHashQueryIfNeeded();
 
-    if (wantsKidFromUrl()) {
-      activateKidModeSilently();
-    }
+    // 2026-12-12 지훈 님 요청 — 주소의 kid=1은 처음 한 번만 따르고 주소에서 지워요(위 consumeKidFromUrl 설명)
+    consumeKidFromUrl();
 
     if (IS_DEEP && window.DATA && window.DATA.id) {
       recordCardFootprint(window.DATA.id, getUrlParams().get('course') || '');
@@ -1458,7 +1520,8 @@
       const viewEl = document.getElementById('view');
       if (viewEl && window.MutationObserver) {
         new MutationObserver(() => {
-          if (wantsKidFromUrl()) activateKidModeSilently();
+          // 2026-12-12 지훈 님 요청 — 예전엔 화면이 그려질 때마다 아이 모드를 다시 켜서 '아이와 함께'를 끌 수 없었어요
+          consumeKidFromUrl();
           if (location.hash.startsWith('#hub')) injectHubSections();
           else injectHomeSections();
           refreshPassportButtons();
@@ -1475,7 +1538,7 @@
 
       window.addEventListener('hashchange', () => {
         normalizeHashQueryIfNeeded();
-        if (wantsKidFromUrl()) activateKidModeSilently();
+        consumeKidFromUrl(); // 2026-12-12 지훈 님 요청 — 새로 들어온 kid=1만 한 번 따르고 지워요
         setTimeout(() => {
           mountCourseStepperBar();
           enhanceFrontSheetQuote();
