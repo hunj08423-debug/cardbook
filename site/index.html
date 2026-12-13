@@ -665,6 +665,8 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </style>
 <script src="review-notice.js?v=1" defer data-review-notice></script>
 <script src="review/card.js?v=1" defer></script>
+<!-- 2026-12-14 · 홍지훈 요청 · 만든 이의 한마디(편집자 코멘트): 직접 가 보고 느낀 것을 카드에 짧게 (data/editor-notes.json) -->
+<script src="editor-notes.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1384,6 +1386,7 @@ function drawCard(c, chd){
     <p class="line">“${esc(c.line)}”</p>
     <div class="prose">
       <p class="rub">알고 보면</p>${para(kid ? (c.wowKid || c.wow) : c.wow)}
+      <div id="edSlot"></div>
       <p class="rub">생각해 보기</p>${para(kid ? (c.askKid || c.ask) : c.ask)}
       ${it ? `<p class="rub">자세히</p>
         <dl class="facts">${it.o ? `<dt>원래 이름</dt><dd>${esc(it.o)}</dd>` : ''}${it.g ? `<dt>갈래</dt><dd>${esc(it.g)}</dd>` : ''}${it.m ? `<dt>만든 사람</dt><dd>${esc(it.m)}</dd>` : ''}${it.y ? `<dt>때</dt><dd>${esc(it.y)}</dd>` : ''}${it.p ? `<dt>나라·도시</dt><dd>${esc(it.p)}</dd>` : ''}</dl>
@@ -1399,6 +1402,7 @@ function drawCard(c, chd){
     <div id="rvSlot"></div>
   </div>`;
   if (window.cardReview) window.cardReview(c.id, $('#rvSlot'));
+  if (window.editorNote) window.editorNote(c.id, $('#edSlot'), {kid}); // 2026-12-14 · 홍지훈 요청 · 만든 이의 한마디: '알고 보면' 아래에 직접 가 본 이야기
   $$('[data-go]', panel).forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
   const sc = c.scenes || [], box = $('#story'), im = $('#shImg');
   $('#shZoom').onclick = () => openLightbox(im.currentSrc || im.src, c.alt, $('#shZoom')); // 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 사진 전체 보기
