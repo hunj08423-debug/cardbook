@@ -288,6 +288,22 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .st-nav button{border:1px solid rgba(241,232,214,.3);background:transparent;color:#F1E8D6;border-radius:999px;padding:8px 16px;font:600 14px var(--sans);cursor:pointer}
 .st-nav button.main{background:#E3A75E;border-color:#E3A75E;color:#22180A}
 .st-nav button:disabled{opacity:.35;cursor:default}
+/* 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 글 폭을 좁히고 줄 간격을 넓혀요. 문장마다 줄을 나누고 첫 문장은 크게(짧은 장면은 통째로 크게),
+   괄호 속 15자 넘는 설명은 '쪽지'로 접어요. 사진과 글 사이를 띄우고, 긴 장면에서도 이전·다음 단추가 늘 보이게 아래에 붙여요. 카드 글(데이터)은 바꾸지 않아요. */
+.story{padding:20px max(20px,env(safe-area-inset-left,0px)) 0;border-top:1px solid rgba(241,232,214,.07)}
+.st-text{max-width:36em;min-height:4.5em}
+.st-text p{margin:0 0 .5em;font:16.5px/1.85 var(--serif);color:rgba(241,232,214,.88)}
+.st-text p.st-lead{font-size:19px;line-height:1.7;color:#F6EEDD;margin-bottom:.6em}
+.st-note-b{display:inline-block;vertical-align:2px;margin:0 2px;padding:1px 8px;border:1px solid rgba(233,184,106,.55);border-radius:999px;background:transparent;color:#E9B86A;font:600 11.5px/1.5 var(--sans);cursor:pointer}
+.st-note-b[aria-expanded="true"]{background:rgba(233,184,106,.16)}
+.st-text p.st-note{margin:-.1em 0 .8em;padding:9px 13px;border-radius:12px;background:rgba(241,232,214,.06);border:1px solid rgba(241,232,214,.14);font:14px/1.7 var(--sans);color:rgba(241,232,214,.86)}
+.st-nav{position:sticky;bottom:0;margin-top:6px;padding:16px 0 14px;background:linear-gradient(rgba(26,21,17,0),#1A1511 26%)}
+/* 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: '사진 크게 보기' 단추와 창 — 장면 초점(확대) 없이 사진 전체를 화면 가득 보여 줘요 */
+.sh-zoom{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;border:1px solid rgba(245,239,227,.35);border-radius:999px;padding:7px 13px;background:rgba(18,14,10,.62);color:#F5EFE3;font:600 13px var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lbx{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(8,6,4,.94)}
+.lbx img{max-width:100vw;max-height:100svh;width:auto;height:auto;object-fit:contain}
+.lbx-x{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;border:0;border-radius:999px;padding:9px 16px;background:rgba(245,239,227,.14);color:#F5EFE3;font:600 14px var(--sans);cursor:pointer}
+@media (min-width:761px){.story{padding:26px 40px 0}.st-text p{font-size:17.5px}.st-text p.st-lead{font-size:20.5px}}
 .sh-body{padding:20px max(20px,env(safe-area-inset-left,0px)) 34px}
 @media (min-width:761px){.sh-body{padding:26px 40px 44px}}
 .crumbs{margin:0;font:13px/1.6 var(--sans);color:var(--ink2)}
@@ -1303,11 +1319,39 @@ async function openSheet(r){
 }
 function closeSheet(){ if (sheet.hidden) return; sheet.hidden = true; document.body.classList.remove('lock'); }
 function xBtn(){ return `<div class="sh-xw"><button class="sh-x" type="button" onclick="leaveSheet()">닫기</button></div>`; }
-function leaveSheet(){ location.hash = base; }
+function leaveSheet(){ closeLightbox(); location.hash = base; } // 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 카드를 닫을 때 사진 창도 함께 닫기
 sheet.addEventListener('click', e => { if (e.target === sheet) leaveSheet(); });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#gfx').hidden) { closeMoment(); return; } if (!sheet.hidden) leaveSheet(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (closeLightbox()) return; /* 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 사진 창부터 닫기 */ if (!$('#gfx').hidden) { closeMoment(); return; } if (!sheet.hidden) leaveSheet(); });
 
 /* 그림 확대: f = [x%, y%, 배율]은 ‘보여 줄 곳의 가운데’예요. 그 점이 화면 가운데에 오게 하되, 그림 밖(빈 곳)이 보이지 않게 가장자리에서 멈춰요. */
+// 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 장면 글을 문단으로 그려요. 문장마다 줄을 나누고 첫 문장은 크게(90자 이하 짧은 장면은 통째로 크게),
+// 첫 문장이 70자를 넘으면 크게 하지 않아요. 괄호 속 15자 넘는 설명은 그 자리에 '쪽지' 단추를 두고 눌렀을 때만 펼쳐요. 카드 글(데이터)은 바꾸지 않아요.
+function stRender(el, text){
+  const t = String(text || '').trim(), notes = [];
+  const body = t.replace(/\(([^()]{15,})\)/g, (m, inner) => { notes.push(inner); return '\u0001' + (notes.length - 1) + '\u0002'; });
+  // 한글(또는 닫는 따옴표·괄호, 쪽지 자리) 바로 뒤의 마침표에서만 끊어요 — ‘조지 L.’ 같은 영문 머리글자나 ‘P.Oxy.’ 같은 약자에서 끊기지 않게
+  const sents = [], re = /[가-힣)\]」』’”\u0002][.?!][”’"')\]」』]*\s+/g; let m, s0 = 0;
+  while ((m = re.exec(body))) { const e = m.index + m[0].length; sents.push(body.slice(s0, e).trim()); s0 = e; }
+  if (s0 < body.length) sents.push(body.slice(s0).trim());
+  const short = t.length <= 90, paras = (short ? [sents.join(' ')] : sents).filter(Boolean);
+  const leadOK = short || (paras[0] || '').replace(/\u0001\d+\u0002/g, '').length <= 70; // 첫 문장이 70자를 넘으면 크게 하지 않아요(휴대폰에서 너무 길어져서)
+  el.innerHTML = paras.map((p, k) => {
+    const ids = [], html = esc(p).replace(/\u0001(\d+)\u0002/g, (mm, i) => { ids.push(+i); return `<button type="button" class="st-note-b" aria-expanded="false" aria-controls="stNote${i}">쪽지</button>`; });
+    return `<p${short || (k === 0 && leadOK) ? ' class="st-lead"' : ''}>${html}</p>` + ids.map(i => `<p class="st-note" id="stNote${i}" hidden>${esc(notes[i])}</p>`).join('');
+  }).join('');
+  $$('.st-note-b', el).forEach(b => b.onclick = () => { const n = document.getElementById(b.getAttribute('aria-controls')); const open = n.hidden; n.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
+}
+// 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: '사진 크게 보기' 창 (닫기 단추·바깥 누르기·Esc로 닫아요)
+let lbxBack = null;
+function openLightbox(src, alt, back){
+  closeLightbox();
+  const el = document.createElement('div');
+  el.className = 'lbx'; el.id = 'lbx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '사진 크게 보기');
+  el.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}"><button type="button" class="lbx-x">닫기</button>`;
+  el.onclick = e => { if (e.target === el || e.target.classList.contains('lbx-x')) closeLightbox(); };
+  document.body.appendChild(el); lbxBack = back || null; $('.lbx-x', el).focus();
+}
+function closeLightbox(){ const el = document.getElementById('lbx'); if (!el) return false; el.remove(); if (lbxBack) lbxBack.focus(); lbxBack = null; return true; }
 function zoomAt(img, f){
   const z = +f[2] || 1, box = img.parentElement || img, W = img.offsetWidth || 1, H = img.offsetHeight || 1, Wc = box.clientWidth || W, Hc = box.clientHeight || H;
   if (z <= 1.001) return {o: `${f[0]}% ${f[1]}%`, z: 1};
@@ -1323,10 +1367,11 @@ function drawCard(c, chd){
   const alsoIds = (c.item && chd.stories[c.item] && !(c.also || []).includes(c.item)) ? ['@' + c.item, ...(c.also || [])] : (c.also || []);
   const also = alsoIds.map(a => a[0] === '@' ? `<li><button type="button" data-go="#s-${a.slice(1)}">${esc(chd.stories[a.slice(1)].t)}</button><small>긴 이야기 · ${esc(chd.stories[a.slice(1)].k)}</small></li>` : chd.items[a] ? `<li><button type="button" data-go="#i-${a}">${esc(chd.items[a].t)}</button><small>안내 · ${esc(chd.items[a].g || '')}</small></li>` : chd.stories[a] ? `<li><button type="button" data-go="#s-${a}">${esc(chd.stories[a].t)}</button><small>긴 이야기 · ${esc(chd.stories[a].k)}</small></li>` : '').join('');
   const see = (c.see || []).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)}</a>${x.note ? `<small>${esc(x.note)}</small>` : ''}</li>`).join('');
+  // 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 사진 위에 '사진 크게 보기' 단추를 두고, 장면 글 칸(stText)을 문단을 담는 상자로 바꿨어요
   panel.innerHTML = `${xBtn()}
-  <figure class="sh-fig"><div class="sh-frame"><img id="shImg" src="${img(c.id)}" alt="${esc(c.alt)}" style="--fx:${qf[0]}%;--fy:${qf[1]}%;--fz:1"></div>
+  <figure class="sh-fig"><div class="sh-frame"><img id="shImg" src="${img(c.id)}" alt="${esc(c.alt)}" style="--fx:${qf[0]}%;--fy:${qf[1]}%;--fz:1"><button type="button" class="sh-zoom" id="shZoom"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>사진 크게 보기</button></div>
     <figcaption class="sh-cap">${esc(c.cr)}${c.cru ? ` <a href="${esc(c.cru)}" target="_blank" rel="noopener">사진 정보</a>` : ''}</figcaption></figure>
-  <div class="story" id="story" hidden><p class="st-text" id="stText"></p><div class="st-nav"><button type="button" id="stPrev">이전</button><div class="st-dots" id="stDots"></div><button type="button" class="main" id="stNext">다음</button></div></div>
+  <div class="story" id="story" hidden><div class="st-text" id="stText"></div><div class="st-nav"><button type="button" id="stPrev">이전</button><div class="st-dots" id="stDots"></div><button type="button" class="main" id="stNext">다음</button></div></div>
   <div class="sh-body">
     <p class="crumbs"><a href="#ch-${ch.id}">${ch.no}장 ${esc(ch.t)}</a> <span aria-hidden="true">›</span> ${esc(s.k)}</p>
     <h2 class="sh-t" id="shTitle">${esc(c.t)}</h2>
@@ -1356,11 +1401,13 @@ function drawCard(c, chd){
   if (window.cardReview) window.cardReview(c.id, $('#rvSlot'));
   $$('[data-go]', panel).forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
   const sc = c.scenes || [], box = $('#story'), im = $('#shImg');
+  $('#shZoom').onclick = () => openLightbox(im.currentSrc || im.src, c.alt, $('#shZoom')); // 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 사진 전체 보기
   let i = 0;
   const draw = () => {
     const x = sc[i], f = x.f || [50, 50, 1];
     const zz = zoomAt(im, f); im.style.transformOrigin = zz.o; im.style.setProperty('--fz', zz.z);
-    $('#stText').textContent = P.kid ? (x.kid || x.t) : x.t;
+    stRender($('#stText'), P.kid ? (x.kid || x.t) : x.t); // 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 문장 나누기·첫 문장 크게·긴 괄호 쪽지
+    if (panel.scrollTop > 0) panel.scrollTo({top: 0, behavior: 'smooth'}); // 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 장면이 바뀌면 사진(확대 장면)부터 보이게
     $('#stDots').innerHTML = sc.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
     $('#stPrev').disabled = i === 0;
     $('#stNext').textContent = i < sc.length - 1 ? '다음' : (stageOf(c.id) ? '처음으로' : '카드 책에 꽂기');
