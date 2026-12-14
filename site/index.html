@@ -2,6 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 2026-12-15 · 홍지훈 요청 · 카톡 안 창에서 열면 크롬·사파리로 넘기고(모은 카드도 함께 옮겨요), 홈 화면 안내를 띄워요.
+     모은 카드는 브라우저에만 저장되는데, 카톡 안 창은 저장 공간이 따로고 아이폰 사파리는 오래 안 들르면 지울 수 있어서예요.
+     카드 책이 기록을 읽기 전에 옮겨 온 카드를 합치려고 defer 없이 맨 앞에서 불러요. (cc-entry.js) -->
+<script src="cc-entry.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#233A7C">
@@ -1138,6 +1142,7 @@ function renderAlbum(){
 /* 기록 보관: 파일로 저장하고, 다른 기기에서 불러와 합치기 */
 function keepBox(){
   const n = Object.keys(P.got).length;
+  /* 2026-12-15 · 홍지훈 요청 · 아래 홈 화면 안내 글 끝에 '홈 화면에 올리는 방법 보기' 단추를 달아요(누르면 cc-entry.js 가 기기에 맞춘 안내 창을 열어요) */
   return `<section class="leaf keep" id="keep"><div class="leaf-in">
     <h2 class="h2">기록 보관</h2>
     <p class="lede">모은 카드는 이 기기의 이 브라우저에만 저장돼요. 브라우저 기록을 지우면 함께 지워질 수 있어서, 가끔 파일로 저장해 두면 안전해요. 저장한 파일은 다른 기기에서 불러와 지금 기록과 합칠 수 있어요. 지금까지 모은 카드는 지워지지 않아요.</p>
@@ -1145,7 +1150,7 @@ function keepBox(){
     <div class="acts"><button class="btn" type="button" id="kSave"${n ? '' : ' disabled'}>기록 파일로 저장하기</button><input class="sr" type="file" id="kFile" accept=".json,application/json"><label class="btn ghost" for="kFile">기록 파일 불러오기</label></div>
     <div class="keep-ask" id="kAsk" hidden></div>
     <p class="got-note" id="kMsg" role="status"></p>
-    <p class="keep-tip">${STANDALONE ? '홈 화면에서 연 카드 책이에요. 이곳의 기록은 브라우저와 따로 남아요.' : '아이폰 사파리는 이 책에 일주일 넘게 들르지 않으면 기록을 지울 수 있어요. 사파리의 공유 단추에서 ‘홈 화면에 추가’를 눌러 두고 그 아이콘으로 열면 기록이 훨씬 안전하게 남아요. 홈 화면의 카드 책은 기록을 따로 쓰니, 이미 모은 카드는 여기서 파일로 저장한 뒤 그쪽에서 불러와 주세요.'}${PREVIEW ? ' 시안 화면에서는 파일 저장이 막혀 있어요. 진짜 사이트에서는 돼요.' : ''}</p>
+    <p class="keep-tip">${STANDALONE ? '홈 화면에서 연 카드 책이에요. 이곳의 기록은 브라우저와 따로 남아요.' : '아이폰 사파리는 이 책에 일주일 넘게 들르지 않으면 기록을 지울 수 있어요. 사파리의 공유 단추에서 ‘홈 화면에 추가’를 눌러 두고 그 아이콘으로 열면 기록이 훨씬 안전하게 남아요. 홈 화면의 카드 책은 기록을 따로 쓰니, 이미 모은 카드는 여기서 파일로 저장한 뒤 그쪽에서 불러와 주세요. <button class="cce-link" type="button" data-home-guide>홈 화면에 올리는 방법 보기</button>'}${PREVIEW ? ' 시안 화면에서는 파일 저장이 막혀 있어요. 진짜 사이트에서는 돼요.' : ''}</p>
   </div></section>`;
 }
 function recordFile(){
@@ -1463,6 +1468,7 @@ function collect(id){
   if (stageOf(id)) return false;
   P.got[id] = today(); P.ord = P.ord.filter(x => x !== id).concat(id); save();
   keepSafe(); gotMoment(id); refreshTiles(id); refreshHome();
+  if (window.CCEntry) CCEntry.afterCollect(); // 2026-12-15 · 홍지훈 요청 · 휴대폰에서 카드를 꽂으면 '홈 화면에 두기' 안내 한 줄(기기마다 한 번, cc-entry.js)
   return true;
 }
 /* 브라우저에 '이 기록은 지우지 말아 주세요'라고 조용히 부탁해요(물어보는 창이 뜨는 파이어폭스는 빼요). */
