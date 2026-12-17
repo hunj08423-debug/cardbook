@@ -5,7 +5,7 @@ const {icon,compass,isle}=engrave;
 const main=el('main'), groups=SOURCE.갈래, all=SOURCE.카드, byId=new Map(all.map(c=>[c.아이디,c]));
 const cardsByGroup=groups.map(g=>all.filter(c=>c.갈래===g.번호));
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/\s+/g,'');
-const words=all.map(c=>({c,main:[c.제목,c.한마디,c.물음,c['사진 설명']].map(norm),other:[c['곳과 때'],c.장소,c.지역].filter(Boolean).map(norm)}));
+const words=all.map(c=>({c,main:[c.제목,c.한마디,c.물음,c['사진 설명'],c.영문제목,c.한글제목].filter(Boolean).map(norm),other:[c['곳과 때'],c.장소,c.지역].filter(Boolean).map(norm)}));
 function matching(q){
   let term=norm(q);
   if(!term)return [];
@@ -82,7 +82,12 @@ const wide=[[14,19,1],[38,17,1.01],[62,16,.99],[86,19,1],[50,49,1.27],[24,49,1.0
 const tall=[[17,13,1],[50,10,1],[83,13,1],[26,36,1.12],[72,35,1.23],[17,60,1.03],[50,58,1.02],[83,60,1],[17,83,1],[50,85.4,1],[83,83,1]];
 const plans=()=>phone.matches?tall:wide;
 const pos=(p)=>`--x:${p[0]}%;--y:${p[1]}%;--s:${p[2]}`;
-const pictures=groups.map((g,i)=>isle(i));
+function pictureFor(id,i){
+  const c=byId.get(id);
+  const selected=c?.갈래===i+1&&c.사진?c:cardsByGroup[i]?.find(x=>x.사진);
+  return esc(selected?.작은사진||selected?.사진||'');
+}
+const pictures=groups.map((g,i)=>isle(i%11));
 function route(){
   const coords=plans(),history=trail.slice(-8);
   const p=history.map(n=>coords[n-1]).filter(Boolean);
@@ -97,7 +102,7 @@ function mapHome(){
   return `<section class="atlas" aria-label="열한 갈래">
     <div class="waters"><div class="islands">
       ${route()}
-      ${groups.map((g,i)=>`<button class="island ${trail.at(-1)===i+1?'last':''}" style="${pos(plans()[i])}" data-group="${i+1}" aria-label="${g.이름}, ${g['카드 수']}장">${pictures[i]}<span>${esc(g.이름)}</span></button>`).join('')}
+      ${groups.map((g,i)=>`<button class="island ${trail.at(-1)===i+1?'last':''}" style="${pos(plans()[i])}" data-group="${i+1}" aria-label="${esc(g.이름)}, ${g['카드 수']}장">${pictures[i]}<span>${esc(g.이름)}</span></button>`).join('')}
     </div></div>
     <div class="zoom" aria-label="지도 크기">${simple('minus','축소','minus')}${simple('fit','전체 지도','fit')}${simple('plus','확대','plus')}</div>
     <section class="invitation" aria-label="물음을 건네는 카드">
@@ -109,7 +114,7 @@ function ribbon(){
   return `<button class="ribbon" data-do="north" aria-label="그림 나침반 첫 화면으로"><span class="silk">${compass()}</span><span class="flag">지도로 보기 ${icon('arrow')}</span></button>`;
 }
 function bookHome(){
-  const lead=byId.get('cus-greccio'),second=byId.get(dateCard||'egy-anthony');
+  const lead=byId.get('cus-greccio')||all[0],second=byId.get(dateCard)||byId.get('egy-anthony')||all[1]||lead;
   return `<section class="bookPage">
     <div class="binding">
       ${ribbon()}
@@ -120,18 +125,18 @@ function bookHome(){
     <div class="sheet">
       <div class="day"><b>${today.getDate()}</b><span>${today.getMonth()+1}월 ${'일월화수목금토'[today.getDay()]}요일<small>오늘 펼친 쪽</small></span><button data-do="map">${icon('map')} 지도로 보기</button></div>
       <div class="spread">
-        <article><button class="painting" data-open="${lead.아이디}" aria-label="${lead.제목}">${photo(lead)}</button>
+        <article><button class="painting" data-open="${lead.아이디}" aria-label="${esc(lead.제목)}">${photo(lead)}</button>
           <p class="meta">오늘의 이야기　<span>${esc(lead['곳과 때'])}</span></p>
-          <h2>${lead.제목}</h2><p>${lead.물음}</p>
+          <h2>${esc(lead.제목)}</h2><p>${esc(lead.물음)}</p>
           <button data-open="${lead.아이디}" class="story">이야기 읽기 ${icon('arrow')}</button>
           ${credit(lead)}
         </article>
-        <aside><h3>오늘의 카드</h3><button class="todayPhoto" data-open="${second.아이디}" aria-label="${second.제목}">${photo(second)}</button>
-          <h3>${second.제목}</h3><p>${second.물음}</p>${link(second['본문 주소'],'이야기 펼치기','story')}${credit(second)}
+        <aside><h3>오늘의 카드</h3><button class="todayPhoto" data-open="${second.아이디}" aria-label="${esc(second.제목)}">${photo(second)}</button>
+          <h3>${esc(second.제목)}</h3><p>${esc(second.물음)}</p>${link(second['본문 주소'],'이야기 펼치기','story')}${credit(second)}
         </aside>
       </div>
       <section class="contents"><h2 tabindex="-1">차례</h2>
-        ${groups.map(g=>`<button data-group="${g.번호}"><span>${g.이름}</span><small>${g['카드 수']}장</small>${icon('arrow')}</button>`).join('')}
+        ${groups.map(g=>`<button data-group="${g.번호}"><span>${esc(g.이름)}</span><small>${g['카드 수']}장</small>${icon('arrow')}</button>`).join('')}
       </section>
     </div>
   </section>`;
@@ -167,12 +172,12 @@ function popTiles(){
   list.forEach((b,i)=>motion(b,[{opacity:.08,transform:'translateY(24px) scale(.78)'},{opacity:1,transform:'none'}],410,Math.min(i*32,190)));
 }
 function detailPage(c){
-  const links=c['이어진 카드'].length?c['이어진 카드']:all.filter(o=>o!==c&&o.묶음===c.묶음).map(o=>({아이디:o.아이디,물음:''}));
+  const links=c['이어진 카드'].length?c['이어진 카드']:all.filter(o=>o!==c&&o.갈래===c.갈래&&(o.묶음ID||o.묶음)===(c.묶음ID||c.묶음)).map(o=>({아이디:o.아이디,물음:''}));
   const list=links.map(item=>{
     const child=byId.get(item.아이디);
     return `<button class="follow" data-open="${child.아이디}">${photo(child,true)}<span>${item.물음?esc(item.물음)+`<small>${esc(child.제목)}</small>`:esc(child.제목)}</span>${icon('arrow')}</button>`;
   }).join('');
-  const tag=`<button class="tag" data-group="${c.갈래}">${groups[c.갈래-1].이름}${icon('arrow')}</button>`;
+  const tag=`<button class="tag" data-group="${c.갈래}">${esc(groups[c.갈래-1].이름)}${icon('arrow')}</button>`;
   return `<section class="inside">
     ${bar(tag)}
     <div class="pageScroll reading">
@@ -182,6 +187,8 @@ function detailPage(c){
           <p class="kicker">${esc(c.한마디)}</p><h1>${esc(c.제목)}</h1>
           <p class="question">${esc(c.물음)}</p>
           <div class="detailActions">${link(c['본문 주소'],'이야기 펼치기','story')}${btn('class','함께 보기','present','startSet')}</div>
+          ${c.한국어주소?link(c.한국어주소,'한국어 본문','languageLink'):c.영문주소?link(c.영문주소,'Read in English','languageLink'):''}
+          <div class="cardUpdates"><div class="publicReview"></div><div class="publicNote"></div></div>
         </div>
         ${list?`<section class="links"><h2>${icon('spark')}${c['이어진 카드'].length?'이어진 카드':esc(c.묶음)}</h2>${list}</section>`:''}
         
@@ -221,6 +228,12 @@ function home(){
   render({old});
 }
 function switchMode(next){
+  if (next==='book' && location.protocol!=='file:') {
+    const target=view.page==='detail'?('../#c-'+view.id):'../';
+    if (walked.length) window.open(target,'_blank','noopener');
+    else location.assign(target);
+    return;
+  }
   if(next===theme)return;
   if(next==='book'&&view.page!=='detail'){
     const top=stack.find(v=>v.page==='bearing')||(view.page==='bearing'?view:compassStart());
@@ -291,7 +304,13 @@ function render({source,old,switching,restore}={}){
   else if(page==='gallery')setupSpread();
   else if(page==='bearing')setupCompass();
   else if(page==='shore')setupShore();
-  else if(page==='detail')threads();
+  else if(page==='detail'){
+    threads();
+    const updates=el('.cardUpdates',main);
+    for (const task of [window.cardReview?.(card.아이디,el('.publicReview',updates)),window.editorNote?.(card.아이디,el('.publicNote',updates))]) {
+      task?.then(()=>{if(updates.isConnected)threads()}).catch(console.warn);
+    }
+  }
   else if(page==='group')positionTowns(); 
   else if(page==='classroom')classSetup();
   if(!cover&&restore&&view.scroll&&el('.pageScroll',main))el('.pageScroll',main).scrollTop=view.scroll;
@@ -516,5 +535,7 @@ if(embedded)window.addEventListener('message',e=>{
   }else if(type==='d-clock'&&!paused&&theme==='map'&&view.page==='home'&&!reduced.matches&&!document.hidden&&camera.z<=1.08&&!el('.offer')?.matches(':hover,:focus'))showNext();
   syncing=false;
 });
-intro(location.search.slice(1).split('&')[0]||'compass');
+const entry=new URLSearchParams(location.search);
+intro(location.protocol==='file:'?location.search.slice(1).split('&')[0]||'compass':entry.has('load')?'load':'compass');
+if (byId.has(entry.get('card'))) openShore(entry.get('card'));
 document.fonts.ready.then(()=>{threads();positionTowns();classFit();if(view.page==='gallery')paintSpread()});

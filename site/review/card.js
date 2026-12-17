@@ -5,7 +5,8 @@
   let P = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const day = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${+m[1]}.${+m[2]}.${+m[3]}` : esc(d); };
-  const load = () => P || (P = fetch('data/reviews.json', { cache: 'no-cache' })
+  const root = new URL('../', document.currentScript.src);
+  const load = () => P || (P = fetch(new URL('data/reviews.json', root), { cache: 'no-cache' })
     .then(r => (r.ok ? r.json() : {}))
     .catch(() => ({})));
 

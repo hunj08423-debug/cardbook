@@ -91,13 +91,16 @@ document.querySelector('#readPath').addEventListener('change',async e=>{
     const start='<script id="walk-order" type="application/json">',a=text.indexOf(start),b=text.indexOf('</script>',a);
     if(a===-1||b<0)throw Error();
     const p=JSON.parse(text.slice(a+start.length,b));
-    if(p.version!==1||!validPlan(p))throw Error();
-    pendingPlan=p;
-    if(!walked.length){lessonAct('acceptPlan','replace');return}
+    if(p.version!==1||!Array.isArray(p.ids)||!p.ids.every(id=>typeof id==='string'))throw Error();
+    const ids=p.ids.filter(id=>byId.has(id)),skipped=p.ids.length-ids.length;
+    if(skipped&&!ids.length){fileNote('현재 공개된 카드가 없습니다. 원래 수업 파일을 직접 열면 저장 당시의 내용을 볼 수 있어요.');return}
+    if(!validPlan({...p,ids}))throw Error();
+    pendingPlan={...p,ids};
+    if(!walked.length && !skipped){lessonAct('acceptPlan','replace');return}
     const options=el('.confirmPlan');
-    options.innerHTML=`<p>${esc(p.name)} · ${p.ids.length}장</p>${btn('acceptPlan:add','뒤에 추가') }${btn('acceptPlan:replace','이 수업으로 교체') }${btn('cancelPlan','취소')}`;
+    options.innerHTML=`<p>${esc(p.name)} · ${ids.length}장${skipped?' · 현재 공개되지 않은 '+skipped+'장은 제외됩니다.':''}</p>${walked.length?btn('acceptPlan:add','뒤에 추가'):''}${btn('acceptPlan:replace',walked.length?'이 수업으로 교체':'남은 카드 불러오기')}${btn('cancelPlan','취소')}`;
     options.hidden=false;el('button',options).focus();
-    fileNote('현재 수업에 이어서 추가하거나 교체할 수 있어요.');
+    fileNote(skipped?'원래 파일은 그대로 유지됩니다.':'현재 수업에 이어서 추가하거나 교체할 수 있어요.');
   }catch{
     fileNote('이 지도에서 저장한 수업 파일인지, 같은 카드 자료가 있는지 확인해 주세요. 지금 차례는 유지됩니다.');
   }
@@ -110,6 +113,35 @@ function assetScript(src){
 }
 let packReady;
 const jsonInScript=o=>JSON.stringify(o).replaceAll('<','\\u003c').replaceAll('>','\\u003e');
+// 저장할 카드의 현재 공개 사진만 읽는다. 사진 없는 카드는 빈칸으로 남긴다.
+async function lessonPictures(ids){
+  const images=new Map();
+  if(location.protocol==='file:'){
+    for(const id of ids)if(byId.get(id).사진)images.set(id,'data:image/webp;base64,'+window.SAVED_PHOTOS[id]);
+    return images;
+  }
+  const queue=ids.filter(id=>byId.get(id).사진);
+  async function collect(){
+    while(queue.length){
+      const id=queue.shift(),c=byId.get(id);
+      const url=new URL(c.사진,location.href);
+      if(url.origin!==location.origin)throw Error('사진 경로');
+      const response=await fetch(url);
+      if(!response.ok)throw Error('사진 없음');
+      const blob=await response.blob();
+      if(!/^image\/(webp|png|jpeg|gif)$/i.test(blob.type))throw Error('사진 형식');
+      const src=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=reject;
+        reader.readAsDataURL(blob);
+      });
+      images.set(id,src);
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(4,queue.length)},collect));
+  return images;
+}
 async function saveFile(){
   const ids=walked.map(v=>v.id);if(!ids.length)return;
   const name=lessonTitle.trim()||'나의 수업';
@@ -117,15 +149,16 @@ async function saveFile(){
   if(node)node.disabled=true;
   fileNote('수업에 쓸 사진을 모으고 있습니다.');
   try{
-    if(!packReady)packReady=Promise.all([assetScript('사진꾸러미.js'),assetScript('교실틀.js')]);
+    if(!packReady)packReady=Promise.all([assetScript('교실틀.js'),location.protocol==='file:'?assetScript('사진꾸러미.js'):null]);
     await packReady;
     const plan={version:1,name,ids};
     const unique=[...new Set(ids)];
+    const images=await lessonPictures(unique);
     const cards=unique.map(id=>{
       const c=byId.get(id);
-      const image=c.사진?window.SAVED_PHOTOS[id]:'';
+      const image=images.get(id);
       if(c.사진&&!image)throw Error('사진');
-      return {...c,사진:image?'data:image/webp;base64,'+image:'',
+      return {...c,작은사진:undefined,사진:image||'',
         '이어진 카드':c['이어진 카드'].filter(l=>unique.includes(l.아이디))};
     });
     const template=window.SAVED_SHELL;

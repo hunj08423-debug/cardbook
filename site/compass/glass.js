@@ -91,7 +91,7 @@ const Rose = (() => {
         <clipPath id="pane${i}"><path d="${lancet}"/></clipPath>
         ${path(lancet,base,dark,15)}
         <g clip-path="url(#pane${i})">
-          <image transform="rotate(${-angle})" href="카드사진/${id}.webp" width="266" height="355" x="${x-133}" y="${y-177+offset}"/>
+          <image transform="rotate(${-angle})" href="${pictureFor(id,i)}" width="266" height="355" x="${x-133}" y="${y-177+offset}"/>
           ${path(lancet,'url(#sunbeam)',base,10)}
         </g>
         ${path(lancet,'none',pearl,3.5)}

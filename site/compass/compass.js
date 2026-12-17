@@ -17,13 +17,15 @@ const pocket=matchMedia('(max-width: 760px), (max-aspect-ratio: 9/10), (max-heig
 let samples,changeLeaf=()=>{},pointAt=()=>{},selectTown=()=>{};
 function waypoints(){
   if(!samples)samples=cardsByGroup.map((row,i)=>{
-    const leads=(illustrated[i]||[]).map(id=>byId.get(id)).filter(c=>c&&row.includes(c)&&c.사진);
+    const leads=(illustrated[(groups[i].원래번호||i+1)-1]||[]).map(id=>byId.get(id)).filter(c=>c&&row.includes(c)&&c.사진);
+    const light=row.filter(c=>c.작은사진);
+    if(light.length>=3) return [...new Set([...leads.filter(c=>c.작은사진),...light])].slice(0,3);
     return [...new Set([...leads,...row.filter(c=>c.사진),...row])].slice(0,3);
   });
   return samples;
 }
 function compassStart(){
-  const pick=byId.has(dateCard)?dateCard:waypoints()[3][0].아이디;
+  const pick=byId.has(dateCard)?dateCard:(waypoints()[3]||waypoints()[0])[0].아이디;
   return {page:'bearing',pick,leaf:byId.get(pick).갈래>7?1:0};
 }
 function shoreState(id){
@@ -41,6 +43,7 @@ function openShore(id,source){
   openView(target,source);
 }
 function printSmall(c){
+  if(SOURCE.version) return photo(c.작은사진?{...c,사진:c.작은사진}:c);
   return photo(c.사진&&!window.FRESH_CARDS?{...c,사진:'작은사진/'+c.아이디+'.webp'}:c);
 }
 function compassHome(){
@@ -69,7 +72,7 @@ function compassHome(){
         <button class="foldWays" aria-label="갈래 목록 닫기" autofocus>${icon('close')}</button>
       </div>
       <nav class="allWays" aria-label="열한 갈래 지도">${groups.map((g,i)=>
-        `<button data-do="route:${i+1}" style="--enamel:${g.색}"><i></i>${esc(g.이름)}</button>`).join('')}</nav>
+        `<button data-do="route:${i+1}"><i aria-hidden="true">${String(i+1).padStart(2,'0')}</i><span>${esc(g.이름)}</span></button>`).join('')}</nav>
     </dialog>
   </section>`;
 }
@@ -116,7 +119,11 @@ function setupCompass(){
         b.classList.toggle('chosen',yes);
       }
     }
-    for(const b of els('.allWays button',zone))b.classList.toggle('currentLane',b.dataset.do==='route:'+c.갈래);
+    for(const b of els('.allWays button',zone)){
+      const current=b.dataset.do==='route:'+c.갈래;
+      b.classList.toggle('currentLane',current);
+      b.setAttribute('aria-current',current?'true':'false');
+    }
     const next=(c.갈래-1)*360/groups.length;
     angle+=((next-angle)%360+540)%360-180;
     needle.style.transform=`rotate(${angle}deg)`;
@@ -131,7 +138,7 @@ function setupCompass(){
     const phone=pocket.matches;
     zone.dataset.format=phone?'여유롭게':'넓게 펼치기';
     zone.classList.toggle('roomy',phone);
-    const start=phone&&state.leaf?7:0,end=phone&&!state.leaf?7:groups.length;
+    const start=phone&&state.leaf?7:0,end=phone&&!state.leaf?Math.min(7,groups.length):groups.length;
     field.classList.toggle('lastLeaf',!!state.leaf);
     field.innerHTML=waypoints().slice(start,end).map((row,i)=>{
       const n=i+start+1,g=groups[n-1];
@@ -152,7 +159,7 @@ function setupCompass(){
     }).join('');
     el('.leafPosition',zone).textContent=`${start+1}–${end} / ${groups.length} 갈래`;
     el('[data-do=leafStart]',zone).disabled=!state.leaf;
-    el('[data-do=leafEnd]',zone).disabled=!!state.leaf;
+    el('[data-do=leafEnd]',zone).disabled=!!state.leaf||groups.length<=7;
     point(state.pick);arm();
   }
   function suggest(){
@@ -166,7 +173,7 @@ function setupCompass(){
     if(cmd==='suggest'){suggest();return}
     if(!pocket.matches)return;
     const leaf=Number(cmd==='leafEnd');
-    if(state.leaf===leaf)return;
+    if(state.leaf===leaf||groups.length<=7)return;
     state.leaf=leaf;state.pick=waypoints()[leaf?7:0][0].아이디;
     draw();
     motion(field,[{opacity:.56},{opacity:1}],160);
@@ -212,7 +219,7 @@ function compassAction(op,arg,source){
     const old=view;
     theme='map';stack=[];view=compassStart();
     // 나침반은 첫 쪽으로, 이전 단추는 선택한 그림과 지도의 위치로 돌아간다.
-    if(view.leaf){view.leaf=0;view.pick=waypoints()[3][0].아이디}
+    if(view.leaf){view.leaf=0;view.pick=(waypoints()[3]||waypoints()[0])[0].아이디}
     render({old});
     return true;
   }

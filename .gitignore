@@ -36,3 +36,6 @@ node_modules/
 # 전공자께 여쭐 질문은 공개하지 않아요(운영자 화면 ‘질문 넣기’로 넣어요) (2026-12-06)
 _검수질문/
 worker/review/questions.json
+
+# 나침반의 배포용 목록과 작은 사진은 원본에서 다시 구성합니다.
+/site/compass/live/
