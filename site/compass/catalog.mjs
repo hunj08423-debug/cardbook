@@ -116,3 +116,28 @@ export async function readSite() {
     }
   });
 }
+
+// 영문판이 준비되면 동일 ID의 공개 카드에만 번역을 덧붙인다. 한국어 편집·삭제와 함께 반영한다.
+export async function englishOverlay(base, json) {
+  const index=await json('index');
+  if (!index?.chapters || !index.cards) return null;
+  const chapters=new Map(), details=new Map();
+  for (const ch of index.chapters) {
+    if (!validID(ch.id)) continue;
+    chapters.set(ch.id,ch);
+    const data=await json('ch-'+ch.id);
+    if (data?.cards) details.set(ch.id,data.cards);
+  }
+  const result={};
+  for (const c of base.카드) {
+    const id=c.아이디, entry=index.cards[id];
+    if (!entry || !details.get(entry.ch)?.[id]) continue;
+    const body={...entry,...details.get(entry.ch)[id]};
+    if (!string(body.t).trim() || !string(body.q).trim()) continue;
+    result[id]={제목:body.t,물음:body.q,한마디:string(body.tag),'아이에게 묻는 말':string(body.kq)||body.q,
+      '곳과 때':string(body.by),'사진 설명':string(body.alt)||body.t,
+      '본문 주소':'https://christculture.net/en/#c-'+id,
+      chapter:string(chapters.get(entry.ch)?.t),set:string(index.sets?.[entry.set]?.t)};
+  }
+  return Object.keys(result).length?result:null;
+}
