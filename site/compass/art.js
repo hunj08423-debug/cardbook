@@ -96,7 +96,7 @@ const engrave = (() => {
       ${i===3?`<path d="${d}" transform="translate(-34 4)" fill="#813727" stroke="${gold}" stroke-width="6"/><path d="${d}" transform="translate(-17 2)" fill="#ffedc1" stroke="#ac6e2a" stroke-width="5"/>`:''}
       ${[1,8].includes(i)?`<g transform="translate(240 307) scale(1.139 1.14) translate(-240 -307)"><path d="${d}" fill="#1c305b" stroke="#dfb46b" stroke-width="3.5"/><path d="${d}" fill="none" stroke="${i===1?'#d07055':'#56a5d1'}" stroke-width="7" stroke-dasharray="3 5" transform="translate(240 307) scale(.966) translate(-240 -307)"/></g>`:''}
       <path d="${d}" fill="#d6bb7e" stroke="#142940" stroke-width="9" transform="translate(0 5)"/>
-      <image href="카드사진/${id}.webp" width="480" height="640" clip-path="url(#${c})"/>
+      <image href="${pictureFor(id,i)}" width="480" height="640" clip-path="url(#${c})"/>
       <path d="${d}" fill="none" stroke="${cream}" stroke-width="${1.32/scale}"/>
       ${[1,2,8].includes(i)?`<path d="${d}" fill="none" stroke="${gold}" stroke-width="3" transform="translate(240 ${base}) scale(1.045) translate(-240 -${base})"/>`:''}
     </g>`;

@@ -19,7 +19,8 @@
   // 빈 줄은 문단, 한 줄 바꿈은 줄바꿈으로
   const paras = t => String(t || '').trim().split(/\n\s*\n/).filter(Boolean)
     .map(x => `<p class="ed-p">${esc(x.trim()).replace(/\n/g, '<br>')}</p>`).join('');
-  const load = () => P || (P = fetch('data/editor-notes.json', { cache: 'no-cache' })
+  const root = new URL('./', document.currentScript.src);
+  const load = () => P || (P = fetch(new URL('data/editor-notes.json', root), { cache: 'no-cache' })
     .then(r => (r.ok ? r.json() : {}))
     .catch(() => ({})));
 
@@ -56,7 +57,7 @@
 
   function one(n, kid) {
     const text = kid && n.kid ? n.kid : n.text;
-    const photo = n.photo ? `<figure class="ed-fig"><img src="${esc(n.photo)}" alt="${esc(n.alt || '')}" loading="lazy"><figcaption>${esc(n.cap || ('사진: 만든 이가 직접 찍음' + (n.date ? ' · ' + dayShort(n.date) : '')))}</figcaption></figure>` : '';
+    const photo = n.photo ? `<figure class="ed-fig"><img src="${esc(new URL(n.photo,root).href)}" alt="${esc(n.alt || '')}" loading="lazy"><figcaption>${esc(n.cap || ('사진: 만든 이가 직접 찍음' + (n.date ? ' · ' + dayShort(n.date) : '')))}</figcaption></figure>` : '';
     const how = n.how || (n.date ? '직접 다녀와서' : '');
     return `<p class="ed-meta">${n.date ? dayLong(n.date) : ''}${n.date && how ? ' · ' : ''}${esc(how)}</p>${paras(text)}${photo}`;
   }

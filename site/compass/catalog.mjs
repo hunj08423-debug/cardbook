@@ -1,4 +1,18 @@
 // 홈페이지의 공개 목록과 각 장의 본문을 조합한다. 검수 대기 자료는 읽지 않는다.
+// 지도에 이미 자리 잡은 묶음의 위치만 고정한다. 새 묶음은 홈페이지 차례대로 뒤에 붙는다.
+const layout = {
+  christmas: ["advent","markets","lights","custom","craft","creche","silent","eve","xmastable","easteuro","winterread","bethlehem","madonna","nightart","epiphany","orthcal"],
+  easter: ["passion","shrove","holyweek","eastereve","eastereggs"],
+  art: ["hands","renaissance","baroque","glasslight","asiaart","earlyart"],
+  word: ["books","keepers","oldbibles","illum","letters","bookhalls","libraries","printed","words","newbibles","biblebooks","digs","science"],
+  abbey: ["houses","pilgrims","marian","saints","rome","cathedrals","stoneforest","monks","abbey"],
+  east: ["orthodox","athos","balkan","rus","northsaints","orthsong","icons","iconbuy","holyland","egypt","eastmed","armenia","georgia","ethiopia"],
+  reform: ["luther","geneva","conscience","dissent","newworld","moravian","wesley"],
+  song: ["hymns","spirituals","oratorio","newsound"],
+  story: ["classics","storybooks","eastlit"],
+  care: ["rescue","care","witness"],
+  korea: ["koreanbible","kbible2","koreaheart","koreanlove","koreacath","koreachapel","kchurch","koreashrine","kmuseum","ksong"]
+};
 const validID = id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id);
 const webURL = url => /^https?:\/\//i.test(url || '') ? url : '';
 const string = value => typeof value === 'string' ? value : '';
@@ -32,7 +46,8 @@ export async function loadCatalog({json, text, photo, warn=console.warn}) {
     if (!body) throw Error('장 자료 없음 '+ch.id);
     const start = cards.length, number = groups.length+1;
     // 차례에 아직 적히지 않은 새 카드도 공개 색인과 본문 양쪽에 있어야 표시한다.
-    const ids = new Set([...ch.sets.flatMap(k => index.sets[k]?.cards || []),
+    const sets = new Set([...(layout[ch.id]||[]).filter(key=>ch.sets.includes(key)), ...ch.sets]);
+    const ids = new Set([...[...sets].flatMap(k => index.sets[k]?.cards || []),
       ...Object.keys(index.cards).filter(id => index.cards[id].ch===ch.id)]);
     for (const id of ids) {
       const entry = index.cards[id];
@@ -89,7 +104,9 @@ export async function loadCatalog({json, text, photo, warn=console.warn}) {
       else if (question) prev.물음=question;
     }
   }
-  for (const c of cards) c['이어진 카드'].sort((a,b)=>Number(!!b.물음)-Number(!!a.물음));
+  for (const c of cards) c['이어진 카드'].sort((a,b)=>
+    Number(!!b.물음)-Number(!!a.물음) || (nodes.get(b.아이디)?.deg||0)-(nodes.get(a.아이디)?.deg||0)
+    || a.아이디.localeCompare(b.아이디,'en'));
   return {
     version:1, 갈래:groups, 카드:cards,
     '날짜가 정해진 카드':dates.fixed.filter(d=>live.has(d.id)).map(d=>({날짜:d.date,카드:d.id,말:d.note})),

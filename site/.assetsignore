@@ -224,3 +224,10 @@
 /img/c/wes-charles.webp
 /img/c/wes-epworth.webp
 /img/c/wes-storm.webp
+
+
+# 로컬 더블클릭용 예전 묶음은 웹에 싣지 않습니다. 배포할 때 live/에 새로 생성합니다.
+/compass/자료.js
+/compass/사진꾸러미.js
+/compass/카드사진/
+/compass/작은사진/

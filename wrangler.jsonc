@@ -4,6 +4,11 @@
   "name": "cardbook",
   "main": "worker/index.js",
   "previews": {},
+  // 홈페이지를 배포할 때마다 공개 카드로 나침반을 갱신합니다.
+  "build": {
+    "command": "node tools/build-compass.mjs",
+    "watch_dir": ["worker", "site/data", "site/img/c", "site/img/my", "tools/build-compass.mjs", "site/compass/catalog.mjs"]
+  },
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./site", "binding": "ASSETS" },
   // 검수 답을 두는 Cloudflare D1 데이터베이스예요. database_id는 비밀값이 아니에요.

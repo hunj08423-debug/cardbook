@@ -3,10 +3,11 @@
 const villages=SOURCE.갈래.map(g=>{
   const byName=new Map();
   for(const c of SOURCE.카드)if(c.갈래===g.번호){
-    if(!byName.has(c.묶음))byName.set(c.묶음,[]);
-    byName.get(c.묶음).push(c);
+    const key=c.묶음ID||c.묶음;
+    if(!byName.has(key))byName.set(key,[]);
+    byName.get(key).push(c);
   }
-  return [...byName].map(([name,cards])=>({name,cards}));
+  return [...byName.values()].map(cards=>({name:cards[0].묶음,cards}));
 });
 const walked=[];
 function visitCard(id,via){
@@ -193,7 +194,7 @@ function classroomFrom(source){
 }
 function classCaption(c,slide){
   if(view.face==='more'){
-    const links=c['이어진 카드'].length?c['이어진 카드']:all.filter(o=>o!==c&&o.묶음===c.묶음).map(o=>({아이디:o.아이디,물음:''}));
+    const links=c['이어진 카드'].length?c['이어진 카드']:all.filter(o=>o!==c&&o.갈래===c.갈래&&(o.묶음ID||o.묶음)===(c.묶음ID||c.묶음)).map(o=>({아이디:o.아이디,물음:''}));
     return `<div class="classInfo" tabindex="0">${threadText(slide.via)}<p class="kicker">${esc(c.한마디)}</p>
       <h1>${esc(c.제목)}</h1><p>${esc(c.물음)}</p>
       ${link(c['본문 주소'],'이야기 펼치기','story')}
