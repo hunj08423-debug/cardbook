@@ -1,0 +1,57 @@
+/* 빛은 책갈피에서 지도로, 작은 카드에서 큰 카드로 이동할 때만 보인다. */
+.rose-compass{overflow:visible}
+.silk .rose-compass{width:97%;background:transparent;box-shadow:none}
+.ribbon:is(:hover,:focus-visible) .silk .rose-compass{transform:scale(1.09)}
+.mark .rose-compass{width:clamp(41px,3.65vw,74px)}
+.sky{background:radial-gradient(ellipse at 50% 44%,#294d8b,#1c3671 53%,#102657 82%,#081938)}
+.sky>svg{opacity:.91}
+.sky:after{background:linear-gradient(180deg,#060c2d99,transparent 19% 80%,#040e31a1)}
+.island:hover .isle,.island:focus-visible .isle{filter:drop-shadow(0 3px 5px #060f32) drop-shadow(0 0 9px #ecc17660)}
+.island span{font-weight:700;text-shadow:0 2px 6px #08112b,0 0 12px #051545}
+.island span:before,.island span:after{background:#296d9f;border:1px solid var(--gold)}
+.frame{border-color:#d4ad678a}
+.frame i{border-color:var(--gold)}
+.frame i:before{background:linear-gradient(135deg,#478ab2 50%,#1d5b89 50%)}
+.invitation{background:linear-gradient(115deg,#142f62 0%,#0c1f49f7 44%,#10285af7 84%,#122f63);border-color:#dfb970}
+.tag,.tile,.follow{position:relative}
+body[data-mode=map] .tile .photo{outline:1px solid #dfbc76;border:1px solid #f9db9a;outline-offset:3px}
+body[data-mode=map] .lit .tile .photo{box-shadow:0 0 16px #ffda7385,0 0 55px #efae4b75,0 12px 24px #020d2c}
+body[data-mode=map] .detail figure .photo{border:1px solid #eac580;outline:1px solid #eac580;outline-offset:5px;box-shadow:0 8px 32px #000e315c,0 0 27px #82cad52a}
+.detail figure{position:relative}
+.glazed .detail figure .photo{animation:glass-open 1.2s ease-out .38s backwards}
+.flying.refract{overflow:hidden;box-shadow:0 0 45px #7bd9ff7d,0 0 18px #ffdc769c,0 12px 35px #051d3db3}
+.refract::after,.glazed .detail figure::after{
+  content:"";pointer-events:none;position:absolute;left:0;top:0;width:100%;aspect-ratio:3/4;border-radius:6px;opacity:0;
+  background:
+    radial-gradient(ellipse 35% 33% at 52% 38%,#ffedb788,transparent),
+    linear-gradient(120deg,transparent 4%,#63309b99 10%,#366cc4 17%,transparent 17.6% 18.4%,#57d9fa88 19% 23%,#89fcffd6 25%,transparent 26% 27%,#f3b764 28%,#ffecad 34%,transparent 35% 36%,#ad392c 37%,#de727c 42%,transparent 45% 46%,#488fc1 47%,#76b6fecc 51%,#a190f670 62%,transparent 67%);
+  background-size:240% 100%;background-repeat:no-repeat;
+  mix-blend-mode:screen;
+}
+.refract::after{animation:in-flight .63s linear}
+.glazed .detail figure::after{animation:afterglow .88s ease-out .59s}
+@keyframes in-flight{0%{opacity:0;background-position:100% 0}65%{opacity:.44}100%{opacity:.29;background-position:50% 0}}
+@keyframes afterglow{0%{opacity:.28;background-position:50% 0}28%{opacity:.32}100%{opacity:0;background-position:0 0}}
+@keyframes glass-open{
+  0%{box-shadow:0 0 35px #ec93652b,0 0 7px #ffd7855e}
+  25%{box-shadow:-14px 10px 50px #568ee380,10px -5px 42px #e2995a82,0 0 13px #ffe09b99}
+  100%{box-shadow:0 8px 32px #000e315c,0 0 27px #82cad52a}
+}
+.unfold{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate;pointer-events:none;z-index:12;overflow:hidden;background:radial-gradient(ellipse closest-side at 50% 50%,#3c5c96,#152d62 76%,#0b1b42 128%,#0a1532 158%)}
+.rose-wheel{width:min(87vw,86dvh,930px);height:auto;aspect-ratio:1;display:block;overflow:visible;position:relative}
+.rose-wheel .pane,.wheel-core,.wheel-rim{transform-box:view-box;transform-origin:0 0}
+@media(max-width:760px){
+  .glazed .detail figure::after{left:5px;width:min(38vw,196px);top:50%;transform:translateY(-50%)}
+  .mark .rose-compass{width:clamp(32px,9vw,46px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .unfold,.refract::after,.glazed .detail figure::after{display:none}
+  .ribbon:is(:hover,:focus-visible) .silk .rose-compass,.island:hover .isle{transform:none}
+}
+
+/* 섬 위쪽의 투명한 여백이 윗줄 갈래 이름을 가리지 않게 한다. */
+@media(min-width:761px){
+.island,.island .isle{pointer-events:none}
+.island::before,.island span{pointer-events:auto}
+.island::before{content:"";position:absolute;inset:0;clip-path:polygon(42% 0,58% 0,83% 14%,90% 42%,100% 55%,100% 81%,92% 100%,8% 100%,0 81%,0 55%,10% 42%,17% 14%)}
+}
