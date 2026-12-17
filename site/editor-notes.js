@@ -67,6 +67,12 @@
     const list = ((data && data.notes && data.notes[id]) || [])
       .filter(n => n && (n.text || n.kid))
       .slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    // 글쓰기 창에서 연 같은 출처의 카드에서만, 저장 전인 한 편을 맨 앞에 보여 줍니다.
+    let draft = null;
+    if (window.parent !== window && new URLSearchParams(location.search).get('note-preview') === '1') {
+      try { draft = window.parent.cardbookDraft?.(id); } catch { /* 외부 창은 무시 */ }
+      if (draft?.text) list.unshift({text: draft.text, kid: draft.kid, date: draft.date, how: draft.how});
+    }
     const body = box.closest('.sh-body');
     const oldChip = body && body.querySelector('.ed-chip'); if (oldChip) oldChip.remove();
     if (!list.length || !box.isConnected) { box.innerHTML = ''; return; }
@@ -78,6 +84,10 @@
       ${rest.length ? `<details class="ed-more"><summary>다른 날의 한마디 ${rest.length}개</summary><div class="ed-old">${rest.map(n => one(n, kid)).join('')}</div></details>` : ''}
       <p class="ed-n">만든 이가 직접 겪고 느낀 것을 적은 개인의 글이에요. 출처를 단 카드 본문과는 따로 봐 주세요.</p>
     </section>`;
+    if (draft?.text) {
+      box.querySelector('.ed-k').textContent = LABEL + ' · 미리 보기';
+      requestAnimationFrame(() => box.scrollIntoView({block: 'center'}));
+    }
     // 제목 아래 작은 표: 누르면 한마디로 내려가요
     const by = body && (body.querySelector('.sh-by') || body.querySelector('#shTitle'));
     if (by) {
