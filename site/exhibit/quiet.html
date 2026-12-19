@@ -12,12 +12,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:#151a20;color:#efe9db;font:16px/1.72 "Malgun Gothic",sans-serif;word-break:keep-all}
 header,main{width:min(1120px,94%);margin:auto}
-header,nav,.links,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
+nav,.links,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
 a{color:inherit;text-underline-offset:.3em}
 a:hover{color:#f6d193}
 a:focus-visible{outline:3px solid #edc080;outline-offset:4px}
-header{padding:16px 0;font-size:14px;color:#c8c4bb}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 0;font-size:14px;color:#c8c4bb}
 header a,nav a{text-decoration:none;padding:5px 0}
+header a{justify-self:start}
 header span,.ref{color:#e4c58d}
 main{padding-bottom:52px}
 figure{margin:0}
@@ -36,7 +37,7 @@ nav a[aria-current]{color:#efd197;border-bottom:2px solid}
 @media(max-width:570px){figcaption{gap:2px 10px}article{margin-top:12px}nav{justify-content:flex-start;gap:12px 20px}}
 </style></head>
 <body>
-<header><a href="../index.html#hub">← 쉼관</a><span>별과 모닥불 사이</span><a href="../bible/#home">66권 서가 →</a></header>
+<header><a href="../index.html#hub">← 쉼관</a><span>별과 모닥불 사이</span></header>
 <main>
 <figure><a id="full" target="_blank" rel="noopener" aria-label="저장된 크기로 그림 열기"><img id="painting" alt=""></a>
 <figcaption><span id="artist"></span><a id="source" target="_blank" rel="noopener">작품 출처 · 위키미디어 공용 ↗</a></figcaption></figure>
@@ -47,7 +48,7 @@ nav a[aria-current]{color:#efd197;border-bottom:2px solid}
 <div class="links"><a id="read">본문 이어 읽기 →</a><a id="related" hidden></a></div>
 </article>
 <nav id="chapters" aria-label="쉼관 다섯 장면"><a href="mamre.html">마므레 상수리나무</a></nav>
-<noscript><a href="../bible/">성경 서가로 돌아가기</a></noscript>
+<noscript><a href="../bible/">별과 모닥불 사이로 돌아가기</a></noscript>
 <p class="ref">전문가 검토 전　<a href="mailto:askjihun@gmail.com?subject=쉼관%20그림과%20말씀">틀린 곳·의견 보내기</a></p>
 </main>
 <script>

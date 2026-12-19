@@ -990,7 +990,7 @@
   function ensureCourses() {
     if (COURSES) return Promise.resolve(COURSES);
     if (!loadingCourses) {
-      loadingCourses = fetch('data/curated-courses.json?v=4')
+      loadingCourses = fetch('data/curated-courses.json?v=5')
         .then(r => (r.ok ? r.json() : null))
         .then(d => {
           COURSES = ((d && d.courses) || []).filter(c => (c.steps || []).some(st => byId[st.id] && byId[st.id].lat != null));
@@ -3779,15 +3779,15 @@
     if (hallsLoading) return hallsLoading;
     // 카드 목록(data/exhibits.json)을 먼저 읽고, 그다음 카드를 그리는 파일을 불러와요 (2026-11-30)
     // 2026-12-19 지훈 님 요청 · 쉼관 연결과 사진 출처를 같은 판으로 읽기.
-    hallsLoading = fetch('data/exhibits.json?v=20261219.2', { cache: 'no-cache' })
+    hallsLoading = fetch('data/exhibits.json?v=20261219.4', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error('exhibits ' + r.status); return r.json(); })
       .then(data => new Promise((resolve, reject) => {
         window.EXHIBIT_DATA = data;
         const css = document.createElement('link');
-        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=7';
+        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=8';
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=20261219.2';
+        s.src = 'ext/exhibit-halls.js?v=20261219.4';
         s.onload = () => (window.ExhibitHalls ? resolve(window.ExhibitHalls) : reject(new Error('no ExhibitHalls')));
         s.onerror = () => reject(new Error('load failed'));
         document.head.appendChild(s);

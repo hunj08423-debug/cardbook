@@ -120,11 +120,11 @@
             <div class="exs-sl-art"><img src="bible/assets/art/lobby_desert.jpg" alt="" style="object-position: 50% 45%" loading="lazy"></div>
             <div class="exs-sl-copy">
               <p class="exs-sl-k"><i>제6관</i>별과 모닥불 사이</p>
-              <h3 class="exs-sl-t">삼천 년 전 밤바람과<br>모닥불이 건네는 말</h3>
-              <p class="exs-sl-s">다섯 갈래 3D 성서 시간 여행과 예순여섯 권 두루마리 서가를 고요한 밤바람 소리 속에 거닐어 보세요.</p>
-              <a class="exs-sl-go" href="bible/index.html">여정 떠나기</a>
+              <h3 class="exs-sl-t">그림으로 읽는<br>성경 다섯 장면</h3>
+              <p class="exs-sl-s">아브라함의 장막을 찾아온 세 사람은 어디에 서 있나요? 그림을 보고 창세기 18장을 함께 읽어 보세요.</p>
+              <a class="exs-sl-go" href="bible/index.html">다섯 장면 보기</a>
             </div>
-            <span class="exs-sl-tag">5대 성경 여정 · 66권 전권 서가</span>
+            <span class="exs-sl-tag">그림 감상 · 성경 읽기</span>
           </article>
 
         </div>

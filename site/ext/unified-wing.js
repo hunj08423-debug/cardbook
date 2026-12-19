@@ -76,7 +76,7 @@
           <div class="uw-head-copy">
             <p class="uw-eyebrow">INTERACTIVE EXHIBITIONS &amp; VISUAL MONOGRAPHS · 아홉 가지 특별 전시관</p>
             <h2 class="uw-title" id="uwHomeTitle">손끝으로 원리를 깨우고, 밤하늘 아래 머무는 시간</h2>
-            <p class="uw-sub">삼천 년 전 성서의 밤바람과 시나이 광야의 은하수부터, 3초 만에 공간 원리가 읽히는 직관 그림책 도해와 스무 가지 고대·근대 자연과학 물리 실험실까지 이 자리에서 바로 펼쳐 보세요.</p>
+            <p class="uw-sub">그림으로 읽는 성경, 시나이 광야의 밤하늘, 과학 실험과 도해를 한곳에 모았어요.</p>
           </div>
           <nav class="uw-head-pills" aria-label="특별 전시 빠른 이동">
             <a class="uw-qpill" href="bible/index.html">별과 모닥불 사이</a>
@@ -93,13 +93,13 @@
               <img src="bible/assets/art/lobby_desert.jpg" alt="" loading="lazy" decoding="async">
             </div>
             <div class="uw-hero-shade"></div>
-            <p class="uw-hero-kicker">AMBIENT BIBLE JOURNEY · 3D 성서 풍경 &amp; 66권 두루마리 서가</p>
-            <h3 class="uw-hero-t"><a href="bible/index.html">『별과 모닥불 사이』 — 밤바람과 모닥불이 건네는 이야기</a></h3>
-            <p class="uw-hero-desc">마므레 상수리나무 그늘, 베들레헴 황금 보리밭, 광야의 별밤, 양치기 언덕의 불씨, 새벽 갈릴리 호숫가까지 다섯 갈래 성서 시간 여행과 전권 서가를 거닐어 보세요.</p>
+            <p class="uw-hero-kicker">그림으로 읽는 성경 다섯 장면</p>
+            <h3 class="uw-hero-t"><a href="bible/index.html">별과 모닥불 사이</a></h3>
+            <p class="uw-hero-desc">마므레의 상수리나무 그늘에서 갈릴리 호숫가까지, 그림 한 점을 고르고 성경 본문과 비교해 보세요.</p>
             <div class="uw-hero-actions">
-              <a class="uw-btn-primary" href="bible/index.html">성경 시간 여행 열기 →</a>
-              <a class="uw-btn-ghost" href="bible/index.html#/GEN/18">창세기 마므레</a>
-              <a class="uw-btn-ghost" href="bible/index.html#/JHN/21">요한복음 갈릴리</a>
+              <a class="uw-btn-primary" href="bible/index.html">다섯 장면 보기 →</a>
+              <a class="uw-btn-ghost" href="exhibit/mamre.html">마므레 상수리나무</a>
+              <a class="uw-btn-ghost" href="exhibit/quiet.html?scene=john-21">갈릴리 호숫가</a>
             </div>
           </article>
 

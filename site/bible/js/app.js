@@ -411,48 +411,88 @@ function openDrawer(kicker, title, htmlContent) {
 
 function closeDrawer() {
   $("#frostedDrawer").hidden = true;
-  $("#openCanonDrawerBtn")?.setAttribute("aria-expanded", "false");
+  if ($("#canonFinder").open) $("#canonFinder").close();
 }
 
-function openCanonDrawer() {
-  const books = (state.canon && state.canon.books) || [];
-  const landscapes = (state.canon && state.canon.landscapes) || [];
-
-  const renderList = (q = "") => {
-    const query = q.trim().toLowerCase();
-    return landscapes
-      .map((ls) => {
-        const group = books.filter(
-          (b) =>
-            b.landscape === ls.id &&
-            (!query || `${b.ko} ${b.koCatholic} ${b.en} ${b.code}`.toLowerCase().includes(query))
-        );
-        if (!group.length) return "";
-        return `
-          <div class="drawer-section">
-            <h3>${esc(ls.title)}</h3>
-            <div class="canon-book-grid">
-              ${group.map((b) => `
-                <a class="canon-book-item" href="#book/${esc(b.code)}/1" data-close-drawer="1">
-                  <strong>${esc(b.ko)}</strong>
-                  <small>${b.chapters}${esc(b.unit)}</small>
-                </a>`).join("")}
-            </div>
-          </div>`;
-      })
-      .join("");
+// 성경 찾아보기는 첫 화면에서만 열어요. 검색은 선택한 탭과 관계없이 모든 책에서 찾아요.
+function setupCanonFinder() {
+  const trigger = $("#openCanonDrawerBtn");
+  const dialog = $("#canonFinder");
+  const field = $("#drawerCanonSearch");
+  const list = $("#drawerCanonBody");
+  const tabs = [...dialog.querySelectorAll("[data-canon]")];
+  const books = state.canon.books;
+  const names = {OT: "구약", NT: "신약", DC: "제2경전"};
+  const groups = {
+    OT: [["모세오경","GEN"],["역사서","JOS"],["시가서","JOB"],["대예언서","ISA"],["소예언서","HOS"]],
+    NT: [["복음서와 사도행전","MAT"],["바울 서신","ROM"],["히브리서와 공동 서신","HEB"],["요한계시록","REV"]],
+    DC: [["제2경전","TOB"]]
   };
-
-  openDrawer(
-    "구약 39권 · 신약 27권 · 제2경전 7권",
-    "성경 전권 서가",
-    `<input type="search" class="canon-search-field" id="drawerCanonSearch" placeholder="책 이름으로 찾기 (예: 창세기, 시편, 고린도후서, 요한복음)">
-     <div id="drawerCanonBody">${renderList("")}</div>`
-  );
-  $("#openCanonDrawerBtn")?.setAttribute("aria-expanded", "true");
-
-  $("#drawerCanonSearch")?.addEventListener("input", (e) => {
-    $("#drawerCanonBody").innerHTML = renderList(e.target.value);
+  const normalize = s => (s || "").toLowerCase().replace(/\s+/g,"");
+  let active = "OT";
+  function render() {
+    const query = normalize(field.value);
+    let total = 0;
+    let html = "";
+    for (const tab of tabs) {
+      const id = tab.dataset.canon;
+      tab.setAttribute("aria-pressed", String(!query && id === active));
+      if (!query && id !== active) continue;
+      const part = books.filter(b => b.testament === id);
+      let group;
+      const sections = [];
+      for (const b of part) {
+        const first = groups[id].find(([,code]) => code === b.code);
+        if (first || !group) {
+          group = { title: first ? first[0] : names[id], links: [] };
+          sections.push(group);
+        }
+        if (query && ![b.ko,b.koCatholic,b.en,b.code].some(v => normalize(v).includes(query))) continue;
+        total++;
+        const label = b.ko + ", 총 " + b.chapters + b.unit + (id === "DC" ? ", 본문 안내" : ", 1" + b.unit + "부터 읽기");
+        group.links.push('<a href="#book/' + esc(b.code) + '/1" aria-label="' + esc(label) + '"><span>' + esc(b.ko) +
+          '</span><small>' + b.chapters + esc(b.unit) + '</small></a>');
+      }
+      if (id === "DC" && sections.some(s => s.links.length)) {
+        html += '<p class="canon-info">제2경전은 한국천주교주교회의 성경에서 읽을 수 있어요.</p>';
+      }
+      for (const section of sections) {
+        if (!section.links.length) continue;
+        const title = (query && id !== "DC" ? names[id] + " · " : "") + section.title;
+        html += '<section><h3>' + esc(title) + '</h3><div class="canon-list">' + section.links.join("") + '</div></section>';
+      }
+    }
+    list.innerHTML = html || '<p class="canon-empty">일치하는 책이 없어요. 책 이름을 짧게 입력해 보세요.</p>';
+    list.scrollTop = 0;
+    $("#canonStatus").textContent = query ? "검색 결과 " + total + "권" : names[active] + " " + total + "권";
+  }
+  trigger.addEventListener("click", () => {
+    closeDrawer();
+    field.value = "";
+    render();
+    dialog.showModal();
+    trigger.setAttribute("aria-expanded","true");
+  });
+  dialog.addEventListener("close", () => trigger.setAttribute("aria-expanded","false"));
+  $("#closeCanon").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => {
+    if (e.target.closest(".canon-list a")) dialog.close();
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    }
+  });
+  field.addEventListener("input", render);
+  field.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing && list.querySelectorAll("a").length === 1) {
+      e.preventDefault();
+      list.querySelector("a").click();
+    }
+  });
+  for (const tab of tabs) tab.addEventListener("click", () => {
+    active = tab.dataset.canon;
+    field.value = "";
+    render();
   });
 }
 
@@ -492,6 +532,7 @@ async function enterLobby() {
   closeDrawer();
   $("#sceneLocationHint").textContent = "";
   $("#lobbyStage").hidden = false;
+  $("#openCanonDrawerBtn").hidden = false;
   $("#journeyStage").hidden = true;
   $("#scrollStage").hidden = true;
 
@@ -671,6 +712,7 @@ async function enterJourney(journeyId) {
 
   $("#sceneLocationHint").textContent = cfg.locationHint;
   $("#lobbyStage").hidden = true;
+  $("#openCanonDrawerBtn").hidden = true;
   $("#journeyStage").hidden = false;
   $("#scrollStage").hidden = true;
 
@@ -723,6 +765,7 @@ async function enterChapterScroll(bookCode, chapterNum, targetPassage = null) {
   closeDrawer();
 
   $("#lobbyStage").hidden = true;
+  $("#openCanonDrawerBtn").hidden = true;
   $("#journeyStage").hidden = true;
   $("#scrollStage").hidden = false;
   $("#inlineChapterGrid").hidden = true;
@@ -955,17 +998,11 @@ async function init() {
   audioBtn.addEventListener("click", async () => {
     const on = await audio.toggle();
     audioBtn.setAttribute("aria-pressed", String(on));
-    $("#audioToggleLabel").textContent = on ? "현장 바람과 장작불 흐르는 중" : "밤바람과 장작불 소리 켜기";
+    $("#audioToggleLabel").textContent = on ? "배경음 끄기" : "배경음 켜기";
   });
 
-  // 전권 서가 드로어
-  $("#openCanonDrawerBtn").addEventListener("click", () => {
-    if (!$("#frostedDrawer").hidden && $("#drawerTitle").textContent === "성경 전권 서가") {
-      closeDrawer();
-    } else {
-      openCanonDrawer();
-    }
-  });
+  setupCanonFinder();
+
   $("#closeDrawerBtn").addEventListener("click", closeDrawer);
 
   // 마우스·터치 3D 패럴랙스 & 보리밭 손끝 바람결 & 별밤 360° 드래그
@@ -973,7 +1010,7 @@ async function init() {
   let lastX = 0;
   let lastY = 0;
   window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".frosted-drawer, .scroll-sheet, button, a, input")) return;
+    if (e.target.closest("#canonFinder, .frosted-drawer, .scroll-sheet, button, a, input")) return;
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -1002,7 +1039,7 @@ async function init() {
   window.addEventListener(
     "wheel",
     (e) => {
-      if (e.target.closest(".frosted-drawer, .scroll-reading-body, .inline-chapter-grid, .lantern-portals")) return;
+      if (e.target.closest("#canonFinder, .frosted-drawer, .scroll-reading-body, .inline-chapter-grid, .lantern-portals")) return;
       if (state.activeView !== "journey") return;
       e.preventDefault();
       const now = performance.now();
