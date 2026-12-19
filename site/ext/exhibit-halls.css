@@ -275,7 +275,7 @@ a.xh-media:not([data-zoom]):hover img { transform: scale(1.03); }
 }
 .xh-media.has-clip .xh-face, .xh-card[data-id="steno"] .xh-face { display: block; }
 /* 원본 세로 초상의 얼굴 부분만 원 안에 맞춰요. */
-.xh-card[data-id="steno"] .xh-face img { width: 175%; height: auto; inset: -24% auto auto -33%; }
+.xh-card[data-id="steno"] .xh-face img { max-width: none; width: 175%; height: auto; inset: -24% auto auto -33%; }
 
 .xh-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1 1 auto; }
 .xh-card.is-compact .xh-body { padding: 10px 12px 12px; }

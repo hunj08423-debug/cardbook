@@ -3784,7 +3784,7 @@
       .then(data => new Promise((resolve, reject) => {
         window.EXHIBIT_DATA = data;
         const css = document.createElement('link');
-        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=8';
+        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=9';
         document.head.appendChild(css);
         const s = document.createElement('script');
         s.src = 'ext/exhibit-halls.js?v=20261219.4';
