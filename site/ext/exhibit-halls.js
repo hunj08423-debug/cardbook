@@ -112,7 +112,7 @@
   function scenesHTML(list) {
     return `<ul class="xh-scenes" aria-label="다섯 장면">${list.map(s => `
       <li><a class="xh-scene" href="${esc(s.href)}">
-        ${mediaHTML({ img: s.img, alt: s.alt, clip: s.clip }, '', true)}
+        ${mediaHTML({ img: s.img, alt: s.alt, fit: "contain", clip: s.clip }, '', true)}
         <span class="xh-scene-t">${esc(s.t)}</span>
         <span class="xh-scene-r">${esc(s.ref)}</span>
       </a></li>`).join('')}
@@ -124,6 +124,9 @@
     const title = it.href ? `<a href="${esc(it.href)}">${esc(it.title)}</a>` : esc(it.title);
     const links = [];
     if (it.href && it.go) links.push(`<a class="xh-go" href="${esc(it.href)}">${esc(it.go)} <span aria-hidden="true">→</span></a>`);
+    // 2026-12-19 지훈 님 요청 · 실물 사진의 출처와 사용 조건은 전시 안의 사진으로 연결.
+    if (it.photoBy) links.push('<a class="xh-try" href="' + esc(it.href) + '#photos">사진 · ' + esc(it.photoBy) + '</a>');
+    if (it.films) links.push('<a class="xh-try" href="' + esc(it.href) + '#film">AI 상상 영상 ' + it.films + '편</a>');
     if (it.tryHref) links.push(`<a class="xh-try" href="${esc(it.tryHref)}">${esc(it.tryLabel || '직접 해 보기')}</a>`);
     const cls = 'xh-card' + (opt.compact ? ' is-compact' : '') + (it.wide ? ' is-wide' : '');
     return `<article class="${cls}" data-id="${esc(it.id || '')}">
@@ -207,8 +210,8 @@
       groupHTML('열린 서재') +
       `<div class="xh-grid">${hubPick(PEOPLE_OPEN, 'open').map(it => cardHTML(it)).join('')}</div>` +
       // '미리 해 보기' 실험이 남아 있을 때만 안내 글을 붙여요 (2026-12-06, 케플러·카시니·보일 서재를 열면서)
-      groupHTML('곧 열릴 서재', PEOPLE_SOON.some(it => it.tryHref) ? '‘미리 해 보기’ 실험은 화면 속 설명이 아직 어려워요.' : '') +
-      `<div class="xh-grid is-compact">${hubPick(PEOPLE_SOON, 'soon').map(it => cardHTML(it, { compact: true, badge: '준비 중' })).join('')}</div>` +
+      (!PEOPLE_SOON.length ? '' : groupHTML('곧 열릴 서재', PEOPLE_SOON.some(it => it.tryHref) ? '‘미리 해 보기’ 실험은 화면 속 설명이 아직 어려워요.' : '') +
+        `<div class="xh-grid is-compact">${hubPick(PEOPLE_SOON, 'soon').map(it => cardHTML(it, { compact: true, badge: '준비 중' })).join('')}</div>`) +
       moreHTML('people', '사람관'));
 
     const arch = hallHTML('arch', '고고과학관', '성경 속 물건은 어떻게 움직였을까',

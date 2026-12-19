@@ -1,6 +1,6 @@
 {
   "about": "특집 전시(사람관·고고과학관·쉼관)의 카드 목록이에요. 카드를 고치거나 더할 때는 이 파일 한 곳만 고치면 돼요. ext/exhibit-halls.js 가 이 파일을 읽어서 카드를 그려요.",
-  "updated": "2026-12-06",
+  "updated": "2026-12-19",
   "fields": {
     "id": "카드 이름표 (영문, 겹치면 안 돼요)",
     "hall": "관: people 사람관 · arch 고고과학관 · rest 쉼관",
@@ -17,16 +17,18 @@
     "hubLimit": "첫 화면에 묶음마다 보일 개수 (나머지는 전체 보기 exhibits.html 에서 봐요)"
   },
   "hubLimit": {
-    "open": 6,
+    "open": 7,
     "soon": 3,
     "labs": 6,
     "scenes": 6,
     "rest": 6
   },
   "notes": [
+    "2026-12-19 · 스테노 서재 개관, 고고과학관 세 전시의 AI 상상 영상 수(films)와 바로가기.",
+    "2026-12-19 지훈 님 요청 · 저수조·세겔·파피루스 실물 사진과 출처(photoBy), 쉼관 전체 그림 읽기 연결.",
     "사람관: 르메트르는 ‘논란 소지가 조금이라도 있으면 뺀다’는 원칙(DRAFTS_HANDOFF.md)에 따라 넣지 않았어요.",
     "고고과학관 장면과 그림: 영상은 준비된 것만 카드로 나와요. always 는 영상 없이 늘 보여요.",
-    "사람관 카드와 장면·쉼관 카드의 출처(sources)는 아직 비어 있어요. 차례로 채울 거예요.",
+    "일부 사람관·장면·쉼관 카드의 출처(sources)는 아직 비어 있어요. 차례로 채울 거예요.",
     "첫 화면에는 묶음마다 hubLimit 개수만 보여요. 나머지 카드는 ‘전체 보기’(exhibits.html)에 성경 순서로 모두 나와요."
   ],
   "items": [
@@ -205,23 +207,43 @@
     {
       "id": "steno",
       "hall": "people",
-      "group": "soon",
-      "status": "준비 중",
+      "group": "open",
+      "status": "열림",
       "review": "전문가 검수 전",
       "kind": [
         "서재"
       ],
       "era": "1638–1686",
-      "place": "덴마크",
+      "place": "덴마크 코펜하겐 · 이탈리아 피렌체",
       "bible": [],
-      "sources": [],
+      "sources": [
+        {
+          "name": "NASA · 스테노와 지층",
+          "url": "https://science.nasa.gov/earth/earth-observatory/nicolaus-steno/"
+        },
+        {
+          "name": "해부학자 스테노의 생애와 연구",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12602730/"
+        },
+        {
+          "name": "오클라호마 대학교 · 상어 해부 기록",
+          "url": "https://galileo.ou.edu/exhibits/dissection-head-shark.html"
+        },
+        {
+          "name": "독일 인명사전 · 생애와 신앙",
+          "url": "https://www.deutsche-biographie.de/gnd118617737.html"
+        }
+      ],
       "title": "니콜라스 스테노",
       "meta": "1638–1686 · 덴마크",
-      "img": "diagrams/sci2-steno_diagram.svg",
+      "img": "assets/study/steno-portrait.jpg",
       "fit": "contain",
-      "alt": "산꼭대기 지층 속 상어 이빨 화석 그림",
-      "what": "‘혀 돌’이라 불리던 돌이 상어 이빨 화석이라는 것을 밝히고, 땅이 아래부터 층층이 쌓인다는 것을 알아냈어요.",
-      "story": "이름난 과학자였다가 신부가 되고, 주교가 되었어요."
+      "alt": "니콜라스 스테노의 초상",
+      "what": "바위 속에서 찾은 ‘혀돌’과 상어 이빨은 어디가 닮았을까요? 해부 그림과 화석을 견주고 지층이 쌓인 순서를 맞혀 보세요.",
+      "story": "덴마크에서 태어나 이탈리아에서 해부학을 연구했고, 훗날 가톨릭 사제와 주교가 되었어요.",
+      "hub": 7,
+      "href": "study/steno.html",
+      "go": "서재 펼쳐 읽기"
     },
     {
       "id": "siloam",
@@ -521,10 +543,13 @@
       ],
       "title": "세겔 분동과 저울",
       "meta": "기원전 8세기 무렵 · 유다",
-      "img": "lab-04.webp",
-      "alt": "양팔 저울 실험 화면",
+      "img": "m/media/shekel-05.jpg",
+      "alt": "이스라엘 박물관의 유다 분동들",
+      "fit": "contain",
+      "photoBy": "Chamberi · CC BY-SA 3.0",
+      "films": 2,
       "href": "exhibit/shekel-scale.html",
-      "go": "그림으로 먼저 보기",
+      "go": "그림과 사진 보기",
       "tryHref": "science-labs/lab_04.html",
       "tryLabel": "직접 해 보기 · 시뮬레이터",
       "what": "‘세겔’은 돈 이름이기 전에 무게 이름이었어요. 돌로 만든 분동을 저울에 달아 은의 무게를 쟀어요.",
@@ -695,14 +720,17 @@
         }
       ],
       "title": "빗물 저수조",
-      "meta": "1세기 · 예루살렘",
-      "img": "lab-06.webp",
-      "alt": "바위 구덩이에 빗물이 차는 실험 화면",
+      "meta": "예루살렘의 물 저장법 · 사진은 브엘세바와 마사다",
+      "img": "m/media/cistern-06.jpg",
+      "alt": "브엘세바에서 물을 길으러 온 사람들",
+      "fit": "contain",
+      "photoBy": "매트슨 사진 모음 · 미국 의회도서관 · 퍼블릭 도메인",
+      "films": 1,
       "href": "exhibit/cistern.html",
-      "go": "그림으로 먼저 보기",
+      "go": "그림과 사진 보기",
       "tryHref": "science-labs/lab_06.html",
       "tryLabel": "직접 해 보기 · 시뮬레이터",
-      "what": "비가 겨울에만 오는 땅이라, 바위를 파서 만든 구덩이에 빗물을 모아 한 해를 버텼어요.",
+      "what": "비가 주로 겨울에 내려서, 바위를 파 만든 저수조에 빗물을 모아 여름을 났어요.",
       "story": "예레미야는 생수의 샘을 버리고 물이 새는 웅덩이를 판 백성을 꾸짖었어요.",
       "ref": "예레미야 2:13"
     },
@@ -967,10 +995,13 @@
       ],
       "title": "파피루스와 양피지",
       "meta": "이집트와 페르가몬",
-      "img": "lab-10.webp",
-      "alt": "파피루스와 양피지를 견주는 실험 화면",
+      "img": "m/media/papyrus-07.jpg",
+      "alt": "파피루스 사본 P46의 고린도후서 한 면",
+      "fit": "contain",
+      "photoBy": "미시간 대학교 · P.Mich.inv. 6238 · 퍼블릭 도메인",
+      "films": 1,
       "href": "exhibit/papyrus-parchment.html",
-      "go": "그림으로 먼저 보기",
+      "go": "그림과 사진 보기",
       "tryHref": "science-labs/lab_10.html",
       "tryLabel": "직접 해 보기 · 시뮬레이터",
       "what": "물가 풀의 줄기 속살을 엇갈려 붙인 파피루스, 짐승 가죽을 펴서 말린 양피지. 성경은 이 두 가지에 적혔어요.",
@@ -1807,8 +1838,8 @@
       "meta": "성경 다섯 장면 · 66권 서가",
       "wide": true,
       "href": "bible/",
-      "go": "여정 시작하기",
-      "what": "성경 다섯 장면 속을 천천히 걸어요. 바람 소리, 모닥불, 새벽 호숫가. 66권 성경 서가도 있어요.",
+      "go": "다섯 장면과 서가 보기",
+      "what": "그림을 한눈에 보고, 그 아래에서 짧은 말씀과 질문을 읽어요. 66권 성경 서가도 있어요.",
       "scenes": [
         {
           "t": "마므레 상수리나무",
@@ -1831,7 +1862,7 @@
           "img": "ruth.webp",
           "alt": "밀레, 이삭 줍는 여인들",
           "clip": "veo-02",
-          "href": "bible/#journey/ruth-1-2",
+          "href": "exhibit/quiet.html?scene=ruth-1-2",
           "bible": [
             {
               "book": "rut",
@@ -1847,7 +1878,7 @@
           "img": "night-sky.webp",
           "alt": "헨리 오사와 태너, 베다니로 가는 길",
           "clip": "veo-03",
-          "href": "bible/#journey/night-sky",
+          "href": "exhibit/quiet.html?scene=night-sky",
           "bible": [
             {
               "book": "psa",
@@ -1867,7 +1898,7 @@
           "img": "shepherds.webp",
           "alt": "헨리 오사와 태너, 목자들에게 나타난 천사들",
           "clip": "veo-04",
-          "href": "bible/#journey/luke-1-2",
+          "href": "exhibit/quiet.html?scene=luke-1-2",
           "bible": [
             {
               "book": "luk",
@@ -1882,7 +1913,7 @@
           "img": "galilee.webp",
           "alt": "헨리 오사와 태너, 물 위의 그리스도를 본 제자들",
           "clip": "veo-05",
-          "href": "bible/#journey/john-21",
+          "href": "exhibit/quiet.html?scene=john-21",
           "bible": [
             {
               "book": "jhn",

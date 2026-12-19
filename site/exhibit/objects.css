@@ -1,0 +1,17 @@
+/* 2026-12-19 지훈 님 요청 · 모바일에만 있던 실물 사진을 전시 그림과 함께 살펴보도록 연결. */
+.object-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin:18px 0}
+.object-pair figure{margin:0;min-width:0}
+.object-pair figure>a{display:block;background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:7px}
+.object-pair img{display:block;object-fit:contain;width:100%;height:clamp(245px,43vw,410px)}
+.object-pair figcaption{margin-top:10px;font-size:15px;line-height:1.65}
+.object-pair small,.mobile-scene{display:block;margin-top:6px;font:14px/1.55 var(--sans);color:var(--ink2);overflow-wrap:anywhere}
+.object-pair a,.mobile-scene a{text-underline-offset:3px}
+.mobile-scene a{font-weight:600;color:var(--gold-lo)}
+@media(max-width:560px){.object-pair{grid-template-columns:1fr}.object-pair img{height:auto;max-height:64svh}}
+#film{scroll-margin-top:5rem}
+.obj-film{display:grid;grid-template-columns:minmax(160px,35%) 1fr;align-items:center;gap:22px;margin:18px 0;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--leaf)}
+.obj-film video{display:block;width:100%;max-height:61vh;aspect-ratio:9/16;object-fit:contain;border-radius:7px;background:#141210}
+.obj-film figcaption{min-width:0;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.obj-film strong{display:block;font-size:1.14em;margin:.5rem 0}
+.obj-film small{display:block;font:14px/1.6 var(--sans);color:var(--ink2)}
+@media(max-width:540px){.obj-film{grid-template-columns:1fr;gap:10px}.obj-film video{width:min(100%,34vh);margin:auto}}

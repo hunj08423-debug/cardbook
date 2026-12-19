@@ -24,13 +24,14 @@ const esc = (s) =>
    - vcs     : 「그림으로 읽는 성경」(VCS) 링크 — VCS 허락 전까지 쓰지 않아요
    - journeys: 예전 다섯 여정 쪽 — 새 장면 쪽(exhibit/)이나 성경 본문으로 바로 보내요 */
 const HOLD = { docents: true, lexicon: true, vcs: true, journeys: true };
+// 2026-12-19 지훈 님 요청 · 구 주소도 그림을 먼저 열고 장 본문으로 이어지게 한다. 보류한 해설은 계속 숨긴다.
 const JOURNEY_FORWARD = {
   "gen-18": "../exhibit/mamre.html",
-  "ruth-1-2": "#book/RUT/1",
-  "night-sky": "#book/PSA/8",
-  "luke-1-2": "#book/LUK/2",
-  "john-21": "#book/JHN/21",
-  "galilee": "#book/JHN/21"
+  "ruth-1-2": "../exhibit/quiet.html?scene=ruth-1-2",
+  "night-sky": "../exhibit/quiet.html?scene=night-sky",
+  "luke-1-2": "../exhibit/quiet.html?scene=luke-1-2",
+  "john-21": "../exhibit/quiet.html?scene=john-21",
+  "galilee": "../exhibit/quiet.html?scene=john-21"
 };
 
 /* -------------------- 5대 대표 여정의 시네마 2줄 자막 & 공간 손끝 동작 정의 -------------------- */
@@ -806,7 +807,7 @@ function paintScrollSheet() {
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" class="glass-pill compact" data-scroll-tab="story" aria-pressed="${String(state.scrollTab === "story")}">수제 이야기</button>
         <button type="button" class="glass-pill compact" data-scroll-tab="verses" aria-pressed="${String(state.scrollTab === "verses")}">원문 두루마리 (1–${chObj.verseCount}절)</button>
-        ${matchingJourney ? `<a class="glass-pill compact" href="#journey/${matchingJourney[0]}" style="text-decoration:none">✦ 풀스크린 공간 여정으로 걷기</a>` : ""}
+        ${matchingJourney ? `<a class="glass-pill compact" href="#journey/${matchingJourney[0]}" style="text-decoration:none">✦ 그림과 함께 읽기</a>` : ""}
       </div>
       ${state.scrollTab === "verses" ? `<button type="button" class="glass-pill compact" id="toggleWebBtn" aria-pressed="${String(state.showWebEn)}">영문 WEB ${state.showWebEn ? "켜짐" : "꺼짐"}</button>` : ""}`;
   } else {
