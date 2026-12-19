@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>그림 앞의 말씀 · 쉼관</title>
+<link rel="icon" href="../icon.svg">
+<script src="../review-notice.js?v=1" defer data-review-notice></script>
+<!-- 2026-12-19 지훈 님 요청 · 보류된 여정의 글을 열지 않고 그림 전체와 개역한글 본문을 따로 읽는다. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a20;color:#efe9db;font:16px/1.72 "Malgun Gothic",sans-serif;word-break:keep-all}
+header,main{width:min(1120px,94%);margin:auto}
+header,nav,.links,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
+a{color:inherit;text-underline-offset:.3em}
+a:hover{color:#f6d193}
+a:focus-visible{outline:3px solid #edc080;outline-offset:4px}
+header{padding:16px 0;font-size:14px;color:#c8c4bb}
+header a,nav a{text-decoration:none;padding:5px 0}
+header span,.ref{color:#e4c58d}
+main{padding-bottom:52px}
+figure{margin:0}
+figure>a{display:block}
+img{width:100%;height:auto;max-height:62vh;max-height:62svh;object-fit:contain;display:block}
+figcaption{padding:12px 0;color:#b6b8b9;font-size:13px}
+article{width:min(680px,95%);margin:22px auto 38px}
+h1,blockquote{font-family:"Gowun Batang","Batang",serif;font-weight:400}
+h1{font-size:clamp(22px,4vw,29px);line-height:1.45;margin:22px 0 8px}
+blockquote{margin:9px 0 16px;font-size:clamp(20px,3vw,25px);line-height:1.76}
+.ref,.links{font-size:14px}
+p{margin:0;color:#c6cbcd}
+.links{justify-content:flex-start;margin-top:20px}
+nav{border-top:1px solid #3b4145;padding:15px 0 0;font-size:14px;color:#c5c8ca}
+nav a[aria-current]{color:#efd197;border-bottom:2px solid}
+@media(max-width:570px){figcaption{gap:2px 10px}article{margin-top:12px}nav{justify-content:flex-start;gap:12px 20px}}
+</style></head>
+<body>
+<header><a href="../index.html#hub">← 쉼관</a><span>별과 모닥불 사이</span><a href="../bible/#home">66권 서가 →</a></header>
+<main>
+<figure><a id="full" target="_blank" rel="noopener" aria-label="저장된 크기로 그림 열기"><img id="painting" alt=""></a>
+<figcaption><span id="artist"></span><a id="source" target="_blank" rel="noopener">작품 출처 · 위키미디어 공용 ↗</a></figcaption></figure>
+<article>
+<div class="ref"><span id="ref"></span>　·　개역한글</div>
+<blockquote id="passage"></blockquote>
+<h1 id="question"></h1><p id="look"></p>
+<div class="links"><a id="read">본문 이어 읽기 →</a><a id="related" hidden></a></div>
+</article>
+<nav id="chapters" aria-label="쉼관 다섯 장면"><a href="mamre.html">마므레 상수리나무</a></nav>
+<noscript><a href="../bible/">성경 서가로 돌아가기</a></noscript>
+<p class="ref">전문가 검토 전　<a href="mailto:askjihun@gmail.com?subject=쉼관%20그림과%20말씀">틀린 곳·의견 보내기</a></p>
+</main>
+<script>
+// 2026-12-19 지훈 님 요청. 본문은 bible/data/books의 해당 절을 그대로 옮겼고 그림과 본문의 차이는 질문 아래에 밝힌다.
+const scenes=[{"id":"ruth-1-2","name":"베들레헴 보리밭","painting":"밀레, 이삭 줍는 여인들","src":"../bible/assets/art/ruth_harvest.jpg","ref":"룻기 2장 3절","text":"룻이 가서 베는 자를 따라 밭에서 이삭을 줍는데 우연히 엘리멜렉의 친족 보아스에게 속한 밭에 이르렀더라","passage":"../bible/#book/RUT/2/3","source":"https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Des_glaneuses.jpg"},{"id":"night-sky","name":"광야의 별밤","painting":"헨리 오사와 태너, 베다니로 가는 길","src":"../bible/assets/art/night_sky_tanner.jpg","ref":"시편 8편 3–4절","text":"주의 손가락으로 만드신 주의 하늘과 주의 베풀어 두신 달과 별들을 내가 보오니 사람이 무엇이관대 주께서 저를 권고하시나이까","passage":"../bible/#book/PSA/8/3","source":"https://commons.wikimedia.org/wiki/File:Christ_and_his_disciples_on_the_road_to_Bethany,_by_Henry_Ossawa_Tanner.jpg"},{"id":"luke-1-2","name":"양치기 언덕","painting":"헨리 오사와 태너, 목자들에게 나타난 천사들","src":"../bible/assets/art/luke_shepherds.jpg","ref":"누가복음 2장 8–9절","text":"그 지경에 목자들이 밖에서 밤에 자기 양떼를 지키더니 주의 사자가 곁에 서고 주의 영광이 저희를 두루 비취매 크게 무서워하는지라","passage":"../bible/#book/LUK/2/8","source":"https://commons.wikimedia.org/wiki/File:Angels_Appearing_before_the_Shepherds,_Henry_Ossawa_Tanner.png"},{"id":"john-21","name":"갈릴리 새벽","painting":"헨리 오사와 태너, 물 위의 그리스도를 본 제자들","src":"../bible/assets/art/galilee_dawn.jpg","ref":"요한복음 21장 4절","text":"날이 새어갈 때에 예수께서 바닷가에 서셨으나 제자들이 예수신 줄 알지 못하는지라","passage":"../bible/#book/JHN/21/4","source":"https://commons.wikimedia.org/wiki/File:The_Disciples_See_Christ_Walking_on_the_Water,_by_Henry_Ossawa_Tanner.jpg"}];
+const notes=[
+ ["이삭을 줍는 손은 어디쯤에 있나요?","밀레가 그린 프랑스의 농촌 풍경이에요. 앞에서 몸을 굽힌 세 사람과 멀리 쌓인 곡식 더미를 번갈아 보고, 룻이 일꾼들의 뒤를 따라간 까닭을 생각해 보세요.","룻기 1장부터 읽기","RUT/1"],
+ ["시인은 달과 별을 보다가 왜 사람을 떠올렸을까요?","태너의 그림 속 사람들은 베다니로 가는 길에 있어요. 시편과 함께 감상할 그림으로 골랐어요. 넓은 하늘에서 길 위의 작은 사람들로 시선을 옮겨 보세요.","시편 19편 함께 읽기","PSA/19"],
+ ["밤에 양을 지키던 목자들은 무엇을 두려워했을까요?","그림에서 가장 밝은 곳과 목자들이 있는 곳을 번갈아 보세요. 이어지는 말씀에서 천사가 처음 건넨 말은 무엇인가요?"],
+ ["날이 샐 무렵 예수님은 어디에 계셨을까요?","태너가 그린 것은 예수님이 물 위를 걸으시는 장면이에요. 방금 읽은 요한복음 21장에서는 예수님이 물가에 서 계세요. 요한복음 6장과 나란히 읽어 보세요.","물 위를 걷는 장면 · 요한복음 6장","JHN/6/19"]
+];
+const chosen=new URLSearchParams(location.search).get('scene');
+const current=scenes.find(s=>s.id===chosen)||scenes[0], note=notes[scenes.indexOf(current)];
+const el=id=>document.getElementById(id);
+document.title=current.name+' · 그림 앞의 말씀 · 쉼관';
+el('full').href=current.src;el('painting').alt=current.painting;el('painting').src=current.src;
+el('artist').textContent=current.painting;el('source').href=current.source;
+el('ref').textContent=current.ref;el('passage').textContent=current.text;
+el('question').textContent=note[0];el('look').textContent=note[1];el('read').href=current.passage;
+if(note[2]){el('related').textContent=note[2];el('related').href='../bible/#book/'+note[3];el('related').hidden=false;}
+for(const s of scenes){
+ const a=document.createElement('a');a.textContent=s.name;a.href='quiet.html?scene='+s.id;
+ if(s===current)a.setAttribute('aria-current','page');el('chapters').append(a);
+}
+</script></body></html>
