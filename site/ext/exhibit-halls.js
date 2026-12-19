@@ -4,7 +4,7 @@
  * 둘러보기(#hub) 전시 화면에서 주소에 ?hall=new 를 붙였을 때만 나와요.
  * ?hall=old 로 돌아가면 예전 화면(여섯 전시관 + 아홉 전시)이 그대로 나와요.
  *
- * 영상(Veo)은 data/veo-clips.json 에 이름이 올라간 것만 나와요. 없으면 그림을 보여 줘요.
+ * 영상은 data/veo-clips.json 에 이름이 올라간 것만 나와요. 없으면 그림을 보여 줘요.
  * 영상과 AI로 그린 그림에는 언제나 작은 'AI 상상도' 표시를 붙여요 (그림을 가리지 않게 작고 옅게).
  * 영상 번호(veo-01 ~ veo-20)는 'Veo 장면' 시트의 번호와 같아요.
  * 오래 걸리는 일을 몇 초로 줄인 영상에는 fast 에 실제 걸리는 시간을 적어요. 그러면 '빨리 감은 장면' 표시가 붙어요.
@@ -32,7 +32,7 @@
   'use strict';
 
   const IMG = 'img/halls/';
-  const CLIPS_URL = 'data/veo-clips.json';
+  const CLIPS_URL = 'data/veo-clips.json?v=20261219.4';
   // 카드 목록은 data/exhibits.json 한 곳에 모아 두었어요 (2026-11-30).
   // explore-hub.js 가 이 파일보다 먼저 목록 파일을 읽어 window.EXHIBIT_DATA 에 넣어 둬요.
   // 카드를 고치거나 더할 때는 data/exhibits.json 만 고치면 돼요.
@@ -103,7 +103,7 @@
       : `<span class="xh-media-ph" aria-hidden="true"></span>`;
     const tags = (badge ? `<span class="xh-badge">${esc(badge)}</span>` : '') +
       (it.ai ? '<span class="xh-ai">AI 상상도</span>' : '') +
-      (it.face ? `<img class="xh-face" src="${esc(imgSrc(it.face))}" alt="" loading="lazy" decoding="async" width="128" height="128">` : '');
+      (it.face ? `<span class="xh-face"><img src="${esc(imgSrc(it.face))}" alt="" loading="lazy" decoding="async" width="128" height="128"></span>` : '');
     return it.href
       ? `<a class="${cls}" href="${esc(it.href)}" tabindex="-1" aria-hidden="true"${clip}>${img}${tags}</a>`
       : `<div class="${cls}"${clip}>${img}${tags}</div>`;
@@ -241,7 +241,7 @@
       ${rest}
       <footer class="xh-foot">
         <p>체험과 그림 해설 47가지는 전시관 대신, 그 이야기가 담긴 카드 안에서 만나도록 옮기는 중이에요.</p>
-        <p class="xh-foot-ai">‘AI 상상도’ 표시가 붙은 영상과 그림은 AI(구글 Veo)로 만든 상상도예요. 실제 사진이 아니에요. 영상 속 소리도 AI가 함께 만든 소리예요.</p>
+        <p class="xh-foot-ai">스테노의 서재는 ChatGPT 이미지로 만든 표지에 촛불의 움직임을 더했어요. 다른 ‘AI 상상도’ 영상은 Google Veo로 만들었어요.</p>
       </footer>
     </div>`;
   }
@@ -617,7 +617,7 @@
         const im = document.createElement('img');
         im.className = 'xh-lb-img';
         im.decoding = 'async';
-        const small = m.querySelector('img:not(.xh-face)');
+        const small = m.querySelector(':scope > img');
         im.alt = small ? small.alt : '';
         im.src = m.getAttribute('data-big');
         stage.appendChild(im);

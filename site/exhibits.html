@@ -47,7 +47,9 @@
 .thumb .ai, .thumb .fast { position: absolute; padding: 2px 7px; border-radius: 6px; font: 700 11px/1.4 var(--sans); color: #fff; background: rgba(12, 9, 6, .62); pointer-events: none; }
 .thumb .ai { right: 6px; bottom: 6px; }
 .thumb .fast { left: 6px; top: 6px; }
-.thumb .face { position: absolute; left: 6px; bottom: 6px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
+.thumb .face { position: absolute; left: 6px; bottom: 6px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; overflow: hidden; }
+.thumb[data-thumb="steno"] .face img { position: absolute; width: 175%; height: auto; top: -24%; left: -33%; }
+@media (max-width: 560px) { .thumb[data-thumb="steno"] .ai { top: 4px; bottom: auto; right: 4px; font-size: 10px; } }
 .body { min-width: 0; }
 .where { margin: 0 0 2px; font: 600 12.5px var(--sans); color: var(--gold-lo); }
 .row h3 { margin: 0; font: 700 18px/1.4 var(--serif); }
@@ -95,7 +97,7 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
   <div id="list"></div>
 
   <div class="note">
-    <p>‘AI 상상도’ 표시가 붙은 영상과 그림은 AI(구글 Veo)로 만든 상상도예요. 실제 사진이 아니에요. ‘빨리 감은 장면’은 실제보다 빠르게 보여 줘요.</p>
+    <p>스테노의 서재는 ChatGPT 이미지로 만든 표지에 촛불의 움직임을 더했어요. 다른 ‘AI 상상도’ 영상은 Google Veo로 만들었어요. ‘빨리 감은 장면’은 실제보다 빠르게 보여 줘요.</p>
     <p>이 목록은 data/exhibits.json 한 파일에서 나와요. 전시마다 전문가 검토를 기다리고 있어요.</p>
   </div>
 </main>
@@ -189,7 +191,7 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
     var inner = src
       ? '<img src="' + esc(src) + '" alt="' + esc(it.alt || '') + '" loading="lazy" decoding="async">'
       : '<span class="ph">' + (waiting(it) ? '만드는 중' : '그림 없음') + '</span>';
-    inner += (ai ? '<span class="ai">AI 상상도</span>' : '') + (it.face ? '<img class="face" src="' + esc(imgSrc(it.face)) + '" alt="" loading="lazy">' : '');
+    inner += (ai ? '<span class="ai">AI 상상도</span>' : '') + (it.face ? '<span class="face"><img src="' + esc(imgSrc(it.face)) + '" alt="" loading="lazy"></span>' : '');
     return it.href
       ? '<a class="' + cls + '" href="' + esc(it.href) + '" tabindex="-1" aria-hidden="true" data-thumb="' + esc(it.id) + '">' + inner + '</a>'
       : '<div class="' + cls + '" data-thumb="' + esc(it.id) + '">' + inner + '</div>';
@@ -292,8 +294,8 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
   window.addEventListener('hashchange', function () { if (readHash() && items.length) draw(); });
   try { if (window.matchMedia('(min-width: 561px)').matches) $('jumpbox').open = true; } catch (e) {}
   Promise.all([
-    fetch('data/exhibits.json?v=20261219.2', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    fetch('data/veo-clips.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    fetch('data/exhibits.json?v=20261219.4', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/veo-clips.json?v=20261219.4', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (res) {
     items = (res[0].items || []).slice().sort(cmp);
     clips = (res[1] && res[1].clips) || {};

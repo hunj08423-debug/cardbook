@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <title>별과 모닥불 사이</title>
-  <meta name="description" content="삼천 년 전 사막의 그늘과 새벽 호숫가, 별밤 한가운데 서서 숨을 고르는 고대 시간의 공간.">
+  <meta name="description" content="성경 속 다섯 장면을 그림으로 만나고, 그림과 성경 본문을 함께 읽어 보세요.">
   <meta name="theme-color" content="#050914">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/journey.css">
+  <link rel="stylesheet" href="css/journey.css?v=20261219.4">
   <script type="importmap">
   {
     "imports": {
@@ -23,7 +23,7 @@
 </head>
 <body>
   <!-- 여백 없는 풀스크린(100vw × 100dvh) 실시간 Three.js 2.5D 깊이·대기 WebGL 캔버스 -->
-  <canvas id="worldCanvas" aria-label="삼천 년 전 고대 풍경 입체 공간"></canvas>
+  <canvas id="worldCanvas" aria-label="성경 이야기의 배경이 되는 풍경"></canvas>
 
   <!-- 가장자리 호흡 비네트 (박스 없이 자막 가독성만 확보하는 광학 그라데이션) -->
   <div class="cinema-vignette" aria-hidden="true"></div>
@@ -40,18 +40,18 @@
       <a href="../index.html#home" class="glass-pill" id="cbReturnPill" style="text-decoration:none"><span>← 문화 카드책</span></a>
       <button type="button" class="glass-pill" id="audioToggleBtn" aria-pressed="false">
         <span class="sound-wave-dot" aria-hidden="true"></span>
-        <span id="audioToggleLabel">밤바람과 장작불 소리 켜기</span>
+        <span class="audio-short" aria-hidden="true">소리</span><span id="audioToggleLabel">배경음 켜기</span>
       </button>
-      <button type="button" class="glass-pill" id="openCanonDrawerBtn" aria-expanded="false">
-        <span>전권 서가</span>
+      <button type="button" class="glass-pill" id="openCanonDrawerBtn" aria-controls="canonFinder" aria-haspopup="dialog" aria-expanded="false" hidden>
+        <span>성경 찾아보기</span>
       </button>
     </div>
   </header>
 
-  <!-- 1) 대문(Lobby 3D World): 설명 박스 제로, 한 줄의 시적 초대와 5개의 공중 등불 입구 -->
+  <!-- 쉼관 첫 화면과 다섯 장면 -->
   <section id="lobbyStage" class="stage-overlay" aria-label="별밤 광야 입구">
     <div class="lobby-center-poem">
-      <p class="poem-whisper">잠시 불빛을 낮추면, 삼천 년 전의 밤바람과 모닥불이 말을 건넵니다</p>
+      <p class="poem-whisper">그림으로 읽는 성경 다섯 장면</p>
     </div>
 
     <!-- 2026-12-19 지훈 님 요청 · 그림 전체와 말씀을 차례로 보는 쉼관으로 연결 -->
@@ -145,7 +145,30 @@
     </div>
   </section>
 
-  <!-- 어두운 반투명 블러 서랍 (깊은 이야기 / 멈칫 노트 / 나루터 / 전권 서가 공용, 뒤의 3D와 사운드는 계속 살아 움직임) -->
+  <dialog id="canonFinder" aria-labelledby="canonHeading">
+    <div class="canon-top">
+      <h2 id="canonHeading">
+        <svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M14 6Q8 2 2 4v17q6-2 12 2 6-4 12-2V4q-6-2-12 2v17"/></svg>
+        성경 찾아보기
+      </h2>
+      <label class="canon-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="drawerCanonSearch" aria-label="전체 성경에서 책 이름 찾기" placeholder="책 이름 검색" autocomplete="off">
+      </label>
+      <button type="button" id="closeCanon" aria-label="성경 찾아보기 닫기" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div class="canon-tabs" role="group" aria-label="성경 구분">
+      <button type="button" data-canon="OT">구약</button>
+      <button type="button" data-canon="NT">신약</button>
+      <button type="button" data-canon="DC">제2경전</button>
+      <span role="status" id="canonStatus"></span>
+    </div>
+    <div id="drawerCanonBody"></div>
+  </dialog>
+
+  <!-- 어두운 반투명 블러 서랍 (깊은 이야기 / 멈칫 노트 / 나루터 공용, 뒤의 3D와 사운드는 계속 살아 움직임) -->
   <aside id="frostedDrawer" class="frosted-drawer" hidden aria-modal="false">
     <div class="fd-header">
       <div>
@@ -169,6 +192,6 @@
   </div>
 
   <script src="site-config.js"></script>
-  <script type="module" src="js/app.js?v=20261219.1"></script>
+  <script type="module" src="js/app.js?v=20261219.4"></script>
 </body>
 </html>
