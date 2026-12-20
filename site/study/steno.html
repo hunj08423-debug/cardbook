@@ -14,24 +14,43 @@
 <link rel="stylesheet" href="night-study.css?v=1">
 <script defer src="../review-notice.js?v=1" data-review-notice></script>
 <style>
-.steno{width:min(100% - 40px,1000px);margin:auto;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:65px}
-.steno section{padding:clamp(32px,5.2vw,68px) 0;border-bottom:1px solid var(--ns-rule-brass)}
-.steno .pair,.steno .lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3.5vw,48px)}
-.steno .lead{grid-template-columns:1.6fr 1fr;align-items:center}
-.steno h2{font:700 clamp(24px,3.3vw,36px)/1.45 var(--ns-serif);margin:10px 0 20px}
-.steno .body{font:400 clamp(17px,1.8vw,20px)/1.95 var(--ns-serif);max-width:43em;margin:16px 0 22px}
-.steno figure{min-width:0;margin:0}.steno .plate{display:block;border:1px solid var(--ns-rule-brass);border-radius:5px;background:var(--ns-bg-deep);padding:7px}
-.steno figure img{display:block;width:100%;height:clamp(240px,46vw,455px);object-fit:contain}
-.steno .paper .plate{background:#f9f8f5}.steno .paper img{height:clamp(210px,65vw,570px)}
-.steno figcaption,.st-refs{font:400 15px/1.6 var(--ns-sans);color:var(--ns-ink2);margin:12px 0}
-.steno figcaption small{display:block;font-size:13px;margin-top:4px}.steno figcaption a,.st-refs a{color:var(--ns-brass-hi);text-decoration:underline;text-underline-offset:4px}
-.st-refs a{display:inline-block;margin:6px 20px 6px 0}
+.steno {word-break:keep-all;overflow-wrap:anywhere}
+.steno .ns-plate-stage .plate{display:block;width:100%}
+.steno .ns-plate-stage img{display:block;height:clamp(300px,36vw,430px)}
+.steno video{display:block;width:100%;aspect-ratio:16/9}
+.steno .ns-plate-tab{min-height:38px}
+.steno .ns-plate-cap a,.st-pair a:not(.plate),.steno .ns-biblio a,.st-note a{color:var(--ns-brass-hi);text-decoration:underline;text-underline-offset:3px}
+.steno .ns-plate-cap a{display:inline-block}
+.st-links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:22px 0 0}
+.st-links a{font:500 14px/1.6 var(--ns-sans);color:var(--ns-brass-hi);border-bottom:1px solid var(--ns-rule-brass);padding:5px 0}
+.steno [id]{scroll-margin-top:105px}
+.st-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin:26px 0}
+.st-pair figure{margin:0}
+.st-pair .plate{display:block;background:var(--ns-bg-deep);border:1px solid var(--ns-rule-brass);border-radius:6px;overflow:hidden}
+.st-pair .plate:hover{border-color:var(--ns-brass-hi)}
+.st-pair img{display:block;width:100%;height:clamp(200px,30vw,290px);object-fit:contain}
+.st-pair.paper .plate,.st-pair .arms{background:#f7f4eb;padding:6px}
+.st-pair.paper img{height:clamp(180px,63vw,460px)}
+.st-pair figcaption,.st-note{font:400 14px/1.65 var(--ns-sans);color:var(--ns-ink2);margin:10px 0 0}
+.st-pair figcaption small{font-size:12.5px;display:block;margin-top:4px}
+.st-note{margin:24px 0}
+.steno .ns-biblio li{margin:8px 0}
+.steno .ns-prose + .core,.steno .core + .ns-prose{margin-top:24px}
+.steno .core{margin-bottom:24px}
+.steno .ns-pullquote cite{line-height:1.7}
+@media(max-width:640px){
+ .st-pair:not(.paper){grid-template-columns:1fr}
+ .st-pair:not(.paper) img{height:auto;max-height:330px}
+ .st-pair.paper{gap:10px}
+ .st-pair.paper .plate{padding:3px}
+ .st-pair.paper small{font-size:12px}
+ .steno .ns-plate-stage{min-height:0}
+}
 .core{border:1px solid var(--ns-rule-brass);border-radius:10px;padding:clamp(14px,3vw,32px);background:#191d24}
 .core button{display:block;border:2px solid transparent;width:100%;cursor:pointer;font:600 17px/1.6 var(--ns-sans);min-height:56px;color:#1b1720;padding:10px;margin:3px 0;border-radius:4px;background:#e7c390}
 .core button:nth-of-type(2){background:#acb7bb}.core button:nth-of-type(3){background:#c48a69}
 .core button:hover,.core button:focus-visible,.core button[aria-pressed=true]{border-color:#231b15;outline:2px solid #fce3a0;outline-offset:0}
 .core p{margin:16px 0 0;font:500 16px/1.7 var(--ns-sans);color:var(--ns-brass-hi)}
-@media(max-width:680px){.steno .lead,.steno .scenes{grid-template-columns:1fr}.steno .lead img{height:325px}.steno figcaption{font-size:14px}.steno .paper .plate{padding:3px}.steno .paper{gap:10px}}
 </style>
 </head>
 <body>
@@ -52,42 +71,241 @@
 </header>
 <nav class="ns-thinker-nav" aria-label="밤의 서재 이동"><div class="ns-wrap ns-thinker-strip"><a class="ns-tlink" href="index.html" data-keep-kid>서재 표지</a><a class="ns-tlink" href="augustine.html" data-keep-kid><small>I</small><span>아우구스티누스</span></a><a class="ns-tlink" href="kepler.html" data-keep-kid><small>II</small><span>케플러</span></a><a class="ns-tlink" href="pascal.html" data-keep-kid><small>III</small><span>파스칼</span></a><a class="ns-tlink" href="cassini.html" data-keep-kid><small>IV</small><span>카시니</span></a><a class="ns-tlink" href="boyle.html" data-keep-kid ><small>V</small><span>보일</span></a><a class="ns-tlink" href="maxwell.html" data-keep-kid><small>VI</small><span>맥스웰</span></a><a class="ns-tlink" href="steno.html" aria-current="page" data-keep-kid><small>VII</small><span>스테노</span></a></div></nav>
 
+
 <main class="steno">
-  <section class="lead"><div>
-    <p class="ns-eyebrow">VII　·　1638–1686　·　닐스 스텐센</p>
-    <h1 class="ns-title">니콜라스 스테노</h1>
-    <p class="ns-sub">바위 속에 어떻게 상어 이빨이 들어갔을까요?</p>
-    <p class="body ns-only-adult">1666년 가을, 이탈리아 토스카나에서 큰 상어의 머리를 받아 든 해부학자가 있었습니다. 이빨을 들여다보던 그는 땅에서 캐내는 돌 한 종류를 떠올렸습니다. 혀를 닮아 ‘혀돌’이라고 불리던 것이었습니다.</p><p class="body ns-only-kid">스테노는 사람과 동물의 몸속을 살펴보던 학자예요. 어느 날 커다란 상어의 이빨을 보고 깜짝 놀랐어요. 땅속에서 나오는 ‘혀돌’과 무척 닮았거든요.</p>
-    <div class="ns-hero-actions"><button class="ns-cinema-cta" type="button" data-open-cinema>▶ 전체 화면으로 몰입하기</button><span class="ns-cinema-meta">다섯 장면 · 약 48초</span></div></div>
-    <figure><a class="plate" href="../assets/study/steno-portrait.jpg" target="_blank" rel="noopener" aria-label="검은 옷을 입은 니콜라스 스테노의 초상 크게 보기"><img src="../assets/study/steno-portrait.jpg" alt="검은 옷을 입은 니콜라스 스테노의 초상" width="944" height="1262" loading="eager"></a>
- <figcaption>덴마크에서 피렌체로<small><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Nicolas_Stenonus.jpg" target="_blank" rel="noopener">작가 미상 · 퍼블릭 도메인 ↗</a></small></figcaption></figure>
-  </section>
-  <section><p class="ns-eyebrow">01　·　두 도판을 나란히</p><h2>어느 것이 가장 닮았나요?</h2>
-    <div class="pair paper"><figure><a class="plate" href="../assets/study/steno-shark.jpg" target="_blank" rel="noopener" aria-label="입을 벌린 상어와 아래에 그려진 두 개의 이빨 크게 보기"><img src="../assets/study/steno-shark.jpg" alt="입을 벌린 상어와 아래에 그려진 두 개의 이빨" width="816" height="1356" loading="lazy"></a>
+<section class="ns-hero">
+  <div class="ns-wrap ns-hero-grid">
+    <div>
+      <p class="ns-eyebrow">VII　·　1638–1686　·　닐스 스텐센</p>
+      <h1 class="ns-title">니콜라스 스테노</h1>
+      <p class="ns-sub">손가락을 굽힐 때, 피부 아래에서는 무슨 일이 일어날까요?</p>
+      <div class="ns-lead-box">
+        <p class="ns-only-adult">손바닥을 펴고 손가락 하나를 천천히 굽혀 보세요. 1673년 코펜하겐에서 해부학 강연을 하던 스테노는 청중에게 손의 피부가 수정처럼 투명해진다고 상상해 보게 했습니다. 그날 그는 우리 몸을 들여다보는 일이 어떻게 창조주를 사랑하는 일로 이어지는지 이야기했습니다.</p>
+<p class="ns-only-kid">손을 펴고 손가락 하나를 살짝 구부려 보세요. 우리 손이 유리처럼 훤히 비친다면 무엇이 보일까요? 스테노는 사람들에게 손 이야기를 들려주다가 이 손을 만드신 하나님 이야기를 꺼냈어요.</p>
+      </div>
+      <div class="ns-hero-actions"><button class="ns-cinema-cta" type="button" data-open-cinema>▶ 전체 화면으로 몰입하기</button><span class="ns-cinema-meta">일곱 장면 · 약 1분 7초</span></div>
+      <nav class="st-links" aria-label="체험 바로 가기"><a href="#plates">상어 이빨과 혀돌 비교하기 ↓</a><a href="#order">지층 순서 맞히기 ↓</a></nav>
+    </div>
+    <div class="ns-showcase-stack">
+      <div class="ns-plate-tabs" role="tablist" aria-label="스테노의 초상과 연구실">
+        <button type="button" class="ns-plate-tab" role="tab" id="tab-portrait" data-plate-tab="portrait" aria-controls="portrait" aria-selected="true" aria-pressed="true">초상화</button>
+        <button type="button" class="ns-plate-tab" role="tab" id="tab-desk" data-plate-tab="desk" aria-controls="desk" aria-selected="false" aria-pressed="false" tabindex="-1">연구실 영상</button>
+      </div>
+      <figure class="ns-plate-fig" data-plate-fig="portrait" role="tabpanel" id="portrait" aria-labelledby="tab-portrait">
+        <div class="ns-plate-stage"><a class="plate" href="../assets/study/steno-portrait.jpg" target="_blank" rel="noopener" aria-label="검은 옷을 입은 니콜라스 스테노의 초상 크게 보기"><img src="../assets/study/steno-portrait.jpg" alt="검은 옷을 입은 니콜라스 스테노의 초상" width="944" height="1262" loading="eager"></a></div>
+        <figcaption class="ns-plate-cap">니콜라스 스테노의 초상 · <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Nicolas_Stenonus.jpg" target="_blank" rel="noopener">작가 미상 · 퍼블릭 도메인 ↗</a></figcaption>
+      </figure>
+      <figure class="ns-plate-fig" data-plate-fig="desk" role="tabpanel" id="desk" aria-labelledby="tab-desk" hidden>
+        <div class="ns-plate-stage"><video controls muted loop playsinline preload="none" src="../media/study/steno-candle.mp4" poster="../img/halls/steno-study.webp" aria-label="촛불 아래 나란히 놓인 상어 이빨과 화석"></video></div>
+        <figcaption class="ns-plate-cap">촛불 아래 나란히 놓인 상어 이빨과 화석 · AI 상상도</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<article aria-label="니콜라스 스테노의 생애와 신앙">
+<section class="ns-essay-sec" aria-labelledby="anatomy"><div class="ns-wrap"><div class="ns-reading-col">
+<p class="ns-eyebrow">1638–1666　·　코펜하겐에서 피렌체로</p>
+<h2 id="anatomy" class="ns-sec-h2">양의 입속으로 이어진 가느다란 길</h2>
+<div class="ns-prose ns-only-adult">
+<p>덴마크 코펜하겐의 금세공인 집안에서 태어난 닐스 스텐센은 루터교 신앙 안에서 자랐습니다. 훗날 니콜라스 스테노라는 이름으로 널리 알려진 그는 고향에서 의학을 공부한 뒤 네덜란드로 건너갔습니다.</p>
+<p>1660년 암스테르담에서 스테노는 양의 머리를 해부하다가 귀밑에 있는 침샘에서 가느다란 통로를 발견했습니다. 통로를 따라간 도구의 끝이 이빨에 닿았습니다. 우리가 먹을 것을 보고 입에 침이 고일 때, 그 침이 어디로 흘러오는지 보여 주는 통로였습니다.</p>
+<p>레이던에서 연구를 이어 간 스테노는 파리에서 뇌를 주제로 강연했습니다. 뇌의 구조에 관해 자신이 얼마나 모르는지 솔직히 털어놓으며, 해부하는 방법부터 다시 살펴야 한다고 했습니다.</p>
+<p>1666년 이탈리아 피렌체에서 그의 앞에 놓인 것은 커다란 상어의 머리였습니다. 이번에는 입안에서 본 것이 그를 산과 바위에 관한 질문으로 데려갔습니다.</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>스테노는 덴마크에서 자랐어요. 아버지는 금으로 물건을 만들었고, 스테노는 의학을 공부했어요.</p>
+<p>침을 한번 꿀꺽 삼켜 보세요. 침은 어디서 입으로 들어올까요? 스테노가 양의 귀밑에서 가느다란 길을 따라가 보니 끝이 입안으로 이어졌어요.</p>
+<p>나중에 프랑스 파리에서 뇌 이야기를 할 때는 아직 모르는 게 많다고 솔직하게 말했어요.</p>
+<p>이탈리아에 간 스테노는 커다란 상어의 입을 들여다봤어요. 그런데 이빨을 보니 어디선가 본 돌이 떠올랐어요.</p>
+</div>
+</div></div></section>
+<section class="ns-essay-sec" aria-labelledby="plates"><div class="ns-wrap"><div class="ns-reading-col">
+<p class="ns-eyebrow">1666–1667　·　토스카나</p>
+<h2 id="plates" class="ns-sec-h2">상어의 입에서 본 것과 땅에서 캐낸 것</h2>
+<div class="ns-prose ns-only-adult">
+<p>리보르노 앞바다에서 잡힌 상어의 이빨은 땅에서 캐내던 ‘혀돌’과 닮아 있었습니다. 혀돌을 상어 이빨로 여긴 사람은 스테노 전에도 있었습니다. 그런데 손에 쥐어 보면 한쪽은 이빨이고 다른 쪽은 돌입니다. 같은 것이라면 어째서 이렇게 달라졌을까요?</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>사람들은 땅에서 나온 돌이 혀를 닮아서 ‘혀돌’이라고 불렀어요. 스테노처럼 두 그림을 나란히 놓고 살펴봐요.</p>
+</div>
+    <div class="st-pair paper"><figure><a class="plate" href="../assets/study/steno-shark.jpg" target="_blank" rel="noopener" aria-label="입을 벌린 상어와 아래에 그려진 두 개의 이빨 크게 보기"><img src="../assets/study/steno-shark.jpg" alt="입을 벌린 상어와 아래에 그려진 두 개의 이빨" width="816" height="1356" loading="lazy"></a>
  <figcaption>1667년 · 상어 해부 기록<small><a href="https://commons.wikimedia.org/wiki/File:Stenoshark.jpg" target="_blank" rel="noopener">스테노의 저서 · 1667 · 퍼블릭 도메인 ↗</a></small></figcaption></figure><figure><a class="plate" href="../assets/study/steno-teeth.webp" target="_blank" rel="noopener" aria-label="삼각형을 비롯해 여러 모양의 혀돌을 늘어놓은 도판 크게 보기"><img src="../assets/study/steno-teeth.webp" alt="삼각형을 비롯해 여러 모양의 혀돌을 늘어놓은 도판" width="930" height="1484" loading="lazy"></a>
  <figcaption>1667년 · 혀돌 도판<small><a href="https://commons.wikimedia.org/wiki/File:StenoFossilSharkTeeth.webp" target="_blank" rel="noopener">스테노의 저서 · 1667 · 퍼블릭 도메인 ↗</a></small></figcaption></figure></div>
-    <p class="body ns-only-adult">왼쪽 아래 두 이빨에서 끝이 좁아지는 각도와 뿌리가 갈라지는 모양을 보세요. 오른쪽 윗줄에는 어느 쪽 이빨과 더 닮은 것이 있나요? 두 도판은 스테노가 1667년에 펴낸 책에 실렸습니다.</p><p class="body ns-only-kid">왼쪽 그림 맨 아래를 보세요. 뾰족한 끝에서 넓은 뿌리까지 손가락으로 따라가 보세요. 오른쪽에서 꼭 닮은 짝을 찾아볼까요? 그림을 누르면 커져요.</p>
-    <p class="body ns-only-adult">이전에도 혀돌을 상어 이빨로 본 학자들이 있었습니다. 스테노는 모양이 비슷해도 재질이 달라 보이는 이유를 고민했습니다. 묻힌 뒤에 물질이 바뀌어도 모양이 남을 수 있다면, 이빨이 먼저 있었고 그 둘레의 흙이 나중에 굳었을 것입니다.</p><p class="body ns-only-kid">이 돌이 정말 옛날 상어 이빨이라면 어떤 일이 있었을까요? 물 아래로 떨어진 이빨을 진흙이 덮고, 오랜 시간이 흘러 진흙이 굳으면 이빨 모양이 그 속에 남을 수 있어요.</p>
-  </section>
-  <section><p class="ns-eyebrow">02　·　1669년, 지층을 읽는 순서</p><h2 id="order">어느 층이 가장 먼저 쌓였을까요?</h2>
-    <p class="body ns-only-adult">스테노는 1669년 저술에서 퇴적층이 쌓이는 순서를 설명했습니다. 아래는 뒤집히거나 뒤섞이지 않고 차례로 쌓인 세 층의 모형입니다. 가장 오래된 층을 골라 보세요.</p><p class="body ns-only-kid">물 밑에 모래와 진흙이 차곡차곡 쌓였어요. 뒤집힌 적이 없대요. 맨 처음 생긴 층을 눌러 보세요.</p>
+<div class="ns-prose ns-only-adult">
+<p>1667년에 나온 두 도판을 눌러 크게 보세요. 상어 그림 아래 두 이빨의 뾰족한 끝과 뿌리가 갈라지는 모양을 살펴보세요. 혀돌 도판의 윗줄에서는 어느 쪽 이빨과 더 닮은 것을 찾으셨나요?</p>
+<p>스테노는 땅에 묻힌 이빨의 성분이 변해도 생김새는 남을 수 있다고 보았습니다. 그렇다면 이빨이 먼저 있었고, 그 둘레를 메운 흙이 나중에 굳어 바위가 되었을 겁니다.</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>상어 그림 아래에 이빨 두 개가 있어요. 끝이 뾰족한 쪽도 보고, 넓게 벌어진 쪽도 보세요. 혀돌 그림 맨 윗줄에서 꼭 닮은 짝을 찾았나요? 그림을 누르면 커져요.</p>
+<p>이빨을 흙이 덮고 그 흙이 점점 굳으면 어떻게 될까요? 아주 오랜 시간이 지나 바위 속에서도 이빨 모양을 알아볼 수 있겠지요.</p>
+</div>
+</div></div></section>
+<section class="ns-essay-sec" aria-labelledby="letter"><div class="ns-wrap"><div class="ns-reading-col">
+<p class="ns-eyebrow">1667　·　피렌체</p>
+<h2 id="letter" class="ns-sec-h2">편지 한 통에 다 쓸 수 없었던 이야기</h2>
+<div class="ns-prose ns-only-adult">
+<p>스테노는 해부에 쓸 재료를 사러 수도원 약국에 드나들었습니다. 그곳에서 마리아 플라비아 델 네로 수녀를 만났습니다. 수녀의 소개로 알게 된 라비니아 아르놀피니와는 서로가 믿는 바를 두고 긴 대화를 나누었습니다.</p>
+<p>그해 11월, 피렌체에서 스테노는 어릴 적부터 다니던 루터교회를 떠나 가톨릭교회에 들어갔습니다. 라비니아에게는 그 까닭을 편지로 쓰겠다고 약속했습니다. 막상 쓰려고 하니 편지 한 통에 담기에는 책 여러 권 분량이라 좀처럼 펜을 들지 못했다고 합니다.</p>
+<p>그가 마침내 편지에서 골라낸 한 가지는 성찬이었습니다. 예배 때 받는 빵과 포도주에 어떤 변화가 일어나는가. 그에게는 오랫동안 당연하게 받아들인 자신의 믿음을 하나하나 다시 묻게 한 문제였습니다.</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>스테노는 연구에 쓸 물건을 사러 수도원 약국에 갔어요. 그곳에서 만난 수녀님이 라비니아라는 분을 소개해 주었어요. 두 사람은 서로 어떤 믿음을 가지고 있는지 이야기했어요.</p>
+<p>스테노는 어릴 때부터 다니던 루터교회를 떠나 가톨릭교회에 다니게 됐어요. 왜 그런 결정을 했는지 라비니아에게 편지로 들려주기로 했지요.</p>
+<p>그런데 하고 싶은 말이 책 여러 권을 채울 만큼 많았대요. 그래서 한 가지를 골랐어요. 예수님을 기억하며 빵과 포도주를 나누는 성찬 때 어떤 일이 일어나는지에 관한 이야기였어요.</p>
+</div>
+</div></div></section>
+<section class="ns-essay-sec" aria-labelledby="order"><div class="ns-wrap"><div class="ns-reading-col">
+<p class="ns-eyebrow">1669　·　토스카나</p>
+<h2 id="order" class="ns-sec-h2">어느 층이 가장 먼저 쌓였을까요?</h2>
+<div class="ns-prose ns-only-adult">
+<p>피렌체에서 새 신앙생활을 시작한 지 두 해가 채 지나지 않아 스테노는 바위 속에 다른 물체가 들어 있는 까닭을 다룬 책을 냈습니다. 이빨과 바위 중 무엇이 먼저였는지 묻던 그가 이번에는 산비탈에 줄지어 드러난 지층을 같은 눈으로 살폈습니다.</p>
+<p>여기 물 밑에 차례로 쌓인 세 층이 있습니다. 쌓인 뒤 기울거나 뒤집히지 않았다고 할 때, 가장 오래된 층을 골라 보세요.</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>상어 이빨과 바위 중에 어느 쪽이 먼저 생겼는지 기억나나요? 스테노는 산에 보이는 줄무늬를 보면서도 순서를 생각했어요.</p>
+<p>아래는 물 밑에 모래와 진흙이 쌓인 모습이에요. 쌓인 그대로 뒤집히지 않았어요. 가장 먼저 쌓인 층을 눌러 보세요.</p>
+</div>
     <div class="core" role="group" aria-labelledby="order">
       <button type="button" aria-pressed="false">위층 · 노란 모래</button>
       <button type="button" aria-pressed="false">가운데층 · 회색 진흙</button>
       <button type="button" aria-pressed="false">아래층 · 붉은 모래</button>
-      <p role="status" id="clue">아래에 있던 층 위로 다음 층이 덮였어요.</p>
+      <p role="status" id="clue">세 층 가운데 하나를 골라 보세요.</p>
     </div>
-    <p class="body ns-only-adult">이 원리를 ‘지층 누중의 법칙’이라고 부릅니다. 세 층의 앞뒤 순서는 알아도 각 층이 쌓인 시기나 걸린 시간은 이것만으로 알 수 없습니다. 단단해진 지층은 땅의 움직임으로 기울거나 뒤집히기도 합니다.</p><p class="body ns-only-kid">아래에서 위로 쌓인 순서를 알 수 있겠지요. 그럼 한 층이 쌓이는 데 며칠이나 걸렸을까요? 그걸 알아내려면 다른 단서도 필요해요.</p>
-    <div class="pair scenes"><figure><a class="plate" href="../assets/study/steno-strata.jpg" target="_blank" rel="noopener" aria-label="이스피오르덴 북쪽 절벽에 드러난 수평의 지층 크게 보기"><img src="../assets/study/steno-strata.jpg" alt="이스피오르덴 북쪽 절벽에 드러난 수평의 지층" width="1392" height="1828" loading="lazy"></a>
+<div class="ns-prose"><p class="ns-only-adult">이 원리를 ‘지층 누중의 법칙’이라고 부릅니다. 세 층의 앞뒤 순서는 알아도 각 층이 쌓인 시기나 걸린 시간은 이것만으로 알 수 없습니다. 단단해진 지층은 땅의 움직임으로 기울거나 뒤집히기도 합니다.</p><p class="ns-only-kid">아래에서 위로 쌓인 순서를 알 수 있겠지요. 그럼 한 층이 쌓이는 데 며칠이나 걸렸을까요? 그걸 알아내려면 다른 단서도 필요해요.</p></div>
+    <div class="st-pair scenes"><figure><a class="plate" href="../assets/study/steno-strata.jpg" target="_blank" rel="noopener" aria-label="이스피오르덴 북쪽 절벽에 드러난 수평의 지층 크게 보기"><img src="../assets/study/steno-strata.jpg" alt="이스피오르덴 북쪽 절벽에 드러난 수평의 지층" width="1392" height="1828" loading="lazy"></a>
  <figcaption>노르웨이 · 스발바르 제도<small><a href="https://commons.wikimedia.org/wiki/File%3AIsfjordenSuperposition.jpg" target="_blank" rel="noopener">Wilson44691 · 퍼블릭 도메인 ↗</a></small></figcaption></figure><figure><a class="plate" href="../assets/study/steno-mars.jpg" target="_blank" rel="noopener" aria-label="샤프산 아래 머리 뷰츠 일대의 양쪽 비탈에 드러난 층 크게 보기"><img src="../assets/study/steno-mars.jpg" alt="샤프산 아래 머리 뷰츠 일대의 양쪽 비탈에 드러난 층" width="1344" height="1200" loading="lazy"></a>
  <figcaption>화성 · 탐사차 큐리오시티의 시선<small><a href="https://science.nasa.gov/photojournal/farewell-to-murray-buttes-image-2/" target="_blank" rel="noopener">NASA/JPL-Caltech/MSSS · PIA21042 ↗</a></small></figcaption></figure></div>
-    <p class="body ns-only-adult">이 풍경은 화성입니다. 양쪽 비탈에서 이어지는 듯한 줄을 하나 고르면, 같은 층인지 확인하기 위해 무엇을 더 조사하고 싶나요?</p><p class="body ns-only-kid">여기는 화성이에요. 한쪽 절벽에 보이는 줄 하나를 손가락으로 따라가 볼까요?</p>
-  </section>
-  <section><p class="ns-eyebrow">03　·　피렌체에서</p><h2>해부학자의 또 다른 길</h2>
-    <p class="body ns-only-adult">덴마크의 루터교 가정에서 자란 스테노는 상어에 관한 책을 펴낸 1667년 피렌체에서 가톨릭으로 개종했습니다. 지층에 관한 글을 발표한 뒤에도 해부학 연구와 교육을 이어 갔습니다. 1675년 사제가 되었고, 1677년 주교로 서품되어 북유럽에서 사목했습니다.</p><p class="body ns-only-kid">스테노는 덴마크에서 자랐어요. 이탈리아에서 상어를 연구하던 무렵 가톨릭 신자가 되었어요. 나중에는 신부가 되고 주교가 되어 북유럽의 사람들을 돌봤답니다.</p>
-  </section>
-  <footer class="st-refs"><h2>자료 더 보기</h2><a href="https://science.nasa.gov/earth/earth-observatory/nicolaus-steno/" target="_blank" rel="noopener">NASA · 스테노와 지층 ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12602730/" target="_blank" rel="noopener">해부학자 스테노의 생애와 연구 ↗</a><a href="https://galileo.ou.edu/exhibits/dissection-head-shark.html" target="_blank" rel="noopener">오클라호마 대학교 · 상어 해부 기록 ↗</a><a href="https://www.deutsche-biographie.de/gnd118617737.html" target="_blank" rel="noopener">독일 인명사전 · 생애와 신앙 ↗</a><p>전문가 검수 전 · <a href="mailto:askjihun@gmail.com">틀린 곳·의견 보내기</a><a href="index.html" data-keep-kid>서재 표지로 돌아가기</a></p></footer>
+<div class="ns-prose ns-only-adult">
+<p>스테노가 살았던 시대에서 멀리 건너와, 노르웨이 스발바르 제도와 화성의 절벽을 함께 봅니다. 화성 사진에서 양쪽 비탈을 가로질러 이어질 듯한 줄을 하나 찾아보세요. 한때 같은 층이었는지 알아보려면 무엇을 더 살펴야 할까요?</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>스발바르의 절벽은 지구에 있어요. 탐사차가 찍은 붉은 비탈은 화성에 있고요. 두 사진에서 줄무늬를 하나씩 골라 손가락으로 따라가 볼까요?</p>
+</div>
+</div></div></section>
+<section class="ns-essay-sec" aria-labelledby="lecture"><div class="ns-wrap"><div class="ns-reading-col">
+<p class="ns-eyebrow">1673　·　코펜하겐</p>
+<h2 id="lecture" class="ns-sec-h2">손등에 가려진 것들</h2>
+<div class="ns-prose ns-only-adult">
+<p>고향으로 돌아온 스테노가 공개 해부학 강연에서 청중에게 들려준 풍경 하나는 꽃이 핀 들판이었습니다. 멀리서 보면 꽃이 가득한 들판도 한 걸음씩 다가가 꽃 한 송이를 들여다보면 전혀 새롭습니다. 줄기를 타고 오르는 수액이며 그 안에서 자라는 씨앗은 멀리서 보이지 않으니까요.</p>
+<p>처음에 펴 보았던 손도 그렇습니다. 피부가 투명하다면 그 밑에 숨어 있던 진줏빛 힘줄도 보일 겁니다. 힘줄 안까지 들여다볼 수 있다면 또 무엇이 보일까요?</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>스테노는 고향에 돌아와 사람들이 모인 자리에서 꽃이 핀 들판 이야기를 했어요. 멀리서 들판을 볼 때는 꽃 한 송이 속에 자라는 작은 씨앗까지 보이지 않지요.</p>
+<p>다시 손가락을 움직여 보세요. 손등에서 가늘고 긴 줄이 움직이는 게 보이나요? 스테노는 피부 아래에 숨은 힘줄이 진주처럼 빛난다고 했어요.</p>
+</div>
+<blockquote class="ns-pullquote">
+  <p class="ns-only-adult">우리가 보는 것은 아름답고, 아는 것은 더 아름답습니다. 우리가 모르는 것은 그 무엇보다도 아름답습니다.</p>
+  <p class="ns-only-kid">눈에 보이는 것도 아름다워요. 알고 나면 더 아름다워요. 우리가 아직 모르는 것은 가장 아름다워요.</p>
+  <cite class="ns-only-adult">니콜라스 스테노 · 1673년 해부학 공개 강연 서문, 라틴어에서 옮김</cite>
+  <cite class="ns-only-kid">스테노가 1673년 강연에서 한 말을 쉽게 풀었어요.</cite>
+</blockquote>
+<div class="ns-prose ns-only-adult">
+<p>강연은 여기서 한 걸음 더 나아갑니다. 몸이 얼마나 정교하게 이루어졌는지 보고 놀라는 사람은, 그것을 알아보는 자기 영혼에도 놀라게 된다고 스테노는 말했습니다. 그는 이 두 가지 놀라움을 따라가다 보면 몸과 영혼을 지으신 분을 더 알고 사랑하게 되리라 기대했습니다.</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>스테노는 손이 움직이는 것도, 우리가 그 손을 보며 ‘어떻게 움직일까?’ 하고 궁금해하는 것도 신기하게 여겼어요. 그는 이렇게 우리 몸과 마음을 살피다 보면 우리를 만드신 하나님을 더 알고 사랑하게 된다고 믿었어요.</p>
+</div>
+</div></div></section>
+<section class="ns-essay-sec" aria-labelledby="schwerin"><div class="ns-wrap"><div class="ns-reading-col">
+<p class="ns-eyebrow">1675–1686　·　피렌체에서 슈베린으로</p>
+<h2 id="schwerin" class="ns-sec-h2">아이들을 가르칠 선생님 한 사람</h2>
+<div class="ns-prose ns-only-adult">
+<p>강연에서 두 해가 지난 1675년, 스테노는 피렌체에서 사제가 되었습니다. 1677년에는 주교로 서품되어 알프스 북쪽으로 건너갔습니다. 하노버에서 북유럽에 흩어져 사는 가톨릭 신자들을 돌보았고, 뮌스터에서는 보좌 주교로 일했습니다. 함부르크에 머물던 1684년에도 뇌와 신경을 다시 연구할 생각을 메모해 두었습니다.</p>
+<p>1685년 겨울, 스테노는 독일 북부 슈베린을 찾아갔습니다. 작은 가톨릭 공동체를 돌보던 사제가 병을 앓고 있었습니다. 스테노는 그곳에 온 지 두 달이 되도록 하나님이 자신에게 무엇을 바라시는지 아직 모르겠다는 말로 토스카나 대공 코시모 3세에게 보내는 편지를 시작합니다.</p>
+<p>그런데 같은 편지를 조금 더 읽으면 그가 그곳에서 한 일이 보입니다. 대공이 보내 준 돈을 어디에 썼는지 적은 대목입니다. 신앙 서적을 구하고, 어린아이 몇 명을 가르칠 선생님을 고용했습니다.</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>스테노는 이탈리아에서 사제가 되었고, 두 해 뒤에는 주교가 되었어요. 여러 마을을 다니다가 슈베린이라는 곳에 도착했어요. 그곳에서 사람들을 돌보던 신부님이 아팠거든요.</p>
+<p>두 달이 지나 스테노가 편지를 썼어요. 하나님이 여기서 자기에게 무엇을 바라시는지 아직 잘 모르겠다고 했어요.</p>
+<p>그런데 그동안 무슨 일을 했는지도 편지에 남아 있어요. 도움을 받은 돈으로 사람들이 읽을 책을 구했어요. 아이들 몇 명을 가르쳐 줄 선생님도 모셨어요.</p>
+</div>
+<div class="st-pair">
+<figure><a class="plate arms" href="../assets/study/steno-arms.webp" target="_blank" rel="noopener" aria-label="금빛 방패 위에 그려진 붉은 심장과 푸른 십자가 크게 보기"><img src="../assets/study/steno-arms.webp" alt="금빛 방패 위에 그려진 붉은 심장과 푸른 십자가" loading="lazy" decoding="async"></a>
+<figcaption>스테노의 주교 문장에 새긴 심장과 십자가 · 현대 복원도<small><a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Nicolas_Steno.svg" target="_blank" rel="noopener">Sean Ronquillo (Ubediplomacy) ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0 ↗</a> · SVG를 WebP로 변환</small></figcaption></figure>
+<figure><a class="plate tomb" href="../assets/study/steno-tomb.webp" target="_blank" rel="noopener" aria-label="피렌체 산 로렌초 성당에서 제대 아래에 놓인 스테노의 석관 크게 보기"><img src="../assets/study/steno-tomb.webp" alt="피렌체 산 로렌초 성당에서 제대 아래에 놓인 스테노의 석관" loading="lazy" decoding="async"></a>
+<figcaption>피렌체 산 로렌초 성당 · 제대 아래의 석관<small><a href="https://commons.wikimedia.org/wiki/File:San_lorenzo,_cappella_di_niccol%C3%B2_stenone,_altare_con_tomba_del_beato.jpg" target="_blank" rel="noopener">Sailko ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0 ↗</a> · 크기 조정 및 WebP 변환</small></figcaption></figure>
+</div>
+<div class="ns-prose ns-only-adult">
+<p>스테노는 1686년 슈베린에서 세상을 떠났고, 그의 유해는 피렌체 산 로렌초 성당에 안치되었습니다. 그가 슈베린에서 쓴 편지를 펼치면, 아직 모르겠다는 고백과 아이들 곁에 선생님을 모셨다는 소식이 나란히 놓여 있습니다.</p>
+</div>
+<div class="ns-prose ns-only-kid">
+<p>스테노는 슈베린에서 세상을 떠났어요. 지금은 이탈리아 피렌체의 한 성당에 잠들어 있어요. 스테노가 주교로서 쓰던 표지에서 심장과 십자가를 찾아보세요.</p>
+</div>
+</div></div></section>
+</article>
+<section class="ns-reflect-sec"><div class="ns-wrap"><div class="ns-reading-col">
+  <div class="ns-roundtable-head">
+    <span>OPEN ROUNDTABLE　·　관찰과 믿음</span>
+    <h2>열린 원탁 위의 대화</h2>
+  </div>
+  <div class="ns-roundtable">
+    <div class="ns-rt-col">
+      <span class="ns-rt-label">자연과 관찰이 묻는 것</span>
+      <p class="ns-rt-q ns-only-adult">혀돌이 한때 상어 이빨이었다는 설명을 시험하려면 겉모양 외에 어떤 증거를 찾아야 할까요?</p>
+<p class="ns-rt-q ns-only-kid">혀돌 하나와 상어 이빨 하나, 돋보기 하나가 있다면 어디부터 살펴볼까요?</p>
+    </div>
+    <div class="ns-rt-col">
+      <span class="ns-rt-label">삶과 신앙이 묻는 것</span>
+      <p class="ns-rt-q ns-only-adult">스테노는 하나님이 자신에게 무엇을 바라시는지 모르겠다고 썼습니다. 그 고백 뒤에 아이들을 위해 한 일을 읽으니, 앞의 말이 어떻게 들리나요?</p>
+<p class="ns-rt-q ns-only-kid">스테노는 하나님이 바라시는 일이 무엇인지 아직 잘 몰랐어요. 그때 곁에 있던 아이들을 위해 무엇을 했나요?</p>
+    </div>
+  </div>
+  <div class="ns-empty-chair">
+    <span class="ns-empty-chair-k">독자에게 남겨 두는 빈 의자</span>
+    <p class="ns-only-adult">아직 답을 기다리는 동안에도 내가 돌볼 수 있는 사람은 누구일까요?</p>
+<p class="ns-only-kid">오늘 내가 도와줄 수 있는 친구는 누구인가요?</p>
+  </div>
+  <details class="ns-drawer" id="nsPrimaryDrawer">
+          <summary>
+            <span class="ns-drawer-sum-left">
+              <svg class="ns-drawer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span>1차 사료와 시대 맥락 깊이 읽기</span>
+            </span>
+            <span class="ns-drawer-hint"></span>
+          </summary>
+          <div class="ns-drawer-body">
+    <div class="ns-deep-block">
+      <h3>라비니아에게 보낸 편지는 언제 썼을까</h3>
+      <p>스테노가 가톨릭교회에 들어간 시기는 1667년 11월입니다. 편지 자체에는 날짜가 없습니다. 덴마크어 서간집 편집진은 1668년 뒤에 물음표를 붙였습니다. 이 편지에서 스테노는 여러 이유 가운데 성찬의 빵과 포도주에 관한 문제 한 가지를 고른다고 밝힙니다.</p>
+    </div>
+    <div class="ns-deep-block">
+      <h3>강연의 한 문장, 그 앞과 뒤</h3>
+      <p lang="la"><i>Pulchra sunt quae videntur, pulchriora quae sciuntur, longe pulcherrima quae ignorantur.</i></p>
+      <p>1673년 강연 서문은 1675년에 인쇄되었습니다. 위 라틴어는 인쇄본의 철자와 문장 부호를 오늘날 읽기 쉽게 정리한 것입니다. 앞에서는 손의 피부와 힘줄, 그 속의 섬유를 차례로 들여다봅니다. 뒤에서는 몸과 영혼을 통해 창조주를 알고 사랑하는 일을 해부학의 목적으로 설명합니다. 첫 화면의 손가락 굽히기는 이 비유를 따라 해 보는 활동입니다.</p>
+    </div>
+    <div class="ns-deep-block">
+      <h3>주교가 남긴 지출 내역</h3>
+      <p>1686년 2월 슈베린에서 코시모 3세에게 보낸 편지에는 당시 두 달력에 따른 날짜가 함께 실려 있습니다. 편지 첫머리의 고백은 730쪽에, 대공이 보낸 돈의 여러 쓰임새와 아이들을 가르칠 교사 이야기는 731쪽에 나옵니다.</p>
+    </div>
+    <div class="ns-biblio">
+      <h4>스테노의 글 · 강연과 편지</h4>
+      <ul>
+        <li><a href="https://www.ronlev.dk/bibliotek/3868.pdf#page=126" target="_blank" rel="noopener">라비니아 아르놀피니에게 · 덴마크어 서간집 I, E 36, 124–125쪽 (PDF) ↗</a></li>
+        <li><a href="https://www.kb.dk/e-mat/dod/130004646641.pdf#page=123" target="_blank" rel="noopener">덴마크 왕립도서관 · 해부학 강연 영인본과 영역, 116–123쪽 (PDF) ↗</a> · <a href="https://disf.org/stenone-proemio-delle-dimostrazioni-anatomiche" target="_blank" rel="noopener">강연 이탈리아어 번역 ↗</a></li>
+        <li><a href="https://www.ronlev.dk/bibliotek/3869.pdf#page=320" target="_blank" rel="noopener">코시모 3세에게 · 덴마크어 서간집 II, E 450, 730–731쪽 (PDF) ↗</a></li>
+      </ul>
+    </div>
+    <div class="ns-biblio">
+      <h4>생애와 연구 · 더 읽을 자료</h4>
+      <ul>
+        <li><a href="https://biografiskleksikon.lex.dk/Niels_Stensen" target="_blank" rel="noopener">덴마크 인명사전 · 닐스 스텐센 ↗</a></li>
+        <li><a href="https://www.pfarrei-sankt-anna.de/cms/Geschichte/Stensen.php" target="_blank" rel="noopener">슈베린 성 안나 본당 · 스테노의 사목과 주교 문장 ↗</a></li>
+        <li><a href="https://science.nasa.gov/earth/earth-observatory/nicolaus-steno/" target="_blank" rel="noopener">NASA · 스테노와 지층 ↗</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12602730/" target="_blank" rel="noopener">해부학자 스테노의 생애와 연구 ↗</a></li><li><a href="https://galileo.ou.edu/exhibits/dissection-head-shark.html" target="_blank" rel="noopener">오클라호마 대학교 · 상어 해부 기록 ↗</a></li><li><a href="https://www.deutsche-biographie.de/gnd118617737.html" target="_blank" rel="noopener">독일 인명사전 · 생애와 신앙 ↗</a></li>
+      </ul>
+    </div>
+  </div></details>
+  <div class="ns-related-cards">
+    <a class="ns-rel-pill" href="cassini.html" data-keep-kid>카시니와 성당 바닥의 자오선 →</a>
+    <a class="ns-rel-pill" href="maxwell.html" data-keep-kid>맥스웰이 주교에게 보낸 편지 →</a>
+  </div>
+  <p class="st-note">전문가 검수 전 · <a href="mailto:askjihun@gmail.com">틀린 곳·의견 보내기</a></p>
+  <nav class="ns-pager" aria-label="이전 서재 및 목차">
+    <a class="ns-pager-a prev" href="maxwell.html" data-keep-kid><small>← 이전 서재 · 1874–1876년</small><b>제임스 클러크 맥스웰</b></a>
+    <a class="ns-pager-a next" href="index.html" data-keep-kid><small>표지로 →</small><b>밤의 서재 목차</b></a>
+  </nav>
+</div></div></section>
 </main>
+
 <div class="ns-cinema" id="nsCinema" role="dialog" aria-modal="true" aria-label="니콜라스 스테노 전체 화면 몰입 감상" hidden>
   <div class="ns-cin-top">
     <span class="ns-cin-label">밤의 서재 · 니콜라스 스테노 (1638–1686)</span>
@@ -123,7 +341,27 @@
 
 
 <script>
-window.STUDY_DATA = {"slug":"steno","name":"니콜라스 스테노","cinema":[{"kicker":"덴마크에서 피렌체로","img":"../assets/study/steno-portrait.jpg","alt":"검은 옷을 입은 니콜라스 스테노의 초상","text":"코펜하겐에서 태어난 닐스 스텐센은 의학을 공부했습니다. 라틴어 이름은 니콜라우스 스테노입니다.","kid":"덴마크에서 태어난 스테노는 사람과 동물의 몸속을 살피던 학자였어요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"1667년 · 상어 해부 기록","img":"../assets/study/steno-shark.jpg","alt":"입을 벌린 상어와 아래에 그려진 두 개의 이빨","text":"1666년 가을, 스테노는 이탈리아에서 큰 상어의 머리를 해부했습니다. 그림 아래쪽의 이빨 두 개를 눈에 담아 두세요.","kid":"입을 크게 벌린 상어 아래에 이빨 두 개가 있어요. 뾰족한 끝과 넓은 뿌리를 기억해 보세요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"1667년 · 혀돌 도판","img":"../assets/study/steno-teeth.webp","alt":"삼각형을 비롯해 여러 모양의 혀돌을 늘어놓은 도판","text":"혀처럼 생겨 ‘혀돌’이라 불리던 물체들입니다. 이 돌들이 오래전 상어의 이빨이었다면 어떻게 바위 속에 들어갔을까요?","kid":"돌들 가운데 아까 본 이빨과 닮은 것을 찾아보세요. 바다에 살던 상어의 이빨이 어떻게 돌 속에 들어갔을까요?","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"노르웨이 · 스발바르 제도","img":"../assets/study/steno-strata.jpg","alt":"이스피오르덴 북쪽 절벽에 드러난 수평의 지층","text":"쌓인 순서가 뒤집히지 않은 퇴적층에서는 아래층이 위층보다 먼저 생겼습니다. 절벽을 아래에서 위로 읽어 보세요.","kid":"진흙 위에 모래가 쌓였어요. 그대로 굳었다면 아래쪽 진흙이 먼저 자리를 잡았겠지요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"화성 · 탐사차 큐리오시티의 시선","img":"../assets/study/steno-mars.jpg","alt":"샤프산 아래 머리 뷰츠 일대의 양쪽 비탈에 드러난 층","text":"이 풍경은 화성입니다. 양쪽 비탈에서 이어지는 듯한 줄을 하나 고르면, 같은 층인지 확인하기 위해 무엇을 더 조사하고 싶나요?","kid":"여기는 화성이에요. 한쪽 절벽에 보이는 줄 하나를 손가락으로 따라가 볼까요?","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}}]};
+
+window.STUDY_DATA = {"slug":"steno","name":"니콜라스 스테노","cinema":[{"kicker":"덴마크에서 피렌체로","img":"../assets/study/steno-portrait.jpg","alt":"검은 옷을 입은 니콜라스 스테노의 초상","text":"코펜하겐에서 태어난 닐스 스텐센은 의학을 공부했습니다. 오늘날 우리에게는 니콜라스 스테노라는 이름으로 익숙합니다.","kid":"덴마크에서 태어난 스테노는 사람과 동물의 몸속을 살피던 학자였어요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"1667년 · 상어 해부 기록","img":"../assets/study/steno-shark.jpg","alt":"입을 벌린 상어와 아래에 그려진 두 개의 이빨","text":"1666년 가을, 스테노는 이탈리아에서 큰 상어의 머리를 해부했습니다. 그림 아래쪽의 이빨 두 개를 눈에 담아 두세요.","kid":"입을 크게 벌린 상어 아래에 이빨 두 개가 있어요. 뾰족한 끝과 넓은 뿌리를 기억해 보세요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"1667년 · 혀돌 도판","img":"../assets/study/steno-teeth.webp","alt":"삼각형을 비롯해 여러 모양의 혀돌을 늘어놓은 도판","text":"혀처럼 생겨 ‘혀돌’이라 불리던 물체들입니다. 이 돌들이 오래전 상어의 이빨이었다면 어떻게 바위 속에 들어갔을까요?","kid":"돌들 가운데 아까 본 이빨과 닮은 것을 찾아보세요. 바다에 살던 상어의 이빨이 어떻게 돌 속에 들어갔을까요?","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"노르웨이 · 스발바르 제도","img":"../assets/study/steno-strata.jpg","alt":"이스피오르덴 북쪽 절벽에 드러난 수평의 지층","text":"쌓인 순서가 뒤집히지 않은 퇴적층에서는 아래층이 위층보다 먼저 생겼습니다. 절벽을 아래에서 위로 읽어 보세요.","kid":"진흙 위에 모래가 쌓였어요. 그대로 굳었다면 아래쪽 진흙이 먼저 자리를 잡았겠지요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"화성 · 탐사차 큐리오시티의 시선","img":"../assets/study/steno-mars.jpg","alt":"샤프산 아래 머리 뷰츠 일대의 양쪽 비탈에 드러난 층","text":"이 풍경은 화성입니다. 양쪽 비탈에서 이어지는 듯한 줄을 하나 고르면, 같은 층인지 확인하기 위해 무엇을 더 조사하고 싶나요?","kid":"여기는 화성이에요. 한쪽 절벽에 보이는 줄 하나를 손가락으로 따라가 볼까요?","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"1673년의 강연과 훗날의 주교 문장","img":"../assets/study/steno-arms.webp","alt":"금빛 방패 위에 그려진 붉은 심장과 푸른 십자가","text":"몸과 영혼을 통해 창조주를 알고 사랑하는 일. 스테노가 강연에서 말한 해부학의 목적입니다.","kid":"스테노는 우리 몸을 살피면서 하나님을 더 알고 싶어 했어요. 주교가 된 스테노의 표지에서 심장과 십자가를 찾아보세요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}},{"kicker":"1686년 · 슈베린에서 피렌체로","img":"../assets/study/steno-tomb.webp","alt":"피렌체 산 로렌초 성당에서 제대 아래에 놓인 스테노의 석관","text":"슈베린에서 보낸 편지에 아이들 몇 명을 위해 선생님을 구했다고 적었습니다. 그해 세상을 떠난 스테노는 피렌체에 잠들어 있습니다.","kid":"스테노는 어린이들을 가르칠 선생님을 모셨다고 편지에 남겼어요. 지금은 피렌체의 이 성당에 잠들어 있어요.","durMs":9500,"cam":{"ox":50,"oy":50,"s0":1,"s1":1}}]};
+const deskClip = document.querySelector('#desk video');
+const plates = Array.from(document.querySelectorAll('[data-plate-tab]'));
+plates.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    plates.forEach(t => t.tabIndex = t === tab ? 0 : -1);
+    if (tab.dataset.plateTab !== 'desk') deskClip.pause();
+  });
+  tab.addEventListener('keydown', event => {
+    const targets = {ArrowLeft: (index + plates.length - 1) % plates.length,
+      ArrowRight: (index + 1) % plates.length, Home: 0, End: plates.length - 1};
+    const next = plates[targets[event.key]];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+    next.click();
+  });
+});
+document.querySelectorAll('[data-open-cinema]').forEach(btn =>
+  btn.addEventListener('click', () => deskClip.pause()));
 const layers = document.querySelectorAll('.core button');
 layers.forEach((btn,i)=>btn.addEventListener('click',()=>{
   layers.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
