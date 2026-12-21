@@ -12,6 +12,7 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./site", "binding": "ASSETS" },
   // 검수 답을 두는 Cloudflare D1 데이터베이스예요. database_id는 비밀값이 아니에요.
+  "services": [{ "binding": "READING", "service": "cc-reading-vault-01" }],
   "d1_databases": [
     { "binding": "REVIEW_DB", "database_name": "cardbook-review", "database_id": "b2116cb3-3b18-4eb6-be12-14b36dee96fd" }
   ]
