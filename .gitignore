@@ -39,3 +39,26 @@ worker/review/questions.json
 
 # 나침반의 배포용 목록과 작은 사진은 원본에서 다시 구성합니다.
 /site/compass/live/
+
+# 사이트 열람 자료와 원본은 공개 코드에서 분리합니다.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.mp4
+*.mp3
+*.webm
+*.wav
+*.m4a
+*.avif
+*.gif
+*.ogg
+*.pyc
+.wrangler/
+*.bundle
+*.zip
+.dev.vars
+.env
+/vault/
+/site/compass/사진꾸러미.js
+/site/compass/live/

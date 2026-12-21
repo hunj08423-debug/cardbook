@@ -13,7 +13,8 @@ export async function buildCompass(site=join(here,'../site')) {
   const target=join(site,'compass/live');
   const small=JSON.parse(read(join(here,'compass-thumbnails.json')));
   const ignore=new Set(read(join(site,'.assetsignore')).split(/\r?\n/).map(s=>s.trim().replace(/^\//,'')));
-  const available=f=>!ignore.has(f)&&existsSync(join(site,f));
+  const remote=JSON.parse(read(join(here,'compass-files.json')));
+  const available=f=>!ignore.has(f)&&(Object.hasOwn(remote,f)||existsSync(join(site,f)));
   const json=(name,dir='data')=>JSON.parse(read(join(site,dir,name+'.json')));
   mkdirSync(target,{recursive:true});
   const catalog=await loadCatalog({
@@ -22,13 +23,13 @@ export async function buildCompass(site=join(here,'../site')) {
       const custom=!!own && available('img/my/'+own.file);
       const file=custom?'img/my/'+own.file:'img/c/'+id+'.webp';
       if (!available(file)) { console.warn('사진 없음 '+id); return null }
-      const ver=hash(join(site,file));
+      const ver=remote[file]||hash(join(site,file));
       const result={url:'../'+file+'?v='+ver,custom};
       // D6의 기존 섬네일은 원본이 동일할 때만 쓴다. 교체되면 새 실제 사진을 바로 사용한다.
       const thumb=join(site,'compass/작은사진',id+'.webp');
-      if (!custom && ver===small[id] && existsSync(thumb)) {
+      if (!custom && ver===small[id] && (remote[file] || existsSync(thumb))) {
         const out=id+'-'+ver+'.webp';
-        copyFileSync(thumb,join(target,out));
+        if (existsSync(thumb)) copyFileSync(thumb,join(target,out));
         result.small='live/'+out;
       }
       return result;
