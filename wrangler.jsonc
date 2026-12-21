@@ -4,6 +4,7 @@
   "name": "cardbook",
   "main": "worker/index.js",
   "previews": {},
+  "preview_urls": false,
   // 홈페이지를 배포할 때마다 장면 카드 목록과 그림 나침반을 갱신합니다.
   "build": {
     "command": "python3 tools/scenes_index.py && node tools/build-compass.mjs",
