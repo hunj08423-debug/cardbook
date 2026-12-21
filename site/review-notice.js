@@ -206,3 +206,13 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
   else show();
 })();
+
+/* 페이지와 팝업에서 공통으로 쓰는 미디어 열람 안내 */
+;(function () {
+  var here = document.currentScript;
+  if (!here || !here.src || document.querySelector('script[data-view-media-loader]')) return;
+  var script = document.createElement('script');
+  script.dataset.viewMediaLoader = '1';
+  script.src = new URL('view-media.js?v=1', here.src).href;
+  (document.head || document.documentElement).appendChild(script);
+})();
