@@ -23,7 +23,10 @@ export async function display(request, env, url) {
   if (key.endsWith('.js') && dest && dest!=='script') return refused();
   const forward = new Headers();
   for(const k of ['Range','If-Range','If-None-Match','If-Modified-Since']) if(h.has(k))forward.set(k,h.get(k));
-  const response=await env.READING.fetch('https://reading.internal/'+key.split('/').map(encodeURIComponent).join('/'),{headers:forward,method:request.method});
+  // 성탄 휴전의 두 표지 경로는 자료실에 등록된 빌리어스 삽화를 함께 쓴다.
+  const assetKey = key === 'c/img/c/sil-truce.webp' || key === 'c/deep/sil-truce/card.webp'
+    ? 'c/deep/sil-truce/villiers.webp' : key;
+  const response=await env.READING.fetch('https://reading.internal/'+assetKey.split('/').map(encodeURIComponent).join('/'),{headers:forward,method:request.method});
   if(response.status===404)return refused();
   const out=new Response(response.body,response);
   out.headers.set('Vary',vary);

@@ -22541,7 +22541,7 @@
         "title": "1914년 성탄 휴전",
         "tag": "참호에서 들려온 캐럴",
         "by": "제1차 세계대전 서부전선 · 1914년 12월",
-        "question": "전쟁 한가운데, 서로 총을 겨누던 군인들이 한자리에 모였어요. 무슨 일이 있었던 걸까요?",
+        "question": "서로 총을 겨누던 병사들이 어떻게 참호 밖으로 나와 악수까지 했을까요?",
         "chapterId": "christmas",
         "chapterTitle": "기다림과 성탄",
         "setId": "silent",
@@ -22551,7 +22551,7 @@
         "frontPath": "#c-sil-truce",
         "url": "https://christculture.net/deep/sil-truce.html",
         "frontUrl": "https://christculture.net/#c-sil-truce",
-        "img": "img/sets/silent/truce.jpg",
+        "img": "img/c/sil-truce.webp",
         "deepTitle": "1914년 성탄 휴전"
       },
       "song-byzantine": {

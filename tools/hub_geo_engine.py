@@ -1338,6 +1338,9 @@ def enrich_nodes_with_geo(nodes: dict[str, dict]) -> None:
             site_key = fallback_site_from_text(blob, n.get("ch", ""))
 
         base_lat, base_lon, reg, place_label, geo_ctx = SITES[site_key]
+        if cid == "sil-truce":
+            place_label = "서부전선 여러 곳 · 지도 기준점은 벨기에 이프르"
+            geo_ctx = "이프르는 벨기에 플랑드르에 있어요. 1914년 성탄에는 벨기에와 프랑스에 걸친 서부전선 여러 곳에서 짧은 휴전이 있었어요. 앞면은 이듬해 1월 9일 영국 신문에 실린 성탄 전야의 삽화예요."
         idx = site_counts.get(site_key, 0)
         site_counts[site_key] = idx + 1
 
