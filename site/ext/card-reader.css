@@ -106,3 +106,39 @@
   .rc-panel figcaption a span{display:none}
 }
 @media(prefers-reduced-motion:reduce){.rc-panel .rc-open .rc-frame img{transition:none}}
+.rc-panel [data-card=ren-isenheim] .rc-frame{background:radial-gradient(ellipse 72% 74% at 49% 43%,#473220 0%,#211711 56%,#100d0a 94%)}
+.rc-panel .rc-wings,.rc-panel .rc-wings span{display:block;position:absolute;pointer-events:none}
+.rc-panel .rc-wings{width:1200px;height:873px;left:0;top:0;transform-origin:0 0}
+.rc-panel .rc-wings .layer{inset:0}
+.rc-panel .rc-wings .duo{perspective:2020px;perspective-origin:50% 46%}
+.rc-panel .rc-wings .leaf,.rc-panel .rc-wings .fixed{background-repeat:no-repeat;transform-origin:0 0}
+.rc-panel .rc-wings .leaf{width:333px;height:589px;top:57px}
+.rc-panel .rc-wings .surface{inset:0;overflow:hidden;background-repeat:no-repeat}
+.rc-panel .rc-wings .mould{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.rc-panel .rc-wings .fall{inset:0;background:linear-gradient(90deg,#160705bb,#0d0704);opacity:0}
+.rc-panel .rc-wings .light{inset:0;background:linear-gradient(105deg,transparent 20%,#ffe1a744 49%,transparent 71%);opacity:0}
+.rc-panel .rc-wings .right .fall{transform:scaleX(-1)}
+.rc-panel .rc-wings .stageShade{inset:0;background:linear-gradient(90deg,#160903 0%,#1b0d0566 39%,#1b0d0566 61%,#160903 100%)}
+.rc-panel .rc-wings .foil{background:linear-gradient(90deg,#332316,#b08951 49%,#3b2210);width:7px;top:57px;height:589px}
+.rc-panel .rc-wings .flap{perspective:2000px;perspective-origin:50% 70%}
+.rc-panel .rc-wings .base{transform-origin:50% 100%}
+.rc-panel .rc-wings .duo.still{perspective:none}
+.rc-panel .rc-wings .still .leaf{transform:none!important}
+.rc-panel [data-card=ren-isenheim] .rc-frame .rc-panel .rc-wings .flat{display:none}
+.rc-panel [data-card=ren-isenheim] .rc-frame .rc-panel .rc-wings .base{background-color:#22130e}
+.rc-panel .rc-wings[hidden]{display:none}
+.rc-panel [data-card=ren-isenheim] .rc-frame{touch-action:pan-y pinch-zoom}
+.rc-panel [data-card=ren-isenheim] figcaption a{text-wrap:balance}
+.rc-panel [data-card=ren-isenheim] .st-dots{gap:5px}
+@media(max-width:430px){
+  .rc-panel [data-card=ren-isenheim] .st-dots i{width:6px;height:6px}
+  .rc-panel [data-card=ren-isenheim] .st-dots{gap:4px}
+  .rc-panel [data-card=ren-isenheim] #story nav{grid-template-columns:auto 1fr auto}
+  .rc-panel [data-card=ren-isenheim] #story button{padding-inline:10px}
+}
+.lbx .rc-wings-credit{position:absolute;left:16px;right:86px;top:10px;color:#eee1cf;font:13px/1.4 var(--sans);pointer-events:none}
+.lbx .rc-wings-zoom{position:absolute;inset:54px 0 0;display:flex;overflow:auto;overscroll-behavior:contain}
+.lbx .rc-wings-zoom button{border:0;padding:0;background:none;margin:auto;display:block;flex:none;cursor:zoom-in;max-width:none}
+.lbx .rc-wings-zoom img{display:block;max-width:100vw;max-height:calc(100dvh - 54px);width:auto;height:auto}
+.lbx .rc-wings-zoom button[aria-pressed=true]{cursor:zoom-out}
+.lbx .rc-wings-zoom button[aria-pressed=true] img{width:100%;height:auto;max-height:none;max-width:none}

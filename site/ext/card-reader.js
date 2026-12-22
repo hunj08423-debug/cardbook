@@ -14,7 +14,8 @@ window.CardReader = (() => {
     ['poly-plantin', '/_read/c/data/reader/poly-plantin-b459d08ded17.json'],
     ['sci-salisburyclock', '/_read/c/data/reader/sci-salisburyclock-f4119f02738a.json'],
     ['art4-vermeer', '/_read/c/data/reader/art4-vermeer-78905df486a4.json'],
-    ['sci2-santospirito', '/_read/c/data/reader/sci2-santospirito-ee2bc00d9468.json']
+    ['sci2-santospirito', '/_read/c/data/reader/sci2-santospirito-ee2bc00d9468.json'],
+    ['ren-isenheim', '/_read/c/data/reader/ren-isenheim-28088ee66783.json']
   ]);
   const pending = new Map();
   let detach = null;
@@ -55,6 +56,247 @@ window.CardReader = (() => {
       return node;
     }
     return convert(svg);
+  }
+  function wingViewer(frame, hero, photos) {
+    const plates=photos.map(p=>[p.src,p.width,p.height]);
+    const rig=el(frame,'rc-wings'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+    rig.setAttribute('aria-hidden','true');
+    const original=frame.querySelector('img');
+    const credit=hero.querySelector('figcaption a');
+    const info=credit.querySelector('span');
+    let active=0, index=-1, prepared=false, disposed=false, ready=false;
+    function label(n){
+      const p=photos[n];
+      credit.href=p.link;
+      credit.replaceChildren(p.author+' · '+p.licence,info);
+      credit.setAttribute('aria-label',p.label+' · '+p.author+' · '+p.licence+' 사진 정보');
+      frame.setAttribute('aria-label',p.label+' 사진 확대');
+    }
+    function show(i){
+      const changed=index!==i;
+      index=i;
+      if (i<0) {
+        stopMotion();
+        rig.hidden=true;
+        active=0;
+        label(0);
+        original.style.visibility='';
+        return;
+      }
+      if(!prepared){
+        prepared=true;
+        Promise.all(photos.map(p=>new Promise((ok,fail)=>{
+          const im=new Image();
+          im.onload=ok; im.onerror=fail; im.src=p.src;
+        }))).then(()=>{
+          if(disposed)return;
+          ready=true;
+          if(index>=0)show(index);
+        }).catch(()=>{ if(!disposed)prepared=false; });
+      }
+      if(!ready)return;
+      active=i<5?0:i===7?2:1;
+      label(active);
+      original.style.visibility='hidden';
+      rig.hidden=false;
+      choreograph(i,i===0||!changed);
+    }
+    function zoom(){
+      if(ready&&index>=0)choreograph(index,true);
+      const p=photos[active];
+      openLightbox(p.src,p.alt,frame);
+      const box=document.getElementById('lbx');
+      const img=box.querySelector('img');
+      img.onerror=()=>{img.onerror=null; img.src=original.src; img.alt=original.alt};
+      const creditLine=document.createElement('span');
+      creditLine.textContent=p.label+' · '+p.author+' · '+p.licence;
+      creditLine.className='rc-wings-credit';box.append(creditLine);
+      const view=document.createElement('div'),button=document.createElement('button');
+      view.className='rc-wings-zoom';button.type='button';
+      img.before(view);view.append(button);button.append(img);
+      button.setAttribute('aria-label','사진 두 배로 확대');
+      button.setAttribute('aria-pressed','false');
+      button.onclick=e=>{
+        const r=img.getBoundingClientRect();
+        const x=e.detail?(e.clientX-r.left)/r.width:.5,y=e.detail?(e.clientY-r.top)/r.height:.5;
+        const magnify=button.getAttribute('aria-pressed')!=='true';
+        button.setAttribute('aria-pressed',String(magnify));
+        button.setAttribute('aria-label',magnify?'전체 사진으로 돌아가기':'사진 두 배로 확대');
+        button.style.width=magnify?r.width*2+'px':'';
+        view.scrollLeft=button.offsetWidth*x-view.clientWidth/2;
+        view.scrollTop=button.offsetHeight*y-view.clientHeight/2;
+      };
+      view.onclick=e=>{if(e.target===view)closeLightbox()};
+    }
+    function el(parent,cls,bounds){
+    const s=document.createElement('span');s.className=cls;
+    if(bounds)['left','top','width','height'].forEach((k,i)=>s.style[k]=bounds[i]+'px');
+    parent.append(s);return s;
+  }
+  function paint(target,id,source,dest){
+    const [file,w,h]=plates[id], [sx,sy,sw,sh]=source,[x,y,width,height]=dest;
+    const a=width/sw,b=height/sh;
+    target.style.backgroundImage='url("'+file+'")';
+    target.style.backgroundSize=w*a+'px '+h*b+'px';
+    target.style.backgroundPosition=(x-sx*a)+'px '+(y-sy*b)+'px';
+  }
+  function plate(parent,id,source,dest,edge,extra=''){
+    const result=el(parent,'fixed '+extra,dest);
+    paint(result,id,source,[0,0,dest[2],dest[3]]);
+    if(edge)result.style.clipPath='polygon('+edge+')';
+    return result;
+  }
+  const room=plate(rig,0,[0,0,1200,873],[0,0,1200,873]);
+  const santos=el(rig,'layer');
+  plate(santos,0,[53,127,215,518],[53,127,215,518],'1% 1.9%,90% 1.7%,90% 0,100% 0,100% 100%,0 99%');
+  plate(santos,0,[932,127,216,518],[932,127,216,518],'0 0,12% 0,12% 1.7%,100% 1.7%,100% 99.4%,0 100%');
+  const shrine=el(rig,'layer');
+  plate(shrine,2,[340,55,594,498],[267,57,666,590],'0 13.2%,25.2% 13.2%,25.2% .3%,75.2% .3%,75.2% 13.3%,100% 13.3%,98% 16%,98% 99.8%,2.8% 99.8%,2.8% 16%');
+  plate(shrine,2,[308,552,656,174],[234,647,732,194],'3% 0,97% 0,97% 4%,100% 10%,98% 15%,97% 26%,94% 30%,91% 37%,88% 47%,86% 60%,84% 76%,83.8% 99%,15.5% 99%,15% 75%,13% 60%,11% 48%,8% 38%,5% 31%,2.9% 26%,2.9% 17%,0 10%,3% 4%');
+  const dimShrine=Array.from(shrine.children).map(board=>el(board,'stageShade'));
+  const lower=el(rig,'layer flap');
+  const base=plate(lower,0,[239,663,728,170],[239,663,728,170],'0 0,100% 0,100% 18%,96% 25%,92% 38%,89% 58%,87% 74%,86% 99%,14% 99%,13% 75%,11% 60%,8% 39%,5% 26%,0 18%','base');
+  const baseShade=el(base,'fall');
+  const parts=[
+    // 바깥과 안쪽의 앞뒷면
+    [[[267,57,333,589],[600,57,333,589]],[[57,80,276,525],[950,79,274,526]]],
+    [[[353,75,288,530],[641,75,289,530]],[[99,95,234,444],[945,95,231,444]]]
+  ];
+  // 각 판의 앞뒷면은 같은 축을 쓴다. 90도를 지나면 뒤쪽의 그림이 정방향으로 보인다.
+  function makePair(number){
+    const layer=el(rig,'layer duo');
+    const leaves=[0,1].map(right=>{
+      const edge=el(layer,'foil');
+      const faces=[0,1].map(reverse=>{
+        const highAtLeft=Boolean(right)!==Boolean(reverse);
+        const high=number===0&&!reverse?157:(reverse?139:147);
+        const shoulder=number===0&&!reverse?72:78;
+        const step=highAtLeft?high:333-high;
+        const l=highAtLeft?0:shoulder,r=highAtLeft?shoulder:0;
+        const outline='M0 '+l+' H'+step+' V'+r+' H333 V589 H0 Z';
+        const pivot=right?933:267;
+        const face=el(layer,'leaf '+(right?'right':'left'));
+        face.style.left=(highAtLeft?pivot-333:pivot)+'px';
+        face.style.transformOrigin=(highAtLeft?'100%':'0%')+' 50%';
+        face.style.clipPath='path("'+outline+'")';
+        const surface=el(face,'surface');
+        const pic=number+reverse;
+        paint(surface,pic,parts[number][reverse][right],pic?[11,11,311,567]:[0,0,333,589]);
+        if(pic){
+          // 나무 몰딩과 금박의 반사선은 원본 위에 화면 요소로만 얹는다.
+          const ns='http://www.w3.org/2000/svg';
+          const mould=document.createElementNS(ns,'svg');
+          mould.setAttribute('class','mould');mould.setAttribute('viewBox','0 0 333 589');
+          for(const [width,color] of [[31,'#26180e'],[28,'#96714b'],[25,'#432a1a'],[20,'#957447'],[17,'#533327'],[13,'#2c1c16'],[7,'#755339'],[4,'#2e211c']]){
+            const path=document.createElementNS(ns,'path');
+            path.setAttribute('d',outline);path.setAttribute('fill','none');path.setAttribute('stroke',color);
+            path.setAttribute('stroke-width',width);path.setAttribute('stroke-linejoin','miter');mould.append(path);
+          }
+          face.append(mould);
+        }
+        const shadow=el(face,'fall'),shine=el(face,'light');
+        return {face,shadow,shine};
+      });
+      return {faces,edge,right};
+    });
+    return {layer,leaves};
+  }
+  const innerPair=makePair(1),outerPair=makePair(0);
+  function swing(pair,t,covered){
+    const flipped=t>.5, rad=Math.PI*t, depth=Math.sin(rad);
+    for(const {faces,edge,right} of pair.leaves){
+      const angle=(right?1:-1)*(t-(flipped?1:0))*180;
+      const {face,shadow,shine}=faces[Number(flipped)];
+      faces[Number(!flipped)].face.style.visibility='hidden';
+      face.style.visibility='visible';
+      face.style.transform='rotateY('+angle+'deg)';
+      shadow.style.opacity=Math.min(.94,depth*.51+covered*.64);
+      shine.style.opacity=depth*.5;
+      shine.style.backgroundPosition=(t*100)+'% 0';
+      edge.style.visibility=depth>.01?'visible':'hidden';
+      if(depth>.01){
+        const x=(right?933:267)+(right?-1:1)*333*Math.cos(rad);
+        edge.style.transform='translate3d('+(x-3.5)+'px,0,'+(333*depth-4)+'px)';
+        edge.style.opacity=depth;
+      }
+    }
+  }
+  function displayWings(p){
+    const first=clamp(p),second=clamp(p-1);
+    shrine.style.visibility=p>1?'visible':'hidden';
+    for(const part of dimShrine)part.style.opacity=Math.pow(1-second,1.45)*.78;
+    shrine.style.opacity=smooth(clamp(second*4));
+    if(second>0)dimShrine[1].parentElement.style.opacity=smooth(clamp((second-.36)*4));
+    innerPair.layer.classList.toggle('still',second===0||second===1);
+    outerPair.layer.classList.toggle('still',first===0||first===1);
+    innerPair.layer.style.visibility=p>0?'visible':'hidden';
+    innerPair.layer.style.zIndex=p>1?'3':'1';
+    outerPair.layer.style.zIndex='2';
+    outerPair.layer.style.display=p>=2?'none':'block';
+    santos.style.visibility=p>=1?'hidden':'visible';
+    swing(outerPair,first,second);
+    swing(innerPair,second,1-first);
+    innerPair.layer.style.display=p<=0?'none':'block';
+    const down=smooth(clamp((second-.35)/.55));
+    base.style.transform='rotateX('+(down*99)+'deg)';
+    baseShade.style.opacity=down*.78;
+    base.style.opacity=1-smooth(clamp((down-.73)/.27));
+  }
+
+  const clamp=x=>Math.max(0,Math.min(1,x)), smooth=x=>x*x*(3-2*x);
+  // x축 중심, y축 중심, 배율, 바깥·안쪽 열림 정도, 전시장 배경의 밝기
+  const stops=[[600,436.5,1,0,1],[425,409,2.72,0,1],[531,485,3.26,0,1],[788,357,2.89,0,1],[600,305,1.43,0,.19],[600,439,.862,1,0],[1089,252,4.55,1,0],[600,439,.862,2,0]];
+  let pose=stops[0].slice(),raf=0,prevAngle=-1;
+  function renderPose(next){
+    pose=next;
+    const [x,y,scale,angle,ambient]=pose,unit=frame.getBoundingClientRect().width/1200;
+    rig.style.transform='translate('+((600-x*scale)*unit)+'px,'+((436.5-y*scale)*unit)+'px) scale('+(scale*unit)+')';
+    room.style.opacity=ambient;
+    const flat=angle===0&&ambient===1;
+    for(const item of [outerPair.layer,lower,santos])item.classList.toggle('flat',flat);
+    if(prevAngle!==angle){displayWings(angle);prevAngle=angle}
+  }
+  function stopMotion(){
+    cancelAnimationFrame(raf);raf=0;
+  }
+  function choreograph(to,instant=false){
+    stopMotion();
+    const target=stops[to];
+    if(instant||motion.matches){renderPose(target.slice());return}
+    const path=[],wide=stops[5];
+    let at=pose.slice();
+    const segment=(ms,dest)=>{
+      if(dest.every((x,k)=>Math.abs(at[k]-x)<.0001))return;
+      path.push([ms,at,dest]);at=dest;
+    };
+    if(at[3]!==target[3]){
+      const open=[600,439,.862,at[3],0];
+      segment(at[2]>2?940:720,open);
+      if((at[3]-1)*(target[3]-1)<0)segment(1200,wide);
+      segment(1680,[600,439,.862,target[3],0]);
+    }
+    segment(to===6?1160:860,target);
+    if(!path.length)return;
+    let start=performance.now();
+    const play=now=>{
+      while(path.length>1 && now-start>=path[0][0]){start+=path.shift()[0]}
+      const [ms,from,dest]=path[0];
+      const progress=smooth(clamp((now-start)/ms));
+      const next=from.map((v,i)=>v+(dest[i]-v)*progress);
+      // 확대할 때 시선이 화면을 가로질러 곧장 이동하게 한다.
+      for(const k of [0,1])next[k]=(from[k]*from[2]*(1-progress)+dest[k]*dest[2]*progress)/next[2];
+      renderPose(progress===1?dest.slice():next);
+      if(progress<1||path.length>1)raf=requestAnimationFrame(play);
+      else raf=0;
+    };
+    raf=requestAnimationFrame(play);
+  }
+
+    rig.hidden=true;
+    return {
+      show, zoom, align(){if(!rig.hidden)renderPose(pose)},
+      dispose(){disposed=true;stopMotion()}
+    };
   }
   function mount(c, chd, d) {
     const id = c.id, ch = chOf(IX.cards[id].ch), set = IX.sets[c.set];
@@ -125,6 +367,12 @@ window.CardReader = (() => {
     const toggle = find('#stGo'), next = find('#stNext'), prev = find('#stPrev');
     const note = find('#gotNote'), box = find('#story'), image = find('#shImg'), dots = find('.st-dots');
     const ratio = 1200/d.height;
+    const wings = id==='ren-isenheim' && d.wings?.length===3 &&
+      d.wings.every(p=>/^\/img\/reader\/ren-isenheim\/[\w-]+\.jpg$/.test(p.src)&&p.link.startsWith('https://commons.wikimedia.org/wiki/'))
+      ? wingViewer(picture,hero,d.wings) : null;
+    if(wings){
+      find('.rc-foot p').innerHTML=d.wings.map(p=>esc(p.label)+' · '+sourceLink(p.link,p.author+' · 위키미디어 공용')+' · '+sourceLink(p.licUrl,p.licence)).join('<br>')+'<br>'+esc(d.wingNote);
+    }
     hero.style.setProperty('--ratio', ratio);
     find('.rc-related').dataset.order = d.related.join(' ');
     find('.rc-mark').append(divider(d.mark));
@@ -139,6 +387,7 @@ window.CardReader = (() => {
       const room = scroll.clientHeight-box.offsetHeight-find('figcaption').offsetHeight-3;
       picture.style.setProperty('--aspect',aspect);
       picture.style.setProperty('--fit',Math.max(120,Math.floor(room*aspect))+'px');
+      if (wings) { wings.align(); return; }
       const offset = (pct,scale) => Math.max(100*(scale-z), Math.min(0,50*scale-pct*z));
       image.style.transform = `translate(${offset(x,1)}%,${offset(y,ratio/aspect)}%) scale(${z})`;
     }
@@ -157,6 +406,7 @@ window.CardReader = (() => {
       prev.disabled = page===0;
       next.textContent = page<scenes.length-1 ? '다음' : stageOf(id) ? '처음으로' : '카드 책에 꽂기';
       align();
+      wings?.show(page);
       scroll.scrollTop = 0;
     }
     function unfold(value) {
@@ -166,6 +416,7 @@ window.CardReader = (() => {
       refresh();
       if (opened) { showScene(0); next.focus({preventScroll:true}); }
       else {
+        wings?.show(-1);
         image.style.transform = 'none';
         picture.style.removeProperty('--aspect');
         toggle.focus({preventScroll:true});
@@ -203,7 +454,7 @@ window.CardReader = (() => {
       collect(id);
       refresh();
     };
-    picture.onclick = () => openLightbox(image.currentSrc||image.src,d.alt,picture);
+    picture.onclick = () => wings ? wings.zoom() : openLightbox(image.currentSrc||image.src,d.alt,picture);
     hero.addEventListener('touchstart', e => { touch = opened && e.touches.length===1 ? e.touches[0] : null; }, {passive:true});
     hero.addEventListener('touchend', e => {
       if (!touch || !opened || !e.changedTouches.length) return;
@@ -221,9 +472,10 @@ window.CardReader = (() => {
     panel.addEventListener('keydown',keys);
     if ('ResizeObserver' in window) {
       observer = new ResizeObserver(align);
-      [scroll,box,find('figcaption')].forEach(el=>observer.observe(el));
+      [scroll,box,find('figcaption'),...(wings?[picture]:[])].forEach(el=>observer.observe(el));
     } else window.addEventListener('resize',align);
     detach = () => {
+      wings?.dispose();
       observer?.disconnect();
       window.removeEventListener('resize',align);
       panel.removeEventListener('keydown',keys);
