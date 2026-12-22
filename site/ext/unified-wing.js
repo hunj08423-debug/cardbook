@@ -462,12 +462,12 @@
     const cid = resolveFrontSheetCardId();
     if (!cid) return;
     const shBody = panel.querySelector('.sh-body');
-    if (!shBody || shBody.querySelector(`[data-uw-card="${cid}"]`)) return;
+    if (!shBody || shBody.classList.contains('rc-page') || shBody.querySelector(`[data-uw-card="${cid}"]`)) return;
 
     const box = await buildCardWingElement(cid, 'sheet');
     if (!box) return;
     const currentBody = panel.querySelector('.sh-body');
-    if (!currentBody || currentBody.querySelector(`[data-uw-card="${cid}"]`)) return;
+    if (currentBody !== shBody || resolveFrontSheetCardId() !== cid || currentBody.querySelector(`[data-uw-card="${cid}"]`)) return;
     const goBox = currentBody.querySelector('.go-net-box');
     if (goBox) currentBody.insertBefore(box, goBox);
     else currentBody.appendChild(box);
