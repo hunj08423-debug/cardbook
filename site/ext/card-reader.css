@@ -1,0 +1,108 @@
+/* 본문을 먼저 읽는 기본 카드. 기존 카드와 별도 페이지에는 적용하지 않는다. */
+.sheet.rc-sheet{align-items:start;background:rgba(22,17,14,.82);backdrop-filter:blur(18px)}
+.rc-sheet .rc-panel{--tools:calc(53px + env(safe-area-inset-top,0px));--gap:18px;--pad:40px;display:flex;flex-direction:column;max-height:none;overflow:hidden;height:calc(100vh - var(--gap));height:calc(100dvh - var(--gap));width:min(780px,100% - 40px);background:none;border-radius:0;box-shadow:none;word-break:keep-all;overflow-wrap:anywhere}
+.rc-panel :is(p,h2,h3,figure){margin:0}
+.rc-panel :is(.rc-toolbar,.rc-hero) button,.rc-panel .rc-more{border:0;background:none;cursor:pointer;padding:0}
+.rc-panel :is(.rc-toolbar,.rc-hero,.rc-mark,.rc-deep,.rc-foot) svg{width:1.24em;height:1.24em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rc-panel .rc-toolbar{display:flex;align-items:center;justify-content:flex-end;flex:none;height:var(--tools);padding-top:env(safe-area-inset-top,0px);font:500 14px/1.2 var(--sans);color:#e8e3dc}
+.rc-panel .rc-toolbar i{height:13px;width:1px;background:#ffffff66}
+.rc-panel .rc-toolbar button{display:grid;place-items:center;padding:0 12px;min-height:40px}
+.rc-panel .rc-toolbar .rc-close{padding:0;width:40px;margin-left:5px;color:#fff8eb;border-radius:50%}
+.rc-panel .rc-close svg{width:21px;height:21px}
+.rc-panel .rc-toolbar [aria-pressed=true]{color:#ffdc8c}
+.rc-panel .rc-toolbar button:hover{background:#fff1;border-radius:20px}
+.rc-panel :is(.rc-toolbar,.rc-hero) :focus-visible{outline:2px solid #ffdb91;outline-offset:-3px}
+.rc-panel .rc-scroll:focus{outline:none}
+.rc-scroll{flex:1;min-height:0;overscroll-behavior:contain;overflow:auto;overflow-anchor:none;border-radius:16px;background:var(--leaf);scrollbar-color:#938e87 var(--leaf)}
+.rc-panel .rc-hero{background:#17130f;color:#fcf5e9;--aspect:var(--ratio)}
+.rc-panel .rc-picture{background:#110e0c;display:grid;place-items:center;min-width:0}
+.rc-panel .rc-hero:is([data-card=art-beaune],[data-card=sci2-pascal]) .rc-picture{background:black}
+.rc-panel .rc-hero .rc-frame{position:relative;display:block;overflow:hidden;width:100%;width:min(100%,calc((100dvh - var(--gap) - var(--tools) - 50px)*var(--ratio)));aspect-ratio:var(--aspect);touch-action:pan-y pinch-zoom;cursor:zoom-in}
+.rc-panel .rc-open .rc-frame{width:min(100%,var(--fit,100%))}
+.rc-panel .rc-frame img{position:absolute;top:0;left:0;display:block;width:100%;height:auto;transform-origin:0 0;user-select:none;pointer-events:none}
+.rc-panel .rc-open .rc-frame img{transition:transform .6s cubic-bezier(.21,.74,.3,1)}
+.rc-panel .rc-hero figcaption{display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:12px;font:12px/1.4 var(--sans)}
+.rc-panel figcaption a{min-width:0;padding:6px 0;color:#f4dfbd;text-decoration:none}
+.rc-panel figcaption a:hover{text-decoration:underline}
+.rc-panel #stGo{display:flex;gap:8px;align-items:center;min-height:44px;color:#ffdb91;white-space:nowrap;font:500 14px/1.3 var(--sans)}
+.rc-panel #stGo[aria-expanded=true] svg:first-child,.rc-panel #stGo[aria-expanded=false] svg:nth-child(2){display:none}
+.rc-panel #stGo:hover{color:white}
+.rc-panel #story{padding:18px var(--pad) 13px;border-top:1px solid #fff2}
+.rc-panel #stText{font:400 20px/1.8 var(--serif);letter-spacing:-.02em}
+.rc-panel #story nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:17px}
+.rc-panel #story button{justify-self:start;border-radius:999px;min-height:42px;padding:0 17px;border:1px solid #fff4;font:500 15px var(--sans)}
+.rc-panel #story #stNext{background:#e8ae5f;color:#201409;border-color:transparent;justify-self:end;white-space:nowrap}
+.rc-panel #story button:hover:enabled{filter:brightness(1.1);border-color:#fff9}
+.rc-panel #story button:disabled{opacity:.32;cursor:default}
+.rc-panel .rc-page{padding:24px var(--pad) 40px}
+.rc-panel .rc-page .crumbs{font:13px/1.55 var(--sans);color:var(--ink2)}
+.rc-panel .sh-t{margin:8px 0 2px;font:700 clamp(26px,6.4vw,32px)/1.32 var(--serif);letter-spacing:-.025em}
+.rc-panel .sh-by{margin-top:8px;color:var(--ink2)}
+.rc-panel .rc-question{font:700 21px/1.75 var(--serif);letter-spacing:-.02em;margin-top:19px;text-wrap:balance}
+.rc-panel .rc-question:before{content:"";display:block;margin-bottom:10px;width:28px;height:2px;background:var(--verm)}
+.rc-panel .rc-prose{font:400 20px/1.95 var(--serif);letter-spacing:-.023em;margin-top:13px}
+.rc-panel .rc-prose p+p{margin-top:1.06em}
+.rc-panel .rc-thought{margin-top:25px}
+.rc-panel .rc-thought h3{font:700 17px/1.5 var(--serif);color:var(--verm);margin-bottom:7px}
+.rc-panel .rc-thought p{font:400 19px/1.8 var(--serif);letter-spacing:-.018em}
+.rc-panel .rc-mark{display:flex;align-items:center;gap:16px;margin:24px auto 19px;color:var(--verm)}
+.rc-panel .rc-mark:before,.rc-panel .rc-mark:after{content:"";height:1px;flex:1;background:var(--rule)}
+.rc-panel .rc-mark svg{width:79px;height:37px;stroke-width:1.4}
+.rc-panel .rc-foot{font:14px/1.7 var(--sans);color:var(--ink2)}
+.rc-panel .rc-foot summary{display:flex;align-items:center;list-style:none;min-height:52px;cursor:pointer;font-size:15px;font-weight:500}
+.rc-panel .rc-foot summary::-webkit-details-marker{display:none}
+.rc-panel .rc-foot summary svg{margin-left:auto}
+.rc-panel .rc-foot[open] summary svg{transform:rotate(180deg)}
+.rc-panel .rc-foot ul{padding:0;margin:.7em 0;list-style:none}
+.rc-panel .rc-foot li{margin:0 0 .57em}
+.rc-panel .rc-quote{padding:0 0 15px}
+.rc-panel .rc-quote p.line{margin:18px 0 0}
+.rc-panel .rc-net{box-sizing:border-box;max-width:none;width:100%;padding:16px 18px;margin:8px 0 0;border-radius:15px;border:1px solid var(--rule);background:var(--leaf)}
+.rc-panel .rc-deep{margin:-16px -18px 16px;border-bottom:1px solid #dbcaac;display:flex;align-items:center;gap:14px;min-height:65px;padding:13px 19px;border-radius:14px 14px 0 0;background:linear-gradient(103deg,#f6e8c7,#faf2df);color:#674313;text-decoration:none}
+.rc-panel .rc-deep>span{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font:500 15px/1.5 var(--sans)}
+.rc-panel .rc-deep strong{font:700 18px/1.45 var(--serif);color:#402b12}
+.rc-panel .rc-deep svg:first-child{width:24px;height:24px;stroke-width:1.5}
+.rc-panel .rc-deep svg:last-child{margin-left:auto}
+.rc-panel .rc-deep:hover{background:#f1dfb4}
+.rc-panel .rc-related .go-net-hd h3{font:700 18px/1.4 var(--serif)}
+.rc-panel .rc-related .go-net-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rc-panel .rc-related .go-net-item[hidden]{display:none!important}
+.rc-panel .rc-more{display:block;padding:9px 16px;margin:10px auto 0;font:500 14px var(--sans);min-height:40px;color:var(--ink2)}
+.rc-panel .rc-more:hover{text-decoration:underline}
+.rc-panel .got-note{margin-top:22px}
+@media(max-width:820px){
+  .rc-sheet .rc-panel{--gap:0px;--tools:calc(48px + env(safe-area-inset-top,0px));--pad:clamp(18px,5vw,32px);width:100%}
+  .rc-panel .rc-toolbar{padding-inline:10px}
+  .rc-scroll{border-radius:15px 15px 0 0}
+}
+@media(max-width:580px){
+  .rc-panel .rc-page{padding-block:20px calc(28px + env(safe-area-inset-bottom,0px))}
+  .rc-panel .rc-question{font-size:19px;line-height:1.65}
+  .rc-panel .rc-prose{font-size:clamp(18px,4.95vw,20px);line-height:1.9}
+  .rc-panel .rc-thought p{font-size:17px}
+  .rc-panel .rc-hero figcaption{padding:0 10px;gap:6px}
+  .rc-panel figcaption a span{display:none}
+  .rc-panel #story{padding:13px var(--pad) 11px}
+  .rc-panel #stText{font-size:17px;line-height:1.7}
+  .rc-panel #story nav{margin-top:10px}
+  .rc-panel .rc-net{padding:13px}
+  .rc-panel .rc-deep{margin:-13px -13px 14px;padding:12px;gap:10px}
+  .rc-panel .rc-related .go-net-list{grid-template-columns:1fr}
+  .rc-panel .rc-hero:is([data-card=art-beaune],[data-card=poly-plantin]) figcaption{font-size:11px}
+}
+@media(max-width:370px){
+  .rc-panel #story button{padding:0 11px;font-size:13px}
+  .rc-panel #stGo{font-size:13px}
+  .rc-panel #stText{font-size:16px}
+  .rc-panel .rc-hero figcaption{font-size:11px}
+}
+@media(max-height:525px) and (orientation:landscape) and (min-width:580px){
+  .rc-panel .rc-open{display:grid;grid-template-columns:53% 47%;grid-template-rows:1fr auto}
+  .rc-panel .rc-open #story{grid-area:1/2/3/3;align-self:center;padding:8px 14px;border:0}
+  .rc-panel .rc-open .rc-frame{width:min(100%,calc((100dvh - var(--tools) - 52px)*var(--ratio)))}
+  .rc-panel .rc-open #stText{font-size:16px;line-height:1.55}
+  .rc-panel #story button{padding:0 10px;font-size:13px}
+  .rc-panel #story nav{margin-top:8px}
+  .rc-panel figcaption a span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rc-panel .rc-open .rc-frame img{transition:none}}

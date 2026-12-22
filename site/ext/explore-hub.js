@@ -4590,7 +4590,8 @@
 
     try { await ensureGraph(); } catch (e) { return; }
     const node = byId[cid];
-    if (!node) return;
+    if (!node || !shBody.isConnected || resolveSheetCardId() !== cid) return;
+    const related = shBody.querySelector('.rc-related');
 
     const anchorTop = shBody.querySelector('.sh-by') || shBody.querySelector('.sh-tag') || shBody.querySelector('.sh-t');
     if (anchorTop) {
@@ -4606,7 +4607,9 @@
           </a>
         </div>
         ${node.geo_context ? `<p>${esc(node.geo_context)}</p>` : ''}`;
-      anchorTop.insertAdjacentElement('afterend', geoBar);
+      const geoSlot = shBody.querySelector('.rc-geo');
+      if (geoSlot) geoSlot.append(geoBar);
+      else anchorTop.insertAdjacentElement('afterend', geoBar);
       const jb = geoBar.querySelector('[data-sheet-jump]');
       if (jb) {
         jb.addEventListener('click', ev => {
@@ -4619,12 +4622,18 @@
       }
     }
 
-    const nbs = adj[cid] || [];
+    let nbs = adj[cid] || [];
+    if (related) {
+      const order = new Map(related.dataset.order.split(' ').map((id,i) => [id,i]));
+      nbs = nbs.slice().sort((a,b) => (order.get(a.node.id) ?? Infinity) - (order.get(b.node.id) ?? Infinity));
+    }
     if (!panel.querySelector(`[data-sheet-go="${cid}"]`) && (nbs.length || node.beyond)) {
-      const wrap = document.createElement('div');
+      const wrap = related || document.createElement('div');
       wrap.dataset.sheetGo = cid;
-      wrap.className = 'go-net-box';
-      wrap.style.margin = '22px 0 8px';
+      if (!related) {
+        wrap.className = 'go-net-box';
+        wrap.style.margin = '22px 0 8px';
+      }
       wrap.innerHTML = `
         <div class="go-net-hd">
           <h3>함께 이어지는 이야기 (${nbs.length}편)</h3>
@@ -4632,9 +4641,31 @@
         </div>
         ${node.beyond ? `<p style="margin:0 0 10px"><a class="hub-btn gold" href="${node.deep ? esc(node.deep) : 'beyond.html#' + esc(cid)}">손끝 체험 카드 열기</a></p>` : ''}
         <div class="go-net-list">
-          ${nbs.slice(0, 6).map(nb => `<a class="go-net-item" href="${esc(cardHref(nb.node))}"><span class="go-net-th">${nb.node.img && !nb.node.typ ? `<img src="${esc(nb.node.img)}" alt="" loading="lazy">` : esc([...nb.node.t][0] || '글')}</span><span class="go-net-tx"><span class="go-dir-tag${nb.isHist ? ' hist' : ' calm'}">${esc(nb.dir)}</span><b>${esc(nb.node.t)}</b><span>${esc(cleanPlaceLine(nb.node))} · ${esc(cleanShortYear(nb.node) || nb.node.chNo + '장')}</span>${nb.isHist && nb.histWhy ? `<span class="go-hist-why">${esc(nb.histWhy)}</span>` : ''}</span></a>`).join('')}
+          ${(related ? nbs : nbs.slice(0, 6)).map(nb => `<a class="go-net-item" href="${esc(cardHref(nb.node))}"><span class="go-net-th">${nb.node.img && !nb.node.typ ? `<img src="${esc(nb.node.img)}" alt="" loading="lazy">` : esc([...nb.node.t][0] || '글')}</span><span class="go-net-tx"><span class="go-dir-tag${nb.isHist ? ' hist' : ' calm'}">${esc(nb.dir)}</span><b>${esc(nb.node.t)}</b><span>${esc(cleanPlaceLine(nb.node))} · ${esc(cleanShortYear(nb.node) || nb.node.chNo + '장')}</span>${nb.isHist && nb.histWhy ? `<span class="go-hist-why">${esc(nb.histWhy)}</span>` : ''}</span></a>`).join('')}
         </div>`;
-      shBody.appendChild(wrap);
+      if (!related) shBody.appendChild(wrap);
+      else {
+        related.closest('.rc-net').hidden = false;
+        if (nbs.length > 6) {
+          const more = document.createElement('button');
+          const cards = [...related.querySelectorAll('.go-net-item')];
+          more.className = 'rc-more';
+          more.type = 'button';
+          function expand(open) {
+            cards.slice(4).forEach(a => a.hidden = !open);
+            more.setAttribute('aria-expanded', String(open));
+            more.textContent = open ? '목록 접기' : '나머지 ' + (cards.length - 4) + '편 보기';
+          }
+          expand(false);
+          more.onclick = () => {
+            const open = more.getAttribute('aria-expanded') !== 'true';
+            expand(open);
+            if (open) cards[4].focus({preventScroll:true});
+            else more.scrollIntoView({block:'nearest'});
+          };
+          related.append(more);
+        }
+      }
     }
   }
 
