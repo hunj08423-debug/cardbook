@@ -11,7 +11,10 @@ window.CardReader = (() => {
     ['sci-meridian', '/_read/c/data/reader/sci-meridian-47541d42168b.json'],
     ['art2-dellarobbia', '/_read/c/data/reader/art2-dellarobbia-34e2d89e18a3.json'],
     ['poly-gideon', '/_read/c/data/reader/poly-gideon-a38e15034867.json'],
-    ['poly-plantin', '/_read/c/data/reader/poly-plantin-b459d08ded17.json']
+    ['poly-plantin', '/_read/c/data/reader/poly-plantin-b459d08ded17.json'],
+    ['sci-salisburyclock', '/_read/c/data/reader/sci-salisburyclock-f4119f02738a.json'],
+    ['art4-vermeer', '/_read/c/data/reader/art4-vermeer-78905df486a4.json'],
+    ['sci2-santospirito', '/_read/c/data/reader/sci2-santospirito-ee2bc00d9468.json']
   ]);
   const pending = new Map();
   let detach = null;
@@ -60,6 +63,7 @@ window.CardReader = (() => {
     const svg = path => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`;
     const caret = svg('M5 9l7 7 7-7');
     const book = svg('M12 6.7C9.6 4.9 6.1 4.5 2 5.1v13c4.1-.6 7.6-.2 10 1.6 2.4-1.8 5.9-2.2 10-1.6v-13c-4.1-.6-7.6-.2-10 1.6Zm0 0v13M5 9c1.5-.1 2.7 0 4 .5M5 12.3c1.5-.1 2.7 0 4 .5m6-3.3c1.3-.5 2.5-.6 4-.5m-4 3.8c1.3-.5 2.5-.6 4-.5');
+    const title = d.title || c.t;
     const credit = d.author + ' · ' + d.licence;
     const links = d.sources.map(([label,note,url]) => `<li>${sourceLink(url,label)}${note ? ' · '+esc(note) : ''}</li>`).join('');
     let page = 0, opened = false, touch = null, observer;
@@ -73,7 +77,7 @@ window.CardReader = (() => {
       <div class="rc-scroll" tabindex="0" aria-label="카드 내용">
         <figure class="rc-hero" data-card="${id}">
           <div class="rc-picture">
-            <button type="button" class="rc-frame" aria-label="${esc(c.t)} 사진 확대" aria-haspopup="dialog">
+            <button type="button" class="rc-frame" aria-label="${esc(title)} 사진 확대" aria-haspopup="dialog">
               <img src="${esc(img(id))}" alt="${esc(d.alt)}" id="shImg" draggable="false" width="1200" height="${d.height}">
             </button>
           </div>
@@ -90,8 +94,8 @@ window.CardReader = (() => {
           </div>
         </figure>
         <div class="sh-body rc-page">
-          <p class="crumbs">${link('#ch-'+ch.id,ch.no+'장 '+ch.t)} <span aria-hidden="true">›</span> ${esc(set.k)}</p>
-          <h2 class="sh-t" id="shTitle">${esc(c.t)}</h2>
+          <p class="crumbs">${link('#ch-'+ch.id,ch.no+'장 '+ch.t)}${set.k && ch.t!==set.k ? ` <span aria-hidden="true">›</span> ${esc(set.k)}` : ''}</p>
+          <h2 class="sh-t" id="shTitle">${esc(title)}</h2>
           <p class="sh-tag">${esc(d.tag)}</p><p class="sh-by">${esc(d.by)}</p>
           <h3 class="rc-question"></h3>
           <section class="rc-prose" aria-label="본문"></section>
@@ -108,7 +112,7 @@ window.CardReader = (() => {
           </details>
           <section class="go-net-box rc-net" aria-label="이어 읽기" ${deep?'':'hidden'}>
             ${deep?`<a class="rc-deep" href="${esc(deep)}" target="_blank" rel="noopener" title="새 탭에서 깊이 있게 읽기">
-              ${book}<span><strong>${esc(c.t)}</strong> <span>깊이 있게 읽기</span></span>${svg('M4 12h15m-6-6 6 6-6 6')}
+              ${book}<span><strong>${esc(title)}</strong> <span>깊이 있게 읽기</span></span>${svg('M4 12h15m-6-6 6 6-6 6')}
             </a>`:''}
             <div class="rc-related"></div>
           </section>
