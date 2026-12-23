@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자료실, 별과 모닥불 사이</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<!-- 2026-12-23 18시 07분, 지훈님 “자료실은 꼭 만들어뒀으면 싶어요. 실제 선생님들도 쓸 수 있게… 성경 구절을 딱 검색하면, 실제 관련 유물이나 자료들이 나오는거죠. 아니면 2번처럼 그 당시 저자시대로 추정되는 시기와 관련된 유물과 자료들을”
+     → 장을 고르면 1 이야기와 바로 이어지는 것, 2 본문에 나오는 물건, 3 그때 그곳의 물건이 나옴. 유물 하나에 카드 하나, 여러 장이 함께 씀.
+     18시 25분, 지훈님 “해당 성경대목이나 구절과 실제 연관이 있는 내용인지... 엉뚱한 내용이 아닌지 잘 찾아야 해요”
+     → 몇 절의 어느 낱말과 이어지는지 본문을 함께 보여 줌. 까닭을 댈 수 없는 장에는 잇지 않음(자료실/잇기.py).
+     20시 21분, 지훈님 “이거는 나중에 한번에 이야기 다 완성되면 정리해서 알려주시겠어요?”(그림 받기) · 20시 23분 “한번 이대로 쭉 만들어서 실제 결과를 봐야겠네요”
+     → 보고서에서 만든 읽을거리 카드(q가 있는 것)는 그림이 올 때까지 그림 자리에 성경 구절을 크게 보여 줌. -->
+<style>
+:root{color-scheme:dark;--bg:#0a0b0e;--ink:#f3f1ec;--dim:#aaa69d;--fire:#ffab6e;--card:#14161b;--line:#ffffff21}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--fire)}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 34px}
+@media(max-width:700px){.w{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script src="../../review-notice.js?v=1" defer data-review-notice></script>
+</head><body>
+<style>
+header{padding:26px 0 0}header a{color:var(--dim);text-decoration:none;font-size:16px}
+h1{margin:26px 0 6px;font:700 46px/1.15 Hahmlet,serif}header p{margin:0 0 22px;color:var(--dim);max-width:38em}
+.f{display:flex;gap:8px;flex-wrap:wrap}
+.f select,.f input{height:54px;padding:0 14px;border:1px solid #ffffff3d;border-radius:10px;background:var(--card);font-size:18px}
+#b{flex:0 1 190px}#c{flex:0 1 156px}#q{flex:1 1 260px}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.k button{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:none;font-size:16px}
+.k button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+@media(max-width:700px){h1{font-size:36px;margin-top:20px}#b{flex:1 1 50%}#c{flex:1 1 38%}.k{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.k button{flex:none}}
+</style>
+<header><div class="w"><a id="home" href="../">별과 모닥불 사이</a><h1>자료실</h1><p>성경의 장을 고르면 함께 읽으면 재미있는 이야기와, 본문에 나오는 물건의 사진이 나와요.</p>
+<form class="f" id="f"><select id="b" aria-label="책"><option value="">책 고르기</option></select><select id="c" aria-label="장"><option value="">장</option></select><input id="q" type="search" placeholder="구절이나 물건으로 찾기. 예: 창 41, 빵, 전차" aria-label="구절이나 물건으로 찾기" autocomplete="off"></form>
+<div class="k" id="ex"></div></div></header>
+<style>
+main.w{padding-top:34px;padding-bottom:70px}
+.t{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h2{margin:0;font:700 32px/1.25 Hahmlet,serif}h3{margin:34px 0 4px;font-size:21px;line-height:1.35}h3+p{margin:0;color:var(--dim)}
+.go{display:flex;flex-wrap:wrap;gap:8px}.go a{padding:11px 20px;border-radius:99px;background:#ffffff1f;color:var(--ink);text-decoration:none}.go a.p{background:#fff;color:#111;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:26px 18px;margin-top:18px}
+.g button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.g .i{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card)}
+.g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.g button:hover img{transform:scale(1.04)}.g .n img{object-fit:contain;padding:10px}
+.q{display:flex!important;flex-direction:column;gap:8px;padding:16px 16px 18px;background:var(--qb)!important;color:var(--qi)}.q small{margin:0!important;color:inherit!important;opacity:.82;font-size:15px!important}.q q{quotes:none;font:700 21px/1.5 Hahmlet,serif}
+.q strong{font:700 24px/1.34 Hahmlet,serif;margin:auto 0;letter-spacing:-.01em}.qv{font-size:15px;line-height:1.45;opacity:.86}.g button:hover .q strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.g .q+small{margin-top:9px}
+.g b{display:block;margin-top:10px;font-size:18px;line-height:1.4}.g small{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:var(--dim)}.g em{font-style:normal;color:var(--fire)}
+.mo{display:block;margin:26px auto 0;height:48px;padding:0 26px;border:1px solid #ffffff3d;border-radius:99px;background:none}
+.no{margin:24px 0 0;color:var(--dim)}
+.vs{margin:26px 0 0;font-size:18px;line-height:1.6}.vs b{margin-right:8px}.vs mark,.o mark{background:none;color:var(--fire);font-weight:700}.vs+.g{margin-top:12px}.vv{display:block;margin-bottom:3px;color:var(--ink);font-size:16px;line-height:1.5}.vv b{display:inline;margin:0 5px 0 0;font-size:16px}.vv mark{background:none;color:var(--fire);font-weight:700}h3+.vs,h3+p+.vs{margin-top:16px}
+@media(max-width:700px){h2{font-size:27px}.q{padding:12px 12px 13px;gap:5px}.q strong{font-size:19px;line-height:1.32}.q small{font-size:14px!important}.qv{font-size:13.5px;line-height:1.4}.g{grid-template-columns:1fr 1fr;gap:22px 12px}.g b{font-size:16px}.g small{font-size:14px}}
+footer{border-top:1px solid var(--line);padding:24px 0 60px;color:var(--dim);font-size:16px}footer p{margin:0 0 6px;max-width:44em}
+</style>
+<main class="w" id="m" aria-live="polite"></main>
+<footer><div class="w"><p>때와 곳, 재료와 크기는 박물관의 공식 기록을 따랐어요. 이야기와 ‘읽을거리’는 출처를 열어 문장마다 확인했어요. 이야기에는 아직 그림이 없어서 성경 구절을 대신 보여 줘요.</p><p>성경 본문은 개역한글이에요. 이야기의 때는 학자마다 달라서 넉넉하게 잡았어요.</p><p>사진은 모두 조건 없이 쓸 수 있는 것이에요. 미술관이 CC0으로 내놓았거나 미국 정부 기관이 찍었어요.</p><p>글은 AI가 썼고, 전문가는 아직 보지 않았어요.</p></div></footer>
+<style>
+dialog{width:min(980px,calc(100vw - 28px));max-height:92svh;padding:0;border:0;border-radius:16px;background:#16181d;color:var(--ink);overflow:auto}dialog::backdrop{background:#000c}
+.d{display:grid;grid-template-columns:1.05fr 1fr}.d .v{background:#0c0d10;display:grid;place-items:center;padding:14px;position:sticky;top:0;align-self:start;max-height:92svh}.d .v img{max-width:100%;max-height:calc(92svh - 28px);display:block;border-radius:6px}
+dialog:has(.v.q){width:min(720px,calc(100vw - 28px))}.d:has(.v.q){grid-template-columns:1fr}.d .v.q{max-height:none;position:static;align-items:flex-start;padding:34px 120px 30px 34px;gap:10px}.d .v.q q{margin:0;font-size:29px;line-height:1.5}.d .v.q small{font-size:17px!important}.d:has(.v.q) .o{padding:26px 34px 34px}
+.d .o{padding:28px 28px 30px}.d h2{font-size:27px}.d .o>small{display:block;margin:6px 0 0;font-size:16px;color:var(--dim)}.d .o>small+small{margin-top:0}.d .o p{margin:14px 0 0}
+.d h3{margin:24px 0 0;font:700 20px/1.4 Hahmlet,serif}.d h3+p{margin-top:8px}.d h4{margin:24px 0 6px;font-size:16px;color:var(--dim);font-weight:500}.d ul{margin:0;padding:0;list-style:none;font-size:16px}.d li{padding:3px 0}
+.bk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.bk span{margin-right:4px}.bk button{min-width:44px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:none;font-size:16px}
+.x{display:block;position:sticky;top:12px;margin:12px 12px -56px auto;z-index:3;height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font-weight:700}
+.cr{font-size:15px;color:var(--dim)}
+@media(max-width:760px){.d{grid-template-columns:1fr}.d .v{position:static;max-height:52svh}.d .v img{max-height:48svh}.d .v.q{padding:22px 92px 22px 20px}.d .v.q q{font-size:21px}.d:has(.v.q) .o{padding:20px 20px 26px}.d .o{padding:20px 20px 26px}.d h2{font-size:23px}}
+</style>
+<dialog id="dl" aria-labelledby="dt"><div id="dc"></div></dialog>
+<script>
+{// 자료 한 점: t 이름, w 언제 어디, g 갈래, im 그림, x 글, s 출처, c 사진 만든 이, f 재료와 크기, n 소장 번호
+// ch {장: [1,까닭] 바로 이어짐 · [1|2,절,앞,낱말,뒤] 본문에 나옴 · [3] 그때 그곳}
+// x 는 읽을거리가 있는지만(1·0). 글 [x 글, s 출처, c 사진 만든 이, f 재료와 크기, n 소장 번호, 장마다 이어지는 까닭]은 t/책.json 에 있고, 누를 때 불러옴
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+갈래=['땅과 도시','살림살이','일과 돈','왕과 전쟁','법','제사와 신','글과 말','몸과 병','자연','그림과 조각','뒷날 읽은 사람들'],
+책=[["GEN","창세기",50,"장"],["EXO","출애굽기",40,"장"],["LEV","레위기",27,"장"],["NUM","민수기",36,"장"],["DEU","신명기",34,"장"],["JOS","여호수아",24,"장"],["JDG","사사기",21,"장"],["RUT","룻기",4,"장"],["1SA","사무엘상",31,"장"],["2SA","사무엘하",24,"장"],["1KI","열왕기상",22,"장"],["2KI","열왕기하",25,"장"],["1CH","역대상",29,"장"],["2CH","역대하",36,"장"],["EZR","에스라",10,"장"],["NEH","느헤미야",13,"장"],["EST","에스더",10,"장"],["JOB","욥기",42,"장"],["PSA","시편",150,"편"],["PRO","잠언",31,"장"],["ECC","전도서",12,"장"],["SNG","아가",8,"장"],["ISA","이사야",66,"장"],["JER","예레미야",52,"장"],["LAM","예레미야애가",5,"장"],["EZK","에스겔",48,"장"],["DAN","다니엘",12,"장"],["HOS","호세아",14,"장"],["JOL","요엘",3,"장"],["AMO","아모스",9,"장"],["OBA","오바댜",1,"장"],["JON","요나",4,"장"],["MIC","미가",7,"장"],["NAM","나훔",3,"장"],["HAB","하박국",3,"장"],["ZEP","스바냐",3,"장"],["HAG","학개",2,"장"],["ZEC","스가랴",14,"장"],["MAL","말라기",4,"장"],["MAT","마태복음",28,"장"],["MRK","마가복음",16,"장"],["LUK","누가복음",24,"장"],["JHN","요한복음",21,"장"],["ACT","사도행전",28,"장"],["ROM","로마서",16,"장"],["1CO","고린도전서",16,"장"],["2CO","고린도후서",13,"장"],["GAL","갈라디아서",6,"장"],["EPH","에베소서",6,"장"],["PHP","빌립보서",4,"장"],["COL","골로새서",4,"장"],["1TH","데살로니가전서",5,"장"],["2TH","데살로니가후서",3,"장"],["1TI","디모데전서",6,"장"],["2TI","디모데후서",4,"장"],["TIT","디도서",3,"장"],["PHM","빌레몬서",1,"장"],["HEB","히브리서",13,"장"],["JAS","야고보서",5,"장"],["1PE","베드로전서",5,"장"],["2PE","베드로후서",3,"장"],["1JN","요한일서",5,"장"],["2JN","요한이서",1,"장"],["3JN","요한삼서",1,"장"],["JUD","유다서",1,"장"],["REV","요한계시록",22,"장"]],이름=Object.fromEntries(책.map(b=>[b[0].toLowerCase(),b])),
+이야기={'1sa-017':['다윗과 골리앗','../david/'],...Object.fromEntries([1,2,3,4].map(n=>['jon-00'+n,['요나와 큰 물고기','../jonah/']])),...Object.fromEntries([1,2,3,4,5,6,7,8,9,10].map(n=>['est-'+String(n).padStart(3,'0'),['에스더와 잠 못 든 왕','../esther/']]))};
+let D=[],갈='',장='';
+const 나라={E:'이집트',A:'아시리아',N:'아시리아',B:'메소포타미아',S:'시리아',K:'라기스',D:'에돔',R:'아라비아',L:'가나안',T:'두로'};
+/* 그림을 기다리는 카드의 바탕빛. 에스더는 자색(8장 15절), 요나는 바다. 나머지 책은 열 가지 빛을 카드 번호 차례로 돌려 씀
+   2026-12-23 22시, 지훈님 21:15 “이런 방식으로 계속해서 만들면 될 것 같아요” → 책이 마흔 권으로 늘어서, 한 장 안의 카드 빛이 서로 다르게 함 */
+const 빛깔={est:['#ffe3b8','#4a1c48','#63233f','#38204f'],jon:['#d8f1f1','#0c3b4d','#134a4a','#17304f']},
+열빛=[['#dfeaff','#1d3459'],['#ffe0cf','#5c2d20'],['#d9f5ec','#15453e'],['#ffe3b8','#4a1c48'],['#f8eec0','#4b4215'],['#ffdcd6','#5b1e25'],['#e3eef5','#2e3c48'],['#e4f5d2','#26461c'],['#ffe6c2','#573819'],['#efe2ff','#432d5c']],
+옷=d=>{const [i,...B]=빛깔[d.q[0]]||열빛[+d.id.slice(-2)%10];return `style="--qb:${B[+d.id.slice(-2)%B.length]};--qi:${i}"`},구절칸=d=>`<small>${E(d.q[1])}</small><q>${E(d.q[2])}</q>`;
+const 장이름=k=>{const [b,n]=k.split('-'),x=이름[b];return x[1]+(x[2]>1?` ${+n}${x[3]}`:'')};
+const 칸=(d,k)=>`<li><button type="button" data-i="${d.id}">${d.im?`<span class="i${d.r<.8||d.r>1.7?' n':''}"><img loading="lazy" src="im/${d.im}.webp" alt=""></span>`:`<span class="i q" ${옷(d)}><small>${E(d.q[1])}</small><strong>${E(d.t)}</strong><span class="qv">“${E(d.q[2])}”</span></span>`}${d.q?'':`<b>${E(d.t)}</b>`}<small>${k&&!d.q&&typeof d.ch[k]?.[1]==='string'?E(d.ch[k][1]):(d.k_===k&&k?`<span class="vv">${절(d.ch[k])}</span>`:'')+E(d.w)}${d.x&&!d.q?' <em>읽을거리</em>':''}</small></button></li>`;
+const 절=(x,k)=>`<b>${x[1]}절</b>${E(x[2])}<mark>${E(x[3])}</mark>${E(x[4])}`;
+const 줄=(L,n=12)=>`<ul class="g" style="list-style:none;padding:0">${L.slice(0,n).map(d=>칸(d,장)).join('')}</ul>${L.length>n?`<button type="button" class="mo" data-more>${L.length-n}점 더 보기</button>`:''}`;
+const 더=new WeakMap();
+const 글통={},갈피=d=>d.q?d.q[0]:'obj',글읽기=b=>글통[b]??=(window.자료글?Promise.resolve(자료글[b]):fetch(`t/${b}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})).catch(e=>{delete 글통[b];throw e}),글붙임=async d=>{if(!d.글)d.글=(await 글읽기(갈피(d)))[d.id];return d.글};
+const 놓기=(칸들)=>{$('m').innerHTML=칸들.map(p=>typeof p==='string'?p:줄(p)).join('');const L=칸들.filter(p=>typeof p!=='string'&&p.length>12);[...$('m').querySelectorAll('[data-more]')].forEach((b,i)=>더.set(b,L[i]))};
+/* 보고서 카드는 장마다 먼저 읽을 차례가 있음(ch의 셋째 칸) */
+const 세기=k=>D.filter(d=>d.ch[k]?.[0]<3).length;
+const 앞=(a,b)=>b.x-a.x;
+/* 같은 절의 같은 낱말에 넷 이상이 이어지면 본문을 한 번만 보여 주고, 아니면 사진마다 붙임 */
+function 절묶음(L,k){const M=new Map();for(const d of L){const x=d.ch[k],n=x[1]+x[3];if(!M.has(n))M.set(n,[x,[]]);M.get(n)[1].push(d)}const V=[...M.values()].sort((a,b)=>a[0][1]-b[0][1]),낱=V.filter(v=>v[1].length<4).flatMap(v=>v[1].sort(앞));낱.forEach(d=>d.k_=k);const P=낱.length?[낱]:[];for(const [x,l] of V)if(l.length>3){l.forEach(d=>d.k_='');P.push(`<p class="vs">${절(x)}</p>`,l.sort(앞))}return P}
+function 장보기(k){장=k;const L=n=>D.filter(d=>d.ch[k]?.[0]===n),A=L(1).filter(d=>!d.q),R=L(1).filter(d=>d.q).sort((a,b)=>a.ch[k][2]-b.ch[k][2]),A1=A.filter(d=>typeof d.ch[k][1]==='string').sort(앞),A2=A.filter(d=>typeof d.ch[k][1]!=='string'),B=L(2),C=L(3).sort(앞),[b,n]=k.split('-'),s=이야기[k];
+ const P=[`<div class="t"><h2>${E(장이름(k))}</h2><div class="go">${s?`<a class="p" href="${s[1]}">이야기 읽기: ${s[0]}</a>`:''}<a href="https://christculture.net/bible/#book/${b.toUpperCase()}/${+n}" target="_blank" rel="noopener">본문 읽기</a></div></div>`];
+ if(R.length)P.push(`<h3>이 장과 함께 읽으면 재미있는 이야기 ${R.length}편</h3>`,R);
+ if(A.length){P.push(`<h3>이 이야기와 바로 이어져요 ${A.length}점</h3>`);if(A1.length)P.push(A1);P.push(...절묶음(A2,k))}
+ if(B.length)P.push(`<h3>본문에 나오는 물건이에요 ${B.length}점</h3><p>이야기에 나온 바로 그것은 아니에요. 비슷한 때 사람들이 쓰던 것이에요.</p>`,...절묶음(B,k));
+ if(C.length)P.push(`<h3>그때 그곳 사람들의 물건</h3><p>본문에 나오지는 않아요. 이 장에 나오는 ${E([...new Set(C.map(d=>나라[d.나]))].join(', '))}에서 비슷한 때에 만든 것이에요.</p>`,A.length+B.length+R.length?`<button type="button" class="mo" data-c>${C.length}점 보기</button>`:C);
+ if(!A.length&&!B.length&&!C.length&&!R.length){const K=[...new Set(D.flatMap(d=>Object.keys(d.ch).filter(x=>d.ch[x][0]<3)))].filter(x=>x.startsWith(b+'-')).sort((x,y)=>Math.abs(x.slice(4)-n)-Math.abs(y.slice(4)-n)).slice(0,6).sort();P.push(`<p class="no">아직 이 장에 이을 자료가 없어요.${K.length?' 가까운 장에는 있어요.':''}</p><div class="k">${K.map(x=>`<button type="button" data-k="${x}">${E(장이름(x))}</button>`).join('')}</div>`)}
+ 놓기(P)}
+/* 처음 구경할 때는 사진 두 점에 이야기 한 편꼴로 섞음. 이야기가 훨씬 많아져도 사진이 먼저 보이게 */
+function 구경(){장='';const V=D.filter(d=>갈===''||d.g===+갈).sort((a,b)=>(a.z??=Math.random())-(b.z??=Math.random())),A=V.filter(d=>d.im),B=V.filter(d=>!d.im),L=[];while(A.length||B.length)L.push(...A.splice(0,2),...B.splice(0,A.length?1:3));
+ 놓기([`<div class="t"><h2>물건부터 구경하기</h2></div><div class="k" id="gk">${갈래.map((g,i)=>D.some(d=>d.g===i)?`<button type="button" data-g="${i}" aria-pressed="${갈===String(i)}">${g}</button>`:'').join('')}</div>`,L])}
+/* 성경에 적힌 말로 찾아도 나오게 */
+const 같은말=[['빵','떡'],['전차','병거'],['등잔','등불','등대'],['이집트','애굽'],['아시리아','앗수르'],['바빌론','바벨론','바빌로니아'],['나일','하수'],['아마포','세마포','베옷'],['도장','인장'],['신발','샌들'],['냄비','솥','가마'],['사해','염해'],['향','향로','유향'],['바구니','광주리'],['저울추','저울','세겔'],['왕','바로']];
+const 줄임='창 출 레 민 신 수 삿 룻 삼상 삼하 왕상 왕하 대상 대하 스 느 에 욥 시 잠 전 아 사 렘 애 겔 단 호 욜 암 옵 욘 미 나 합 습 학 슥 말 마 막 눅 요 행 롬 고전 고후 갈 엡 빌 골 살전 살후 딤전 딤후 딛 몬 히 약 벧전 벧후 요일 요이 요삼 유 계'.split(' ');
+/* ‘창 41’, ‘출애굽기 8장’, ‘왕하 18:14’처럼 적으면 그 장으로 */
+function 구절(q){const m=q.match(/^([가-힣]+)\s*(\d+)\s*(?:[장편:].*)?$/);if(!m)return;const i=책.findIndex((b,i)=>b[1]===m[1]||줄임[i]===m[1]);return i>=0&&+m[2]>=1&&+m[2]<=책[i][2]?`${책[i][0].toLowerCase()}-${m[2].padStart(3,'0')}`:null}
+let 찾는중='';async function 낱말(q){장='';찾는중=q;const W=q.split(/\s+/).filter(Boolean),짝=w=>[w,...같은말.filter(g=>g.includes(w)).flat()];if(D.some(d=>!d.글)){$('m').innerHTML='<p class="no">찾고 있어요.</p>';try{const B=[...new Set(D.map(갈피))];await Promise.all(B.map(글읽기));for(const d of D)await 글붙임(d)}catch{}if(찾는중!==q)return}
+ const 속=d=>d.속??=(d.t+' '+d.w+' '+(d.q?d.q.slice(1).join(' '):'')+' '+(d.글?d.글[3].join(' ')+' '+d.글[0].flat(2).join(' '):'')),L=D.filter(d=>W.every(w0=>짝(w0).some(w=>속(d).includes(w)))).sort((a,b)=>W.some(w=>짝(w).some(z=>b.t.includes(z)))-W.some(w=>짝(w).some(z=>a.t.includes(z))));놓기([`<div class="t"><h2>‘${E(q)}’ ${L.length}점</h2></div>`,...(L.length?[L]:['<p class="no">찾은 것이 없어요. 다른 낱말로 찾아보세요.</p>'])])}
+function 그리기(){const q=$('q').value.trim(),b=$('b').value,c=$('c').value;찾는중='';if(q&&!구절(q))낱말(q);else if(b&&c)장보기(`${b}-${c.padStart(3,'0')}`);else 구경()}
+const 장채우기=()=>{const b=이름[$('b').value];$('c').innerHTML='<option value="">장</option>'+(b?Array.from({length:b[2]},(_,i)=>{const k=`${$('b').value}-${String(i+1).padStart(3,'0')}`,n=세기(k);return `<option value="${i+1}">${i+1}${b[3]}${n?` · ${n}점`:''}</option>`}).join(''):'')};
+const 가기=(k,둠)=>{if(!둠)$('q').value='';const [b,n]=k.split('-');$('b').value=b;장채우기();$('c').value=String(+n);try{history.replaceState(null,'','#'+k)}catch{}그리기()};
+const 본장=d=>d.q[0]+'-'+d.q[1].match(/(\d+)[장편]/)[1].padStart(3,'0');
+async function 열기(i){const d=D.find(x=>x.id===i),M={};let g;try{g=await 글붙임(d)}catch{g=null}if(!g)g=[[[d.t,['글을 불러오지 못했어요. 잠시 뒤에 다시 눌러 주세요.']]],[],'',[],'',{}];const [gx,gs,gc,gf,gn,gv]=g;for(const k of Object.keys(d.ch).filter(k=>d.ch[k][0]<3).sort((a,b)=>책.findIndex(x=>x[0].toLowerCase()===a.slice(0,3))-책.findIndex(x=>x[0].toLowerCase()===b.slice(0,3))||a.localeCompare(b)))(M[k.slice(0,3)]??=[]).push(k);
+ $('dc').innerHTML=`<button type="button" class="x">닫기</button><div class="d">${d.im?`<div class="v"><img src="im/${d.im}.webp" alt=""></div>`:`<div class="v q" ${옷(d)}>${구절칸(d)}</div>`}<div class="o"><h2 id="dt">${E(d.t)}</h2><small>${E(d.w)}${d.v?'<br>'+E(d.v):''}</small>${gf.length?`<small>${E(gf.join(', '))}</small>`:''}${d.q?`<p><b>${E(d.q[1])}</b> ${E(gv[본장(d)]||'')}</p>${장&&장!==본장(d)&&d.ch[장]?`<p><b>${E(장이름(장))}</b> ${E(gv[장]?gv[장]+'에서도 이 이야기가 떠올라요.':'이 장에서도 이 이야기가 떠올라요.')}</p>`:''}`:장&&d.ch[장]?`<p><b>${E(장이름(장))}</b> ${typeof d.ch[장][1]==='string'?E(d.ch[장][1]):d.ch[장][0]<3?절(d.ch[장]):`이 장에 나오는 ${나라[d.나]}에서 비슷한 때에 만든 것이에요. 본문에 나오지는 않아요.`}</p>`:''}${gx.map(x=>`${x[0]===d.t?'':`<h3>${E(x[0])}</h3>`}${x[1].map(y=>`<p>${E(y)}</p>`).join('')}`).join('')}${Object.keys(M).length?'<h4>성경에서 이어지는 곳</h4>':''}${Object.entries(M).map(([b,K])=>`<div class="bk"><span>${이름[b][1]}</span>${K.map(k=>`<button type="button" data-k="${k}">${+k.slice(4)}</button>`).join('')}</div>`).join('')}<h4>출처</h4><ul>${gs.map((s,i)=>`<li><a href="${E(s[1])}" target="_blank" rel="noopener">${E(s[0])}</a>${!i&&gn?' '+E(gn):''}</li>`).join('')}</ul><h4>사진</h4><p class="cr" style="margin:0">${d.im?E(gc):'아직 없어요. 저작권이 없는 그림을 모아서 찾고 있어요.'}</p></div></div>`;$('dl').showModal();$('dl').scrollTop=0}
+$('b').innerHTML+=책.map(b=>`<option value="${b[0].toLowerCase()}">${b[1]}</option>`).join('');
+$('ex').innerHTML=['gen-001','gen-006','exo-025','est-006','jon-001','1sa-017'].map(k=>`<button type="button" data-k="${k}">${장이름(k)}</button>`).join('');
+$('f').onsubmit=e=>e.preventDefault();$('b').onchange=()=>{$('q').value='';장채우기();$('c').value='1';if($('b').value)가기($('b').value+'-001');else 그리기()};$('c').onchange=()=>{$('q').value='';if($('c').value)가기(`${$('b').value}-${$('c').value.padStart(3,'0')}`);else 그리기()};
+let 틱;$('q').oninput=()=>{clearTimeout(틱);const k=구절($('q').value.trim());틱=setTimeout(()=>k?가기(k,1):그리기(),k?600:250)};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(e.target===$('dl'))$('dl').close();return}
+ if(t.dataset.k){if($('dl').open)$('dl').close();가기(t.dataset.k);$('m').scrollIntoView({behavior:'smooth',block:'start'})}else if(t.dataset.i)열기(t.dataset.i);else if(t.dataset.g){갈=갈===t.dataset.g?'':t.dataset.g;구경()}else if(t.classList.contains('x'))$('dl').close();
+ else if('c' in t.dataset){const u=document.createElement('div');u.innerHTML=줄(D.filter(d=>d.ch[장]?.[0]===3).sort(앞),999);t.replaceWith(...u.childNodes)}
+ else if('more' in t.dataset){const L=더.get(t),u=t.previousElementSibling,n=u.children.length;u.insertAdjacentHTML('beforeend',L.slice(n,n+24).map(d=>칸(d,장)).join(''));const r=L.length-u.children.length;if(r>0)t.textContent=`${r}점 더 보기`;else t.remove()}});
+const 주소에서=()=>{const k=location.hash.slice(1);if(/^[a-z0-9]{3}-\d{3}$/.test(k)&&이름[k.slice(0,3)])가기(k);else 그리기()};
+addEventListener('hashchange',주소에서);
+(window.자료실?Promise.resolve(자료실):fetch('data.json').then(r=>r.json())).then(j=>{D=j;장채우기();주소에서()}).catch(()=>{$('m').innerHTML='<p class="no">자료를 열지 못했어요. 새로 고침을 해 주세요.</p>'});}
+</script></body></html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>다윗과 골리앗</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<!-- 2026-12-23, 지훈님 말씀으로 만든 시안 한 편.
+     16시 19분 “이야기가 그 자체로 재밌게 읽을 수 있다기 보다는 [성경 구절과 같이 보면 재미있는 아주 짧은 이야기] 정도네요”
+     → 성경 한 장을 큰 줄기로 들려주고, 궁금해지는 낱말마다 짧은 이야기(실제 자료)가 열리게 함.
+     16시 23분 “시안 한편만 만들어주세요.”
+     하루 전 말씀도 따름: “웹 페이지로 한번에 보이고 애니메이션들이 각 대목에서 튀어나와 전체가 잘 녹여지는 느낌”, “한 문단, 한 템포”,
+     “각 문장이 어느 부분을 가르키는지 보여줬으면 좋겠어요”(그림 풀이와 동그라미).
+     성경 이야기는 개역한글(보호 기간이 끝난 번역) 사무엘상 17장에 한 절씩 맞춰 쉬운 말로 새로 썼고, 본문에 없는 대사나 마음은 넣지 않음. 문단마다 절 번호를 닮.
+     18시 19분 “저작권에 대한 아주 약간의 논란이 생길 여지도 주고 싶지 않네요” → 그림은 박물관이 조건 없이 내놓은 것(CC0)만 씀. -->
+<style>
+:root{color-scheme:dark;--bg:#08090b;--ink:#f3f1ed;--dim:#b3b0aa;--door:#ffab6e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--door);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="../../review-notice.js?v=1" defer data-review-notice></script>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:4px 22px;min-height:56px;padding:8px clamp(18px,4vw,56px);pointer-events:none;background:linear-gradient(#08090bf0 40%,#08090b00)}#bar.z{background:#08090bee}
+#bar>*{pointer-events:auto}#bar b{font:700 17px/1.4 Hahmlet,"Noto Serif KR",serif;margin-right:auto}
+#bar nav{display:flex;gap:2px}#bar nav button{min-height:40px;padding:0 11px;font-size:15px;color:#fff9;transition:color .3s}#bar nav button:hover{color:#fff}#bar nav button[aria-current=true]{color:#fff;font-weight:700}
+#go{min-height:40px;padding:0 16px;border-radius:20px;background:#ffffff24;font-size:15px;font-weight:500}#go:hover{background:#ffffff40}
+@media(max-width:900px){#bar nav{display:none}}
+</style>
+<div id="bar"><b>다윗과 골리앗</b><nav id="nav" aria-label="장면"></nav><button id="go">한눈에 보기</button></div>
+
+<style>
+#st{position:relative}
+#pic{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#pic img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;opacity:0;will-change:transform,opacity;transition:transform 1.9s cubic-bezier(.25,.6,.2,1),opacity .8s}
+#pic img.on{opacity:1}
+#pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08090b 4%,#08090be6 30%,#08090b99 42%,#08090b00 60%);pointer-events:none}
+#ring{position:absolute;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border:3px solid var(--door);border-radius:50%;box-shadow:0 0 0 2px #0009,inset 0 0 0 2px #0009;opacity:0}
+#ring.go{animation:ri .7s 1.5s cubic-bezier(.2,.8,.2,1) both}@keyframes ri{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+#cap{position:absolute;z-index:2;right:clamp(18px,4vw,56px);bottom:26px;max-width:25em;padding:8px 14px;background:#08090bd9;font-size:16px;line-height:1.55;transition:opacity .4s}#cap:empty{opacity:0}
+#tx{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding-left:clamp(20px,5vw,84px);width:calc(clamp(20px,5vw,84px) + clamp(330px,37vw,500px))}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:90px 0 60px}
+.hero h1{font:700 clamp(58px,8.6vw,104px)/1.12 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 2px 26px #000a}
+.hero{opacity:.2;transition:opacity .55s}.hero.on{opacity:1}
+.hero .k{font-size:18px;font-weight:500;margin-bottom:12px}.hero .l{margin-top:22px;font-size:19px;line-height:1.7}
+.hero i{font-style:normal;color:var(--door);font-weight:700}
+.hero button{display:inline-flex;align-items:center;min-height:54px;margin-top:28px;padding:0 28px;border-radius:27px;background:#fff;color:#111;font-weight:700;font-size:18px}.hero button:hover{background:var(--door)}
+.s{padding:0 0 38vh;opacity:.26;transition:opacity .55s}.s.on{opacity:1}.s:last-child{padding-bottom:62vh}
+.s small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-bottom:6px}
+.s p{font:500 clamp(22px,2.2vw,28px)/1.72 Hahmlet,"Noto Serif KR",serif}.s p+p{margin-top:.55em}
+.s .w{color:var(--door);font:inherit;font-weight:700;border-bottom:2px dotted #ffab6e99}.s .w:hover{border-bottom-style:solid}
+.d{display:grid;grid-template-columns:104px 1fr;align-items:stretch;margin-top:22px;width:100%;background:#ffffff17;transition:background .25s}.d:hover{background:#ffffff2e}
+.d img{width:104px;height:100%;min-height:84px;object-fit:cover;display:block}.d span{padding:11px 16px;font-size:18px;line-height:1.4;font-weight:700;align-self:center}.d em{display:block;font-style:normal;font-size:14px;font-weight:500;color:var(--door);margin-bottom:2px}
+@media(max-width:760px){
+#pic{height:52vh;height:52svh;z-index:2;background:var(--bg)}#pic::after{inset:auto 0 0;height:76px;background:linear-gradient(#08090b00,#08090b)}
+#ring{width:60px;height:60px;margin:-30px 0 0 -30px}#cap{left:0;right:0;bottom:0;max-width:none;padding:6px 20px 4px;background:none;font-size:14.5px;line-height:1.45;text-align:center;color:#e8e5e0;text-shadow:0 0 6px #000,0 0 12px #000}
+#tx{width:auto;margin-top:0;padding:0 22px}.hero{min-height:48vh;min-height:48svh;justify-content:flex-start;padding:6px 0 0}.hero h1{font-size:clamp(42px,13.4vw,60px)}.hero .k{font-size:16px;margin-bottom:4px}.hero .l{font-size:16.5px;line-height:1.6;margin-top:10px}.hero button{margin-top:14px;min-height:48px}
+.s{padding-bottom:22vh}.s:first-of-type{padding-top:12vh}.s:last-child{padding-bottom:44vh}.s p{font-size:21.5px;line-height:1.68}}
+</style>
+<main>
+<section id="st" aria-label="사무엘상 17장 이야기">
+  <div id="pic"><i id="ring" aria-hidden="true"></i><p id="cap" aria-live="off"></p></div>
+  <div id="tx">
+    <header class="hero" data-n="-1"><p class="k">사무엘상 17장</p><h1>다윗과<br>골리앗</h1><p class="l">1,400년쯤 전, 누군가 이 이야기를 은접시에 새겼어요. 그 접시를 따라가며 읽어요. <i>주황색 낱말</i>을 누르면 실제 자료가 열려요.</p><button id="start">읽기 시작하기</button></header>
+  </div>
+</section>
+
+<style>
+#all{position:relative;z-index:3;background:#c0c0c0;color:#17181b;padding:88px 0 70px}
+#all .in{max-width:1080px;margin:auto;padding:0 clamp(20px,5vw,56px)}
+#all h2{font:700 clamp(32px,4.6vw,50px)/1.25 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.02em}#all h3{font-size:22px;line-height:1.4;margin:54px 0 14px}
+#all .le{margin-top:10px;font-size:18px;max-width:34em}
+#six{overflow-x:auto;margin-top:26px;scrollbar-width:thin}#six div{position:relative;min-width:920px;max-width:1500px;margin:auto;padding-bottom:38px}#six img{display:block;width:100%;height:auto}
+#six button{position:absolute;bottom:0;transform:translateX(-50%);min-height:44px;padding:2px 10px;text-align:center;font-size:15.5px;line-height:1.35;font-weight:700;white-space:nowrap}#six button small{display:block;font-weight:500;font-size:14px}#six button:hover{text-decoration:underline;text-underline-offset:4px}#six button:disabled{cursor:default;text-decoration:none;font-weight:500;opacity:.75}
+#sc li{border-top:1px solid #0003}#sc li:last-child{border-bottom:1px solid #0003}#sc button{display:grid;grid-template-columns:7.2em 1fr;gap:4px 18px;width:100%;min-height:52px;padding:12px 4px;align-items:baseline;font-size:19px;line-height:1.45}#sc button:hover{background:#ffffff59}#sc small{font-size:15px;font-weight:500}#sc b{font:700 20px/1.45 Hahmlet,"Noto Serif KR",serif}
+#ds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px}#ds button{display:block;background:#17181b;color:#fff}#ds img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}#ds span{display:block;padding:12px 14px 14px;font-size:18px;line-height:1.4;font-weight:700;white-space:pre-line}#ds em{display:block;font-style:normal;font-size:14px;font-weight:500;color:var(--door)}#ds button:hover{background:#2d2f35}
+.nx{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}.nx a{padding:14px 26px;border-radius:99px;background:#ffffff24;text-decoration:none;font-weight:500}.nx a.p{background:#fff;color:#111;font-weight:700}.nx a:hover{background:var(--door);color:#111}
+#all .no{margin-top:54px;border-top:1px solid #0004;padding-top:18px;font-size:16px;max-width:46em}#all .no p+p{margin-top:8px}
+@media(max-width:760px){#all{padding-top:84px}#ds{grid-template-columns:1fr 1fr;gap:12px 10px}#ds span{font-size:16px;padding:10px 11px 12px}#sc button{grid-template-columns:1fr;font-size:18px}}
+</style>
+<section id="all">
+  <div class="in"><h2>한눈에 보기</h2><p class="le">은접시를 이야기 차례로 놓은 사진이에요. 이름을 누르면 그 장면으로 가요.</p></div>
+  <div id="six"><div><img src="img/six.webp" width="3402" height="1051" alt="다윗 이야기를 새긴 은접시 여섯 개가 한 줄로 놓여 있어요" loading="lazy">
+    <button disabled style="left:12.4%">기름을 부음<small>사무엘상 16장</small></button><button data-s="2" style="left:24.7%">큰형<small>28–30절</small></button><button data-s="3" style="left:37.2%">왕 앞<small>31–37절</small></button><button data-s="3" data-p="11" style="left:49.6%">사자<small>34–35절</small></button><button data-s="4" style="left:62%">갑옷<small>38–40절</small></button><button data-s="5" style="left:82.3%">싸움<small>41–54절</small></button></div></div>
+  <div class="in">
+    <h3>이 장의 흐름</h3><ol id="sc"></ol>
+    <h3>실제 자료 여섯</h3><div id="ds"></div>
+    <div class="nx"><a class="p" href="../room/#1sa-017">이 이야기의 유물 더 보기</a><a href="../">다른 이야기 고르기</a></div>
+    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/1SA/17" target="_blank" rel="noopener">사무엘상 17장(개역한글)</a>을 따라 쉬운 말로 새로 썼어요.</p><p>사진은 모두 메트로폴리탄 미술관이 누구나 조건 없이 쓸 수 있게(CC0) 내놓은 것이에요. 은접시는 사진에서 바탕만 지웠어요.</p><p>글은 AI가 썼어요. 전문가는 아직 보지 않았어요.</p></div>
+  </div>
+</section>
+</main>
+
+<style>
+#dr{position:fixed;inset:0;z-index:20;background:#0b0c0f;overflow:hidden;touch-action:manipulation}
+#dc{position:absolute;inset:0}#dc img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;transition:transform 2.6s cubic-bezier(.22,.6,.2,1),opacity .8s;will-change:transform}
+#dr::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(#0000,#000b 44%,#000f);pointer-events:none}#dr::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(#000b,#0000);z-index:1;pointer-events:none}
+.sg{position:absolute;z-index:3;top:12px;left:max(16px,3vw);right:max(16px,3vw);display:flex;gap:4px}.sg i{flex:1;height:3px;background:#fff5}.sg i.on{background:#fff}
+#dt{position:absolute;z-index:3;top:26px;left:max(16px,3vw);right:max(16px,3vw);display:flex;justify-content:space-between;align-items:center}#dt b{font-size:16px;color:var(--door)}#dt button{min-height:44px;padding:0 18px;border-radius:22px;background:#000a;font-weight:500;font-size:16px}#dt button:hover{background:var(--door);color:#111}
+.ht{position:absolute;z-index:2;top:80px;bottom:0;left:0;width:32%}.ht+.ht{left:32%;width:68%}
+#dy{position:absolute;z-index:2;left:max(20px,6vw);right:max(20px,6vw);bottom:max(66px,9vh);max-width:700px;pointer-events:none}#dy>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(18px)}}
+#dy h2{font-size:clamp(34px,5.6vw,56px);line-height:1.22;font-weight:700;letter-spacing:-.025em;white-space:pre-line;text-shadow:0 2px 18px #000a}#dy .wn{margin-top:10px;font-size:17px;text-shadow:0 1px 8px #000}
+#dy p{font-size:clamp(21px,2.7vw,28px);line-height:1.6;font-weight:500;text-shadow:0 1px 10px #000}#dy .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;pointer-events:auto}#dy .bt button{min-height:52px;padding:0 26px;border-radius:26px;background:#fff;color:#111;font-weight:700}#dy .bt button+button{background:#fff3;color:#fff;font-weight:500}#dy .bt button:hover{background:var(--door);color:#111}
+#dy ul{pointer-events:auto;margin-top:14px;font-size:15px;line-height:1.5;max-height:26vh;overflow:auto}#dy li{padding:4px 0}
+#dp{position:absolute;z-index:2;left:max(20px,6vw);right:max(20px,6vw);bottom:18px;font-size:13.5px;line-height:1.5;opacity:.8;max-width:60em}
+</style>
+<div id="dr" role="dialog" aria-modal="true" aria-label="실제 자료" hidden><div id="dc"></div><button class="ht" id="dv" aria-label="앞으로" tabindex="-1"></button><button class="ht" id="dn" aria-label="다음" tabindex="-1"></button><div class="sg" id="dg"></div><div id="dt"><b>실제 자료</b><button id="dx">이야기로 돌아가기</button></div><div id="dy" aria-live="polite"></div><p id="dp"></p></div>
+
+<script src="story.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),폰=()=>innerWidth<=760,느림=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const {장면,글,문}=STORY; // 장면: 위쪽 차례 / 글: 문단마다 절, 말, 접시와 볼 곳 / 문: 실제 자료
+// ── 이야기 ──
+$('tx').insertAdjacentHTML('beforeend',글.map((g,i)=>{const d=문[g.d];return`<div class="s" data-n="${i}"><small>${e(g.v)}</small>${g.t.map(t=>`<p>${e(t).replace(/\{(.+?)\}/g,(m,w)=>`<button class="w" data-d="${g.d}">${w}</button>`)}</p>`).join('')}${d?`<button class="d" data-d="${g.d}"><img src="th/${g.d}.webp" alt="" loading="lazy" width="104" height="84"><span><em>실제 자료</em>${e(d.h.replace('\n',' '))}</span></button>`:''}</div>`}).join(''));
+$('nav').innerHTML=장면.map((s,i)=>`<button data-s="${i}">${e(s.n)}</button>`).join('');
+$('sc').innerHTML=장면.map((s,i)=>`<li><button data-s="${i}"><small>${e(s.v)}</small><b>${e(s.l)}</b></button></li>`).join('');
+$('ds').innerHTML=Object.entries(문).map(([k,d])=>`<button data-d="${k}"><img src="th/${k}.webp" alt="" loading="lazy" width="288" height="216"><span>${e(d.h)}</span></button>`).join('');
+const 판={},표지={p:'battle',c:[.5,.4,1.75]};
+for(const k of ['battle','eliab','saul','lion','arming']){const i=new Image;i.alt='';i.decoding='async';i.dataset.k=k;판[k]=i;$('pic').prepend(i)}
+const 켤=k=>{if(!판[k].src)판[k].src=`img/${k}.webp`};켤('battle');setTimeout(()=>['eliab','saul','lion','arming'].forEach(켤),1200);
+let 지금=null,줄=[];
+function 놓기(g,바로){const W=$('pic').clientWidth,H=$('pic').clientHeight,p=폰(),D=p?Math.min(W*.95,H*.93):Math.min(W*.6,H*.86),[x,y,z]=g.c,tx=W*(p?.5:.68),ty=H*(p?.47:.51),w=D*z,i=판[g.p];켤(g.p);
+  for(const k in 판){const o=판[k];if(k!==g.p)o.classList.remove('on')}
+  const T=`translate3d(${tx-w*x}px,${ty-w*y}px,0) scale(${z})`;i.style.width=i.style.height=D+'px';
+  if(바로||!i.classList.contains('on')){i.style.transition='opacity .8s';i.style.transform=바로?T:`translate3d(${tx-w*.94*x}px,${ty-w*.94*y}px,0) scale(${z*.94})`;i.offsetWidth;i.style.transition=''}
+  i.style.transform=T;i.classList.add('on');const r=$('ring');r.classList.remove('go');if(g.r){r.style.left=tx-w*x+w*g.r[0]+'px';r.style.top=ty-w*y+w*g.r[1]+'px';r.offsetWidth;r.classList.add('go')}
+  $('cap').textContent=g.k||''}
+function 살피기(){const p=폰(),L=p?innerHeight*.52+innerHeight*.48*.36:innerHeight*.5;let b=줄[0],m=1e9;for(const o of 줄){const q=o.getBoundingClientRect(),h=o.classList.contains('s')?q.height-parseFloat(getComputedStyle(o).paddingBottom):q.height,d=Math.abs(q.top+h/2-L);if(d<m){m=d;b=o}}
+  $('bar').classList.toggle('z',$('all').getBoundingClientRect().top<56);if(b===지금)return;지금=b;줄.forEach(o=>o.classList.toggle('on',o===b));const n=+b.dataset.n,g=n<0?표지:글[n];놓기(g);[...$('nav').children].forEach((x,i)=>x.setAttribute('aria-current',n>=0&&g.s===i))}
+줄=[...document.querySelectorAll('.hero,.s')];let 예약=0;const 부름=()=>{if(!예약)예약=requestAnimationFrame(()=>{예약=0;살피기()})};
+addEventListener('scroll',부름,{passive:true});addEventListener('resize',()=>{const n=지금?+지금.dataset.n:-1;놓기(n<0?표지:글[n],true);부름()});살피기();document.fonts?.ready.then(부름);
+const 가기=n=>{const o=document.querySelector(`.s[data-n="${n}"]`),q=o.getBoundingClientRect(),h=q.height-parseFloat(getComputedStyle(o).paddingBottom),L=폰()?Math.max(innerHeight*.52+innerHeight*.48*.36,innerHeight*.52+14+h/2):innerHeight*.5;scrollTo({top:scrollY+q.top+h/2-L,behavior:느림?'auto':'smooth'})};
+$('start').onclick=()=>가기(0);$('go').onclick=()=>$('all').scrollIntoView({behavior:느림?'auto':'smooth'});
+document.addEventListener('click',x=>{const s=x.target.closest('[data-s]');if(s&&!s.disabled)return 가기(s.dataset.p?+s.dataset.p:글.findIndex(g=>g.s===+s.dataset.s));const d=x.target.closest('[data-d]');if(d)열기(d.dataset.d,x,d)});
+// ── 실제 자료 ──
+let 연=null,째=0,온=null,면=null;
+function 카(바로){const i=면;if(!i||!i.naturalWidth)return;const [fx,fy,z]=(째?연.b[째-1][1]:연.f)||[50,50,1],W=innerWidth,H=innerHeight,r=i.naturalWidth/i.naturalHeight,w=Math.max(W,H*r),h=w/r;i.style.width=w+'px';i.style.height=h+'px';
+  const X=Math.min(0,Math.max(W-w*z,W/2-w*z*fx/100)),Y=Math.min(0,Math.max(H-h*z,H*.38-h*z*fy/100));if(바로)i.style.transition='none';i.style.transform=`translate3d(${X}px,${Y}px,0) scale(${z})`;if(바로){i.offsetWidth;i.style.transition=''}}
+const 어느=()=>째?연.b[째-1][3]??0:0;
+function 그림(){const f=연.im[어느()];if(면&&면.dataset.f===f)return 카();const 옛=[...$('dc').children],i=new Image;i.alt='';i.dataset.f=f;i.style.opacity=0;i.src=`img/${f}.webp`;$('dc').append(i);면=i;const 켬=()=>{if(면!==i)return;카(true);i.style.opacity=1;setTimeout(()=>옛.forEach(o=>o.remove()),850)};i.decode().then(켬,켬);$('dp').textContent='사진: '+연.c[어느()]}
+function 말(){const N=연.b.length;[...$('dg').children].forEach((x,i)=>x.classList.toggle('on',i<=째));
+  if(!째)$('dy').innerHTML=`<h2>${e(연.h)}</h2><p class="wn" style="font-size:17px">${e(연.w)}</p>`;
+  else $('dy').innerHTML=`<p>${e(연.b[째-1][0])}</p>`+(째===N?`<div class="bt"><button data-a="x">이야기로 돌아가기</button><button data-a="s">어디서 읽었어요?</button></div><ul hidden>${연.s.map(([t,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a></li>`).join('')}</ul>`:'');그림();올림()}
+const 올림=()=>$('dy').style.bottom=Math.max(66,innerHeight*.09,$('dp').offsetHeight+34)+'px';
+function 열기(k,x,o){연=문[k];째=0;온=o;면=null;$('dc').replaceChildren();$('dg').innerHTML='<i></i>'.repeat(연.b.length+1);$('dr').hidden=false;document.documentElement.style.overflow='hidden';말();연.im.forEach(f=>new Image().src=`img/${f}.webp`);
+  const q=o.getBoundingClientRect(),cx=x.clientX||q.left+q.width/2,cy=x.clientY||q.top+q.height/2;if(!느림)$('dr').animate([{clipPath:`circle(0px at ${cx}px ${cy}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${cx}px ${cy}px)`}],{duration:720,easing:'cubic-bezier(.4,.1,.2,1)'});$('dx').focus({preventScroll:true});try{history.pushState({d:1},'')}catch{}}
+function 닫기(뒤){if($('dr').hidden)return;const f=()=>{$('dr').hidden=true;document.documentElement.style.overflow='';$('dc').replaceChildren();면=null;온?.focus({preventScroll:true})};if(!뒤)try{if(history.state?.d)history.back()}catch{}
+  if(느림)return f();const q=온.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2,a=$('dr').animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${cx}px ${cy}px)`},{clipPath:`circle(0px at ${cx}px ${cy}px)`}],{duration:480,easing:'cubic-bezier(.5,0,.5,1)',fill:'forwards'});a.onfinish=()=>{f();a.cancel()}}
+const 다음=()=>{if(째<연.b.length){째++;말()}else 닫기()},앞=()=>{if(째){째--;말()}};
+$('dn').onclick=다음;$('dv').onclick=앞;$('dx').onclick=()=>닫기();$('dy').onclick=x=>{const a=x.target.closest('[data-a]')?.dataset.a;if(a==='x')닫기();if(a==='s'){const u=$('dy').querySelector('ul');u.hidden=!u.hidden}};
+addEventListener('popstate',()=>닫기(true));
+addEventListener('keydown',x=>{if($('dr').hidden)return;if(x.key==='Escape')return 닫기();if(x.target.tagName==='A'||(x.target.closest?.('.bt,#dt')&&(x.key==='Enter'||x.key===' ')&&째))return;if(['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(x.key)){x.preventDefault();다음()}if(['ArrowLeft','ArrowUp','PageUp'].includes(x.key)){x.preventDefault();앞()}});
+let 굴=0;$('dr').addEventListener('wheel',x=>{const t=Date.now();if(Math.abs(x.deltaY)<12||t-굴<750||x.target.closest('ul'))return;굴=t;x.deltaY>0?(째<연.b.length&&다음()):앞()},{passive:true});
+let tx0=0;$('dr').addEventListener('touchstart',x=>tx0=x.touches[0].clientX,{passive:true});$('dr').addEventListener('touchend',x=>{const d=x.changedTouches[0].clientX-tx0;if(Math.abs(d)>60)d<0?다음():앞()},{passive:true});
+addEventListener('resize',()=>{if(!$('dr').hidden){카(true);올림()}});
+}
+</script>
+</body>
+</html>
