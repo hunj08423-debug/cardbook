@@ -572,7 +572,8 @@
     const qs = new URLSearchParams(location.search);
     qs.set('course', course.id);
     qs.set('step', String(stepObj.step));
-    if (useKid) qs.set('kid', '1');
+    // 2026-12-25 총괄 확인 · 여기서 주소에 kid=1을 남기면 해시가 이미 같을 때 지워지지 않아, '아이와 함께'를 한 번 눌러서는 꺼지지 않았어요(화면이 새로 그려지며 다시 켬). 아래에서 바로 켜니 주소에는 적지 않고, 남아 있으면 지워요
+    qs.delete('kid');
     try {
       sessionStorage.setItem(ACTIVE_COURSE_SS, JSON.stringify({ course: course.id, step: stepObj.step }));
     } catch (e) {}
@@ -643,6 +644,16 @@
     new ResizeObserver(write).observe(bar);
   }
 
+  /* 2026-12-24 지훈 님 요청 · 아이판에서 막대의 설명이 어른 말투였어요. '아이와 함께'가 켜져 있으면 kwhy를 보여 주고, 막대가 떠 있는 동안 켜고 끄면 설명 글만 바로 바꿔요 */
+  let barStep = null;
+  function stepperWhy() {
+    return (isKidActive() && barStep.kwhy) || barStep.why;
+  }
+  function syncStepperWhy() {
+    const p = document.querySelector('#courseStepperBar .cs-why');
+    if (p && barStep && p.textContent !== stepperWhy()) p.textContent = stepperWhy();
+  }
+
   async function mountCourseStepperBar() {
     let data;
     try { data = await ensureData(); } catch (e) { return; }
@@ -680,6 +691,7 @@
     if (filmEl && !filmEl.hidden) bar.hidden = true;
     else bar.hidden = false;
 
+    barStep = stepObj; // 2026-12-24 지훈 님 요청 · 아이판 설명(위 syncStepperWhy)
     bar.innerHTML = `
       <div class="cs-top">
         <div class="cs-kicker">
@@ -691,7 +703,7 @@
         </div>
         <button type="button" class="cs-close" id="csCloseBtn" aria-label="산책 안내 닫기">닫기</button>
       </div>
-      <p class="cs-why">${esc(stepObj.why)}</p>
+      <p class="cs-why">${esc(stepperWhy())}</p>
       <div class="cs-acts">
         ${prevStep
           ? `<a class="cs-btn" href="${esc(buildStepHref(course, prevStep))}" data-cs-step="${prevStep.step}">← 이전 이야기</a>`
@@ -737,6 +749,12 @@
                 raw.kid = false;
                 localStorage.setItem('book-v1', JSON.stringify(raw));
               }
+            } catch (e) {}
+          }
+          // 2026-12-25 총괄 확인 · 반대쪽도 맞춰요. 카드 책에서 끄고 깊이 읽기 단계로 갈 때, 깊이 읽기가 따로 기억한 값(deep-kid)이 켜져 있으면 다시 아이판이 돼서 함께 꺼요
+          if (!IS_DEEP && !IS_BEYOND && targetStep.hasDeep && !isKidActive()) {
+            try {
+              if (JSON.parse(localStorage.getItem('deep-kid') || 'false')) localStorage.setItem('deep-kid', JSON.stringify(false));
             } catch (e) {}
           }
           navigateCourseStepInPlaceIfMain(ev, course, targetStep);
@@ -1551,6 +1569,12 @@
 
     refreshPassportButtons();
     mountCourseStepperBar();
+
+    // 2026-12-24 지훈 님 요청 · 아이판에서 막대의 설명이 어른 말투였어요. 깊이 읽기는 body.kid, 카드 책은 '아이와 함께' 단추의 aria-pressed를 지켜보다가 설명을 바꿔요
+    const kidSrc = IS_DEEP ? document.body : (document.getElementById('kid') || document.getElementById('kidBtn'));
+    if (kidSrc && window.MutationObserver) {
+      new MutationObserver(syncStepperWhy).observe(kidSrc, { attributes: true, attributeFilter: [IS_DEEP ? 'class' : 'aria-pressed'] });
+    }
 
     if (!IS_DEEP && !IS_BEYOND) {
       injectHomeSections();

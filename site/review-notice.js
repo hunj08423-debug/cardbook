@@ -75,6 +75,8 @@
 
   /* ---------- 모양 ---------- */
   var DARK = '--crn-leaf:#181E38;--crn-ink:#EAE3D3;--crn-ink2:#B9B09E;--crn-rule:rgba(234,227,211,.18);--crn-main:#EBCB7E;--crn-main-ink:#11162C;--crn-gold:#D6B676;--crn-gold-ink:#D6B676;--crn-link:#EBCB7E;--crn-dim:rgba(4,6,14,.66);--crn-seal:#E26C5F;--crn-seal-blend:normal';
+  // 2026-12-24 지훈 님 요청 · 깊이 읽기의 어두운 화면은 갈색인데 이 창만 남색이었어요(산책 막대의 색을 맞춘 것과 같은 까닭). 깊이 읽기(/deep/카드, /deep/카드.html)에서만 갈색이에요
+  if (/\/deep\/(?!index(?:\.html)?$)[^/]+$/i.test(location.pathname)) DARK = '--crn-leaf:#241d15;--crn-ink:#ede5d6;--crn-ink2:#b9ab94;--crn-rule:rgba(237,229,214,.17);--crn-main:#EBCB7E;--crn-main-ink:#1d1307;--crn-gold:#D6B676;--crn-gold-ink:#D6B676;--crn-link:#EBCB7E;--crn-dim:rgba(8,6,4,.66);--crn-seal:#e46e5c;--crn-seal-blend:normal';
   var CSS = [
     '.crn{--crn-leaf:#F7F4EE;--crn-ink:#2A231C;--crn-ink2:#5C5245;--crn-rule:#D8CFC0;--crn-main:#233A7C;--crn-main-ink:#FFFFFF;--crn-gold:#B38B3D;--crn-gold-ink:#7E5D1C;--crn-link:#233A7C;--crn-dim:rgba(20,16,12,.56);--crn-seal:#AE3328;--crn-seal-blend:multiply}',
     '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .crn{' + DARK + '}}',

@@ -1291,11 +1291,12 @@
       el.classList.remove('is-intro', 'is-end');
       const st = steps[i], n = byId[st.id];
       const q = kid ? (st.kq || st.q) : st.q;
-      f.hold = Math.max(9000, Math.min(15000, 6500 + ((st.why || '').length + (q || '').length) * 55));
+      const why = (kid && st.kwhy) || st.why; // 2026-12-24 지훈 님 요청 · 아이판에서 막대의 설명이 어른 말투였어요. 물음(q)처럼 아이판에서는 아이용 설명을 보여 주고, 머무는 시간도 보이는 글을 따라요
+      f.hold = Math.max(9000, Math.min(15000, 6500 + ((why || '').length + (q || '').length) * 55));
       setProg();
       cap.innerHTML = `<p class="ff-k">${i + 1} / ${steps.length} · ${esc(st.place || cleanPlaceLine(n))}</p>
         <h3>${esc(st.title || n.t)}</h3>
-        ${st.why ? `<p class="ff-why">${esc(st.why)}</p>` : ''}
+        ${why ? `<p class="ff-why">${esc(why)}</p>` : ''}
         ${q ? `<p class="ff-q">“${esc(q)}”</p>` : ''}`;
       showPhoto(st.img || n.img, st.cv || n.cv);
       open.hidden = false;
