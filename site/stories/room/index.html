@@ -67,6 +67,8 @@ dialog:has(.v.q){width:min(720px,calc(100vw - 28px))}.d:has(.v.q){grid-template-
 .bk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.bk span{margin-right:4px}.bk button{min-width:44px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:none;font-size:16px}
 .x{display:block;position:sticky;top:12px;margin:12px 12px -56px auto;z-index:3;height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font-weight:700}
 .cr{font-size:15px;color:var(--dim)}
+/* 2026-12-24 Claude: 사이트에서 열어 보다 찾음. 제목이 길면 끝 글자가 ‘닫기’ 단추 밑에 가려져서 오른쪽을 비워 둠 */
+@media(min-width:761px){.d:not(:has(.v.q)) .o h2{padding-right:76px}}
 @media(max-width:760px){.d{grid-template-columns:1fr}.d .v{position:static;max-height:none}.d .v img{max-height:44svh}.d .v.q{padding:22px 92px 22px 20px}.d .v.q q{font-size:21px}.d:has(.v.q) .o{padding:20px 20px 26px}.d .o{padding:20px 20px 26px}.d h2{font-size:23px}}
 </style>
 <dialog id="dl" aria-labelledby="dt"><div id="dc"></div></dialog>
