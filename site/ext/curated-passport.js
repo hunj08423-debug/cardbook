@@ -629,6 +629,20 @@
     document.body.classList.remove('has-course-stepper');
   }
 
+  /* 2026-12-24 지훈 님 요청 · 카드 창·첫 화면·깊이 읽기의 끝이 막대에 가렸어요. 정해진 숫자 대신 막대의 실제 높이를 --cs-h에 적고 CSS가 그만큼 아래를 비워요.
+     막대가 숨어 있을 때(영화가 열렸을 때)는 높이가 0이라 값을 바꾸지 않아요(화면이 튀지 않게) */
+  const measuredBars = new WeakSet();
+  function watchStepperHeight(bar) {
+    const write = () => {
+      const h = bar.offsetHeight;
+      if (h > 0) document.documentElement.style.setProperty('--cs-h', h + 'px');
+    };
+    write();
+    if (measuredBars.has(bar) || !window.ResizeObserver) return;
+    measuredBars.add(bar);
+    new ResizeObserver(write).observe(bar);
+  }
+
   async function mountCourseStepperBar() {
     let data;
     try { data = await ensureData(); } catch (e) { return; }
@@ -689,6 +703,7 @@
 
     if (!existing) document.body.appendChild(bar);
     document.body.classList.add('has-course-stepper');
+    watchStepperHeight(bar); // 2026-12-24 지훈 님 요청 · 막대에 마지막 글이 가리지 않게 실제 높이를 --cs-h로 적어요
 
     const closeBtn = bar.querySelector('#csCloseBtn');
     if (closeBtn) closeBtn.onclick = clearActiveCourse;
@@ -1509,6 +1524,7 @@
    * ========================================================================= */
   function boot() {
     document.body.classList.toggle('is-main-site', !IS_DEEP && !IS_BEYOND);
+    document.body.classList.toggle('pas-on-deep', IS_DEEP); // 2026-12-24 지훈 님 요청 · 어두운 화면의 깊이 읽기에서 막대와 인장첩만 남색이라, CSS에서 갈색으로 맞추려고 이름을 붙여요
     normalizeHashQueryIfNeeded();
 
     // 2026-12-12 지훈 님 요청 — 주소의 kid=1은 처음 한 번만 따르고 주소에서 지워요(위 consumeKidFromUrl 설명)

@@ -459,6 +459,9 @@ html.js .reveal.on{opacity:1;transform:none;max-height:1200px}
 .f-start .f-go button{background:#e3a75e;color:#1d1307;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}
 .f-start .f-go #fGo{background:none;color:#f4ecdd;border:1px solid #4a3f31}
 .f-start .f-note{margin:0;font-size:12px;color:#8e826e}
+/* 2026-12-24 지훈 님 요청 — 영화 첫 화면(#fStart)이 오른쪽 위 '닫기 ✕'를 덮어서 보이지도 눌리지도 않았어요. 첫 화면이 떠 있는 동안만 윗줄을 위로 올리고 '닫기 ✕'만 보여요(자리는 영화 중과 같아요) */
+.film:has(> .f-start:not([hidden])) > .f-top{z-index:6}
+.film:has(> .f-start:not([hidden])) > .f-top > :not(.f-x){visibility:hidden}
 
 /* 단계가 오를 때 */
 .toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);z-index:60;opacity:0;transition:all .5s ease;pointer-events:none;

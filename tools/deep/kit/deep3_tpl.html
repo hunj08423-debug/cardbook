@@ -965,6 +965,9 @@ section[id^="sc-"]{scroll-margin-top:72px}
 @media (prefers-reduced-motion:reduce){#lcard.sc-flash{animation:none}}
 /* 영화 첫 화면의 안내 줄을 가운데로(창들이 카드마다 테마로 막던 것 · 2026-11-22) */
 .f-start .f-how{margin-left:auto;margin-right:auto}
+/* 2026-12-24 지훈 님 요청 — 영화 첫 화면(#fStart)이 오른쪽 위 '닫기 ✕'를 덮어서 보이지도 눌리지도 않았어요. 첫 화면이 떠 있는 동안만 윗줄을 위로 올리고 '닫기 ✕'만 보여요(자리는 영화 중과 같아요) */
+.film:has(> .f-start:not([hidden])) > .f-top{z-index:6}
+.film:has(> .f-start:not([hidden])) > .f-top > :not(.f-x){visibility:hidden}
 
 @media (min-width:860px){
   .hero{grid-template-columns:276px minmax(0,1fr);gap:44px;padding-top:40px}

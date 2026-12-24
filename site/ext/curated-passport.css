@@ -62,6 +62,22 @@
   --pas-shadow: rgba(0, 0, 0, 0.5);
 }
 
+/* 2026-12-24 지훈 님 요청 · 깊이 읽기의 어두운 화면은 갈색인데 산책 막대와 인장첩만 카드 책의 남색이라 색감이 안 맞았어요. 깊이 읽기에서만 갈색으로 다시 정해요(밝은 화면과 카드 책은 그대로) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.pas-on-deep {
+    --pas-paper: #241d15; --pas-paper2: #2e261c; --pas-card: #1c1813;
+    --pas-ink: #ede5d6; --pas-body: #d9cfbd; --pas-muted: #afa18b; --pas-faint: #8f8270; --pas-emboss: #7f7363;
+    --pas-rule: #3a2f23; --pas-rule-strong: #57462f; --pas-gold: #e3a75e; --pas-verm: #e46e5c;
+    --pas-cta-bg: #ede5d6; --pas-cta-fg: #1d1307; --pas-cta-hover: #f8f1e3; --pas-shadow: rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"] body.pas-on-deep {
+  --pas-paper: #241d15; --pas-paper2: #2e261c; --pas-card: #1c1813;
+  --pas-ink: #ede5d6; --pas-body: #d9cfbd; --pas-muted: #afa18b; --pas-faint: #8f8270; --pas-emboss: #7f7363;
+  --pas-rule: #3a2f23; --pas-rule-strong: #57462f; --pas-gold: #e3a75e; --pas-verm: #e46e5c;
+  --pas-cta-bg: #ede5d6; --pas-cta-fg: #1d1307; --pas-cta-hover: #f8f1e3; --pas-shadow: rgba(0,0,0,.5);
+}
+
 .pas-ico {
   width: 15px;
   height: 15px;
@@ -880,38 +896,102 @@ body.has-course-stepper {
 .course-stepper.is-deep {
   z-index: 40;
 }
+/* 2026-12-24 총괄 확인 · 아래 좁은 화면 모양은 깊이 읽기에만 넣었던 것을 카드 책 막대에도 같이 써요(카드 책에서 360px일 때 막대가 높고 '(4/5)'가 '(4…'로 잘렸어요) */
 /* 2026-12-24 총괄 확인 · 360px에서 긴 코스 이름의 '(1/5)'가 2px 잘려서 윗줄 사이를 조금 좁혀요 */
-.course-stepper.is-deep .cs-kicker {
+.course-stepper.is-deep .cs-kicker,
+body.is-main-site .course-stepper .cs-kicker {
   gap: 5px;
 }
 /* 2026-12-24 총괄 확인 · 좁은 휴대폰에서 두 단추가 두 줄로 갈라지지 않게(다음 이야기 제목은 말줄임) */
-.course-stepper.is-deep .cs-acts {
+.course-stepper.is-deep .cs-acts,
+body.is-main-site .course-stepper .cs-acts {
   flex-wrap: nowrap;
 }
-.course-stepper.is-deep .cs-btn:not(.primary) {
+.course-stepper.is-deep .cs-btn:not(.primary),
+body.is-main-site .course-stepper .cs-btn:not(.primary) {
   flex: 0 0 auto;
   white-space: nowrap;
 }
-.course-stepper.is-deep .cs-btn.primary {
+.course-stepper.is-deep .cs-btn.primary,
+body.is-main-site .course-stepper .cs-btn.primary {
   flex: 1 1 0;
 }
-.course-stepper.is-deep .cs-btn span.trunc {
+.course-stepper.is-deep .cs-btn span.trunc,
+body.is-main-site .course-stepper .cs-btn span.trunc {
   min-width: 0;
 }
-/* 2026-12-24 총괄 확인 · 맨 끝까지 내렸을 때 마지막 줄이 막대에 가리지 않게(위 116px로는 모자라요) */
-body.has-course-stepper:has(> .course-stepper.is-deep) {
-  padding-bottom: calc(154px + env(safe-area-inset-bottom, 0px)) !important;
+/* 2026-12-24 총괄 확인 · 좁은 휴대폰에서 설명이 두 줄에서 잘려서("지켜 낸…") 세 줄까지 보여요 */
+@media (max-width: 480px) {
+  .course-stepper.is-deep .cs-why,
+  body.is-main-site .course-stepper .cs-why {
+    -webkit-line-clamp: 3;
+  }
 }
 /* 2026-12-24 총괄 확인 · 낮은 화면에서는 설명 글을 접어 막대를 낮게 */
 @media (max-height: 600px) {
-  .course-stepper.is-deep .cs-why {
+  .course-stepper.is-deep .cs-why,
+  body.is-main-site .course-stepper .cs-why {
     display: none;
   }
-  body.has-course-stepper:has(> .course-stepper.is-deep) {
-    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-  .course-stepper.is-deep .cs-top {
+  .course-stepper.is-deep .cs-top,
+  body.is-main-site .course-stepper .cs-top {
     margin-bottom: 8px;
+  }
+}
+
+/* 2026-12-24 지훈 님 요청 · 끝까지 내려도 마지막 글이 막대에 가렸어요. 정해진 숫자 대신 막대의 실제 높이(--cs-h)만큼 비우고,
+   원래 있던 끝의 빈 여백은 덜어 내서 마지막 글과 막대 사이가 12~24px쯤 되게 해요. 막대를 닫으면(has-course-stepper가 빠지면) 원래대로예요 */
+/* 깊이 읽기의 쪽 */
+body.pas-on-deep.has-course-stepper {
+  padding-bottom: calc(var(--cs-h, 130px) + max(12px, env(safe-area-inset-bottom, 0px)) + 16px) !important;
+}
+body.pas-on-deep.has-course-stepper .srcbox {
+  padding-bottom: 0;
+}
+body.pas-on-deep.has-course-stepper .foot {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+/* 카드 책의 쪽 */
+body.is-main-site.has-course-stepper {
+  padding-bottom: calc(var(--cs-h, 130px) + max(12px, env(safe-area-inset-bottom, 0px)) + 12px) !important;
+}
+body.is-main-site.has-course-stepper main {
+  padding-bottom: 0;
+}
+/* 카드 창. 컴퓨터에서는 창이 화면 아래에서 28px 떠 있어서 그만큼 덜 비워요 */
+body.is-main-site.has-course-stepper .sh-panel {
+  padding-bottom: calc(var(--cs-h, 130px) + 12px + 11px - 28px);
+}
+body.is-main-site.has-course-stepper .sh-panel > .sh-body {
+  padding-bottom: 0;
+}
+body.is-main-site.has-course-stepper .sh-panel > .sh-body > :last-child {
+  margin-bottom: 0 !important; /* '함께 이어지는 이야기' 상자의 아래 8px이 !important로 잡혀 있어요 */
+}
+body.is-main-site.has-course-stepper .sh-panel > .sh-body > .go-net-box:last-child,
+body.is-main-site.has-course-stepper .sh-panel > .sh-body > .uw-card-wing:last-child {
+  padding-bottom: 4px;
+}
+/* 읽기판 카드 창(card-reader.js)은 안쪽 .rc-scroll이 내려가고, 컴퓨터에서는 화면 아래 18px 위에서 끝나요 */
+body.is-main-site.has-course-stepper .sh-panel.rc-panel {
+  padding-bottom: calc(var(--cs-h, 130px) + 12px + 11px - 18px);
+}
+body.is-main-site.has-course-stepper .rc-panel .rc-page {
+  padding-bottom: 4px;
+}
+/* 휴대폰: 카드 책의 쪽에서는 아래 메뉴(.tabs) 위 68px에 막대가 떠요 */
+@media (max-width: 760px) {
+  body.is-main-site.has-course-stepper {
+    padding-bottom: calc(var(--cs-h, 130px) + 68px + env(safe-area-inset-bottom, 0px) + 12px) !important;
+  }
+  body.is-main-site.has-course-stepper .sh-panel {
+    padding-bottom: calc(var(--cs-h, 130px) + max(12px, env(safe-area-inset-bottom, 0px)) + 11px);
+  }
+}
+@media (max-width: 820px) {
+  body.is-main-site.has-course-stepper .sh-panel.rc-panel {
+    padding-bottom: calc(var(--cs-h, 130px) + max(12px, env(safe-area-inset-bottom, 0px)) + 11px);
   }
 }
 
