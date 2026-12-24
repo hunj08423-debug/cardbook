@@ -224,7 +224,8 @@ const 크기=()=>{const r=fr.getBoundingClientRect(),앞=줄.length?상태(현):
 addEventListener('scroll',()=>{$('bar').style.visibility=$('all').getBoundingClientRect().top<60?'hidden':'';if(!펼침)돌려()},{passive:true});new ResizeObserver(크기).observe(fr);document.fonts?.ready.then(()=>{재기();지금=-2;돌려()});document.addEventListener('visibilitychange',()=>document.hidden||돌려());
 // ── 넘기기 ──
 const 말자리=(i,j)=>줄[i].T+(i?j*(머+옮)+.07:0),가기=(i,j=0)=>{const c=말자리(i,j);if(Math.abs(c-현)>1.5)현=c-Math.sign(c-현)*.34;scrollTo({top:c*sv,behavior:느림||Math.abs(c-자리())>1.5?'auto':'smooth'});돌려()};
-const 모든=()=>줄.flatMap(z=>z.g.t.map((_,j)=>[z.i,j])),한칸=d=>{const L=모든(),c=자리();if(d>0){const n=L.find(([i,j])=>말자리(i,j)>c+.03);return n?가기(...n):$('all').scrollIntoView({behavior:느림?'auto':'smooth'})}const n=L.reverse().find(([i,j])=>말자리(i,j)<c-.09);if(n)가기(...n)};
+const 모든=()=>줄.flatMap(z=>z.g.t.map((_,j)=>[z.i,j])),한칸=d=>{/* 2026-12-24 11시, 사이트에서 눌러 보다 찾음: 빠르게 여러 번 누르면 한 칸만 가고, 굴리다 누르면 제자리이던 것을 고침. 지금 보이는 말에서 누른 만큼 감 */
+ const L=모든(),때=performance.now(),곁=()=>{const c=자리(),b=L.reduce((q,[i,j],k)=>말자리(i,j)<=c?k:q,0);return d>0?b:b+1},번=때-칸때<700?칸번:지금>=0?L.findIndex(([i,j])=>i===지금&&j===지말):곁(),k=번+d;if(k<0)return;칸번=k;칸때=때;if(k>=L.length)$('all').scrollIntoView({behavior:느림?'auto':'smooth'});else 가기(...L[k])};let 칸번=0,칸때=-1e9;
 $('start').onclick=()=>가기(1);$('nx').onclick=()=>한칸(1);$('go').onclick=()=>$('all').scrollIntoView({behavior:느림?'auto':'smooth'});
 document.addEventListener('click',x=>{const s=x.target.closest('[data-s]');if(s)return 가기(1+글.findIndex(g=>g.s===+s.dataset.s));const d=x.target.closest('[data-d]');if(d){const k=d.dataset.d;return 문[k].놀?놀기(문[k].놀,d):열기(k,d)}const t=x.target.closest('.t[data-j]');if(t)가기(+t.closest('.b').dataset.i,+t.dataset.j)});
 // ── 그림을 마음대로 보기 ──
