@@ -17,6 +17,10 @@ window.CardReader = (() => {
     ['sci2-santospirito', '/_read/c/data/reader/sci2-santospirito-ee2bc00d9468.json'],
     ['ren-isenheim', '/_read/c/data/reader/ren-isenheim-28088ee66783.json']
   ]);
+  // 2026-12-25 지훈 님 승인(08:35) · 화환의 초 개수를 바로잡음: 18~24는 평일의 작은 초만 센 수라, 일요일의 초 넷을 더하면 22~28개다.
+  // 승인본의 글은 비공개 자료실(lig-wreath-ee8eaba90eec.json)에 있어 보여 줄 때 바꾼다. 자료실의 글을 고쳐 올리면 이 두 줄을 지운다.
+  const corrections = {'lig-wreath': ['해마다 18~24개로', '해마다 22~28개로']};
+  const corrected = (id, d) => { const c = corrections[id]; if (c && d.body) d.body = d.body.map(edition => edition.map(p => p.replace(c[0], c[1]))); return d; };
   const pending = new Map();
   let detach = null;
   function load(id) {
@@ -29,7 +33,7 @@ window.CardReader = (() => {
         .then(d => {
           if (d.id !== id || !d.scenes?.length || !d.body?.[0]?.length || !d.body?.[1]?.length ||
               !d.question?.[1] || !d.thought?.[1] || !d.sources?.length) throw Error('edition');
-          return d;
+          return corrected(id, d);
         })
         .catch(() => { pending.delete(id); return null; })
         .finally(() => clearTimeout(timer));
