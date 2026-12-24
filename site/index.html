@@ -682,6 +682,21 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.rib.anim{animation:none}.sh-panel{animation:none}.sh-frame img,.tile-img img{transition:none}
   .latest.mount .lat-card,.latest.mount .lat-card .corners,.latest.mount .lat-card::after,.pl.new .pl-spot{animation:none}
   .flip-in{transition:none}.gfx,.gfx .kc.gfx-k{transition:none}.gfx.on .gfx-card,.gfx.on .gfx-card .corners,.gfx.on .gfx-t,.gfx.on .gfx-s,.gfx.on .gfx-b{animation:none;opacity:1}.gfx.on .gfx-card::after{display:none}.gfx.on .gfx-card{transform:rotate(-2.2deg)}}
+/* 2026-12-25 지훈 님 승인(08:35) · 휴대폰에서 이야기 글이 사진에 밀려 안 보이던 것을 고침(카드 76장 373쪽 가운데 36쪽만 글이 다 보였음).
+   이야기를 읽는 동안에만 사진을 낮추고, 사진 설명은 두 줄까지만 보이고, 글자 둘레의 빈 곳을 줄인다. 컴퓨터 화면은 그대로다. */
+@media (max-width:760px){
+.sh-panel:has(#story:not([hidden])) .sh-frame,.sh-panel:has(#story:not([hidden])) .sh-frame img{max-height:clamp(136px,calc(100svh - 366px),62svh)}
+/* 코스를 따라 걸을 때는 아래에 이어 걷기 막대가 떠 있어서, 그 높이(--cs-h)와 둘레 23px만큼 사진을 더 낮춘다 */
+body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame,body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame img{max-height:clamp(136px,calc(100svh - 389px - var(--cs-h,130px)),62svh)}
+.sh-panel:has(#story:not([hidden])) .sh-cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:7px 14px 0;margin-bottom:8px}
+.sh-panel:has(#story:not([hidden])) .sh-zoom{right:8px;bottom:8px;padding:6px 10px;font-size:12px}
+.sh-panel .story{padding-top:14px}
+.sh-panel .st-text{min-height:0}
+.sh-panel .st-text p{font-size:15.5px;line-height:1.7}
+.sh-panel .st-text p.st-lead{font-size:18px;line-height:1.62;margin-bottom:.45em}
+.sh-panel .st-text p.st-note{font-size:14px}
+.sh-panel .st-nav{margin-top:0;padding:10px 0 10px}
+}
 </style>
 <script src="review-notice.js?v=1" defer data-review-notice></script>
 <script src="review/card.js?v=1" defer></script>
