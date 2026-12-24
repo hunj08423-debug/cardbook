@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>우물가의 리브가</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<!-- 2026-12-24, 네 번째 이야기 화면이자 첫 곁 이야기(아브라함의 곁 이야기). 다윗(은접시), 요나(대리석 조각), 에스더(두루마리)에 이어 리브가는 보라색 양피지 한 장.
+     지훈님 12-23 18시 02분 “중심 스토리들을 기준으로 먼저 만들고 나머지 이야기들도 서브 스토리로”, 23시 14분 “에스더나 다윗처럼 만들어지면 바로 배포할께요”
+     아래로 내리면 그림으로 다가감. 그림은 움직이지 않고 카메라만 움직임(진짜 유물은 AI로 움직이지 않기로 함).
+     “직접 지도를 클릭하면, 해당 바다 괴물을 직접 찾을 수 있도록” → 여기서는 낙타 열 마리를 눌러서 셈. 틀리거나 끝나는 일이 없음.
+     뒷면(14쪽)의 글씨가 거꾸로 비치는 것을 찾아서, 라반이 말하는 대목(31절)에 씀. 뒤집어 보는 단추가 있음.
+     이야기는 개역한글 창세기 24장에 한 절씩 맞춰 쉬운 말로 새로 썼고, 본문에 없는 대사나 마음은 넣지 않음. 문단마다 절 번호를 닮.
+     그림: 오스트리아 국립도서관 Cod. theol. gr. 31, 13쪽. 저작권이 끝난 그림(Public domain). 둘레의 바탕만 지우고 색은 고치지 않음(리브가/오리기.py) -->
+<style>
+:root{color-scheme:dark;--bg:#0b090e;--ink:#f3eff2;--dim:#b7adb8;--door:#a9c9f7;--st:58svh}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--door);outline-offset:3px}
+@media(max-width:760px){:root{--st:45svh}}@media(max-height:760px) and (min-width:761px){:root{--st:50svh}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="../../review-notice.js?v=1" defer data-review-notice></script>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:4px 18px;min-height:56px;padding:8px clamp(16px,3.4vw,48px);pointer-events:none;background:linear-gradient(#0b090ef0 34%,#0b090e00)}
+#bar>*{pointer-events:auto}#bar b{font:700 17px/1.4 Hahmlet,"Noto Serif KR",serif;margin-right:auto;text-shadow:0 1px 8px #000}
+#bar nav{display:flex;gap:0}#bar nav button{min-height:40px;padding:0 10px;font-size:15px;color:#fffc;text-shadow:0 1px 6px #000}#bar nav button:hover{color:#fff}#bar nav button[aria-current=true]{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--door);text-decoration-thickness:2px;text-underline-offset:7px}
+#go{min-height:40px;padding:0 16px;border-radius:20px;background:#0b090eb8;font-size:15px;font-weight:500}#go:hover{background:#3b3346}
+@media(max-width:940px){#bar nav{display:none}}
+</style>
+<div id="bar"><b>우물가의 리브가</b><nav id="nav" aria-label="장면"></nav><button id="go">한눈에 보기</button></div>
+
+<style>
+#st{position:relative}
+#fr{position:sticky;top:0;height:58vh;height:var(--st);z-index:2}#fr.f{z-index:30}
+#pic{position:absolute;inset:0;overflow:hidden;background:var(--bg);cursor:zoom-in}#pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;z-index:1;background:linear-gradient(#0b090e00,#0b090e)}
+#cap{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(94%,44em);padding:6px 16px;background:#0b090ee6;font-size:16px;line-height:1.5;text-align:center;border-radius:4px;transition:opacity .35s}#cap:empty{opacity:0}
+#x,#hint,#pl{display:none}
+#fr.f #pic{position:fixed;cursor:grab;touch-action:none}#fr.f #pic.g{cursor:grabbing}#fr.f #cap,#fr.f #pic::after{display:none}
+#fr.f #x{display:block;position:absolute;z-index:3;top:14px;right:16px;min-height:46px;padding:0 22px;border-radius:23px;background:#fff;color:#111;font-weight:700}#fr.f #x:hover{background:var(--door)}
+#fr.f #hint{display:block;position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:92%;padding:7px 16px;background:#0b090ee6;font-size:15px;text-align:center;pointer-events:none;transition:opacity .6s}
+#fr.f.p #hint{display:none}#fr.f.p #pic{cursor:pointer}
+#fr.f.p #pl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;position:absolute;z-index:3;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:min(94%,40em);padding:12px 14px 12px 22px;background:#fff;color:#1d1622;cursor:default;border-radius:26px}
+#pt{font-size:17px;font-weight:700;line-height:1.45}#pn{min-height:44px;padding:0 18px;border-radius:22px;background:#e6e0ea;font-weight:500;font-size:16px}#pn:hover{background:#cfc4d8}
+#tx{position:relative;z-index:1;max-width:800px;margin:auto;padding:0 clamp(20px,4vw,40px)}
+.hero{min-height:calc(100svh - var(--st));padding:26px 0 40px;display:flex;flex-direction:column;align-items:flex-start;opacity:.2;transition:opacity .5s}.hero.on{opacity:1}
+.hero .k{font-size:17px;font-weight:500}.hero h1{font:700 clamp(38px,6vw,64px)/1.2 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.03em;margin:4px 0 12px}.hero .l{font-size:18.5px;line-height:1.7;max-width:36em;text-wrap:pretty}.hero i{font-style:normal;color:var(--door);font-weight:700}
+.hero button{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 28px;border-radius:26px;background:#fff;color:#111;font-weight:700;font-size:18px}.hero button:hover{background:var(--door)}
+.s{padding:0 0 34vh;opacity:.22;transition:opacity .5s}.s.on{opacity:1}.s:last-child{padding-bottom:30vh}
+.s small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-bottom:4px}
+.s p{font:500 clamp(21px,2.3vw,25px)/1.7 Hahmlet,"Noto Serif KR",serif}.s p{text-wrap:pretty}.s p+p{margin-top:.5em}
+.s .w{color:var(--door);font:inherit;font-weight:700;border-bottom:2px dotted #a9c9f799}.s .w:hover{border-bottom-style:solid}
+.ds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.d{flex:0 1 auto;padding:9px 18px 10px;background:#ffffff17;font-size:17px;line-height:1.4;font-weight:700;transition:background .25s}.d:hover{background:#ffffff30}.d em{display:block;font-style:normal;font-size:14px;font-weight:500;color:var(--door)}
+@media(max-width:760px){#cap{bottom:6px;font-size:14px;line-height:1.4;padding:5px 11px;max-width:96%}.hero{padding-top:14px}.hero .k{font-size:15.5px}.hero h1{font-size:clamp(33px,9.6vw,42px);margin:0 0 6px}.hero .l{font-size:16px;line-height:1.6}.hero button{margin-top:14px;min-height:48px;font-size:17px}
+.s{padding-bottom:26vh}.s p{font-size:20px;line-height:1.62}.d{font-size:16px;padding:8px 14px 9px}#pt{font-size:16px}}
+</style>
+<main>
+<section id="st" aria-label="창세기 24장 이야기">
+  <div id="fr"><div id="pic" role="img" aria-label="6세기에 보라색 양피지에 그린 우물가의 리브가. 누르면 전체 화면으로 볼 수 있어요"><canvas id="cv"></canvas><p id="cap"></p><button id="x">이야기로 돌아가기</button><p id="hint">끌어서 옮기고, 벌리거나 굴려서 다가가요.</p><div id="pl"><p id="pt" aria-live="polite"></p><button id="pn">하나 보여 주기</button></div></div></div>
+  <div id="tx">
+    <header class="hero" data-n="-1"><p class="k">창세기 24장</p><h1>우물가의 리브가</h1><p class="l">6세기에 누군가 이 이야기를 보라색 양피지 한 장에 그렸어요. 아래로 내려가면 그림 속으로 들어가요. <i>은빛 낱말</i>을 누르면 실제 자료가 열리고, 그림을 누르면 마음대로 살펴볼 수 있어요.</p><button id="start">읽기 시작하기</button></header>
+  </div>
+</section>
+
+<style>
+#all{position:relative;z-index:3;background:#1d3259;color:#f3f1ec;padding:84px 0 70px}
+#all .in{max-width:1080px;margin:auto;padding:0 clamp(20px,5vw,56px)}
+#all h2{font:700 clamp(32px,4.6vw,50px)/1.25 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.02em}#all h3{font-size:22px;line-height:1.4;margin:54px 0 14px}#all .le{margin-top:10px;font-size:18px;max-width:36em}
+#two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:30px}#two h3{margin-top:0}
+#lf{position:relative;display:block;width:100%;cursor:zoom-in}#lf img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 26px #0007)}
+#sc li{border-top:1px solid #fff3}#sc li:last-child{border-bottom:1px solid #fff3}#sc button{display:block;width:100%;min-height:52px;padding:12px 4px}#sc button:hover{background:#ffffff1c}#sc small{display:block;font-size:15px;font-weight:500;color:#c5d6f2}#sc b{font:700 20px/1.45 Hahmlet,"Noto Serif KR",serif}
+#dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}#dl button{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:124px;padding:13px 15px 14px;background:#101d38}#dl button:hover{background:#0a1326}#dl em{font-style:normal;font-size:14px;font-weight:500;color:var(--door)}#dl span{font:700 19px/1.38 Hahmlet,"Noto Serif KR",serif}
+.nx{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}.nx a{padding:14px 26px;border-radius:99px;background:#ffffff24;text-decoration:none;font-weight:500}.nx a.p{background:#fff;color:#111;font-weight:700}.nx a:hover{background:var(--door);color:#111}
+#all .no{margin-top:54px;border-top:1px solid #fff4;padding-top:18px;font-size:16px;max-width:46em}#all .no p+p{margin-top:8px}
+@media(max-width:760px){#all{padding-top:76px}#two{grid-template-columns:1fr}#dl{grid-template-columns:1fr 1fr}#dl span{font-size:17px}#dl button{min-height:112px;padding:11px 12px}}
+</style>
+<section id="all">
+  <div class="in"><h2>한눈에 보기</h2><p class="le">양피지 한 장 전체예요. 위가 글이고 아래가 그림이에요. 장면을 누르면 그 대목으로 가요.</p>
+    <div id="two"><button id="lf" aria-label="양피지를 전체 화면으로 보기"><img src="img/leaf.webp" width="1100" height="1319" alt="보라색 양피지. 위에는 그리스어 글이 열세 줄 있고, 아래에는 성과 우물, 리브가 두 명, 종, 낙타 열 마리가 있다" loading="lazy"></button><div><h3>창세기 24장의 흐름</h3><ol id="sc"></ol></div></div>
+    <h3 id="dn"></h3><div id="dl"></div>
+    <div class="nx"><a class="p" href="../room/#gen-024">자료실에서 더 보기</a><a href="../">다른 이야기 고르기</a></div>
+    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/GEN/24" target="_blank" rel="noopener">창세기 24장(개역한글)</a>을 따라 쉬운 말로 새로 썼어요.</p><p>그림은 오스트리아 국립도서관에 있는 『빈 창세기』 13쪽이에요(Cod. theol. gr. 31, 6세기). 저작권이 끝난 그림이에요. 둘레의 바탕만 지우고 색은 고치지 않았어요.</p><p>글의 첫 줄과 뒷면에서 비친 줄은 AI가 읽고 그리스어 창세기와 맞춰 보았어요. 전문가는 아직 보지 않았어요.</p><p>글도 AI가 썼어요. 실제 자료는 출처를 열어 문장마다 확인했지만, 역시 전문가는 아직 보지 않았어요.</p></div>
+  </div>
+</section>
+</main>
+
+<style>
+#dr{position:fixed;inset:0;z-index:40;background:#000000b3}
+#sh{position:absolute;top:0;right:0;bottom:0;width:min(590px,94vw);overflow:auto;background:#f5efe4;color:#271d22;padding:0 clamp(22px,3.6vw,44px) 40px;overscroll-behavior:contain}
+#dt{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(-1*clamp(22px,3.6vw,44px));padding:14px clamp(22px,3.6vw,44px);background:#f5efe4}#dt b{font-size:16px;color:#8c2b52}#dt button{min-height:44px;padding:0 20px;border-radius:22px;background:#271d22;color:#fff;font-weight:500;font-size:16px}#dt button:hover{background:#8c2b52}
+#sh h2{font:700 clamp(29px,3.6vw,38px)/1.3 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.02em;margin-top:14px}#sh .wn{margin-top:8px;font-size:16px;color:#6a5560}
+#sh .im{margin:20px 0 4px;display:block;width:100%;height:auto;max-height:62svh;object-fit:contain;transition:transform .7s cubic-bezier(.6,0,.3,1)}#sh canvas.im{object-fit:cover}#sh .im.r{transform:scaleX(-1)}#sh .im.k{filter:brightness(1.25) contrast(1.75) saturate(.75)}#sh .cr{font-size:14px;color:#6a5560}
+#sh .tn{min-height:46px;margin-top:10px;padding:0 22px;border-radius:23px;background:#8c2b52;color:#fff;font-weight:700;font-size:16px}#sh .tn:hover{background:#271d22}
+#sh .tx p{margin-top:17px;font-size:20px;line-height:1.72;text-wrap:pretty}#sh .tx p,#sh h2,#sh .wn{animation:up .5s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+#sh .cl{margin-top:20px}#sh .cl li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding:9px 0;border-top:1px solid #271d2226;font-size:18px;line-height:1.55}#sh .cl canvas{display:block;width:104px;height:72px;object-fit:cover}#sh .cl b{display:block}
+#sh details{margin-top:26px;border-top:1px solid #271d2233;padding-top:12px;font-size:16px}#sh summary{cursor:pointer;min-height:36px;font-weight:700}#sh details li{padding:5px 0;line-height:1.5}#sh details a{color:#7a2145}
+@media(max-width:760px){#sh{top:auto;left:0;width:100%;height:84svh;border-radius:18px 18px 0 0;padding-bottom:34px}#sh .tx p{font-size:18.5px;margin-top:14px}#sh .im{max-height:44svh}#sh .cl li{font-size:17px}}
+</style>
+<div id="dr" role="dialog" aria-modal="true" aria-labelledby="dh" hidden><div id="sh"><div id="dt"><b id="dk"></b><button id="dx">이야기로 돌아가기</button></div><div id="dy"></div></div></div>
+
+<script src="story.js"></script><script src="doors.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),폰=()=>innerWidth<=760,느림=matchMedia('(prefers-reduced-motion:reduce)').matches,끼=(v,a,b)=>Math.min(b,Math.max(a,v));
+const {장면,글}=STORY,W0=6752,H0=8096;   // 좌표는 원본 사진 그대로
+const 이름=k=>문[k].놀?'그림에서 해 보기':문[k].그림속?'그림 속 이야기':'실제 자료';
+// ── 글 놓기 ──
+$('tx').insertAdjacentHTML('beforeend',글.map((g,i)=>{let n=0;const D=g.d||[];return`<div class="s" data-n="${i}"><small>${e(g.v)}</small>${g.t.map(t=>`<p>${e(t).replace(/\{(.+?)\}/g,(m,w)=>`<button class="w" data-d="${D[n++]}">${w}</button>`)}</p>`).join('')}${D.length?`<div class="ds">${D.map(k=>`<button class="d" data-d="${k}"><em>${이름(k)}</em>${e(문[k].h)}</button>`).join('')}</div>`:''}</div>`}).join(''));
+$('nav').innerHTML=장면.map((s,i)=>`<button data-s="${i}">${e(s.n)}</button>`).join('');
+$('sc').innerHTML=장면.map((s,i)=>`<li><button data-s="${i}"><small>${e(s.v)}</small><b>${e(s.l)}</b></button></li>`).join('');
+const 순=[...new Set(글.flatMap(g=>g.d||[]))].filter(k=>!문[k].놀);$('dn').textContent=`이야기 속에 숨은 자료 ${순.length}가지`;
+$('dl').innerHTML=순.map(k=>`<button data-d="${k}"><em>${문[k].그림속?'그림 속 이야기':e(문[k].v.replace('창세기 ',''))}</em><span>${e(문[k].h)}</span></button>`).join('');
+// ── 양피지 그리기: 멀리서는 전체 그림, 다가가면 조각(a 절반 크기, b 원본 크기)을 불러 덧그림 ──
+const cv=$('cv'),g2=cv.getContext('2d',{alpha:false}),pic=$('pic'),통=new Map();let cw=1,ch=1,dpr=1,번=0,도는=0,앞때=0,펼침=0,놀이=null;
+const 조각=k=>{let t=통.get(k);if(!t){t={s:0};통.set(k,t);const i=new Image;i.decoding='async';i.src=`img/${k}.webp`;i.decode().then(()=>{t.i=i;t.s=1;t.f=performance.now();돌려()},()=>{t.s=-1})}t.n=++번;return t};
+const 정리=()=>{const 한=폰()?26:52;if(통.size<=한)return;[...통].filter(([k,t])=>k!=='all'&&t.s===1&&t.n<번-70).sort((a,b)=>a[1].n-b[1].n).slice(0,통.size-한).forEach(([k])=>통.delete(k))};
+const 칸=(c,w,h,표,L)=>{const m=Math.round(W0/w),n=Math.round(H0/h),x0=c.x-cw/2/c.s,x1=c.x+cw/2/c.s,y0=c.y-ch/2/c.s,y1=c.y+ch/2/c.s;for(let i=Math.max(0,Math.floor(x0/w));i<=Math.min(m-1,Math.floor(x1/w));i++)for(let j=Math.max(0,Math.floor(y0/h));j<=Math.min(n-1,Math.floor(y1/h));j++)L.push([`${표}${i}_${j}`,i*w,j*h,w,h])};
+function 부를것(c){const S=c.s*dpr,L=[];if(S>.22)칸(c,3376,2024,'a',L);if(S>.56)칸(c,844,1012,'b',L);return L}
+function 그리기(c,빛,b,now){const S=c.s*dpr,x0=c.x-cw/2/c.s,y0=c.y-ch/2/c.s;let 남음=0;g2.setTransform(1,0,0,1,0,0);g2.globalAlpha=1;g2.fillStyle='#0b090e';g2.fillRect(0,0,cv.width,cv.height);g2.setTransform(S,0,0,S,-x0*S,-y0*S);g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality='high';
+  const A=조각('all');if(A.s===1)g2.drawImage(A.i,0,0,W0,H0);
+  for(const [k,x,y,w,h] of 부를것(c)){const t=조각(k);if(t.s!==1)continue;const a=Math.min(1,(now-t.f)/220);if(a<1)남음=1;g2.globalAlpha=a;g2.drawImage(t.i,x,y,w,h)}g2.globalAlpha=1;
+  if(빛>.01&&b){const P=46;g2.fillStyle=`rgba(11,9,14,${빛})`;g2.beginPath();g2.rect(x0-50,y0-50,cw/c.s+100,ch/c.s+100);g2.roundRect(b[0]-P,b[1]-P,b[2]-b[0]+2*P,b[3]-b[1]+2*P,70);g2.fill('evenodd')}
+  if(놀이){const u=1/c.s;g2.textAlign='center';g2.textBaseline='middle';[...놀이].forEach((i,k)=>{const [x,y]=낙타[i],R=Math.max(118,17*u);g2.lineWidth=4*u;g2.strokeStyle='#fff';g2.beginPath();g2.arc(x,y,R,0,7);g2.stroke();g2.fillStyle='#fff';g2.beginPath();g2.arc(x,y-R,13*u,0,7);g2.fill();g2.fillStyle='#1d1622';g2.font=`700 ${15*u}px "IBM Plex Sans KR",sans-serif`;g2.fillText(k+1,x,y-R+u)})}
+  정리();return 남음}
+// ── 카메라 ──
+const 여백=()=>폰()?[52,54]:[58,54];
+/* 대목마다 처음 자리와 끝 자리. z 가 있으면 그 배율로 왼쪽에서 오른쪽으로 훑음 */
+function 맞춤(g){const [t,u]=여백(),b=g.b,w=b[2]-b[0],h=b[3]-b[1],aw=cw*(폰()?.95:.9),ah=ch-t-u,cx=(b[0]+b[2])/2,가운=s=>(b[1]+b[3])/2+(u-t)/2/s;
+  if(g.z){const s=g.z[+폰()],y=가운(s);if(w*s>aw){const m=aw/2/s,A={x:b[0]+m,y,s},B={x:b[2]-m,y,s};return[A,B]}}
+  const s=Math.min(aw/w,ah/h,폰()?1.1:1.7);return[{x:cx,y:가운(s*.97),s:s*.97},{x:cx,y:가운(s*1.03),s:s*1.03}]}
+let 자=[],줄=[],지금=null;
+/* 글이 길면 가운데 대신 머리를 맞춰, 그림 밑으로 숨지 않게 함 */
+const 재기=()=>{const 틈=초점()-$('fr').offsetHeight-14;줄=[...document.querySelectorAll('.hero,.s')].map(o=>{const r=o.getBoundingClientRect(),h=r.height-parseFloat(getComputedStyle(o).paddingBottom);return{o,n:+o.dataset.n,y:r.top+scrollY+Math.min(h/2,틈)}});자=글.map(맞춤)};
+const 초점=()=>{const f=$('fr').offsetHeight;return f+(innerHeight-f)*(폰()?.44:.42)};
+const 부드=t=>t*t*(3-2*t),섞=(a,b,t,멂=0)=>{const d=Math.hypot(a.x-b.x,a.y-b.y)*Math.min(a.s,b.s)/cw,z=1+Math.min(.8,d*.4)*4*t*(1-t)*멂;return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,s:Math.exp(Math.log(a.s)+(Math.log(b.s)-Math.log(a.s))*t)/z}};
+/* 첫 화면: 글에서 그림으로 천천히 내려감 */
+const 표지=now=>{const s=cw/W0*(폰()?1.02:.99),m=ch/2/s,a=m-40/s,b=H0-m+30/s,k=느림?1:(1-Math.cos(now/9000+2))/2;return{x:W0/2,y:m*2>=H0?H0/2:a+(b-a)*k,s}};
+function 바랄곳(now){const c=scrollY+초점();let i=0;while(i<줄.length-1&&줄[i+1].y<=c)i++;const A=줄[i],B=줄[i+1],f=B?끼((c-A.y)/(B.y-A.y),0,1):0,D=.3;
+  if(A.n<0){if(!B||c<=A.y+(B.y-A.y)*.28)return{c:표지(now),n:-1,l:0};const t=부드(끼((f-.28)/.42,0,1));return{c:섞(표지(now),자[0][0],t),n:0,l:0}}
+  if(!B||f<D)return{c:섞(자[A.n][0],자[A.n][1],.5+.5*(B?f/D:0)),n:A.n,l:1};
+  if(f>1-D)return{c:섞(자[B.n][0],자[B.n][1],.5*(f-1+D)/D),n:B.n,l:1};
+  const t=부드((f-D)/(1-2*D));return{c:섞(자[A.n][1],자[B.n][0],t,1),n:t<.5?A.n:B.n,l:t<.12||t>.88?.6:0}}
+let 눈=null,빛=0,빛칸=null;
+const 돌려=()=>{if(!도는){도는=1;앞때=performance.now();requestAnimationFrame(틱)}};
+function 틱(now){const dt=Math.min(.05,(now-앞때)/1000);앞때=now;let 더=0;
+  if(펼침){if(목표){const k=느림?1:1-Math.exp(-dt*5);손.x+=(목표.x-손.x)*k;손.y+=(목표.y-손.y)*k;손.s*=Math.exp(Math.log(목표.s/손.s)*k);if(Math.abs(목표.x-손.x)*손.s<.5&&Math.abs(목표.y-손.y)*손.s<.5&&Math.abs(목표.s/손.s-1)<.002)목표=null}더=그리기(손,0,null,now);if(더||목표)return requestAnimationFrame(틱);도는=0;return}
+  if(document.hidden){도는=0;return}
+  const q=바랄곳(now),g=글[q.n];if(!눈){눈={...q.c}}const k=느림?1:1-Math.exp(-dt*(q.n<0?3:6.5));눈.x+=(q.c.x-눈.x)*k;눈.y+=(q.c.y-눈.y)*k;눈.s=Math.exp(Math.log(눈.s)+(Math.log(q.c.s)-Math.log(눈.s))*k);
+  const 어둠=g&&!g.w?.5*q.l:0;if(g&&q.l)빛칸=g.b;빛+=(어둠-빛)*(느림?1:1-Math.exp(-dt*6));
+  const 안=$('fr').getBoundingClientRect().bottom>0;if(안)더=그리기(눈,빛,빛칸,now);
+  const 움=Math.abs(q.c.x-눈.x)*눈.s>.15||Math.abs(q.c.y-눈.y)*눈.s>.15||Math.abs(q.c.s/눈.s-1)>.0004||Math.abs(어둠-빛)>.004;
+  if(안&&(움||더||(q.n<0&&!느림)))requestAnimationFrame(틱);else{도는=0;if(안&&q.n>=0)[자[q.n+1]?.[0],자[q.n+1]?.[1]].forEach(c=>c&&부를것(c).forEach(([k])=>조각(k)))}}
+function 살피기(){const L=초점();let b=줄[0],m=1e9;for(const o of 줄){const d=Math.abs(o.y-scrollY-L);if(d<m){m=d;b=o}}$('bar').style.visibility=$('all').getBoundingClientRect().top<56?'hidden':'';
+  if(b!==지금){지금=b;줄.forEach(o=>o.o.classList.toggle('on',o===b));const g=글[b.n];[...$('nav').children].forEach((x,i)=>x.setAttribute('aria-current',!!g&&g.s===i));$('cap').textContent=g?.k||''}돌려()}
+const 크기=()=>{const r=pic.getBoundingClientRect();cw=r.width;ch=r.height;dpr=Math.min(devicePixelRatio||1,폰()?2.5:2);cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);if(펼침){가두기();돌려();return}재기();눈=null;살피기()};
+addEventListener('scroll',()=>{if(!펼침)살피기()},{passive:true});new ResizeObserver(()=>크기()).observe(pic);new ResizeObserver(()=>{if(!펼침){재기();돌려()}}).observe($('tx'));document.fonts?.ready.then(()=>{재기();살피기()});document.addEventListener('visibilitychange',()=>document.hidden||돌려());
+const 가기=n=>{const o=줄.find(z=>z.n===n);scrollTo({top:o.y-초점(),behavior:느림?'auto':'smooth'})};
+$('start').onclick=()=>가기(0);$('go').onclick=()=>$('all').scrollIntoView({behavior:느림?'auto':'smooth'});$('lf').onclick=()=>{온=$('lf');펼치기({x:W0/2,y:H0/2,s:.01})};
+document.addEventListener('click',x=>{const s=x.target.closest('[data-s]');if(s)return 가기(글.findIndex(g=>g.s===+s.dataset.s));const d=x.target.closest('[data-d]');if(d)문[d.dataset.d].놀?세기(d):열기(d.dataset.d,d)});
+// ── 양피지를 마음대로 보기 ──
+let 온=null,손=null,목표=null,점=new Map(),민=0;
+const 가두기=()=>{const 작=Math.min(cw/W0,ch/H0)*.94,s=끼(손.s,작,폰()?2.2:3),hw=cw/2/s,hh=ch/2/s;const u=놀이?hw*.5:160,v=놀이?hh*.5:160;손.s=s;손.x=hw*2>W0?W0/2:끼(손.x,hw-u,W0-hw+u);손.y=hh*2>H0?H0/2:끼(손.y,hh-v,H0-hh+v)};
+const 펼치기=c=>{if(펼침||!(c||눈))return;펼침=1;손=c?{...c}:{...눈};$('fr').classList.add('f');document.documentElement.style.overflow='hidden';$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,4200);$('x').focus({preventScroll:true});try{history.pushState({v:1},'')}catch{}};
+const 접기=뒤=>{if(!펼침)return;펼침=0;놀이=null;목표=null;$('fr').classList.remove('f','p');document.documentElement.style.overflow='';점.clear();if(!뒤)try{if(history.state?.v)history.back()}catch{}크기();온?.focus({preventScroll:true});온=null};
+// 낙타 세기: 머리를 누르면 번호가 붙음. 틀리는 일도, 시간도 없음
+const 셈=['낙타의 머리를 눌러 보세요.','한 마리 찾았어요.','두 마리 찾았어요.','세 마리 찾았어요.','네 마리 찾았어요.','다섯 마리 찾았어요.','여섯 마리 찾았어요.','일곱 마리 찾았어요.','여덟 마리 찾았어요.','아홉 마리 찾았어요.','열 마리예요! 창세기 24장 10절의 낙타도 열 마리예요.'];
+const 적기=()=>{$('pt').textContent=셈[놀이.size];if($('pn').hidden=놀이.size===낙타.length)목표=무리();돌려()};
+const 무리=()=>{const b=[2560,5560,4860,7340];return{x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,s:Math.min(innerWidth/(b[2]-b[0]),(innerHeight-190)/(b[3]-b[1]))}};
+function 세기(o){온=o;놀이=new Set;$('fr').classList.add('p');펼치기(무리());적기()}
+$('pn').onclick=()=>{const i=낙타.findIndex((_,i)=>!놀이.has(i));if(i<0)return;놀이.add(i);const [a,b]=낙타[i],px=(a-손.x)*손.s+cw/2,py=(b-손.y)*손.s+ch/2;if(px<60||px>cw-60||py<90||py>ch-150)목표={x:a,y:b,s:손.s};적기()};
+const 찍기=([px,py])=>{const x=손.x+(px-cw/2)/손.s,y=손.y+(py-ch/2)/손.s,한=Math.max(150,30/손.s);let m=한,j=-1;낙타.forEach(([a,b],i)=>{if(놀이.has(i))return;const d=Math.hypot(a-x,b-y);if(d<m){m=d;j=i}});if(j>=0){놀이.add(j);적기()}};
+const 곳=x=>{const r=pic.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},배로=(z,px,py)=>{const ux=손.x+(px-cw/2)/손.s,uy=손.y+(py-ch/2)/손.s;손.s*=z;가두기();손.x=ux-(px-cw/2)/손.s;손.y=uy-(py-ch/2)/손.s;가두기();돌려()};
+pic.addEventListener('pointerdown',x=>{if(x.target.closest('#x,#pl'))return;민=0;점.set(x.pointerId,곳(x));if(펼침){목표=null;pic.setPointerCapture(x.pointerId);pic.classList.add('g')}});
+pic.addEventListener('pointermove',x=>{const a=점.get(x.pointerId);if(!a)return;const b=곳(x);민+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(펼침){if(점.size===1){손.x-=(b[0]-a[0])/손.s;손.y-=(b[1]-a[1])/손.s;가두기();돌려()}else{const [o]=[...점].filter(([k])=>k!==x.pointerId).map(z=>z[1]),d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]);민+=9;if(d0>8)배로(d1/d0,(b[0]+o[0])/2,(b[1]+o[1])/2)}}점.set(x.pointerId,b)});
+const 떼기=x=>{const 있=점.delete(x.pointerId);pic.classList.remove('g');if(!있||x.type!=='pointerup'||민>=9||x.button!==0)return;if(!펼침)펼치기();else if(놀이)찍기(곳(x))};pic.addEventListener('pointerup',떼기);pic.addEventListener('pointercancel',떼기);
+pic.addEventListener('wheel',x=>{if(!펼침)return;x.preventDefault();const [px,py]=곳(x);배로(Math.exp(-x.deltaY*.0016),px,py)},{passive:false});
+pic.addEventListener('dblclick',x=>{if(펼침&&!놀이){const [px,py]=곳(x);배로(1.8,px,py)}});$('x').onclick=()=>접기();
+// ── 실제 자료 ──
+let 문온=null;
+/* 양피지에서 한 자리를 원본 크기로 오려 그림판에 놓음 */
+function 오려(c,[a,b,r,s],폭){const w=Math.min(폭,r-a),z=w/(r-a);c.width=Math.round(w);c.height=Math.round((s-b)*z);const x=c.getContext('2d');for(let i=Math.floor(a/844);i<=Math.min(7,Math.floor((r-1)/844));i++)for(let j=Math.floor(b/1012);j<=Math.min(7,Math.floor((s-1)/1012));j++){const m=new Image;m.onload=()=>x.drawImage(m,(i*844-a)*z,(j*1012-b)*z,844*z,1012*z);m.src=`img/b${i}_${j}.webp`}}
+function 열기(k,o){const d=문[k];문온=o;$('dk').textContent=이름(k);
+  const 그=d.앞뒤?`<img class="im" id="dim" src="img/${d.앞뒤[0]}.webp" alt="${e(d.w)}, 앞면">`:d.b?`<canvas class="im${d.뒤집기?' k':''}" id="dcv"></canvas>`:'',단=d.앞뒤?'<button class="tn" id="tn">뒷면 보기</button>':d.뒤집기?'<button class="tn" id="tn">뒤집어 보기</button>':'',쪽=(L,n=0)=>L.map((t,i)=>`<p style="animation-delay:${Math.min(i+n,6)*.09+.08}s">${e(t)}</p>`).join('');
+  $('dy').innerHTML=`<h2 id="dh">${e(d.h)}</h2><p class="wn">${e(d.w)}${d.v?`<br>${e(d.v)}과 함께 봐요`:''}</p>${그}${d.c?`<p class="cr" id="dc" aria-live="polite">${e(d.c)}</p>`:''}${단}<div class="tx">${쪽(d.x)}</div>${d.색?`<ul class="cl">${d.색.map(c=>`<li><canvas></canvas><span><b>${e(c[1])}</b>${e(c[2])}</span></li>`).join('')}</ul><div class="tx">${쪽(d.y,3)}</div>`:''}<details><summary>어디서 읽었어요?</summary><ul>${d.s.map(([t,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a></li>`).join('')}</ul></details>`;
+  $('dr').hidden=false;$('sh').scrollTop=0;document.documentElement.style.overflow='hidden';
+  if(d.b)오려($('dcv'),d.b,1500);if(d.색)[...$('dy').querySelectorAll('.cl canvas')].forEach((c,i)=>오려(c,d.색[i][0],420));
+  if($('tn'))$('tn').onclick=()=>{if(d.앞뒤){const m=$('dim'),뒤=m.dataset.b!=='1';m.dataset.b=뒤?'1':'';m.src=`img/${d.앞뒤[+뒤]}.webp`;m.alt=`${d.w}, ${뒤?'뒷면':'앞면'}`;$('tn').textContent=뒤?'앞면 보기':'뒷면 보기'}else{const r=$('dcv').classList.toggle('r');$('tn').textContent=r?'처음대로 보기':'뒤집어 보기';$('dc').textContent=r?d.뒤집기:d.c}};
+  if(!느림)$('sh').animate(폰()?[{transform:'translateY(100%)'},{transform:'none'}]:[{transform:'translateX(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});$('dx').focus({preventScroll:true});try{history.pushState({d:1},'')}catch{}}
+function 닫기(뒤){if($('dr').hidden)return;if(!뒤)try{if(history.state?.d)history.back()}catch{}const f=()=>{$('dr').hidden=true;document.documentElement.style.overflow='';문온?.focus({preventScroll:true})};if(느림)return f();const a=$('sh').animate(폰()?[{transform:'none'},{transform:'translateY(100%)'}]:[{transform:'none'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});a.onfinish=()=>{f();a.cancel()}}
+$('dx').onclick=()=>닫기();$('dr').onclick=x=>{if(x.target===$('dr'))닫기()};
+addEventListener('popstate',()=>{닫기(true);접기(true)});
+addEventListener('keydown',x=>{if(!$('dr').hidden){if(x.key==='Escape')닫기();else if(x.key==='Tab'){const F=[...$('dr').querySelectorAll('button,a,summary')].filter(o=>o.offsetParent),i=F.indexOf(document.activeElement);if(x.shiftKey?i<=0:i===F.length-1){x.preventDefault();F[x.shiftKey?F.length-1:0].focus()}}return}
+  if(펼침){const n=90/손.s,m={ArrowLeft:[-n,0],ArrowRight:[n,0],ArrowUp:[0,-n],ArrowDown:[0,n]}[x.key];if(x.key==='Escape')접기();else if(m){x.preventDefault();손.x+=m[0];손.y+=m[1];가두기();돌려()}else if(x.key==='+'||x.key==='=')배로(1.3,cw/2,ch/2);else if(x.key==='-')배로(1/1.3,cw/2,ch/2)}});
+크기();
+}
+</script>
+</body>
+</html>

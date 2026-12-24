@@ -6,7 +6,9 @@
 <!-- 2026-12-23 17시 17분, 지훈님 “별과 모닥불 사이? 거기 별로라고 아 이참에 개편해야 겠네요”
      18시 07분, 지훈님 “자료실은 꼭 만들어뒀으면 싶어요” → 위쪽 자료실 단추와, 찾기 창의 ‘유물과 자료’
      → 새 첫 화면 시안. 켜진 불빛은 지금 읽을 수 있는 이야기, 별은 아직 만들지 않은 이야기. 지금 사이트는 건드리지 않음.
-     20시 23분, 지훈님 “한번 이대로 쭉 만들어서 실제 결과를 봐야겠네요” → 셋째 이야기 에스더를 켬. -->
+     20시 23분, 지훈님 “한번 이대로 쭉 만들어서 실제 결과를 봐야겠네요” → 셋째 이야기 에스더를 켬.
+     2026-12-24 새벽, 지훈님 “나머지 이야기들도 서브 스토리로 만들었으면 좋겠어요” → 첫 곁 이야기 ‘우물가의 리브가’를 아브라함 별에 붙임. 곁 이야기가 있는 별은 작은 불씨로 켜지고, 큰 이야기가 완성되면 자리를 내줌.
+     2026-12-24 아침, 지훈님 “중심 스토리들을 기준으로 먼저 만들고” → 네 번째 큰 이야기를 ‘무너진 예루살렘’ 별에 켬. 07시 58분 “정작 관련이 있는 내용인가 하면...?” → 벽돌 사자를 이 이야기를 직접 그린 그림(렘브란트의 예레미야)으로 바꿈. 처음 열면 새 이야기가 먼저 보임. -->
 <style>
 @property --g{syntax:'<color>';inherits:true;initial-value:#0e3a4d}
 :root{color-scheme:dark;--ink:#f4f1ea;--dim:#a9a59c;--fire:#ffab6e}
@@ -19,7 +21,7 @@ header{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-con
 header b{font:700 20px/1.2 Hahmlet,serif}header .hb{display:flex;gap:8px}header s{text-decoration:none}header button,header a{display:block;padding:10px 18px;border:0;border-radius:99px;background:#ffffff1f;font-size:16px;line-height:1.65;text-decoration:none}
 .ob{position:absolute;right:3%;top:9%;width:60%;height:64%;object-fit:contain;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .9s,transform 1.1s;filter:drop-shadow(0 30px 40px #000a)}
 .ob.on{opacity:1;transform:none}
-.tx{position:absolute;z-index:2;left:34px;top:25%;width:min(440px,42%);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .7s,transform .7s,visibility 0s .7s}
+.tx{position:absolute;z-index:2;left:34px;top:25%;width:min(440px,34%);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .7s,transform .7s,visibility 0s .7s}
 .tx.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .25s,transform .7s .25s}
 .tx small{font-size:16px;color:var(--dim)}h1{margin:6px 0 14px;font:700 clamp(38px,5vw,64px)/1.14 Hahmlet,serif}.tx p{margin:0 0 26px;font-size:19px}
 .go{display:inline-block;padding:13px 26px;border-radius:99px;background:#fff;color:#111;font-weight:700;text-decoration:none}
@@ -31,49 +33,57 @@ nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;
 nav i{width:25px;height:25px;display:grid;place-items:center;flex:none;transform:translateY(var(--y,0))}
 nav i::before{content:"";width:5px;height:5px;border-radius:9px;background:#cdd6ea;box-shadow:0 0 7px 1px #cdd6ea88}
 nav .li i::before{width:13px;height:13px;background:var(--fire);box-shadow:0 0 18px 5px #ff8a3c99}
-nav .li{color:var(--ink);font-weight:500}nav button[aria-current=true] i::before{width:19px;height:19px;background:#ffd2a8;box-shadow:0 0 26px 9px #ff8a3cb3}nav button[aria-current=true]{font-weight:700}
+nav .su i::before{width:9px;height:9px;background:#ffc199;box-shadow:0 0 13px 3px #ff8a3c80}nav .su{color:#d8d2c8}nav .li{color:var(--ink);font-weight:500}nav button[aria-current=true] i::before{width:19px;height:19px;background:#ffd2a8;box-shadow:0 0 26px 9px #ff8a3cb3}nav button[aria-current=true]{font-weight:700}
 nav p{margin:14px 0 0;font-size:15px;color:var(--dim)}
 @media(max-width:760px){header{padding:14px 20px}header b{font-size:18px}header s{display:none}header button,header a{min-height:44px;padding:9px 14px}header .hb{gap:6px}
-#st{background:radial-gradient(ellipse 92% 42% at 50% 30%,var(--g),transparent 78%),#07080a}
-.ob{right:5%;left:5%;width:90%;top:9%;height:41%}.tx{left:20px;right:20px;width:auto;top:52%}h1{font-size:38px;margin:2px 0 8px}.tx p{font-size:17px;margin-bottom:16px}
-nav{padding:0 0 14px}nav ol{margin:-18px 0 0;padding:48px 20px 0}nav li{flex:0 0 78px}nav p{padding:0 20px;margin-top:4px}}
+/* 2026-12-24 06시, 휴대폰에서 ‘읽기 시작하기’가 별 줄에 덮여 눌리지 않아서 그림·글·별 줄을 위에서 아래로 한 칸씩 놓음 */
+#st{display:grid;grid-template:auto minmax(0,1fr) auto auto/100%;background:radial-gradient(ellipse 92% 42% at 50% 30%,var(--g),transparent 78%),#07080a}header,.ob,.tx,nav{position:relative}header{grid-area:1/1}nav{grid-area:4/1}
+.ob{grid-area:2/1;inset:auto;width:90%;height:100%;margin:0 auto}.tx{grid-area:3/1;z-index:4;inset:auto;align-self:end;width:auto;margin:16px 20px 0}h1{font-size:34px;margin:2px 0 6px}h1 br{display:none}.tx p{font-size:17px;margin-bottom:14px}
+nav{padding:0 0 14px;background:none}nav ol{margin:0;padding:44px 20px 0}nav li{flex:0 0 78px}nav p{padding:0 20px;margin-top:4px}}
+@media(max-width:380px){header b{font-size:17px;white-space:nowrap}header button,header a{padding:9px 11px}}
+@media(min-width:761px){.ob[data-k="아브라함"]{width:52%}.ob[data-k="무너진 예루살렘"]{right:0;top:7%;width:64%;height:70%;filter:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script src="../review-notice.js?v=1" defer data-review-notice></script>
 </head><body>
 <section id="st"><header><b>별과 모닥불 사이</b><span class="hb"><button type="button" id="mb"><s>이야기 </s>지도</button><button type="button" id="fb"><s>성경에서 </s>찾기</button><a href="room/">자료실</a></span></header>
 <img class="ob" data-k="다윗" src="img/david.webp" alt="다윗과 골리앗의 싸움을 새긴 비잔틴 은접시"><img class="ob" data-k="요나" src="img/jonah.webp" alt="바다 괴물의 입에서 나오는 요나 대리석 조각"><img class="ob" data-k="에스더" src="img/esther.webp" alt="나무 막대에 감긴 에스더 두루마리의 끝. 악사와 배가 그려져 있어요" loading="lazy">
-<div class="tx" data-k="다윗"><small>사무엘상 17장</small><h1>다윗과<br>골리앗</h1><p>왕의 갑옷을 벗어 놓고, 시냇가에서 돌 다섯 개를 골라요.</p><a class="go" href="david/">읽기 시작하기</a></div>
-<div class="tx" data-k="요나"><small>요나 1–4장</small><h1>요나와<br>큰 물고기</h1><p>가라는 데로 안 가고, 배를 타고 달아나요.</p><a class="go" href="jonah/">읽기 시작하기</a></div>
-<div class="tx" data-k="에스더"><small>에스더 1–10장</small><h1>에스더와<br>잠 못 든 왕</h1><p>부르지 않았는데 왕 앞에 나가면 죽어요.</p><a class="go" href="esther/">읽기 시작하기</a></div>
+<img class="ob" data-k="무너진 예루살렘" src="img/jeremiah.webp" alt="어둠 속에 머리를 괴고 앉은 예레미야. 왼쪽 뒤에서 예루살렘이 불타고 있어요">
+<img class="ob" data-k="아브라함" src="img/rebecca.webp" alt="보라색 양피지 한 장. 아래쪽에 우물가의 리브가와 낙타들이 그려져 있어요" loading="lazy">
+<div class="tx" data-k="다윗"><small>사무엘상 17장</small><h1>다윗과 <br>골리앗</h1><p>왕의 갑옷을 벗어 놓고, 시냇가에서 돌 다섯 개를 골라요.</p><a class="go" href="david/">읽기 시작하기</a></div>
+<div class="tx" data-k="요나"><small>요나 1–4장</small><h1>요나와 <br>큰 물고기</h1><p>가라는 데로 안 가고, 배를 타고 달아나요.</p><a class="go" href="jonah/">읽기 시작하기</a></div>
+<div class="tx" data-k="에스더"><small>에스더 1–10장</small><h1>에스더와 <br>잠 못 든 왕</h1><p>부르지 않았는데 왕 앞에 나가면 죽어요.</p><a class="go" href="esther/">읽기 시작하기</a></div>
+<div class="tx" data-k="무너진 예루살렘"><small>열왕기하 25장과 예레미야</small><h1>예레미야와 <br>불타는 성</h1><p>어두운 그림 속에 불타는 예루살렘이 숨어 있어요.</p><a class="go" href="jeremiah/">읽기 시작하기</a></div>
+<div class="tx" data-k="아브라함" data-n="우물가의 리브가"><small>창세기 24장, 아브라함의 곁 이야기</small><h1>우물가의 <br>리브가</h1><p>낯선 사람에게 물을 주고, 낙타들이 마실 물까지 길어요.</p><a class="go" href="rebecca/">읽기 시작하기</a></div>
 <nav aria-label="이야기 차례"><ol id="L"></ol><p>불이 켜진 이야기는 지금 읽을 수 있어요. 별은 아직 만드는 중이에요.</p></nav></section>
 <style>
 #mp{padding:70px 34px 60px;max-width:1240px;margin:0 auto}h2{margin:0;font:700 34px/1.25 Hahmlet,serif}#mp>p{margin:8px 0 0;color:var(--dim);max-width:40em}
-.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px;color:var(--dim)}.lg li{display:flex;align-items:center;gap:9px}.lg i{width:26px;height:0;border-top:2px solid #d98a4e}.lg i.o{width:12px;height:12px;border:0;border-radius:9px;background:var(--fire);box-shadow:0 0 12px 3px #ff8a3c88}.lg i.r{width:7px;height:7px;border:0;border-radius:9px;background:#e4ebfb;box-shadow:0 0 7px 1px #cdd6ea}.lg i.z{width:5px;height:5px;border:0;border-radius:9px;background:#6f7788}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px;color:var(--dim)}.lg li{display:flex;align-items:center;gap:9px}.lg i{width:26px;height:0;border-top:2px solid #d98a4e}.lg i.o{width:12px;height:12px;border:0;border-radius:9px;background:var(--fire);box-shadow:0 0 12px 3px #ff8a3c88}.lg i.s{width:9px;height:9px;border:0;border-radius:9px;background:#ffc199;box-shadow:0 0 9px 2px #ff8a3c80}.lg i.r{width:7px;height:7px;border:0;border-radius:9px;background:#e4ebfb;box-shadow:0 0 7px 1px #cdd6ea}.lg i.z{width:5px;height:5px;border:0;border-radius:9px;background:#6f7788}
 #sk{position:relative;margin-top:20px}#sk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#sk path{fill:none}
 #sk button{position:absolute;transform:translate(-50%,-22px);width:112px;min-height:66px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:16px;line-height:1.3;color:#d5dae6}
 #sk i{width:44px;height:44px;display:grid;place-items:center;flex:none;margin-bottom:-6px}#sk i::before{content:"";width:8px;height:8px;border-radius:9px;background:#e4ebfb;box-shadow:0 0 9px 2px #cdd6ea77}
 #sk .z{color:#8a909e}#sk .z i::before{width:5px;height:5px;background:#6f7788;box-shadow:none}
 #sk .li{color:#fff;font-weight:700}#sk .li i::before{width:18px;height:18px;background:#ffd2a8;box-shadow:0 0 28px 10px #ff8a3cb3}
+#sk .su i::before{width:11px;height:11px;background:#ffc199;box-shadow:0 0 16px 4px #ff8a3c80}
 #sk button:hover i::before{outline:2px solid #ffffff66;outline-offset:5px}
 @media(max-width:760px){#mp{padding:52px 20px 40px}#sk button{flex-direction:row;transform:translate(-22px,-22px);width:auto;text-align:left;min-height:44px;gap:4px;white-space:nowrap}#sk i{margin:0}}
 dialog{width:min(480px,calc(100vw - 32px));max-height:86svh;overflow:auto;padding:26px;border:0;border-radius:14px;background:#17191d;color:var(--ink)}dialog::backdrop{background:#000b}
 dialog h2{margin:0 0 4px;font-size:26px}dialog small{color:var(--dim);font-size:15px}dialog p{margin:10px 0 0}
-#su{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #ffffff22}#su li{display:flex;justify-content:space-between;gap:16px;padding:7px 0}#su span{color:var(--dim);font-size:15px;text-align:right;flex:0 1 auto}
+#su{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #ffffff22}#su li{display:flex;justify-content:space-between;gap:16px;padding:7px 0}#su a{font-weight:700;color:var(--fire);text-underline-offset:4px}#su span{color:var(--dim);font-size:15px;text-align:right;flex:0 1 auto}
 .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.bt a,.bt button{padding:11px 22px;border:0;border-radius:99px;background:#ffffff1f;text-decoration:none}.bt a.go{background:#fff;color:#111}
 .sl{display:flex;gap:8px;margin-top:14px}select{flex:1;height:50px;padding:0 12px;border:1px solid #ffffff33;border-radius:8px;background:#0c0d10;color:inherit;font:inherit}#fo{min-height:120px}
 </style>
 <section id="mp"><h2>이야기 지도</h2><p>성경 전체를 큰 이야기 서른 편으로 이었어요. 별을 누르면 그 곁의 작은 이야기들이 나와요.</p>
-<ul class="lg"><li><i></i>족보로 이어진 집안. 아담부터 예수까지예요</li><li><i class="o"></i>지금 읽을 수 있어요</li><li><i class="r"></i>조사가 끝났어요</li><li><i class="z"></i>조사하는 중이에요</li></ul><div id="sk"></div></section>
+<ul class="lg"><li><i></i>족보로 이어진 집안. 아담부터 예수까지예요</li><li><i class="o"></i>지금 읽을 수 있어요</li><li><i class="s"></i>곁의 작은 이야기를 읽을 수 있어요</li><li><i class="r"></i>조사가 끝났어요</li><li><i class="z"></i>조사하는 중이에요</li></ul><div id="sk"></div></section>
 <dialog id="sd" aria-labelledby="sh"><small id="sr"></small><h2 id="sh"></h2><p id="sl"></p><p id="sg" hidden></p><ul id="su"></ul><div class="bt" id="sb"></div></dialog>
 <dialog id="fd" aria-labelledby="ft"><h2 id="ft">성경에서 찾기</h2><div class="sl"><select id="fk" aria-label="책"></select><select id="fc" aria-label="장"></select></div><div id="fo" aria-live="polite"></div></dialog>
 <script src="map.js"></script><script src="room/count.js"></script>
 <script>
-{const G=i=>document.getElementById(i),$=s=>[...document.querySelectorAll(s)],빛={다윗:'#5e4a2d',요나:'#0e4257',에스더:'#571f3f'},제목={다윗:'다윗과 골리앗',요나:'요나와 큰 물고기',에스더:'에스더와 잠 못 든 왕'},주소={다윗:$('.go')[0].href,요나:$('.go')[1].href,에스더:$('.go')[2].href},L=G('L'),
+{const G=i=>document.getElementById(i),$=s=>[...document.querySelectorAll(s)],빛={다윗:'#5e4a2d',요나:'#0e4257',에스더:'#571f3f',아브라함:'#35304f','무너진 예루살렘':'#4d2c13'},제목={다윗:'다윗과 골리앗',요나:'요나와 큰 물고기',에스더:'에스더와 잠 못 든 왕','무너진 예루살렘':'예레미야와 불타는 성'},주소=Object.fromEntries($('.tx').map(e=>[e.dataset.n||e.dataset.k,e.querySelector('.go').href])),곁=b=>b[7].some(x=>주소[x[0]]),L=G('L'),
 책=[["GEN","창세기",50,"장"],["EXO","출애굽기",40,"장"],["LEV","레위기",27,"장"],["NUM","민수기",36,"장"],["DEU","신명기",34,"장"],["JOS","여호수아",24,"장"],["JDG","사사기",21,"장"],["RUT","룻기",4,"장"],["1SA","사무엘상",31,"장"],["2SA","사무엘하",24,"장"],["1KI","열왕기상",22,"장"],["2KI","열왕기하",25,"장"],["1CH","역대상",29,"장"],["2CH","역대하",36,"장"],["EZR","에스라",10,"장"],["NEH","느헤미야",13,"장"],["EST","에스더",10,"장"],["JOB","욥기",42,"장"],["PSA","시편",150,"편"],["PRO","잠언",31,"장"],["ECC","전도서",12,"장"],["SNG","아가",8,"장"],["ISA","이사야",66,"장"],["JER","예레미야",52,"장"],["LAM","예레미야애가",5,"장"],["EZK","에스겔",48,"장"],["DAN","다니엘",12,"장"],["HOS","호세아",14,"장"],["JOL","요엘",3,"장"],["AMO","아모스",9,"장"],["OBA","오바댜",1,"장"],["JON","요나",4,"장"],["MIC","미가",7,"장"],["NAM","나훔",3,"장"],["HAB","하박국",3,"장"],["ZEP","스바냐",3,"장"],["HAG","학개",2,"장"],["ZEC","스가랴",14,"장"],["MAL","말라기",4,"장"],["MAT","마태복음",28,"장"],["MRK","마가복음",16,"장"],["LUK","누가복음",24,"장"],["JHN","요한복음",21,"장"],["ACT","사도행전",28,"장"],["ROM","로마서",16,"장"],["1CO","고린도전서",16,"장"],["2CO","고린도후서",13,"장"],["GAL","갈라디아서",6,"장"],["EPH","에베소서",6,"장"],["PHP","빌립보서",4,"장"],["COL","골로새서",4,"장"],["1TH","데살로니가전서",5,"장"],["2TH","데살로니가후서",3,"장"],["1TI","디모데전서",6,"장"],["2TI","디모데후서",4,"장"],["TIT","디도서",3,"장"],["PHM","빌레몬서",1,"장"],["HEB","히브리서",13,"장"],["JAS","야고보서",5,"장"],["1PE","베드로전서",5,"장"],["2PE","베드로후서",3,"장"],["1JN","요한일서",5,"장"],["2JN","요한이서",1,"장"],["3JN","요한삼서",1,"장"],["JUD","유다서",1,"장"],["REV","요한계시록",22,"장"]],
 곳={EXO:{16:'시내산',20:'시내산',32:'시내산'},JOS:{3:'여호수아',4:'여호수아',6:'여호수아'},JDG:{14:'삼손',15:'삼손',16:'삼손'},RUT:{1:'룻',2:'룻',3:'룻',4:'룻'},'1SA':{17:'다윗'},JON:{1:'요나',2:'요나',3:'요나',4:'요나'}};
-for(let i=1;i<=10;i++)(곳.EST??={})[i]='에스더';
+for(let i=1;i<=10;i++)(곳.EST??={})[i]='에스더';곳.GEN={24:'우물가의 리브가'};곳['2KI']={24:'무너진 예루살렘',25:'무너진 예루살렘'};for(const c of [1,20,25,29,36,38,39,40])(곳.JER??={})[c]='무너진 예루살렘';for(const c of [1,2,3])(곳.LAM??={})[c]='무너진 예루살렘';
 // 첫 화면 아래의 별자리 줄
-L.innerHTML=별.map(b=>`<li><button type="button" data-n="${b[0]}" class="${b[4]===2?'li':''}"><i></i>${b[0]}</button></li>`).join('');
+L.innerHTML=별.map(b=>`<li><button type="button" data-n="${b[0]}" class="${b[4]===2?'li':곁(b)?'su':''}"><i></i>${b[0]}</button></li>`).join('');
 const Y=[-2,-15,4,-9,7,-4,-16,2,-11,5,-13,-3],길=(o,P)=>P.map((p,i)=>(i?'L':'M')+p.map(v=>v.toFixed(1))).join('');
 $('nav i').forEach((e,i)=>e.style.setProperty('--y',Y[i%12]+'px'));
 const 선=()=>{const r=L.getBoundingClientRect();L.querySelector('svg')?.remove();const P=[...L.querySelectorAll('i')].map(i=>{const q=i.getBoundingClientRect();return [q.left+q.width/2-r.left+L.scrollLeft,q.top+q.height/2-r.top]});L.insertAdjacentHTML('afterbegin',`<svg width="${L.scrollWidth}" aria-hidden="true"><path d="${길(L,P)}"/></svg>`)};
@@ -81,16 +91,16 @@ let 지금='';const 켜기=(n,b=true)=>{지금=n;$('.ob,.tx').forEach(e=>e.class
 // 지도
 const 지도=()=>{const o=G('sk'),W=o.clientWidth,폰=W<700,자=별.map((b,i)=>폰?[b[3]?26:W*.46+(i%3)*14,34+i*58]:[b[5]/1200*W,b[6]/660*Math.max(620,W*.6)]),H=폰?34+별.length*58:Math.max(620,W*.6);o.style.height=H+'px';
  const 굽=P=>P.map((p,i)=>{if(!i)return 'M'+p;const a=P[i-1],m=(a[1]+p[1])/2,x=(a[0]+p[0])/2;return 폰?`C${a[0]},${m} ${p[0]},${m} ${p}`:`C${x},${a[1]} ${x},${p[1]} ${p}`}).join('');
- o.innerHTML=`<svg aria-hidden="true"><path d="${굽(자)}" stroke="#ffffff24" stroke-width="1"/><path d="${굽(자.filter((_,i)=>별[i][3]))}" stroke="#d98a4e" stroke-width="2"/></svg>`+별.map((b,i)=>`<button type="button" data-n="${b[0]}" class="${b[4]===2?'li':b[4]?'':'z'}" style="left:${자[i][0]}px;top:${자[i][1]}px"><i></i>${b[0]}</button>`).join('')};
+ o.innerHTML=`<svg aria-hidden="true"><path d="${굽(자)}" stroke="#ffffff24" stroke-width="1"/><path d="${굽(자.filter((_,i)=>별[i][3]))}" stroke="#d98a4e" stroke-width="2"/></svg>`+별.map((b,i)=>`<button type="button" data-n="${b[0]}" class="${b[4]===2?'li':곁(b)?'su':b[4]?'':'z'}" style="left:${자[i][0]}px;top:${자[i][1]}px"><i></i>${b[0]}</button>`).join('')};
 const 열기=n=>{const b=별.find(x=>x[0]===n);G('sr').textContent=b[1];G('sh').textContent=제목[n]||b[0];G('sl').textContent=b[2];G('sg').hidden=!b[3];G('sg').textContent=b[3]?`족보에 나오는 이름: ${b[3]}`:'';
- G('su').innerHTML=b[7].map(x=>`<li>${x[0]}<span>${x[1]}</span></li>`).join('');G('sb').innerHTML=(b[4]===2?`<a class="go" href="${주소[n]}">읽기 시작하기</a>`:`<small style="flex-basis:100%">${b[4]?'조사가 끝나서 이제 만들 수 있어요.':'아직 자료를 조사하는 중이에요.'}</small>`)+'<button type="button" class="cl">닫기</button>';G('sd').showModal();G('sd').scrollTop=0};
+ G('su').innerHTML=b[7].map(([n,v])=>주소[n]?`<li class="on"><a href="${주소[n]}">${n}</a><span>${v}, 읽을 수 있어요</span></li>`:`<li>${n}<span>${v}</span></li>`).join('');G('sb').innerHTML=(b[4]===2?`<a class="go" href="${주소[n]}">읽기 시작하기</a>`:`<small style="flex-basis:100%">${b[4]?'조사가 끝나서 이제 만들 수 있어요.':'아직 자료를 조사하는 중이에요.'}</small>`)+'<button type="button" class="cl">닫기</button>';G('sd').showModal();G('sd').scrollTop=0};
 L.onclick=e=>{const b=e.target.closest('button');if(b)빛[b.dataset.n]?켜기(b.dataset.n):열기(b.dataset.n)};G('sk').onclick=e=>{const b=e.target.closest('button');if(b)열기(b.dataset.n)};
 G('mb').onclick=()=>G('mp').scrollIntoView({behavior:'smooth'});
 // 성경에서 찾기
 G('fk').innerHTML=책.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 const 유=(k,c)=>{const y=`${k.toLowerCase()}-${c.padStart(3,'0')}`,m=자료수[y];return m?`<a href="room/#${y}">유물과 자료 ${m}점</a>`:''};
-const 답=()=>{const k=G('fk').value,c=G('fc').value,b=책.find(x=>x[0]===k),n=곳[k]?.[c];G('fo').innerHTML=`<p>${n?빛[n]?`여기에는 ‘${제목[n]}’ 이야기가 있어요.`:`‘${n}’ 이야기를 만드는 중이에요.`:'아직 이야기가 없는 곳이에요. 본문은 읽을 수 있어요.'}</p><div class="bt">${n&&빛[n]?`<a class="go" href="${주소[n]}">읽기 시작하기</a>`:''}${유(k,c)}<a href="https://christculture.net/bible/#book/${k}/${c}" target="_blank" rel="noopener">${b[1]} ${c}${b[3]} 본문</a><button type="button" class="cl">닫기</button></div>`},장=()=>{const b=책.find(x=>x[0]===G('fk').value);G('fc').innerHTML=Array.from({length:b[2]},(_,i)=>`<option value="${i+1}">${i+1}${b[3]}</option>`).join('');답()};
+const 답=()=>{const k=G('fk').value,c=G('fc').value,b=책.find(x=>x[0]===k),n=곳[k]?.[c];G('fo').innerHTML=`<p>${n?주소[n]?`여기에는 ‘${제목[n]||n}’ 이야기가 있어요.`:`‘${n}’ 이야기를 만드는 중이에요.`:'아직 이야기가 없는 곳이에요. 본문은 읽을 수 있어요.'}</p><div class="bt">${n&&주소[n]?`<a class="go" href="${주소[n]}">읽기 시작하기</a>`:''}${유(k,c)}<a href="https://christculture.net/bible/#book/${k}/${c}" target="_blank" rel="noopener">${b[1]} ${c}${b[3]} 본문</a><button type="button" class="cl">닫기</button></div>`},장=()=>{const b=책.find(x=>x[0]===G('fk').value);G('fc').innerHTML=Array.from({length:b[2]},(_,i)=>`<option value="${i+1}">${i+1}${b[3]}</option>`).join('');답()};
 G('fk').onchange=장;G('fc').onchange=답;G('fk').value='1SA';장();G('fc').value='17';답();G('fb').onclick=()=>G('fd').showModal();
 $('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('.cl'))d.close()});
-켜기('에스더',false);document.fonts.ready.then(()=>{선();지도();켜기(지금,false)});let 틱;addEventListener('resize',()=>{clearTimeout(틱);틱=setTimeout(()=>{선();지도()},120)});}
+켜기('무너진 예루살렘',false);document.fonts.ready.then(()=>{선();지도();켜기(지금,false)});let 틱;addEventListener('resize',()=>{clearTimeout(틱);틱=setTimeout(()=>{선();지도()},120)});}
 </script></body></html>
