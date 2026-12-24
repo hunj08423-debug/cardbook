@@ -121,9 +121,12 @@ MODS.wreath = (() => {
     for (let d = new Date(a); d <= new Date(y, 11, 24); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) days.push(d);
     return {y, a, days, inAdv: now >= a};
   }
+  /* 2026-12-25 지훈 님 승인(08:35) · 대림절이 아닌 날에는 다음 해의 화환(예: 2027년의 초 27개) 대신 1839년 첫 화환의 초 24개(12월 1일 주일~24일)를 보여 줘요.
+     성탄날에 열면 다음 해 화환이 나와 읽어 본 사람들이 모두 막혔어요. 켠 날의 기록과 셈은 전과 같아요. */
+  function first(next){ const days = []; for (let k = 1; k <= 24; k++) days.push(new Date(1839, 11, k)); return {y: 1839, a: days[0], days, inAdv: false, next}; }
   function model(){
-    const now = sim ? new Date(sim) : new Date(), S = season(now), n = S.days.length, td = ymd(now);
-    const ss = ymd(new Date(S.y - 1, 11, 25)), L = lits();
+    const now = sim ? new Date(sim) : new Date(), S0 = season(now), S = S0.inAdv ? S0 : first(S0), n = S.days.length, td = ymd(now);
+    const ss = ymd(new Date(S0.y - 1, 11, 25)), L = lits();
     const litThis = L.filter(x => x >= ss && x <= td), litToday = L.includes(td);
     const states = new Array(n).fill('off'); let ti = -1;
     if (S.inAdv) {
@@ -144,9 +147,9 @@ MODS.wreath = (() => {
     el.querySelector('.wr-svg').innerHTML = wreathSVG({n: M.n, states: M.states, look, sun, uid: 'wp', fresh, labels, todayLabel: `오늘(${mdK(M.now)})의 초 켜기`});
     const litN = M.states.filter(x => x === 'lit').length;
     el.style.setProperty('--wglow', (0.05 + 0.42 * litN / M.n).toFixed(3));
-    el.querySelector('.wr-count').innerHTML = `${M.S.y}년 대림절 화환 · 초 ${M.n}개 중 <b>${litN}</b>개 켜짐 · 내가 켠 날 <b>${lits().length}</b>번`;
+    el.querySelector('.wr-count').innerHTML = `${M.S.inAdv ? `${M.S.y}년 대림절 화환` : '1839년 첫 화환처럼'} · 초 ${M.n}개 중 <b>${litN}</b>개 켜짐 · 내가 켠 날 <b>${lits().length}</b>번`;
     if (fresh < 0) {
-      if (M.ti >= 0 && M.states[M.ti] === 'today') say(M.S.inAdv ? `오늘은 ${mdK(M.now)}이에요. 오늘의 초가 기다리고 있어요.<br>깜박이는 초를 눌러 켜 보세요.` : `${M.S.y}년 대림절은 ${mdK(M.S.a)}에 시작해요. 그때까지는 찾아온 날마다 초를 하나씩 켤 수 있어요.<br>깜박이는 초를 눌러 보세요.`);
+      if (M.ti >= 0 && M.states[M.ti] === 'today') say(M.S.inAdv ? `오늘은 ${mdK(M.now)}이에요. 오늘의 초가 기다리고 있어요.<br>깜박이는 초를 눌러 켜 보세요.` : `1839년 첫 화환처럼 초 스물네 개를 꽂아 두었어요. 찾아온 날마다 하나씩 켤 수 있어요.<br>깜박이는 초를 눌러 보세요. 다음 대림절은 ${M.S.next.y}년 ${mdK(M.S.next.a)}에 시작해요.`);
       else if (M.litToday) say(afterLit(M));
       else say(`${M.n}개 초가 모두 켜졌어요. 성탄을 기다리는 화환이 다 찼어요.`);
     }
