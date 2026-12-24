@@ -57,7 +57,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
 .b small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-bottom:6px}
 .b .t{font:500 clamp(20px,2.15vw,24px)/1.72 Hahmlet,"Noto Serif KR",serif;text-wrap:pretty;text-shadow:0 0 12px #060403,0 1px 3px #060403}.b .t+.t{margin-top:.55em}
 .b .g{margin-top:14px;font-size:16px;line-height:1.6;color:#e5c896;text-shadow:0 1px 4px #060403}
-.b .w{color:var(--door);font:inherit;font-weight:700;border-bottom:2px dotted #ffbe5c99}.b .w:hover{border-bottom-style:solid}
+.b /* 2026-12-24, 저: 낱말 단추와 바로 뒤의 토씨(에게, 으로…)가 줄이 갈리지 않게 함 */.nb{white-space:nowrap}.nb .w{white-space:normal}.w{color:var(--door);font:inherit;font-weight:700;border-bottom:2px dotted #ffbe5c99}.b .w:hover{border-bottom-style:solid}
 .ds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.d{flex:0 1 auto;padding:9px 18px 10px;background:#3a2612d9;font-size:17px;line-height:1.4;font-weight:700;transition:background .25s}.d:hover{background:#5b3a16}.d em{display:block;font-style:normal;font-size:14px;font-weight:500;color:var(--door)}
 .hero .k{font-size:17px;font-weight:500}.hero h1{font:700 clamp(38px,4.6vw,60px)/1.2 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.03em;margin:4px 0 14px;text-shadow:0 0 18px #060403}.hero .l{font-size:18px;line-height:1.7;text-wrap:pretty;text-shadow:0 1px 4px #060403}.hero .l+.l{margin-top:8px;font-size:16.5px;color:#e5d5b8}.hero i{font-style:normal;color:var(--door);font-weight:700}
 .hero button{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 28px;border-radius:26px;background:var(--door);color:#241503;font-weight:700;font-size:18px}.hero button:hover{background:#fff}
@@ -118,7 +118,7 @@ const $=i=>document.getElementById(i),e=t=>String(t??'').replace(/[&<>"]/g,c=>({
 const {장면,글}=STORY,W0=3856,H0=4902,어=[6,4,3];   // 좌표는 원본 사진 그대로
 const 이름=k=>문[k].놀?'그림에서 해 보기':문[k].그림속?'그림 속 이야기':'실제 자료';
 // ── 글 놓기 ──
-$('tx').insertAdjacentHTML('beforeend',글.map((g,i)=>{let n=0;const D=g.o||[];return`<div class="s" data-n="${i}"><div class="b"><small>${e(g.v)}</small>${g.t.map(t=>`<p class="t">${e(t).replace(/\{(.+?)\}/g,(m,w)=>`<button class="w" data-d="${D[n++]}">${w}</button>`)}</p>`).join('')}${g.g?`<p class="g">${e(g.g)}</p>`:''}${D.length?`<div class="ds">${D.map(k=>`<button class="d" data-d="${k}"><em>${이름(k)}</em>${e(문[k].h)}</button>`).join('')}</div>`:''}</div></div>`}).join(''));
+$('tx').insertAdjacentHTML('beforeend',글.map((g,i)=>{let n=0;const D=g.o||[];return`<div class="s" data-n="${i}"><div class="b"><small>${e(g.v)}</small>${g.t.map(t=>`<p class="t">${e(t).replace(/\{(.+?)\}([가-힣]*[.,?!”’]*)/g,(m,w,z)=>`<span class="nb"><button class="w" data-d="${D[n++]}">${w}</button>${z}</span>`)}</p>`).join('')}${g.g?`<p class="g">${e(g.g)}</p>`:''}${D.length?`<div class="ds">${D.map(k=>`<button class="d" data-d="${k}"><em>${이름(k)}</em>${e(문[k].h)}</button>`).join('')}</div>`:''}</div></div>`}).join(''));
 $('nav').innerHTML=장면.map((s,i)=>`<button data-s="${i}">${e(s.n)}</button>`).join('');
 $('sc').innerHTML=장면.map((s,i)=>`<li><button data-s="${i}"><small>${e(s.v)}</small><b>${e(s.l)}</b></button></li>`).join('');
 const 순=[...new Set(글.flatMap(g=>g.o||[]))].filter(k=>!문[k].놀);$('dn').textContent=`이야기 속에 숨은 자료 ${순.length}가지`;
