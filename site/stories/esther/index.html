@@ -163,14 +163,17 @@ function 살피기(){const L=초점();let b=줄[0],m=1e9;for(const o of 줄){con
 const 크기=()=>{const r=pic.getBoundingClientRect();cw=r.width;ch=r.height;dpr=Math.min(devicePixelRatio||1,폰()?2.5:2);cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);재기();눈=null;살피기()};
 addEventListener('scroll',()=>{if(!펼침)살피기()},{passive:true});new ResizeObserver(()=>크기()).observe(pic);new ResizeObserver(()=>{재기();돌려()}).observe($('tx'));document.fonts?.ready.then(()=>{재기();살피기()});document.addEventListener('visibilitychange',()=>document.hidden||돌려());
 const 가기=n=>{const o=줄.find(z=>z.n===n);scrollTo({top:o.y-초점(),behavior:느림?'auto':'smooth'})};
+/* 휴대폰을 돌리거나 창 폭을 바꿔도 읽던 대목에 그대로 있게 함(그림을 크게 보다가 돌려도). 2026-12-24 낮, 압살롬을 시험하다 찾아 다른 이야기도 함께 고침 */
+let 읽던=null,옛폭=innerWidth;const 읽는=()=>{const c=scrollY+초점();return 줄.reduce((a,z)=>Math.abs(z.y-c)<Math.abs(a.y-c)?z:a,줄[0]).n},적어=()=>{if(!펼침&&innerWidth===옛폭&&줄.length)읽던=$('all').getBoundingClientRect().top<innerHeight*.5?null:읽는()},돌아=()=>{if(innerWidth===옛폭)return;옛폭=innerWidth;재기();const z=읽던==null?null:줄.find(z=>z.n===읽던);if(z)scrollTo({top:z.n<0?0:z.y-초점(),behavior:'instant'})};
+addEventListener('scroll',적어,{passive:true});addEventListener('resize',()=>{if(!펼침)requestAnimationFrame(()=>requestAnimationFrame(()=>펼침||돌아()))});
 $('start').onclick=()=>가기(0);$('go').onclick=()=>$('all').scrollIntoView({behavior:느림?'auto':'smooth'});
 document.addEventListener('click',x=>{const s=x.target.closest('[data-s]');if(s)return 가기(글.findIndex(g=>g.s===+s.dataset.s));const d=x.target.closest('[data-d]');if(d)열기(d.dataset.d,d)});
 requestAnimationFrame(()=>$('rl').scrollLeft=1e6);
 // ── 두루마리를 마음대로 보기 ──
 let 손=null,손움=0,점=new Map(),벌림=0,민=0;
 const 가두기=()=>{const 작=Math.min(cw/W0,ch/H0)*.9,s=끼(손.s,작,4.2),hw=cw/2/s,hh=ch/2/s;손.s=s;손.x=hw*2>W0?W0/2:끼(손.x,hw-120,W0-hw+120);손.y=hh*2>H0?H0/2:끼(손.y,hh-80,H0-hh+80)};
-const 펼치기=()=>{if(펼침||!눈)return;const c={...눈};펼침=1;손=c;$('fr').classList.add('f');document.documentElement.style.overflow='hidden';$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,4200);$('x').focus({preventScroll:true});try{history.pushState({v:1},'')}catch{}};
-const 접기=뒤=>{if(!펼침)return;펼침=0;$('fr').classList.remove('f');document.documentElement.style.overflow='';점.clear();if(!뒤)try{if(history.state?.v)history.back()}catch{}크기()};
+const 펼치기=()=>{if(펼침||!눈)return;const c={...눈};펼침=1;손=c;$('fr').classList.add('f');document.documentElement.style.overflow='hidden';$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,4200);$('x').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({v:1},'')}catch{}};
+const 접기=뒤=>{if(!펼침)return;펼침=0;$('fr').classList.remove('f');document.documentElement.style.overflow='';점.clear();if(!뒤)try{if(history.state?.v)history.back()}catch{}크기();돌아()};
 const 곳=x=>{const r=pic.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},배로=(z,px,py)=>{const ux=손.x+(px-cw/2)/손.s,uy=손.y+(py-ch/2)/손.s;손.s*=z;가두기();손.x=ux-(px-cw/2)/손.s;손.y=uy-(py-ch/2)/손.s;가두기();돌려()};
 pic.addEventListener('pointerdown',x=>{if(x.target.id==='x')return;민=0;점.set(x.pointerId,곳(x));if(펼침){pic.setPointerCapture(x.pointerId);pic.classList.add('g')}});
 pic.addEventListener('pointermove',x=>{const a=점.get(x.pointerId);if(!a)return;const b=곳(x);민+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(펼침){if(점.size===1){손.x-=(b[0]-a[0])/손.s;손.y-=(b[1]-a[1])/손.s;가두기();돌려()}else{const [o]=[...점].filter(([k])=>k!==x.pointerId).map(z=>z[1]),d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]);if(d0>8)배로(d1/d0,(b[0]+o[0])/2,(b[1]+o[1])/2)}}점.set(x.pointerId,b)});
@@ -183,10 +186,10 @@ function 열기(k,o){const d=문[k];온=o;$('dk').textContent=d.그림속?'그�
   $('dy').innerHTML=`<h2 id="dh">${e(d.h)}</h2><p class="wn">${e(d.w)}${d.v?`<br>${e(d.v)}과 함께 봐요`:''}</p>${d.im?`<img class="im" src="img/${d.im}.webp" alt=""><p class="cr">${e(d.c||'')}</p>`:d.b?'<canvas class="im" id="dcv"></canvas>':''}<div class="tx">${d.x.map((t,i)=>`<p style="animation-delay:${Math.min(i,6)*.09+.08}s">${e(t)}</p>`).join('')}</div><details><summary>어디서 읽었어요?</summary><ul>${d.s.map(([t,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a></li>`).join('')}</ul></details>`;
   $('dr').hidden=false;$('sh').scrollTop=0;document.documentElement.style.overflow='hidden';
   if(d.b){const c=$('dcv'),[a,b,r,s]=d.b,w=Math.min(1100,Math.round((r-a)*2)),z=w/(r-a);c.width=w;c.height=Math.round((s-b)*z);const x=c.getContext('2d');for(let i=Math.floor(a/744);i<=Math.floor(r/744);i++)for(let j=Math.floor(b/677.5);j<=Math.min(2,Math.floor(s/677.5));j++){const m=new Image;m.onload=()=>x.drawImage(m,(i*744-a)*z,(j*677.5-b)*z,744*z,677.5*z);m.src=`img/b${i}_${j}.webp`}}
-  if(!느림)$('sh').animate(폰()?[{transform:'translateY(100%)'},{transform:'none'}]:[{transform:'translateX(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});$('dx').focus({preventScroll:true});try{history.pushState({d:1},'')}catch{}}
+  if(!느림)$('sh').animate(폰()?[{transform:'translateY(100%)'},{transform:'none'}]:[{transform:'translateX(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});$('dx').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({d:1},'')}catch{}}
 function 닫기(뒤){if($('dr').hidden)return;if(!뒤)try{if(history.state?.d)history.back()}catch{}const f=()=>{$('dr').hidden=true;document.documentElement.style.overflow='';온?.focus({preventScroll:true})};if(느림)return f();const a=$('sh').animate(폰()?[{transform:'none'},{transform:'translateY(100%)'}]:[{transform:'none'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});a.onfinish=()=>{f();a.cancel()}}
 $('dx').onclick=()=>닫기();$('dr').onclick=x=>{if(x.target===$('dr'))닫기()};
-addEventListener('popstate',()=>{닫기(true);접기(true)});
+addEventListener('popstate',()=>{닫기(true);접기(true);try{history.scrollRestoration='auto'}catch{}});
 addEventListener('keydown',x=>{if(!$('dr').hidden){if(x.key==='Escape')닫기();else if(x.key==='Tab'){const F=[...$('dr').querySelectorAll('button,a,summary')].filter(o=>o.offsetParent),i=F.indexOf(document.activeElement);if(x.shiftKey?i<=0:i===F.length-1){x.preventDefault();F[x.shiftKey?F.length-1:0].focus()}}return}
   if(펼침){const n=90/손.s,m={ArrowLeft:[-n,0],ArrowRight:[n,0],ArrowUp:[0,-n],ArrowDown:[0,n]}[x.key];if(x.key==='Escape')접기();else if(m){x.preventDefault();손.x+=m[0];손.y+=m[1];가두기();돌려()}else if(x.key==='+'||x.key==='=')배로(1.3,cw/2,ch/2);else if(x.key==='-')배로(1/1.3,cw/2,ch/2)}});
 크기();

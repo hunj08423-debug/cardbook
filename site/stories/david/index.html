@@ -139,7 +139,10 @@ function 살피기(){const p=폰(),L=p?innerHeight*.52+innerHeight*.48*.36:inner
   $('bar').classList.toggle('z',$('all').getBoundingClientRect().top<56);if(b===지금)return;지금=b;줄.forEach(o=>o.classList.toggle('on',o===b));const n=+b.dataset.n,g=n<0?표지:글[n];놓기(g);[...$('nav').children].forEach((x,i)=>x.setAttribute('aria-current',n>=0&&g.s===i))}
 줄=[...document.querySelectorAll('.hero,.s')];let 예약=0;const 부름=()=>{if(!예약)예약=requestAnimationFrame(()=>{예약=0;살피기()})};
 addEventListener('scroll',부름,{passive:true});addEventListener('resize',()=>{const n=지금?+지금.dataset.n:-1;놓기(n<0?표지:글[n],true);부름()});살피기();document.fonts?.ready.then(부름);
-const 가기=n=>{const o=document.querySelector(`.s[data-n="${n}"]`),q=o.getBoundingClientRect(),h=q.height-parseFloat(getComputedStyle(o).paddingBottom),L=폰()?Math.max(innerHeight*.52+innerHeight*.48*.36,innerHeight*.52+14+h/2):innerHeight*.5;scrollTo({top:scrollY+q.top+h/2-L,behavior:느림?'auto':'smooth'})};
+const 가기=(n,바로)=>{const o=document.querySelector(`.s[data-n="${n}"]`),q=o.getBoundingClientRect(),h=q.height-parseFloat(getComputedStyle(o).paddingBottom),L=폰()?Math.max(innerHeight*.52+innerHeight*.48*.36,innerHeight*.52+14+h/2):innerHeight*.5;scrollTo({top:scrollY+q.top+h/2-L,behavior:바로?'instant':느림?'auto':'smooth'})};
+/* 휴대폰을 돌리거나 창 폭을 바꿔도 읽던 대목에 그대로 있게 함. 2026-12-24 낮, 압살롬을 시험하다 찾아 다른 이야기도 함께 고침 */
+let 읽던=null,옛폭=innerWidth;addEventListener('scroll',()=>requestAnimationFrame(()=>{if(innerWidth===옛폭&&지금)읽던=$('all').getBoundingClientRect().top<innerHeight*.5?null:+지금.dataset.n}),{passive:true});
+addEventListener('resize',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(innerWidth===옛폭)return;옛폭=innerWidth;if(읽던!=null)읽던<0?scrollTo({top:0,behavior:'instant'}):가기(읽던,1)})));
 $('start').onclick=()=>가기(0);$('go').onclick=()=>$('all').scrollIntoView({behavior:느림?'auto':'smooth'});
 document.addEventListener('click',x=>{const s=x.target.closest('[data-s]');if(s&&!s.disabled)return 가기(s.dataset.p?+s.dataset.p:글.findIndex(g=>g.s===+s.dataset.s));const d=x.target.closest('[data-d]');if(d)열기(d.dataset.d,x,d)});
 // ── 실제 자료 ──
@@ -153,12 +156,12 @@ function 말(){const N=연.b.length;[...$('dg').children].forEach((x,i)=>x.class
   else $('dy').innerHTML=`<p>${e(연.b[째-1][0])}</p>`+(째===N?`<div class="bt"><button data-a="x">이야기로 돌아가기</button><button data-a="s">어디서 읽었어요?</button></div><ul hidden>${연.s.map(([t,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a></li>`).join('')}</ul>`:'');그림();올림()}
 const 올림=()=>$('dy').style.bottom=Math.max(66,innerHeight*.09,$('dp').offsetHeight+34)+'px';
 function 열기(k,x,o){연=문[k];째=0;온=o;면=null;$('dc').replaceChildren();$('dg').innerHTML='<i></i>'.repeat(연.b.length+1);$('dr').hidden=false;document.documentElement.style.overflow='hidden';말();연.im.forEach(f=>new Image().src=`img/${f}.webp`);
-  const q=o.getBoundingClientRect(),cx=x.clientX||q.left+q.width/2,cy=x.clientY||q.top+q.height/2;if(!느림)$('dr').animate([{clipPath:`circle(0px at ${cx}px ${cy}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${cx}px ${cy}px)`}],{duration:720,easing:'cubic-bezier(.4,.1,.2,1)'});$('dx').focus({preventScroll:true});try{history.pushState({d:1},'')}catch{}}
+  const q=o.getBoundingClientRect(),cx=x.clientX||q.left+q.width/2,cy=x.clientY||q.top+q.height/2;if(!느림)$('dr').animate([{clipPath:`circle(0px at ${cx}px ${cy}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${cx}px ${cy}px)`}],{duration:720,easing:'cubic-bezier(.4,.1,.2,1)'});$('dx').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({d:1},'')}catch{}}
 function 닫기(뒤){if($('dr').hidden)return;const f=()=>{$('dr').hidden=true;document.documentElement.style.overflow='';$('dc').replaceChildren();면=null;온?.focus({preventScroll:true})};if(!뒤)try{if(history.state?.d)history.back()}catch{}
   if(느림)return f();const q=온.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2,a=$('dr').animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${cx}px ${cy}px)`},{clipPath:`circle(0px at ${cx}px ${cy}px)`}],{duration:480,easing:'cubic-bezier(.5,0,.5,1)',fill:'forwards'});a.onfinish=()=>{f();a.cancel()}}
 const 다음=()=>{if(째<연.b.length){째++;말()}else 닫기()},앞=()=>{if(째){째--;말()}};
 $('dn').onclick=다음;$('dv').onclick=앞;$('dx').onclick=()=>닫기();$('dy').onclick=x=>{const a=x.target.closest('[data-a]')?.dataset.a;if(a==='x')닫기();if(a==='s'){const u=$('dy').querySelector('ul');u.hidden=!u.hidden}};
-addEventListener('popstate',()=>닫기(true));
+addEventListener('popstate',()=>{닫기(true);try{history.scrollRestoration='auto'}catch{}});
 addEventListener('keydown',x=>{if($('dr').hidden)return;if(x.key==='Escape')return 닫기();if(x.target.tagName==='A'||(x.target.closest?.('.bt,#dt')&&(x.key==='Enter'||x.key===' ')&&째))return;if(['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(x.key)){x.preventDefault();다음()}if(['ArrowLeft','ArrowUp','PageUp'].includes(x.key)){x.preventDefault();앞()}});
 let 굴=0;$('dr').addEventListener('wheel',x=>{const t=Date.now();if(Math.abs(x.deltaY)<12||t-굴<750||x.target.closest('ul'))return;굴=t;x.deltaY>0?(째<연.b.length&&다음()):앞()},{passive:true});
 let tx0=0;$('dr').addEventListener('touchstart',x=>tx0=x.touches[0].clientX,{passive:true});$('dr').addEventListener('touchend',x=>{const d=x.changedTouches[0].clientX-tx0;if(Math.abs(d)>60)d<0?다음():앞()},{passive:true});
