@@ -20,8 +20,8 @@ CARD = {
  'leadKid': '옛날 독일에 비헤른이라는 선생님이 가난한 아이들과 한집에 살았어. 그 집에서는 성탄이 다가오면 촛불이 날마다 하나씩 늘어났대. 왜 그랬을까? 우리도 가서 초를 하나 켜 보자.',
  'meta': '영화처럼 약 3분 · 천천히 읽으면 5분 · 화환은 날마다 한 칸씩 밝아져요',
  # 2026-12-25 지훈 님 요청(07 검수) · draft: 글의 요지가 잘 이해되지 않고 많이 생략된 것 같다고 하셔서, 빠진 까닭을 채워 이야기를 이음()
- 'draft': '검수 전 시안이에요(기준서 1판). 장면은 라우에스 하우스와 독일 개신교 언론(epd) 같은 곳의 기록에 있는 것만 옮겼고, 전해지는 이야기는 그렇다고 밝혔어요. 상상은 ‘눈 감고 상상해 보기’에서만 해요.',
- 'foot': '‘처음 만나는 기독교 문화’의 깊은 카드 시안이에요. 실제 인물의 사진은 쓰지 않았어요. 카드 단계, 켠 초, 남긴 글은 이 기기에만 저장돼요.',
+ 'draft': '아직 전문가 검수 전이에요. 장면은 라우에스 하우스와 독일 개신교 언론(epd) 같은 곳의 기록에 있는 것만 옮겼고, 전해지는 이야기는 그렇다고 밝혔어요. 상상은 ‘눈 감고 상상해 보기’에서만 해요.',
+ 'foot': '‘처음 만나는 기독교 문화’의 깊은 카드예요. 실제 인물의 사진은 쓰지 않았어요. 카드 단계, 켠 초, 남긴 글은 이 기기에만 저장돼요.',
  'filmlen': '영화처럼 보기 · 약 3분',
  'theme': ''':root{--accent:#2e6a46;--accent-ink:#f5fbf6;--soft:rgba(46,106,70,.09);--stamp:#b0392b}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#8ccf9f;--accent-ink:#0b1a10;--soft:rgba(140,207,159,.10);--stamp:#e86f5d}}
@@ -136,7 +136,7 @@ CARD = {
   <p class="wr-say" aria-live="polite"></p>
   <p class="wr-count"></p>
   <p class="mod-note wr-look" style="text-align:center;color:#bdb09a"></p>
-  <div class="sim"><b>시안 확인용 · 날짜 바꿔 보기</b><button type="button" data-d="today" class="on">오늘</button><button type="button" data-d="2026-11-29T12:00:00">11월 29일</button><button type="button" data-d="2026-12-15T12:00:00">12월 15일</button><button type="button" data-d="2026-12-24T12:00:00">12월 24일</button></div>
+  <div class="sim" hidden><b>시안 확인용 · 날짜 바꿔 보기</b><button type="button" data-d="today" class="on">오늘</button><button type="button" data-d="2026-11-29T12:00:00">11월 29일</button><button type="button" data-d="2026-12-15T12:00:00">12월 15일</button><button type="button" data-d="2026-12-24T12:00:00">12월 24일</button></div>
 </div>'''},
  'deep': [
   {'h': '알고 보면', 'p': [
