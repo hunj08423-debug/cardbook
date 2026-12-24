@@ -37,6 +37,78 @@ STAGE_BASE = [
     {'n': 3, 't': '붉은 머리글자', 'done': '나의 한 줄을 남기고 도장을 받았어요', 'how': '‘나의 자리’에 한 줄을 남겨 보세요'},
 ]
 
+# 2026-12-24 지훈 님 요청 · 물음이 넷일 때만 옆으로 밀어서 봐요(공용 틀은 그대로, 그 카드 쪽 안에만 넣어요)
+QS4_CSS = '''
+.qsw{margin:6px 0 26px;min-width:0}
+.qs.qs-slide{display:flex;gap:12px;margin:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.qs.qs-slide>.qcard{flex:0 0 84%;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.qs-slide .qimg{flex:none;width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+.qs-slide .qin{flex:1;display:flex;flex-direction:column;padding:14px 16px 16px}
+.qs-slide .qbtns{margin-top:auto}
+.qs-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px}
+.qs-nav[hidden]{display:none}
+.qs-nav button{width:46px;height:46px;flex:none;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font:400 24px/1 var(--sans);cursor:pointer}
+.qs-nav button[aria-disabled="true"]{opacity:.35;cursor:default}
+.qs-nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.qs-dots{display:flex;gap:8px}
+.qs-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.qs-dots i.on{background:var(--accent)}
+@media (min-width:760px){.qs.qs-slide{gap:16px}.qs.qs-slide>.qcard{flex-basis:calc((100% - 80px) / 3)}}
+/* 2026-12-24 지훈 님 요청 · 낮은 화면의 짧은 영화 끝: 다른 물음이 셋이라 첫 줄이 위 막대에 겹쳐서 사이와 글씨를 줄여요(단추는 44px) */
+@media (max-height:600px){
+  .f-qend{gap:6px;padding-top:calc(62px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .f-qend h3{font-size:19px;line-height:1.35}
+  .f-qend p.t{margin-top:0;font-size:14px;line-height:1.5}
+  .f-qend .f-qlist{gap:6px}
+  .f-qend .f-q{min-height:44px;padding:7px 12px;font-size:15px;line-height:1.4}
+  .f-qend .f-btns{margin-top:0}
+  .f-qend .f-btns button{min-height:44px;padding:8px 22px}
+}
+'''
+# 2026-12-24 지훈 님 요청 · ‹ › 단추와 점. 스스로 넘기지 않아요. JS가 없으면 단추 줄은 숨고 밀어서 넘겨요
+QS4_JS = '''<script>
+(() => {
+  const row = document.querySelector('.qs-slide'), nav = document.querySelector('.qs-nav'); if (!row || !nav) return;
+  const cards = Array.from(row.children), dots = nav.querySelectorAll('.qs-dots i');
+  const prev = nav.querySelector('.qs-prev'), next = nav.querySelector('.qs-next');
+  const max = () => row.scrollWidth - row.clientWidth;
+  const stops = () => cards.map(c => Math.min(c.offsetLeft - cards[0].offsetLeft, max()));
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = x => row.scrollTo({left: x, behavior: calm() ? 'instant' : 'smooth'});
+  let goal = null, idle = 0;
+  function paint(){
+    const v = row.getBoundingClientRect();
+    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); dots[i].classList.toggle('on', r.left >= v.left - 2 && r.right <= v.right + 2); });
+    prev.setAttribute('aria-disabled', String(row.scrollLeft <= 2));
+    next.setAttribute('aria-disabled', String(row.scrollLeft >= max() - 2));
+  }
+  function step(d){
+    const at = goal === null ? row.scrollLeft : goal, s = stops();
+    const x = d > 0 ? s.find(v => v > at + 2) : s.slice().reverse().find(v => v < at - 2);
+    if (x === undefined) return;
+    goal = x; go(x);
+  }
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  row.addEventListener('scroll', () => { paint(); clearTimeout(idle); idle = setTimeout(() => { goal = null; }, 150); }, {passive: true});
+  row.addEventListener('pointerdown', () => { goal = null; }, {passive: true});
+  row.addEventListener('focusin', ev => {   // Tab으로 온 단추의 카드는 온전히 보이게
+    if (!ev.target.matches(':focus-visible')) return;
+    const c = ev.target.closest('.qcard'), v = row.getBoundingClientRect(), r = c.getBoundingClientRect();
+    if (r.left < v.left - 2 || r.right > v.right + 2) go(stops()[cards.indexOf(c)]);
+  });
+  nav.hidden = false;
+  if (window.ResizeObserver) new ResizeObserver(paint).observe(row); else addEventListener('resize', paint);
+  paint();
+})();
+</script>'''
+
+def qs_slider(cards_html, n):
+    return (f'<div class="qsw"><div class="qs qs-slide">{cards_html}</div>'
+            '<div class="qs-nav" hidden><button type="button" class="qs-prev" aria-label="앞 물음">‹</button>'
+            f'<span class="qs-dots" aria-hidden="true">{"<i></i>" * n}</span>'
+            '<button type="button" class="qs-next" aria-label="다음 물음">›</button></div></div>')
+
 def site_data(repo):
     cards, sets = {}, {}
     for f in sorted(glob.glob(os.path.join(repo, 'site', 'data', 'ch-*.json'))):
@@ -177,6 +249,11 @@ def build(C, repo=REPO, preview=None):
         old_bigsrc = json.JSONDecoder().raw_decode(h0, j0)[0].get('bigsrc') or {}
     except Exception: pass
     for k, im in IM.items():
+        # 2026-12-24 지훈 님 요청 · 'use'는 자료실에 이미 등록한 다른 카드의 그림: 새로 만들지 않고 그 주소를 그대로 써요
+        if im.get('use'):
+            if not (im.get('w') and im.get('h')): raise SystemExit(f"그림 {k}: 'use'에는 'w'·'h'도 적어 주세요")
+            have[k] = {'u': im['use'], 'w': im['w'], 'h': im['h']}
+            continue
         out = os.path.join(od, k + ext)
         bout = os.path.join(od, k + '.big' + ext)
         src = im.get('src')
@@ -395,8 +472,10 @@ def build(C, repo=REPO, preview=None):
                    '<p>아직 펼치지 않은 이야기예요. 누르면 이야기가 펼쳐지고 색이 돌아와요. 더 알고 싶으면 근거를 따라가 보세요.</p>' + more + '</div>'
                    + ('<p class="qx-new" id="qxNew" role="status" hidden></p>' if npk > 1 else '') +
                    f'<div class="qx-grid">{qx_html}</div>' + rest + '</section>')
+    slide = len(qs_data) > 3   # 2026-12-24 지훈 님 요청 · 셋 이하는 지금 모양 그대로
     if qs_html or qx_html:   # 궁금증과 뒷이야기가 같이 쓰는 판 하나
-        qs_html = ((f'<div class="qs">{qs_html}</div>' if qs_html else '') + qx_html + '<dialog class="qxs" id="qxSheet" aria-labelledby="qxsQ"><div class="qxs-in"></div></dialog>'
+        qs_row = qs_slider(qs_html, len(qs_data)) if slide else (f'<div class="qs">{qs_html}</div>' if qs_html else '')
+        qs_html = (qs_row + qx_html + '<dialog class="qxs" id="qxSheet" aria-labelledby="qxsQ"><div class="qxs-in"></div></dialog>'
                    + ('<h3 class="dp-more">더 찾아보기</h3>' if deep else ''))
     G = C['goals']; gh = ''
     for g, tag in (('s4', '금박'), ('s5', '채색')):
@@ -485,10 +564,11 @@ def build(C, repo=REPO, preview=None):
     if qs_html:   # 궁금증이 있으면 더 깊이 안내 글도 그에 맞게
         out = out.replace('<p class="sub">궁금한 칸만 펼쳐 읽어도 괜찮아요.</p>', '<p class="sub">이야기를 보다 궁금해질 만한 것들이에요. 답을 읽거나 짧은 영화로 보세요.</p>')
     # 카드마다 같은 스타일·스크립트는 공유 파일로(틀을 고치면 모든 카드에 바로 반영, 카드마다 130KB 아낌)
+    # 2026-12-24 지훈 님 요청 · 넷일 때만 모양(CSS)은 이 쪽의 style에, 움직임(JS)은 deep3.js 뒤에 (틀의 첫 script를 바꾼 다음이라야 안 지워져요)
     s0, s1 = out.index('<style>'), out.index('</style>') + len('</style>')
-    out = (out[:s0] + f'<link rel="stylesheet" href="{SHARED}/deep3.css">\n<style>:root{{--card-ar:{card["w"]}/{card["h"]}}}\n' + C.get('theme', '') + '\n</style>' + out[s1:])
+    out = (out[:s0] + f'<link rel="stylesheet" href="{SHARED}/deep3.css">\n<style>:root{{--card-ar:{card["w"]}/{card["h"]}}}\n' + C.get('theme', '') + (QS4_CSS if slide else '') + '\n</style>' + out[s1:])
     c0, c1 = out.index('<script>'), out.index('</script>') + len('</script>')
-    out = out[:c0] + '<script>\n' + JS_HEAD + f'</script>\n<script src="{SHARED}/deep3.js"></script>' + out[c1:]
+    out = out[:c0] + '<script>\n' + JS_HEAD + f'</script>\n<script src="{SHARED}/deep3.js"></script>' + (('\n' + QS4_JS) if slide else '') + out[c1:]
     old_brand = '<span class="brand"><span class="long"><b>처음 만나는 기독교 문화</b> · </span>' + e(C['brandsub']) + '</span>'
     assert old_brand in out
     out = out.replace('href="#sc-road"', f'href="#sc-{C["scenes"][0]["id"]}"')   # ‘천천히 읽기 ↓’는 이 카드의 첫 장면으로
