@@ -41,6 +41,9 @@ STAGE_BASE = [
 QS4_CSS = '''
 .qsw{margin:6px 0 26px;min-width:0}
 .qs.qs-slide{display:flex;gap:12px;margin:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+/* 2026-12-24 배포 뒤 총괄 확인 · PC에서 굵은 회색 가로 막대가 보여 숨겨요(‹ › 단추와 점이 있어요. index.html의 .setnav .wrap과 같은 방법) */
+.qs.qs-slide{scrollbar-width:none}
+.qs.qs-slide::-webkit-scrollbar{display:none}
 .qs.qs-slide>.qcard{flex:0 0 84%;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .qs-slide .qimg{flex:none;width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
 .qs-slide .qin{flex:1;display:flex;flex-direction:column;padding:14px 16px 16px}
