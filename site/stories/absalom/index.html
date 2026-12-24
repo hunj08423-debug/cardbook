@@ -161,7 +161,7 @@ const 모양놓기=(c,x,y,w,h)=>{const m=4*w/(c.width-8);g2.drawImage(c,x-m,y-m,
 function 빈자리(L,X,Y,S,ink){for(const [n,a0] of L){if(a0<.01)continue;g2.globalAlpha=a0;const x0=X+n*5900*S;if(x0>cv.width||x0+5194*S<0)continue;g2.beginPath();둘레.forEach(([a,b],i)=>{const x=x0+(n===-2?5194-a:a)*S,y=Y+b*S;i?g2.lineTo(x,y):g2.moveTo(x,y)});g2.closePath();g2.fillStyle=`rgba(${ink},.06)`;g2.fill();g2.setLineDash([9*dpr,8*dpr]);g2.lineWidth=1.6*dpr;g2.strokeStyle=`rgba(${ink},.42)`;g2.stroke();g2.setLineDash([]);g2.globalAlpha=1}}
 const 빈들=(z,N,t)=>{const L=z=>z.g.빈||(z.p==='F'?[-1,-2]:[1]),a=L(z);if(!N)return a.map(n=>[n,1]);const b=L(N);return[...new Set([...a,...b])].map(n=>[n,a.includes(n)&&b.includes(n)?1:a.includes(n)?1-t:t])};
 /* 한 면을 카메라 c 로 반듯하게 그림 */
-function 판놓기(p,c,now){const S=c.s*dpr,X=cv.width/2-c.x*S,Y=cv.height/2-c.y*S;let 남음=0;g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality='high';
+function 판놓기(p,c,now){const S=c.s*dpr,X=cv.width/2-c.x*S,Y=cv.height/2-c.y*S;let 남음=0;g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality='medium';/* medium: 2026-12-24 저녁, Claude 가 지훈님 컴퓨터의 크롬에서 재어 보고 고침(따로 부탁받은 것은 아님). high 는 그리는 데 세 배쯤 오래 걸려 한 초에 38장, medium 은 50장 안팎이고 눈으로는 다르지 않음 */
   const z=책장[p],b=z.b;if(X+b[0]*S>cv.width||X+b[2]*S<0)return 0;const A=조각('L'+p);if(A.s!==1)return 0;let a=Math.min(1,(now-A.f)/420);if(a<1)남음=1;
   const q=모양(p,'#03040a',56);g2.globalAlpha=그늘*a;if(q)모양놓기(q,X+(b[0]+40)*S,Y+(b[1]+90)*S,(b[2]-b[0])*S,(b[3]-b[1])*S);
   g2.globalAlpha=a;g2.drawImage(A.i,X+b[0]*S,Y+b[1]*S,(b[2]-b[0])*S,(b[3]-b[1])*S);

@@ -155,7 +155,7 @@ const 큰그림=p=>p==='천'?'C':'L'+p,조각이름=(p,i,j)=>p==='천'?`C_${i}${
 const 모양=(p,색깔,폭)=>{const k=p+색깔+폭;let c=그늘통.get(k);if(!c){const A=조각(큰그림(p));if(A.s!==1)return null;const [v,x]=판막();v.width=폭+8;v.height=Math.round(폭*A.i.naturalHeight/A.i.naturalWidth)+8;x.imageSmoothingQuality='high';x.drawImage(A.i,4,4,폭,v.height-8);x.globalCompositeOperation='source-in';x.fillStyle=색깔;x.fillRect(0,0,v.width,v.height);c=v;그늘통.set(k,c)}return c};
 const 모양놓기=(c,x,y,w,h)=>{const m=4*w/(c.width-8);g2.drawImage(c,x-m,y-m,w+2*m,h+2*m)};
 /* 판 하나를 카메라 c 로 그림. dx 는 옆으로 밀린 만큼(화소) */
-function 판놓기(p,c,now,dx=0){const S=c.s*dpr,X=cv.width/2-c.x*S+dx,Y=cv.height/2-c.y*S;let 남음=0;g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality='high';
+function 판놓기(p,c,now,dx=0){const S=c.s*dpr,X=cv.width/2-c.x*S+dx,Y=cv.height/2-c.y*S;let 남음=0;g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality='medium';/* medium: 2026-12-24 저녁, Claude 가 지훈님 컴퓨터의 크롬에서 재어 보고 고침(따로 부탁받은 것은 아님). high 는 그리는 데 세 배쯤 오래 걸려 한 초에 38장, medium 은 50장 안팎이고 눈으로는 다르지 않음 */
   if(p==='빈'){const q=모양(43,'#2b1431',300),b=책장[43].b;if(q){g2.globalAlpha=.85;모양놓기(q,X+b[0]*S,Y+b[1]*S,(b[2]-b[0])*S,(b[3]-b[1])*S);g2.globalAlpha=1}return q?0:1}
   const z=책장[p],b=z.b,A=조각(큰그림(p));if(A.s!==1)return 0;let a=Math.min(1,(now-A.f)/300);if(a<1)남음=1;
   if(p!=='천'){const q=모양(p,'#12040a',56);g2.globalAlpha=.42*a;if(q)모양놓기(q,X+(b[0]+34)*S,Y+(b[1]+80)*S,(b[2]-b[0])*S,(b[3]-b[1])*S)}

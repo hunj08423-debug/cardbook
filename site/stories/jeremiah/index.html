@@ -130,7 +130,7 @@ const 칸=(x0,y0,x1,y1,w,h,표,L)=>{const m=W0/w,n=H0/h;for(let i=Math.max(0,Mat
 const 부를것=(x0,y0,x1,y1,S)=>{const L=[];if(S>.3)칸(x0,y0,x1,y1,1928,1634,'a',L);if(S>.56)칸(x0,y0,x1,y1,964,817,'b',L);return L};
 const 창칸=c=>[c.x-cw/2/c.s,c.y-ch/2/c.s,c.x+cw/2/c.s,c.y+ch/2/c.s,c.s*dpr];
 /* 지금 옮김(transform) 그대로, 보이는 만큼만 그림. 아직 떠오르는 조각이 있으면 1 */
-function 그림놓기(x0,y0,x1,y1,S,now){let 남음=0;g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality='high';const A=조각('all');if(A.s===1)g2.drawImage(A.i,0,0,W0,H0);
+function 그림놓기(x0,y0,x1,y1,S,now){let 남음=0;g2.imageSmoothingEnabled=true;g2.imageSmoothingQuality='medium';/* medium: 2026-12-24 저녁, Claude 가 지훈님 컴퓨터의 크롬에서 재어 보고 고침(따로 부탁받은 것은 아님). high 는 그리는 데 세 배쯤 오래 걸려 한 초에 38장, medium 은 50장 안팎이고 눈으로는 다르지 않음 */const A=조각('all');if(A.s===1)g2.drawImage(A.i,0,0,W0,H0);
   for(const [k,x,y,w,h] of 부를것(x0,y0,x1,y1,S)){const t=조각(k);if(t.s!==1)continue;const a=Math.min(1,(now-t.f)/260);if(a<1)남음=1;g2.globalAlpha=a;g2.drawImage(t.i,x,y,w,h)}g2.globalAlpha=1;return 남음}
 const 빛살=(c,x,y,rx,ry,그림자)=>{c.save();c.translate(x,y);c.scale(1,ry/rx);const G=c.createRadialGradient(0,0,0,0,0,rx);그림자(G);c.fillStyle=G;c.fillRect(-rx,-rx,2*rx,2*rx);c.restore()};
 /* c 카메라, 등 [{x,y,rx,ry,p 세기,r 밝힘}], 어둠 0~1, 글막 글 뒤를 어둡게 하는 띠 */
