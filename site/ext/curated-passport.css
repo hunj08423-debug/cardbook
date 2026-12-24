@@ -876,6 +876,45 @@ body.has-course-stepper {
   max-width: min(46vw, 280px);
 }
 
+/* 2026-12-24 총괄 확인 · 깊이 읽기의 막대는 '이야기 펼치기'·영화·'사진 크게 보기' 창(z-index 50)보다 아래에 */
+.course-stepper.is-deep {
+  z-index: 40;
+}
+/* 2026-12-24 총괄 확인 · 360px에서 긴 코스 이름의 '(1/5)'가 2px 잘려서 윗줄 사이를 조금 좁혀요 */
+.course-stepper.is-deep .cs-kicker {
+  gap: 5px;
+}
+/* 2026-12-24 총괄 확인 · 좁은 휴대폰에서 두 단추가 두 줄로 갈라지지 않게(다음 이야기 제목은 말줄임) */
+.course-stepper.is-deep .cs-acts {
+  flex-wrap: nowrap;
+}
+.course-stepper.is-deep .cs-btn:not(.primary) {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.course-stepper.is-deep .cs-btn.primary {
+  flex: 1 1 0;
+}
+.course-stepper.is-deep .cs-btn span.trunc {
+  min-width: 0;
+}
+/* 2026-12-24 총괄 확인 · 맨 끝까지 내렸을 때 마지막 줄이 막대에 가리지 않게(위 116px로는 모자라요) */
+body.has-course-stepper:has(> .course-stepper.is-deep) {
+  padding-bottom: calc(154px + env(safe-area-inset-bottom, 0px)) !important;
+}
+/* 2026-12-24 총괄 확인 · 낮은 화면에서는 설명 글을 접어 막대를 낮게 */
+@media (max-height: 600px) {
+  .course-stepper.is-deep .cs-why {
+    display: none;
+  }
+  body.has-course-stepper:has(> .course-stepper.is-deep) {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .course-stepper.is-deep .cs-top {
+    margin-bottom: 8px;
+  }
+}
+
 .pas-quote-bar {
   display: flex;
   flex-wrap: wrap;

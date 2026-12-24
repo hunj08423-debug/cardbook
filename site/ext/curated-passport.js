@@ -10,8 +10,9 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 
-  const IS_DEEP = !!(window.DATA && window.DATA.id && document.querySelector('.top')) || /\/deep\/[^/]+\.html$/i.test(location.pathname);
+  const IS_DEEP = !!(window.DATA && window.DATA.id && document.querySelector('.top')) || /\/deep\/(?!index(?:\.html)?$)[^/]+$/i.test(location.pathname); // 2026-12-24 지훈 님 요청 · 산책 막대가 다시 뜨게. 실제 주소에는 .html이 없어서 /deep/카드 와 /deep/카드.html 을 모두 깊이 읽기로 봐요(목록 /deep/ 은 아니에요)
   const IS_BEYOND = /\/beyond\.html$/i.test(location.pathname);
+  const DEEP_PASSPORT_TOPBTN = false; // 2026-12-24 총괄 확인 · 주소 판별을 고치면 깊이 읽기 윗줄에 '순례 여권' 단추가 새로 생기고 휴대폰에서 두 줄이 돼서 꺼 둬요. 되살리려면 true
   const BASE = IS_DEEP ? '../' : '';
   const PASSPORT_KEY = 'pilgrim-passport-v1';
   const ACTIVE_COURSE_SS = 'pilgrim-active-course-v1';
@@ -190,6 +191,16 @@
       const kb = document.getElementById('kid');
       if (kb && !document.body.classList.contains('kid')) kb.click();
       else if (!kb) document.body.classList.add('kid');
+      // 2026-12-24 총괄 확인 · 주소 끝 ?kid=1로 들어온 사람은 '← 카드 책으로'를 눌러도 아이판이 이어지게 카드 책 설정(book-v1.kid)도 켜요(지금 실제 사이트와 같게). kid=1 없이 아이용 코스가 저절로 켜는 때는 저장하지 않아요
+      if (urlKidPending) {
+        try {
+          const raw = JSON.parse(localStorage.getItem('book-v1') || '{}') || {};
+          if (!raw.kid) {
+            raw.kid = true;
+            localStorage.setItem('book-v1', JSON.stringify(raw));
+          }
+        } catch (e) {}
+      }
       urlKidPending = false; // 2026-12-12 지훈 님 요청 — 한 번 켰으면 다시 켜지 않아요(위 consumeKidFromUrl 설명)
       return;
     }
@@ -648,7 +659,7 @@
 
     const bar = existing || document.createElement('aside');
     bar.id = 'courseStepperBar';
-    bar.className = 'course-stepper';
+    bar.className = IS_DEEP ? 'course-stepper is-deep' : 'course-stepper'; // 2026-12-24 총괄 확인 · 깊이 읽기 막대만 CSS에서 따로 맞추려고 이름을 붙여요
     bar.setAttribute('aria-label', '산책 코스 이어 걷기');
 
     const filmEl = document.getElementById('film');
@@ -703,6 +714,16 @@
         a.addEventListener('click', ev => {
           // 2026-12-12 지훈 님 요청 — 누르는 순간의 '아이와 함께' 상태로 주소를 다시 만들어요(코스 중에 끄면 다음 이야기도 꺼진 채로 가요)
           a.setAttribute('href', buildStepHref(course, targetStep));
+          // 2026-12-24 총괄 확인 · 깊이 읽기에서 '아이와 함께'를 끄고 기본 카드 단계(카드 책)로 갈 때, 카드 책 설정이 켜져 있으면 다시 아이판이 돼서 함께 꺼요
+          if (IS_DEEP && !targetStep.hasDeep && !isKidActive()) {
+            try {
+              const raw = JSON.parse(localStorage.getItem('book-v1') || '{}') || {};
+              if (raw.kid) {
+                raw.kid = false;
+                localStorage.setItem('book-v1', JSON.stringify(raw));
+              }
+            } catch (e) {}
+          }
           navigateCourseStepInPlaceIfMain(ev, course, targetStep);
         });
       }
@@ -1085,7 +1106,7 @@
     const summary = computeChapterSummary(data);
 
     if (IS_DEEP) {
-      const topWrap = document.querySelector('.top .wrap');
+      const topWrap = DEEP_PASSPORT_TOPBTN && document.querySelector('.top .wrap'); // 2026-12-24 총괄 확인 · 위 DEEP_PASSPORT_TOPBTN 설명
       const kidBtn = document.getElementById('kid');
       if (topWrap && kidBtn && !document.getElementById('pasTopBtn')) {
         const b = document.createElement('button');
@@ -1499,6 +1520,9 @@
       if (stampBtn) {
         stampBtn.addEventListener('click', () => setTimeout(refreshPassportButtons, 80));
       }
+    }
+    // 2026-12-24 총괄 확인 · 깊이 읽기는 window.DATA가 안 읽혀서(const DATA) 위 조건 안에 있으면 돌지 않았어요. 영화를 열면 막대를 숨기고 닫으면 되살려요
+    if (IS_DEEP) {
       const filmEl = document.getElementById('film');
       if (filmEl && window.MutationObserver) {
         new MutationObserver(() => {
