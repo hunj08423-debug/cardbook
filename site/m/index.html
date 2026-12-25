@@ -196,10 +196,16 @@ const ITEMS = [
   {id: 'rehovbees', g: 'arch', t: '텔 레호브의 진흙 벌통', line: '‘젖과 꿀이 흐르는 땅’의 꿀은 벌꿀이었을까요?', dur: 70.5, how: 'AI 상상도 영상 · 실제 사진 · 벽화 모사 · 소리', th: 'media/thumbs/rehovbees.webp'},
   {id: 'vanillawine', g: 'arch', t: '예루살렘 창고의 바닐라 포도주', line: '2,600년 전 항아리에서 어떻게 바닐라 향을 찾았을까요?', dur: 66, how: 'AI 상상도 영상 · 실제 사진 · 소리', th: 'media/thumbs/vanillawine.webp'},
   {id: 'carobcarat', g: 'arch', t: '쥐엄 열매와 캐럿', line: '돼지가 먹던 쥐엄 열매가 어떻게 보석의 단위가 되었을까요?', dur: 65, how: 'AI 상상도 영상 · 실제 사진 · 소리', th: 'media/thumbs/carobcarat.webp'},
+  {id: 'stonevessels', g: 'arch', t: '가나의 돌항아리', line: '가나의 혼인 잔치에는 왜 돌로 만든 항아리가 놓였을까요?', dur: 68, how: 'AI 상상도 영상 · 실제 사진 · 소리', th: 'media/thumbs/stonevessels.webp'}, // 2026-12-25 Claude · 지훈님 요청(12-23): 39편 가나의 돌항아리 목록에 넣음
   {id: 'timnacopper', g: 'arch', t: '팀나 계곡의 구리', line: '3천 년 전 사막에서 어떻게 돌을 녹여 구리를 얻었을까요?', dur: 67, how: 'AI 상상도 영상 · 실제 사진 · 소리', th: 'media/thumbs/timnacopper.webp'},
   {id: 'crucifixionnail', g: 'arch', t: '여호하난의 발뒤꿈치', line: '2천 년 전 뼈에 박힌 쇠못 하나가 무엇을 알려 줄까요?', dur: 67, how: '실제 사진 · 박물관 모형', th: 'media/thumbs/crucifixionnail.webp'},
+  {id: 'templescroll', g: 'arch', t: '하얀 성전 두루마리', line: '가장 긴 사해 두루마리는 왜 유난히 밝은 빛깔일까요?', dur: 69, how: 'AI 상상도 영상 · 실제 사진 · 소리', th: 'media/thumbs/templescroll.webp'}, // 2026-12-25 Claude · 지훈님 요청(12-23): 42편 하얀 성전 두루마리 목록에 넣음
   {id: 'copperscroll', g: 'arch', t: '쿰란의 구리 두루마리', line: '녹슨 구리판에 새긴 보물 목록은 어떻게 읽게 되었을까요?', dur: 70.5, how: '실제 사진 · 광물 표본', th: 'media/thumbs/copperscroll.webp'},
   {id: 'palimpsest', g: 'arch', t: '지우고 덮어쓴 성경', line: '긁어 지운 양피지에서 어떻게 옛 성경을 다시 읽을까요?', dur: 71, how: 'AI 상상도 영상 · 실제 사진 · 재현품 · 소리', th: 'media/thumbs/palimpsest.webp'},
+  {id: 'gutenbergalloy', g: 'arch', t: '구텐베르크 42행 성경', line: '구텐베르크는 무엇으로 성경 한 권을 통째로 찍었을까요?', dur: 80, how: 'AI 상상도 영상 · 실제 사진 · 소리', th: 'media/thumbs/gutenbergalloy.webp'}, // 2026-12-25 Claude · 지훈님 요청(12-23): 45편 구텐베르크 42행 성경 목록에 넣음
+  {id: 'rubyglass', g: 'arch', t: '루비빛 유리창', line: '중세 성당 유리창의 깊은 빨강, 그 빛깔은 어디서 왔을까요?', dur: 77, how: 'AI 상상도 영상 · 실제 사진 · 소리', th: 'media/thumbs/rubyglass.webp'}, // 2026-12-25 Claude · 지훈님 요청(12-23): 46편 루비빛 유리창 목록에 넣음
+  {id: 'acousticpots', g: 'arch', t: '성당 벽 속 항아리', line: '중세 성당 벽에 빈 항아리를 묻은 까닭은 무엇일까요?', dur: 71, how: 'AI 상상도 영상 · 실제 사진 · 옛 도판 · 소리', th: 'media/thumbs/acousticpots.webp'}, // 2026-12-25 Claude · 지훈님 요청(12-23): 47편 성당 벽 속 항아리 목록에 넣음
+  {id: 'hagiasophiamortar', g: 'arch', t: '성 소피아 돔', line: '지진이 잦은 땅에서 1,500년 가까이 선 돔, 무엇이 버티게 했을까요?', dur: 73, how: 'AI 상상도 영상 · 실제 사진 · 옛 도면 · 소리', th: 'media/thumbs/hagiasophiamortar.webp'}, // 2026-12-25 Claude · 지훈님 요청(12-23): 48편 성 소피아 돔 목록에 넣음
   {id: 'mamre', g: 'journey', t: '마므레 상수리나무 그늘', line: '낯선 길손 셋을 맞으며, 말은 낮추고 대접은 크게.', dur: 53, how: '그림', th: 'media/thumbs/mamre.webp'},
   {id: 'sinai', g: 'journey', t: '시나이 광야의 밤', line: '이스라엘 백성이 셋째 날을 기다리던, 시내 산 앞 광야의 밤.', dur: 63, how: 'AI 상상도 영상 · 전시 그림 · 실제 사진', ai: true, th: 'media/thumbs/sinai.webp'}
 ];
