@@ -16,7 +16,8 @@
      2026-12-25 새벽, 지훈님 01시 59분 “다음 이야기도 만들도록 하죠” → 아홉 번째 큰 이야기 ‘야곱과 긴 밤’을 켬. 그림은 사다리 꿈을 그린 1400–1410년쯤의 『세계 연대기』(게티 미술관). 밤빛은 화면에서 입힌 것.
      2026-12-25 아침, 지훈님 01시 59분 “다음 이야기도 만들도록 하죠” → 열 번째 큰 이야기 ‘욥과 걸어 둔 악기’를 켬. 그림은 윌리엄 블레이크 『욥기 삽화』 1번 판화(1825). 등불빛은 화면에서 입힌 것.
      2026-12-25, 지훈님 01시 59분 “다음 이야기도 만들도록 하죠” → 열한 번째 큰 이야기 ‘노아와 열린 창’을 켬. 그림은 1531년에 만든 홍수의 색유리창(메트로폴리탄 17.40.2)의 위쪽. 둘레의 어둠과 번지는 빛은 화면에서 입힌 것.
-     2026-12-25, 지훈님 01시 59분 “다음 이야기도 만들도록 하죠” → 열두 번째 큰 이야기 ‘아브라함과 셀 수 없는 별’을 켬. 곁 이야기 ‘우물가의 리브가’는 큰 이야기 아래의 작은 단추로 옮김. 그림은 『빈 창세기』 8쪽의 아브람(그림 속 하늘 조각과 손은 쓰지 않음)이고, 별은 예일 밝은 별 목록의 자리대로 헤브론에서 북쪽을 본 밤하늘을 화면에서 그린 것. -->
+     2026-12-25, 지훈님 01시 59분 “다음 이야기도 만들도록 하죠” → 열두 번째 큰 이야기 ‘아브라함과 셀 수 없는 별’을 켬. 곁 이야기 ‘우물가의 리브가’는 큰 이야기 아래의 작은 단추로 옮김. 그림은 『빈 창세기』 8쪽의 아브람(그림 속 하늘 조각과 손은 쓰지 않음)이고, 별은 예일 밝은 별 목록의 자리대로 헤브론에서 북쪽을 본 밤하늘을 화면에서 그린 것.
+     2026-12-25, 지훈님 01시 59분 “다음 이야기도 만들도록 하죠” → 열세 번째 큰 이야기 ‘삼손과 손을 붙든 소년’을 켬. 그림은 1140–1150년쯤 독일에서 만든 붉은 놀이말(메트로폴리탄 미술관). -->
 <style>
 @property --g{syntax:'<color>';inherits:true;initial-value:#0e3a4d}
 :root{color-scheme:dark;--ink:#f4f1ea;--dim:#a9a59c;--fire:#ffab6e}
@@ -53,6 +54,8 @@ nav p{margin:14px 0 0;font-size:15px;color:var(--dim)}
 .ob[data-k="노아"]{width:112%;margin:0 0 0 -6%;filter:none}
 .ob[data-k="아브라함"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:0 43%;-webkit-mask:linear-gradient(#0000,#000 9%,#000 78%,#0000);mask:linear-gradient(#0000,#000 9%,#000 78%,#0000)}/* 휴대폰에서는 하늘을 덜 보이고 아브람을 크게 */
 .gs{display:block;width:max-content;margin:2px 0 0;padding:10px 0}
+/* 12-25 저녁, 총괄 창: 아브라함의 작은 단추 한 줄 때문에 작은 휴대폰에서 모든 이야기의 그림이 60픽셀쯤 작아지던 것을 고침. 그 한 줄만 그림의 흐려지는 아래쪽에 겹쳐 놓음 */
+.tx[data-k="아브라함"]{margin-top:-4px}@media(max-width:400px){.tx[data-k="아브라함"] h1{font-size:30px}}/* 좁은 휴대폰에서는 제목을 한 줄로 */
 nav{padding:0 0 14px;background:none}nav ol{margin:0;padding:44px 20px 0}nav li{flex:0 0 78px}nav p{padding:0 20px;margin-top:4px}}
 @media(max-width:380px){header b{font-size:17px;white-space:nowrap}header button,header a{padding:9px 11px}}
 @media(min-width:761px){.ob[data-k="아브라함"]{right:0;top:3%;width:62%;height:84%;filter:none}.ob[data-k="노아"]{right:0;top:7%;width:64%;height:74%;filter:none}.ob[data-k="욥"]{right:0;top:8%;width:62%;height:70%;filter:none}.ob[data-k="야곱"]{right:0;top:7%;width:64%;height:70%;filter:none}.ob[data-k="요셉"]{top:10%;height:66%}.ob[data-k="압살롬"]{top:8%;height:70%}.ob[data-k="모세"]{right:1.5%;width:62%;top:9%;height:66%}.ob[data-k="시내산"]{right:2%;width:64%;top:8%;height:72%;filter:none}.ob[data-k="무너진 예루살렘"]{right:0;top:7%;width:64%;height:70%;filter:none}}
@@ -61,7 +64,8 @@ nav{padding:0 0 14px;background:none}nav ol{margin:0;padding:44px 20px 0}nav li{
 </head><body>
 <section id="st"><header><b>별과 모닥불 사이</b><span class="hb"><button type="button" id="mb"><s>이야기 </s>지도</button><button type="button" id="fb"><s>성경에서 </s>찾기</button><a href="room/">자료실</a></span></header>
 <img class="ob" data-k="다윗" src="img/david.webp" alt="다윗과 골리앗의 싸움을 새긴 비잔틴 은접시"><img class="ob" data-k="요나" src="img/jonah.webp" alt="바다 괴물의 입에서 나오는 요나 대리석 조각"><img class="ob" data-k="에스더" src="img/esther.webp" alt="나무 막대에 감긴 에스더 두루마리의 끝. 악사와 배가 그려져 있어요" loading="lazy">
-<img class="ob" data-k="아브라함" src="img/abraham.webp" alt="별이 가득한 밤하늘 아래, 흰옷을 입고 흰 수염이 난 아브람이 고개를 들어 위를 봐요">
+<img class="ob" data-k="삼손" src="img/samson.webp" alt="붉게 물들인 둥근 놀이말. 눈을 부릅뜬 삼손이 나귀 턱뼈를 들고 서 있고, 둘레에 사람들이 넘어지고 있어요">
+<img class="ob" data-k="아브라함" src="img/abraham.webp" alt="별이 가득한 밤하늘 아래, 흰옷을 입고 흰 수염이 난 아브람이 고개를 들어 위를 봐요" loading="lazy">
 <img class="ob" data-k="노아" src="img/noah.webp" alt="쏟아지는 비 속에 돛을 단 방주가 그려진 둥근 색유리창. 지붕의 작은 창에서 흰 비둘기가 날개를 펴요" loading="lazy">
 <img class="ob" data-k="욥" src="img/job.webp" alt="나무에 걸린 악기들. 그 아래에 욥과 아내가 책을 펴고 앉아 있고, 자녀들이 둘러 있어요" loading="lazy">
 <img class="ob" data-k="야곱" src="img/jacob.webp" alt="밤빛 속에 머리를 괴고 잠든 야곱. 곁의 사다리로 천사들이 오르내려요" loading="lazy">
@@ -74,6 +78,7 @@ nav{padding:0 0 14px;background:none}nav ol{margin:0;padding:44px 20px 0}nav li{
 <div class="tx" data-k="요나"><small>요나 1–4장</small><h1>요나와 <br>큰 물고기</h1><p>가라는 데로 안 가고, 배를 타고 달아나요.</p><a class="go" href="jonah/">읽기 시작하기</a></div>
 <div class="tx" data-k="에스더"><small>에스더 1–10장</small><h1>에스더와 <br>잠 못 든 왕</h1><p>부르지 않았는데 왕 앞에 나가면 죽어요.</p><a class="go" href="esther/">읽기 시작하기</a></div>
 <div class="tx" data-k="모세"><small>출애굽기 1–15장</small><h1>모세와 <br>갈라진 바다</h1><p>모세가 뻗은 지팡이가 옆 장까지 넘어가요.</p><a class="go" href="moses/">읽기 시작하기</a></div>
+<div class="tx" data-k="삼손"><small>사사기 13–16장</small><h1>삼손과 <br>손을&nbsp;붙든&nbsp;소년</h1><p>맨손으로 사자를 찢은 사람이, 끝에는 한 소년에게 손을 붙들려요.</p><a class="go" href="samson/">읽기 시작하기</a></div>
 <div class="tx" data-k="아브라함"><small>창세기 12–25장</small><h1>아브라함과 <br>셀&nbsp;수&nbsp;없는&nbsp;별</h1><p>온 땅을 약속받은 사람이 밭 하나를 사요.</p><a class="go" href="abraham/">읽기 시작하기</a><a class="gs" href="rebecca/">곁 이야기, 우물가의 리브가</a></div>
 <div class="tx" data-k="노아"><small>창세기 6–9장</small><h1>노아와 <br>열린 창</h1><p>문은 하나님이 닫으셨고, 창은 노아가 열었어요.</p><a class="go" href="noah/">읽기 시작하기</a></div>
 <div class="tx" data-k="욥"><small>욥기 1–42장</small><h1>욥과 <br>걸어 둔 악기</h1><p>하루에 재산과 자녀를 잃은 사람에게, 친구들의 말이 쌓여 가요.</p><a class="go" href="job/">읽기 시작하기</a></div>
@@ -107,7 +112,7 @@ dialog h2{margin:0 0 4px;font-size:26px}dialog small{color:var(--dim);font-size:
 <dialog id="fd" aria-labelledby="ft"><h2 id="ft">성경에서 찾기</h2><div class="sl"><select id="fk" aria-label="책"></select><select id="fc" aria-label="장"></select></div><div id="fo" aria-live="polite"></div></dialog>
 <script src="map.js"></script><script src="room/count.js"></script>
 <script>
-{const G=i=>document.getElementById(i),$=s=>[...document.querySelectorAll(s)],빛={다윗:'#5e4a2d',요나:'#0e4257',에스더:'#571f3f','무너진 예루살렘':'#4d2c13',요셉:'#1d4a3c',압살롬:'#1c3568',모세:'#11434f',시내산:'#262a5c',야곱:'#1d2b66',욥:'#4d3516',노아:'#20343a',아브라함:'#182452'},제목={다윗:'다윗과 골리앗',요나:'요나와 큰 물고기',에스더:'에스더와 잠 못 든 왕','무너진 예루살렘':'예레미야와 불타는 성',요셉:'요셉과 빼앗긴 옷',압살롬:'다윗과 압살롬',모세:'모세와 갈라진 바다',시내산:'시내산과 깨진 돌판',야곱:'야곱과 긴 밤',욥:'욥과 걸어 둔 악기',노아:'노아와 열린 창',아브라함:'아브라함과 셀 수 없는 별'},주소=Object.fromEntries($('.tx').map(e=>[e.dataset.n||e.dataset.k,e.querySelector('.go').href])),곁=b=>b[7].some(x=>주소[x[0]]),L=G('L'),
+{const G=i=>document.getElementById(i),$=s=>[...document.querySelectorAll(s)],빛={다윗:'#5e4a2d',요나:'#0e4257',에스더:'#571f3f','무너진 예루살렘':'#4d2c13',요셉:'#1d4a3c',압살롬:'#1c3568',모세:'#11434f',시내산:'#262a5c',야곱:'#1d2b66',욥:'#4d3516',노아:'#20343a',아브라함:'#182452',삼손:'#4a1a14'},제목={다윗:'다윗과 골리앗',요나:'요나와 큰 물고기',에스더:'에스더와 잠 못 든 왕','무너진 예루살렘':'예레미야와 불타는 성',요셉:'요셉과 빼앗긴 옷',압살롬:'다윗과 압살롬',모세:'모세와 갈라진 바다',시내산:'시내산과 깨진 돌판',야곱:'야곱과 긴 밤',욥:'욥과 걸어 둔 악기',노아:'노아와 열린 창',아브라함:'아브라함과 셀 수 없는 별',삼손:'삼손과 손을 붙든 소년'},주소=Object.fromEntries($('.tx').map(e=>[e.dataset.n||e.dataset.k,e.querySelector('.go').href])),곁=b=>b[7].some(x=>주소[x[0]]),L=G('L'),
 책=[["GEN","창세기",50,"장"],["EXO","출애굽기",40,"장"],["LEV","레위기",27,"장"],["NUM","민수기",36,"장"],["DEU","신명기",34,"장"],["JOS","여호수아",24,"장"],["JDG","사사기",21,"장"],["RUT","룻기",4,"장"],["1SA","사무엘상",31,"장"],["2SA","사무엘하",24,"장"],["1KI","열왕기상",22,"장"],["2KI","열왕기하",25,"장"],["1CH","역대상",29,"장"],["2CH","역대하",36,"장"],["EZR","에스라",10,"장"],["NEH","느헤미야",13,"장"],["EST","에스더",10,"장"],["JOB","욥기",42,"장"],["PSA","시편",150,"편"],["PRO","잠언",31,"장"],["ECC","전도서",12,"장"],["SNG","아가",8,"장"],["ISA","이사야",66,"장"],["JER","예레미야",52,"장"],["LAM","예레미야애가",5,"장"],["EZK","에스겔",48,"장"],["DAN","다니엘",12,"장"],["HOS","호세아",14,"장"],["JOL","요엘",3,"장"],["AMO","아모스",9,"장"],["OBA","오바댜",1,"장"],["JON","요나",4,"장"],["MIC","미가",7,"장"],["NAM","나훔",3,"장"],["HAB","하박국",3,"장"],["ZEP","스바냐",3,"장"],["HAG","학개",2,"장"],["ZEC","스가랴",14,"장"],["MAL","말라기",4,"장"],["MAT","마태복음",28,"장"],["MRK","마가복음",16,"장"],["LUK","누가복음",24,"장"],["JHN","요한복음",21,"장"],["ACT","사도행전",28,"장"],["ROM","로마서",16,"장"],["1CO","고린도전서",16,"장"],["2CO","고린도후서",13,"장"],["GAL","갈라디아서",6,"장"],["EPH","에베소서",6,"장"],["PHP","빌립보서",4,"장"],["COL","골로새서",4,"장"],["1TH","데살로니가전서",5,"장"],["2TH","데살로니가후서",3,"장"],["1TI","디모데전서",6,"장"],["2TI","디모데후서",4,"장"],["TIT","디도서",3,"장"],["PHM","빌레몬서",1,"장"],["HEB","히브리서",13,"장"],["JAS","야고보서",5,"장"],["1PE","베드로전서",5,"장"],["2PE","베드로후서",3,"장"],["1JN","요한일서",5,"장"],["2JN","요한이서",1,"장"],["3JN","요한삼서",1,"장"],["JUD","유다서",1,"장"],["REV","요한계시록",22,"장"]],
 곳={EXO:{16:'시내산',20:'시내산',32:'시내산'},JOS:{3:'여호수아',4:'여호수아',6:'여호수아'},JDG:{14:'삼손',15:'삼손',16:'삼손'},RUT:{1:'룻',2:'룻',3:'룻',4:'룻'},'1SA':{17:'다윗'},JON:{1:'요나',2:'요나',3:'요나',4:'요나'}};
 for(let i=1;i<=10;i++)(곳.EST??={})[i]='에스더';곳.GEN={24:'우물가의 리브가',37:'요셉'};for(let i=39;i<=50;i++)곳.GEN[i]='요셉';곳.EXO={};for(let i=1;i<=40;i++)곳.EXO[i]=i<16?'모세':'시내산';곳['2SA']={};for(let i=13;i<=19;i++)곳['2SA'][i]='압살롬';곳['2KI']={24:'무너진 예루살렘',25:'무너진 예루살렘'};for(const c of [1,20,25,29,36,38,39,40])(곳.JER??={})[c]='무너진 예루살렘';for(const c of [1,2,3])(곳.LAM??={})[c]='무너진 예루살렘';
@@ -115,6 +120,7 @@ for(let i=25;i<=35;i++)(곳['GEN']??={})[i]='야곱';
 for(let i=1;i<=42;i++)(곳['JOB']??={})[i]='욥';
 for(let i=6;i<=9;i++)(곳['GEN']??={})[i]='노아';
 for(let i=12;i<=23;i++)(곳['GEN']??={})[i]='아브라함';
+for(let i=13;i<=16;i++)(곳['JDG']??={})[i]='삼손';
 // 첫 화면 아래의 별자리 줄
 L.innerHTML=별.map(b=>`<li><button type="button" data-n="${b[0]}" class="${b[4]===2?'li':곁(b)?'su':''}"><i></i>${b[0]}</button></li>`).join('');
 const Y=[-2,-15,4,-9,7,-4,-16,2,-11,5,-13,-3],길=(o,P)=>P.map((p,i)=>(i?'L':'M')+p.map(v=>v.toFixed(1))).join('');
@@ -135,5 +141,5 @@ const 유=(k,c)=>{const y=`${k.toLowerCase()}-${c.padStart(3,'0')}`,m=자료수[
 const 답=()=>{const k=G('fk').value,c=G('fc').value,b=책.find(x=>x[0]===k),n=곳[k]?.[c];G('fo').innerHTML=`<p>${n?주소[n]?`여기에는 ‘${제목[n]||n}’ 이야기가 있어요.`:`‘${n}’ 이야기를 만드는 중이에요.`:'아직 이야기가 없는 곳이에요. 본문은 읽을 수 있어요.'}</p><div class="bt">${n&&주소[n]?`<a class="go" href="${주소[n]}">읽기 시작하기</a>`:''}${유(k,c)}<a href="https://christculture.net/bible/#book/${k}/${c}" target="_blank" rel="noopener">${b[1]} ${c}${b[3]} 본문</a><button type="button" class="cl">닫기</button></div>`},장=()=>{const b=책.find(x=>x[0]===G('fk').value);G('fc').innerHTML=Array.from({length:b[2]},(_,i)=>`<option value="${i+1}">${i+1}${b[3]}</option>`).join('');답()};
 G('fk').onchange=장;G('fc').onchange=답;G('fk').value='1SA';장();G('fc').value='17';답();G('fb').onclick=()=>G('fd').showModal();
 $('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('.cl'))d.close()});
-켜기('아브라함',false);document.fonts.ready.then(()=>{선();지도();켜기(지금,false)});let 틱;addEventListener('resize',()=>{clearTimeout(틱);틱=setTimeout(()=>{선();지도()},120)});}
+켜기('삼손',false);document.fonts.ready.then(()=>{선();지도();켜기(지금,false)});let 틱;addEventListener('resize',()=>{clearTimeout(틱);틱=setTimeout(()=>{선();지도()},120)});}
 </script></body></html>
