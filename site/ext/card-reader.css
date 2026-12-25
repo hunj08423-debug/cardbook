@@ -34,6 +34,8 @@
 .rc-panel #story #stNext{background:#e8ae5f;color:#201409;border-color:transparent;justify-self:end;white-space:nowrap}
 .rc-panel #story button:hover:enabled{filter:brightness(1.1);border-color:#fff9}
 .rc-panel #story button:disabled{opacity:.32;cursor:default}
+/* 2026-12-25 지훈 님 요청(08:46) · 승인(08:57) · 산책 중에 다 읽으면 나오는 긴 다음 이야기 단추 */
+.rc-panel #story nav:has(.walk){grid-template-columns:auto minmax(0,1fr)}.rc-panel #story nav:has(.walk) .st-dots{display:none}.rc-panel #story #stNext.walk{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .rc-panel .rc-page{padding:24px var(--pad) 40px}
 .rc-panel .rc-page .crumbs{font:13px/1.55 var(--sans);color:var(--ink2)}
 .rc-panel .sh-t{margin:8px 0 2px;font:700 clamp(26px,6.4vw,32px)/1.32 var(--serif);letter-spacing:-.025em}

@@ -408,7 +408,9 @@ window.CardReader = (() => {
       dots.innerHTML = scenes.map((_,i)=>i===page?'<i class="on"></i>':'<i></i>').join('');
       dots.setAttribute('aria-label',`${scenes.length}장면 중 ${page+1}번째`);
       prev.disabled = page===0;
-      next.textContent = page<scenes.length-1 ? '다음' : stageOf(id) ? '처음으로' : '카드 책에 꽂기';
+      const wn = page===scenes.length-1 && stageOf(id) && window.CuratedPassport?.walkNext?.(); // 2026-12-25 지훈 님 요청(08:46) · 승인(08:57) · 산책 중에 다 읽은 카드면 다음 이야기로
+      next.textContent = page<scenes.length-1 ? '다음' : wn ? wn.label+' →' : stageOf(id) ? '처음으로' : '카드 책에 꽂기';
+      next.classList.toggle('walk',!!wn);
       align();
       wings?.show(page);
       scroll.scrollTop = 0;
@@ -452,6 +454,8 @@ window.CardReader = (() => {
     prev.onclick = () => { if (page>0) showScene(page-1); };
     next.onclick = () => {
       if (page < scenes.length-1) return showScene(page+1);
+      const wn = stageOf(id) && window.CuratedPassport?.walkNext?.();
+      if (wn) return wn.go();
       if (stageOf(id)) return showScene(0);
       unfold(false);
       scroll.scrollTop = Math.max(0,hero.offsetHeight-scroll.clientHeight*.22);

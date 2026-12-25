@@ -458,6 +458,11 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .gfx-s{margin:0;font:15px/1.7 var(--sans);color:rgba(244,236,221,.84);opacity:0}
 .gfx-s b{color:#F0D693;font-weight:600}
 .gfx-b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;opacity:0}
+.gfx-b .gfx-walk,.st-nav button.walk{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-nav button.walk{flex:0 1 auto;min-width:0}
+/* 2026-12-25 지훈 님 요청(08:46) · 승인(08:57) · 산책 중에 다 읽으면 단추가 다음 이야기로 바뀌어요. 긴 제목은 말줄임, 그때만 점을 숨겨요. 컴퓨터에서는 산책 중에만 사진을 조금 낮춰 글이 가리지 않게 */
+.st-nav:has(.walk) .st-dots{display:none}
+@media (min-width:761px){body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame,body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame img{max-height:clamp(200px,calc(100svh - 400px),62svh)}}
 .gfx-b .btn.ghost{color:#F4ECDD;box-shadow:inset 0 0 0 1px rgba(244,236,221,.4)}
 .gfx.on .gfx-t,.gfx.on .gfx-s,.gfx.on .gfx-b{animation:fadeUp .5s ease 1.15s both}
 @keyframes gfxIn{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
@@ -686,8 +691,8 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
    이야기를 읽는 동안에만 사진을 낮추고, 사진 설명은 두 줄까지만 보이고, 글자 둘레의 빈 곳을 줄인다. 컴퓨터 화면은 그대로다. */
 @media (max-width:760px){
 .sh-panel:has(#story:not([hidden])) .sh-frame,.sh-panel:has(#story:not([hidden])) .sh-frame img{max-height:clamp(136px,calc(100svh - 366px),62svh)}
-/* 코스를 따라 걸을 때는 아래에 이어 걷기 막대가 떠 있어서, 그 높이(--cs-h)와 둘레 23px만큼 사진을 더 낮춘다 */
-body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame,body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame img{max-height:clamp(136px,calc(100svh - 389px - var(--cs-h,130px)),62svh)}
+/* 코스를 따라 걸을 때는 아래에 이어 걷기 막대가 떠 있어서, 그 높이(--cs-h)만큼 사진을 더 낮춘다 */
+body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame,body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame img{max-height:clamp(136px,calc(100svh - 366px - var(--cs-h,46px)),62svh)}
 .sh-panel:has(#story:not([hidden])) .sh-cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:7px 14px 0;margin-bottom:8px}
 .sh-panel:has(#story:not([hidden])) .sh-zoom{right:8px;bottom:8px;padding:6px 10px;font-size:12px}
 .sh-panel .story{padding-top:14px}
@@ -727,7 +732,7 @@ body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame,body.has-c
 <div class="sheet" id="sheet" hidden><div class="sh-panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1"></div></div>
 <div class="gfx" id="gfx" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ext/card-reader.js?v=4"></script>
+<script src="ext/card-reader.js?v=5"></script>
 
 <script>
 'use strict';
@@ -1469,12 +1474,15 @@ function drawCard(c, chd){
     if (panel.scrollTop > 0) panel.scrollTo({top: 0, behavior: 'smooth'}); // 2026-12-13 · 홍지훈 요청 · 이야기 보기 가독성 1단계: 장면이 바뀌면 사진(확대 장면)부터 보이게
     $('#stDots').innerHTML = sc.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
     $('#stPrev').disabled = i === 0;
-    $('#stNext').textContent = i < sc.length - 1 ? '다음' : (stageOf(c.id) ? '처음으로' : '카드 책에 꽂기');
+    const wn = stageOf(c.id) && window.CuratedPassport?.walkNext?.();
+    $('#stNext').textContent = i < sc.length - 1 ? '다음' : wn ? wn.label + ' →' : (stageOf(c.id) ? '처음으로' : '카드 책에 꽂기'); // 2026-12-25 지훈 님 요청(08:46) · 승인(08:57) · 산책 중에 다 읽은 카드면 다음 이야기로
+    $('#stNext').classList.toggle('walk', !!(wn && i === sc.length - 1));
   };
   $('#stGo').onclick = () => { if (!sc.length) return; box.hidden = false; i = 0; draw(); panel.scrollTo({top: 0, behavior: 'smooth'}); };
   $('#stPrev').onclick = () => { if (i > 0) { i--; draw(); } };
   $('#stNext').onclick = () => {
     if (i < sc.length - 1) { i++; draw(); return; }
+    const wn = stageOf(c.id) && window.CuratedPassport?.walkNext?.(); if (wn) { wn.go(); return; }
     if (collect(c.id)) { $('#gotNote').innerHTML = gotLine(c.id); $('#stGo').textContent = '이야기 다시 보기'; }
     i = 0; box.hidden = true; im.style.setProperty('--fz', 1); im.style.transformOrigin = '50% 50%';
   };
@@ -1533,15 +1541,15 @@ function refreshHome(){
 }
 function gotMoment(id){
   const c = IX.cards[id], s = IX.sets[c.set], ch = chOf(c.ch), el = $('#gfx');
-  const done = s.cards.every(x => stageOf(x));
+  const done = s.cards.every(x => stageOf(x)), wn = window.CuratedPassport?.walkNext?.(); // 2026-12-25 지훈 님 요청(08:46) · 승인(08:57) · 산책 중이면 여기서 다음 이야기로
   el.innerHTML = `<div class="gfx-in" role="dialog" aria-modal="true" aria-labelledby="gfxT">
     <div class="gfx-card">${mini(id, 'mid').replace('class="kc ', 'class="kc gfx-k ')}<i class="corners" aria-hidden="true"></i></div>
     <p class="gfx-t" id="gfxT">카드 책에 꽂았어요</p>
     <p class="gfx-s">‘${esc(c.t)}’${fin(c.t) ? '이' : '가'} 양피지 카드가 되어 ${ch.no}장 ‘${esc(ch.t)}’ 자리에 들어갔어요.${done ? `<br><b>‘${esc(s.t)}’ ${NUMW[s.cards.length] || s.cards.length} 장을 모두 모았어요.</b>` : ''}</p>
-    <div class="gfx-b"><a class="btn gold" href="#album" id="gfxGo">카드 책에서 보기</a><button class="btn ghost" type="button" id="gfxX">계속 읽기</button></div>
+    <div class="gfx-b">${wn ? `<button class="btn gold gfx-walk" type="button" id="gfxGo">${esc(wn.label)} →</button>` : '<a class="btn gold" href="#album" id="gfxGo">카드 책에서 보기</a>'}<button class="btn ghost" type="button" id="gfxX">계속 읽기</button></div>
   </div>`;
   el.hidden = false; void el.offsetWidth; el.classList.add('on');
-  $('#gfxX').onclick = closeMoment; $('#gfxGo').onclick = () => closeMoment();
+  $('#gfxX').onclick = closeMoment; $('#gfxGo').onclick = () => { closeMoment(); if (wn) wn.go(); };
   el.onclick = e => { if (e.target === el) closeMoment(); };
   setTimeout(() => { const b = $('#gfxGo'); if (b) b.focus({preventScroll: true}); }, 60);
 }
@@ -1610,15 +1618,15 @@ window.addEventListener('hashchange', route);
 </script>
 <link rel="stylesheet" href="ext/beyond-mods.css?v=7">
 <link rel="stylesheet" href="ext/explore-hub.css?v=18">
-<link rel="stylesheet" href="ext/curated-passport.css?v=8">
+<link rel="stylesheet" href="ext/curated-passport.css?v=9">
 <link rel="stylesheet" href="ext/exhibit-home.css?v=8">
 <link rel="stylesheet" href="ext/unified-wing.css?v=1">
 <script defer src="ext/beyond-mods.js?v=8"></script>
 <!-- 2026-12-19 지훈 님 요청 · 실물 사진과 쉼관 읽기 적용 -->
-<link rel="stylesheet" href="ext/card-reader.css?v=2">
+<link rel="stylesheet" href="ext/card-reader.css?v=3">
 <script defer src="ext/explore-hub.js?v=20261222.1"></script>
 <!-- 2026-12-12 지훈 님 요청 — '아이와 함께'가 꺼지지 않던 문제를 고친 파일을 브라우저가 바로 새로 받도록 v=10 → v=11 -->
-<script defer src="ext/curated-passport.js?v=11"></script>
+<script defer src="ext/curated-passport.js?v=12"></script>
 <script defer src="ext/exhibit-home.js?v=10"></script>
 <script defer src="ext/unified-wing.js?v=6"></script>
 

@@ -627,6 +627,7 @@
     history.replaceState(null, '', `${location.pathname}${q ? '?' + q : ''}${location.hash || ''}`);
     const bar = document.getElementById('courseStepperBar');
     if (bar) bar.remove();
+    document.getElementById('csEnd')?.remove(); walk = null;
     document.body.classList.remove('has-course-stepper');
   }
 
@@ -645,7 +646,26 @@
   }
 
   /* 2026-12-24 지훈 님 요청 · 아이판에서 막대의 설명이 어른 말투였어요. '아이와 함께'가 켜져 있으면 kwhy를 보여 주고, 막대가 떠 있는 동안 켜고 끄면 설명 글만 바로 바꿔요 */
-  let barStep = null;
+  let barStep = null, walk = null;
+  /* 2026-12-25 지훈 님 요청(08:46) · 승인(08:57) · 깊이 읽기는 긴 글이라, 글이 끝나고 '근거 보기'가 시작되기 전에 다음 이야기 단추를 하나 둬요 */
+  function placeDeepEnd() {
+    if (!IS_DEEP) return;
+    const src = document.querySelector('main .srcbox');
+    let end = document.getElementById('csEnd');
+    if (!src) return;
+    if (!end) { end = document.createElement('div'); end.id = 'csEnd'; end.className = 'cs-end col'; src.before(end); }
+    const wn = walkNext(true);
+    end.innerHTML = `<button type="button">${esc(wn.label)} →</button>`;
+    end.firstChild.onclick = wn.go;
+  }
+  /* 카드 화면이 다 읽은 뒤의 주황 단추를 그릴 때 물어봐요. 산책 중이 아니면 null · 2026-12-25 지훈 님 요청(08:46) · 승인(08:57) */
+  function walkNext(mounting) {
+    const bar = document.getElementById('courseStepperBar');
+    if ((!bar && !mounting) || !walk) return null;
+    const n = walk.nextStep;
+    return n ? { label: `다음 이야기 · ${n.title}`, go: () => document.querySelector(`#courseStepperBar [data-cs-step="${n.step}"]`).click() }
+             : { label: '산책 마침 · 여권 인장 확인', go: () => walk.finish() };
+  }
   function stepperWhy() {
     return (isKidActive() && barStep.kwhy) || barStep.why;
   }
@@ -692,26 +712,40 @@
     else bar.hidden = false;
 
     barStep = stepObj; // 2026-12-24 지훈 님 요청 · 아이판 설명(위 syncStepperWhy)
+    /* 2026-12-25 지훈 님 요청(08:46) · 승인(08:57)
+       이야기의 '이전·다음'과 산책의 '이전·다음'이 한 화면에 두 벌이라 헷갈리고, 막대가 본문을 가렸어요.
+       읽는 동안은 한 줄만 두고, 누르면 소개와 이야기 목록이 위로 펼쳐져요. 다음 이야기로 가는 큰 단추는 다 읽은 뒤에만 나와요(walkNext). */
+    walk = { course, nextStep };
     bar.innerHTML = `
-      <div class="cs-top">
-        <div class="cs-kicker">
-          ${penEmblemSVG(course.emblem)}
-          <b>산책 ${esc(course.roman || course.no)} · ${esc(course.shortTitle)} (${stepNo}/${course.steps.length})</b>
-          <span class="cs-dots" aria-hidden="true">
-            ${course.steps.map(s => `<i class="${s.step === stepNo ? 'cur' : (gotCards[s.id] ? 'done' : '')}"></i>`).join('')}
-          </span>
+      <div class="cs-panel" id="csPanel" hidden>
+        <p class="cs-why">${esc(stepperWhy())}</p>
+        <ol class="cs-list">
+          ${course.steps.map(s => {
+            const cur = s.step === stepNo, nx = nextStep && s.step === nextStep.step;
+            const cls = cur ? 'cur' : (gotCards[s.id] ? 'done' : '');
+            const inner = `<i aria-hidden="true">${s.step}</i><span>${esc(s.title)}</span>${cur ? '<em>지금 여기</em>' : nx ? '<em>다음 이야기</em>' : gotCards[s.id] ? '<em>다녀옴</em>' : ''}`;
+            return `<li>${cur ? `<span class="cs-row cur" aria-current="step">${inner}</span>` : `<a class="cs-row ${cls}" href="${esc(buildStepHref(course, s))}" data-cs-step="${s.step}">${inner}</a>`}</li>`;
+          }).join('')}
+        </ol>
+        <div class="cs-foot">
+          <button type="button" id="csOpenPasMini">인장첩 보기</button>
+          <button type="button" id="csCloseBtn">산책 그만하기</button>
         </div>
-        <button type="button" class="cs-close" id="csCloseBtn" aria-label="산책 안내 닫기">닫기</button>
       </div>
-      <p class="cs-why">${esc(stepperWhy())}</p>
-      <div class="cs-acts">
-        ${prevStep
-          ? `<a class="cs-btn" href="${esc(buildStepHref(course, prevStep))}" data-cs-step="${prevStep.step}">← 이전 이야기</a>`
-          : `<button type="button" class="cs-btn" id="csOpenPasMini">${penEmblemSVG('seal')} 인장첩 보기</button>`}
-        ${nextStep
-          ? `<a class="cs-btn primary" href="${esc(buildStepHref(course, nextStep))}" data-cs-step="${nextStep.step}"><span class="trunc">다음 · 「${esc(nextStep.title)}」</span> →</a>`
-          : `<button type="button" class="cs-btn primary" id="csFinishBtn">산책 마침 · 여권 인장 확인 →</button>`}
-      </div>`;
+      <button type="button" class="cs-line" id="csLine" aria-expanded="false" aria-controls="csPanel">
+        ${penEmblemSVG(course.emblem)}
+        <b>산책 ${esc(course.roman || course.no)} · ${esc(course.shortTitle)}</b>
+        <span class="cs-no" aria-label="${course.steps.length}편 가운데 ${stepNo}번째">${stepNo}/${course.steps.length}</span>
+        <svg class="cs-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg>
+      </button>`;
+    placeDeepEnd();
+    const line = bar.querySelector('#csLine'), csPanel = bar.querySelector('#csPanel');
+    const unfold = on => { csPanel.hidden = !on; line.setAttribute('aria-expanded', String(on)); bar.classList.toggle('open', on); };
+    line.onclick = () => unfold(csPanel.hidden);
+    if (!existing) {
+      document.addEventListener('click', ev => { const b = document.getElementById('courseStepperBar'); if (b && b.classList.contains('open') && !b.contains(ev.target)) { ev.preventDefault(); ev.stopPropagation(); b.querySelector('#csLine').click(); } }, true);
+      document.addEventListener('keydown', ev => { const b = document.getElementById('courseStepperBar'); if (ev.key === 'Escape' && b && b.classList.contains('open')) { ev.stopImmediatePropagation(); b.querySelector('#csLine').click(); b.querySelector('#csLine').focus(); } }, true);
+    }
 
     if (!existing) document.body.appendChild(bar);
     document.body.classList.add('has-course-stepper');
@@ -723,17 +757,14 @@
     const pasMini = bar.querySelector('#csOpenPasMini');
     if (pasMini) pasMini.onclick = () => openPassportModal('stamps');
 
-    const finBtn = bar.querySelector('#csFinishBtn');
-    if (finBtn) {
-      finBtn.onclick = () => {
-        recordCardFootprint(stepObj.id, course.id);
-        const pas = loadPassport();
-        pas.completedCourses[course.id] = todayStr();
-        savePassport(pas);
-        refreshPassportButtons();
-        openPassportModal('stamps');
-      };
-    }
+    walk.finish = () => {
+      recordCardFootprint(stepObj.id, course.id);
+      const pas = loadPassport();
+      pas.completedCourses[course.id] = todayStr();
+      savePassport(pas);
+      refreshPassportButtons();
+      openPassportModal('stamps');
+    };
 
     bar.querySelectorAll('[data-cs-step]').forEach(a => {
       const targetStep = course.steps[parseInt(a.dataset.csStep, 10) - 1];
@@ -1623,6 +1654,7 @@
     open: openPassportModal,
     close: closePassportModal,
     refresh: refreshPassportButtons,
+    walkNext,
     ensureData
   };
 
