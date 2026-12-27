@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>부활과 늦게 알아본 얼굴</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<!-- 2026-12-27, 큰 이야기 ‘부활과 늦게 알아본 얼굴’(요한복음 20–21장, 누가복음 24장). 총괄 창이 맡긴 이야기로, 넘기기의 뼈대는 ‘갈릴리와 사라진 폭풍’과 같음.
+     그림은 모두 저작권이 없거나 CC0. 목록은 끝의 작은 글과 붙일것.json.
+     이 이야기만의 방식: 처음부터 끝까지 회칠을 바른 긴 벽 하나. 그림이 바뀌면 벽을 따라 옆으로 걸어가고, 멈추면 회칠이 조각조각 떨어지며 옛 그림이 나옴. 그림 속 예수님의 자리에만 회칠이 남아 있다가, 저마다 알아본 대목에서 떨어짐(이야기짓기.py 의 일 ‘열림’).
+     회칠은 그림 위에 따로 얹은 것이고, 밑의 옛 그림은 움직이지도 일그러지지도 않음. 얼굴 둘레는 큰 조각 하나로 한 번에 떨어짐(총괄 창 12-27 밤).
+     글은 늘 회칠 위에 놓임. 글 뒤의 회칠은 떨어지지 않음. 다 그려지면 그리기도 쉼. WebGL 이 안 되는 기기에서는 정지 그림으로 보여 줌. -->
+<style>
+/* 벽이 밝을 때의 빛깔. 어두운 벽(.밤)에서는 글자가 밀랍빛으로 바뀜 */
+/* 2026-12-28 작은 글과 밑줄 친 낱말을 조금 짙게: 밝기 차이를 재니 회칠의 어두운 결 위에서 4대 1 아래인 데가 있었음(#5b4631 → #493622, #883717 → #742b10). 지나간 문장도 덜 흐리게(.82 → .9) */
+:root{--bk:#e6dfd1;--ink:#2a1b10;--dim:#493622;--door:#742b10;--chip:#fffaf0ea;--chh:#ffffff;--ct:#38220f;--gx:clamp(22px,4.6vw,60px);--sb:#7f3315;--sc:#fff8ea;--sh:#9b431f;--rk:#883717;--ov:#1b120cee;--ov2:#1b120cf5}
+.밤{--bk:#17110b;--ink:#f8efdf;--dim:#dfcfb3;--door:#ffcf92;--chip:#4b3724ec;--chh:#654b32f2;--ct:#f8efdf;--sb:#f3dcae;--sc:#24160a;--sh:#fff0d0}
+*{box-sizing:border-box;min-width:0}
+html{background:#17110b;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--door);outline-offset:3px}
+#sv{position:absolute;top:0;left:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<script src="../../review-notice.js?v=1" defer data-review-notice></script>
+</head>
+<body>
+<i id="sv" aria-hidden="true"></i>
+
+<style>
+#bar{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:4px 16px;min-height:56px;padding:7px var(--gx);pointer-events:none;color:var(--ink);transition:color .6s}
+#bar>*{pointer-events:auto}#bar b{font:700 17px/1.4 Hahmlet,"Noto Serif KR",serif;margin-right:auto;white-space:nowrap}
+#now{display:none;width:32px;height:32px;border-radius:50%;background-size:cover;pointer-events:none;margin-right:-6px}
+#nn{font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}
+#nav{display:flex;gap:9px}#nav button{width:32px;height:32px;border-radius:50%;background-size:cover;opacity:.74;transition:transform .3s,opacity .3s,box-shadow .3s}#nav button:hover{opacity:1}#nav button[aria-current=true]{opacity:1;transform:scale(1.14);box-shadow:0 0 0 2px var(--bk),0 0 0 4.500px var(--door)}
+#go{min-height:44px;white-space:nowrap;padding:0 17px;border-radius:22px;background:var(--chip);color:var(--ct);font-size:15px;font-weight:500;transition:background .3s,color .6s}#go:hover{background:var(--chh)}
+@media(max-width:1040px){#nav,#nn{display:none}#now{display:block}}@media(max-width:380px){#bar{gap:4px 9px}#bar b{font-size:15px;letter-spacing:-.03em}#go{padding:0 12px;font-size:14px}}@media(max-width:335px){#bar b{font-size:13.5px}#now{display:none}}
+</style>
+<div id="bar"><i id="now" aria-hidden="true"></i><b>부활과 <span class="nb">늦게 알아본 얼굴</span></b><span id="nn"></span><nav id="nav" aria-label="이야기의 열두 장면"></nav><button id="go">한눈에 보기</button></div>
+
+<style>
+#st{position:relative}
+#fr{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;z-index:1;cursor:zoom-in;background:var(--bk);color:var(--ink)}
+#fr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cv2{visibility:hidden}#fr.f #cv2,#fr.정지 #cv2{visibility:visible}#fr.f.판 #cv2{visibility:hidden}
+#lb{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+/* 두 저녁의 이름표: 어느 책의 저녁인지 */
+.n{position:absolute;left:0;top:0;transform:translateX(-50%);padding:3px 15px 4px;border-radius:15px;background:#f6ead2;color:#2a1a0e;font:700 16px/1.5 "IBM Plex Sans KR",sans-serif;white-space:nowrap;box-shadow:0 2px 9px #0c080566;opacity:0;transition:opacity .5s}.n.on{opacity:1;transition:opacity .7s .7s}
+/* 글: 넓은 화면에서는 왼쪽, 세로 화면에서는 위쪽. 늘 회칠 위에 놓임 */
+#tb{position:absolute;inset:0;z-index:2;pointer-events:none;transition:color .5s}
+.b{position:absolute;left:var(--gx);width:clamp(320px,34vw,560px);color:var(--ink);visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s,visibility 0s .35s,color .5s}
+.b.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .5s .1s,transform .6s .1s cubic-bezier(.2,.7,.2,1),color .5s}
+.b.go{transform:translateY(-10px)}
+.b small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-bottom:6px;transition:color .5s}
+.t{font:500 calc(var(--fs)*var(--k,1))/1.62 Hahmlet,"Noto Serif KR",serif;text-wrap:pretty;opacity:0;transform:translateY(9px);transition:opacity .5s,transform .5s;cursor:pointer}.t+.t{margin-top:.55em}.t.on{opacity:1;transform:none}.t.pa{opacity:.9}.t.pa:hover{opacity:1}
+.t .q{display:block;font:500 16px/1.6 "IBM Plex Sans KR",sans-serif;color:var(--dim);transition:color .5s}.t.pa .q{color:inherit}
+.g{margin-top:1em;font-size:calc(clamp(15px,var(--fs)*.74,17px)*var(--k,1));line-height:1.55;color:var(--dim);opacity:0;transition:opacity .5s .15s,color .5s}.g.on{opacity:1}
+.nb{white-space:nowrap}.nb .w{white-space:normal}.w{color:var(--door);font:inherit;font-weight:700;border-bottom:2px dotted currentColor}.w:hover{border-bottom-style:solid}
+.ds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;opacity:0;transition:opacity .5s .25s}.ds.on{opacity:1}.d{display:inline-flex;align-items:center;min-height:44px;padding:6px 17px;border-radius:22px;background:var(--chip);color:var(--ct);font-size:15.5px;line-height:1.34;font-weight:700;text-decoration:none;transition:background .25s}.d:hover{background:var(--chh)}
+.b.느.on .t{transition:opacity 1s,transform .8s}
+/* 이름 하나만 크게(마리아야, 랍오니여, 주시라) */
+.b.이름 .t .x{display:block;font-weight:700;font-size:calc(clamp(54px,5.4vw,86px)*var(--k,1));line-height:1.3;letter-spacing:-.03em}.b.이름.긴 .t .x{font-size:calc(clamp(34px,3.2vw,50px)*var(--k,1));line-height:1.4}.b.이름 .t .q{margin-bottom:6px}
+.b.이름 .w{border-bottom-width:3px}
+/* 네 책의 때: 같은 크기로 나란히 */
+.b.넷{left:0;right:0;margin:0 auto;width:min(860px,100% - 2*var(--gx))}.넷줄{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;margin-top:20px}.넷줄 span{display:block;padding:20px 26px 22px;border-radius:5px;background:#fffdf6;color:#2a1b10;box-shadow:0 1px 0 #fff inset,0 2px 5px #5a432b40;font:700 clamp(25px,2.5vw,36px)/1.4 Hahmlet,"Noto Serif KR",serif}.넷줄 em{display:block;font:500 15.5px/1.5 "IBM Plex Sans KR",sans-serif;color:#5b4631}
+/* 맨 끝: 글이 모자이크 밑의 맨벽 한가운데에 놓임 */
+.b.끝{left:0;right:0;margin:0 auto;width:min(700px,100% - 2*var(--gx));text-align:center}.b.끝 .t{font-size:calc(var(--fs)*1.12*var(--k,1))}.b.끝 .ds{justify-content:center}.b.끝 .g{max-width:34em;margin-left:auto;margin-right:auto}
+/* 24장 31절의 뒷말: 읽는 이가 아무것도 하지 않아도 이어짐. 움직임을 줄인 화면에서는 처음부터 함께 */
+.b .뒤{display:block;margin-top:.35em;opacity:0;transition:opacity 1.5s}.b.뒤온 .뒤{opacity:1}
+.hero h1{font:700 clamp(38px,4.6vw,62px)/1.2 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.035em;margin:0 0 14px}.hero .k{font-size:17px;font-weight:500;color:var(--dim)}.hero .l{font-size:19px;line-height:1.68;text-wrap:pretty}.hero .l+.l{margin-top:10px;font-size:16.5px;color:var(--dim)}.hero .l i{font-style:normal;color:var(--door);font-weight:700;border-bottom:2px dotted currentColor}.hero .l .w{pointer-events:auto}
+#start{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 28px;border-radius:26px;background:var(--sb);color:var(--sc);font-weight:700;font-size:18px}#start:hover{background:var(--sh)}
+#nx{position:absolute;z-index:3;right:clamp(12px,2.4vw,30px);top:calc(100vh - 66px);top:calc(100svh - 66px);display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#2c1d12b8;color:#fbf3e2;box-shadow:0 0 0 1px #fbf3e238,0 3px 14px #0c080550}#nx svg{width:22px;height:22px}
+#x,#hint,#pl,#ac{display:none}
+/* 그림을 마음대로 보기, 놀이 */
+#fr.f{z-index:30;cursor:grab;touch-action:none}#fr.f.gb{cursor:grabbing}#fr.f #tb,#fr.f #nx{display:none}#fr.f.p{cursor:pointer}#fr.f.p.문지름{cursor:grab}
+#fr.f #x{display:block;position:absolute;z-index:4;top:12px;right:16px;min-height:46px;padding:0 22px;border-radius:23px;background:#fbf3e2;color:#2a1a0e;font-weight:700;box-shadow:0 3px 14px #0c080555}#fr.f #x:hover{background:#fff}
+#fr.f #hint{display:block;position:absolute;z-index:3;left:50%;bottom:calc(100lvh - 100svh + 18px);transform:translateX(-50%);width:max-content;max-width:92%;padding:7px 16px;border-radius:18px;background:#0c0805e6;color:#fff;font-size:15px;text-align:center;pointer-events:none;transition:opacity .6s}
+#fr.f.p #hint{display:none}
+#fr.f.p #pl{display:block;position:absolute;z-index:3;left:50%;bottom:calc(100lvh - 100svh + 14px);transform:translateX(-50%);width:min(720px,100% - 24px);padding:14px 22px 16px;border-radius:20px;background:#2c1f14f2;color:#fbf3e2;box-shadow:0 8px 30px #0c080580;cursor:default}
+#pt{font:700 21px/1.5 Hahmlet,"Noto Serif KR",serif}#pt small{display:block;font:400 16px/1.55 "IBM Plex Sans KR",sans-serif;color:#dccbad}
+#pc{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}#pc:empty{display:none}#pc button{min-height:44px;padding:0 18px;border-radius:22px;background:#fbf3e222;font-size:16px;font-weight:500}#pc button:hover{background:#fbf3e238}#pc button.p,#pc button[aria-pressed=true]{background:#f3dcae;color:#24160a;font-weight:700}#pc button.p:hover{background:#fff0d0}
+/* 네 번의 아침: 벽에 적힌 네 줄. 막달라 마리아의 이름은 늘 같은 자리 */
+#fr.f.아침 #ac{display:block;position:absolute;z-index:2;left:50%;top:0;transform:translateX(-50%);width:min(760px,100% - 2*var(--gx));color:var(--ink);transition:color .6s}
+#ac h3{font:700 clamp(23px,2.5vw,32px)/1.4 Hahmlet,"Noto Serif KR",serif;margin-bottom:12px}#ac h3 em{font:500 16px/1.5 "IBM Plex Sans KR",sans-serif;color:var(--dim);margin-left:10px}
+#ac dl{margin:0;display:grid;grid-template-columns:6.4em 1fr;gap:clamp(10px,1.7svh,18px) 14px;font-size:clamp(17px,1.5vw,20px);line-height:1.55}#ac dt{font-weight:500;font-size:15.5px;padding-top:.2em;color:var(--dim)}#ac dd{margin:0;font:500 1em/1.6 Hahmlet,"Noto Serif KR",serif}#ac dd b{font-weight:700;color:var(--door)}#ac dd span{transition:opacity .5s}#ac.바뀜 dd span,#ac.바뀜 h3{opacity:0}
+@media(max-width:760px),(max-width:900px) and (orientation:portrait){
+#fr:not(.sd) .b{left:0;right:0;margin:0 auto;width:calc(100% - 2*var(--gx))}#fr:not(.sd) .b .ts{display:grid}#fr:not(.sd) .b .t,#fr:not(.sd) .b .t+.t{grid-area:1/1;align-self:start;margin:0;font-size:clamp(19px,2.9vw,25px);line-height:1.58}#fr:not(.sd) .b .t.pa{opacity:0;pointer-events:none}
+#fr:not(.sd) .b.끝{text-align:left}#fr:not(.sd) .b.끝 .ds{justify-content:flex-start}#fr:not(.sd) .b.이름 .t .x{font-size:clamp(50px,14vw,74px)}#fr:not(.sd) .b.이름.긴 .t .x{font-size:clamp(29px,8.2vw,42px)}
+#fr:not(.sd) .넷줄{grid-template-columns:1fr;gap:11px;margin-top:10px}#fr:not(.sd) .넷줄 span{padding:9px 18px 11px;font-size:clamp(21px,5.8vw,30px)}.넷줄 em{font-size:14.5px}
+.t .q{font-size:15.5px;line-height:1.5}.b small{font-size:14.5px;margin-bottom:2px}.g{font-size:clamp(15px,2.1vw,17px);line-height:1.5;margin-top:6px}.ds{gap:7px;margin-top:9px}.d{padding:4px 15px;font-size:15px}
+.hero h1{font-size:clamp(30px,8.4vw,42px);margin-bottom:4px}.hero .k{font-size:15px}.hero .l{font-size:16.5px;line-height:1.58}.hero .l+.l{font-size:15px;margin-top:6px}#start{min-height:48px;margin-top:11px;font-size:17px}
+#nx{width:46px;height:46px}#pt{font-size:18.5px}#pt small{font-size:15px}#fr.f.p #pl{padding:11px 15px 13px}#pc{margin-top:8px;gap:7px}#pc button{padding:0 14px;font-size:15.5px}#pc.넷칸{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#pc.넷칸 button{padding:0 2px;text-align:center;font-size:clamp(13.5px,4vw,16px)}#pc.둘칸{display:grid;grid-template-columns:1fr 1fr}#pc.둘칸 button{text-align:center}
+#ac dl{grid-template-columns:1fr;gap:0;font-size:clamp(17px,4.7vw,21px)}#ac dt{font-size:14px;padding-top:clamp(5px,1.1svh,12px);line-height:1.4}#ac h3{margin-bottom:0;font-size:22px}#ac h3 em{font-size:14.5px}
+}
+@media(max-width:760px) and (max-height:600px){.hero .l+.l span{display:none}}
+/* 위에 작게 남은 앞 문장도 잘 읽히게 */html #fr.ly .b:not(.mid):not(.ns) .t.ap{opacity:.86}
+/* 옆으로 누인 휴대폰: 글은 왼쪽, 그림은 오른쪽 */
+#fr.sd .b{left:var(--gx);right:auto;width:44vw;margin:0}#fr.sd .b.넷{width:calc(100% - 2*var(--gx))}#fr.sd .넷줄{gap:8px 14px;margin-top:6px}#fr.sd .넷줄 span{padding:6px 16px 8px;font-size:22px}#fr.sd .넷줄 em{font-size:14px}#fr.sd .b .ts{display:grid}#fr.sd .b .t,#fr.sd .b .t+.t{grid-area:1/1;align-self:start;margin:0;font-size:17.5px;line-height:1.55}#fr.sd .b .t.pa{opacity:0;pointer-events:none}#fr.sd .b.이름 .t .x{font-size:54px}#fr.sd .b.이름.긴 .t .x{font-size:29px}#fr.sd .g{font-size:14px;margin-top:5px;line-height:1.45}#fr.sd small{font-size:14px;margin:0}#fr.sd .t .q{font-size:14px;line-height:1.4}#fr.sd .ds{gap:6px;margin-top:7px}#fr.sd .d{padding:3px 14px;font-size:14.5px;min-height:44px}#fr.sd .hero h1{font-size:30px;margin:0}#fr.sd .hero .l{font-size:15px;line-height:1.5}#fr.sd .hero .l+.l{display:none}#fr.sd #start{min-height:44px;margin-top:8px;font-size:16px}#fr.sd #pt{font-size:17px}#fr.sd #pt small{font-size:14px}#fr.sd #nx{width:42px;height:42px;top:calc(100svh - 52px)}#fr.sd #ac dl{grid-template-columns:6em 1fr;gap:3px 12px;font-size:16px}#fr.sd #ac h3{font-size:19px;margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>/*부품 시작*/
+/* ══ 넘기기 부품의 모양 ══ 원본은 /home/claude/부품/넘김부품.css. 빛깔은 이야기마다 --sb(단추 바탕) --sc(단추 글자) --sh(가까이 댔을 때) --ov·--ov2(막대와 알림의 바탕) --smc·--sms(걸리는 시간 글자와 그 둘레) --rk(‘한눈에 보기’ 막대)로 정함 */
+#nx,#sp,#sm,#ti{opacity:0;pointer-events:none;transition:opacity .45s,transform .45s}#nx,#sp,#sm{transform:translateY(9px)}
+.na #nx,#nx:focus-visible,.sa #sp,.sa #sm{opacity:1;pointer-events:auto;transform:none}.sa #sm{pointer-events:none}#sp:has(:focus-visible){opacity:1;pointer-events:auto;transform:none}@media(hover:hover) and (pointer:fine){#nx:hover{opacity:1;pointer-events:auto;transform:translateY(3px)}}
+#sp,#sm{--우:calc(clamp(12px,2.4vw,30px) + var(--화,60px));--너:min(330px,100% - 2*clamp(12px,2.4vw,30px) - var(--화,60px))}
+#sp{position:absolute;z-index:3;right:var(--우);width:var(--너);top:calc(100vh - 66px);top:calc(100svh - 66px);display:flex;align-items:center;gap:10px;height:46px}
+#pz{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sb,#f2c14f);color:var(--sc,#1c1208);box-shadow:0 3px 14px #05060c80}#pz:hover{background:var(--sh,#ffe09a)}#pz svg{width:24px;height:24px;fill:currentColor}
+.rs{flex:1;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border-radius:22px;background:var(--ov,#05060ccc);color:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.rs input{-webkit-appearance:none;appearance:none;flex:1;width:60px;height:44px;margin:0;background:none;cursor:pointer;--c:#fffdf6;--l:#ffffff4d}.rs input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) var(--v),var(--l) var(--v))}.rs input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) var(--v),var(--l) var(--v))}
+.rs input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--c);box-shadow:0 1px 5px #05060c80}.rs input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--c);box-shadow:0 1px 5px #05060c80}
+/* 걸리는 시간. 밝은 양피지나 천 위에서도 읽히게 막대와 같은 바탕을 둠(12-25 새벽) */
+#sm{position:absolute;z-index:3;left:max(8px,100% - var(--우) - var(--너));top:calc(100vh - 98px);top:calc(100svh - 98px);padding:3px 11px 4px;border-radius:13px;background:var(--ov,#05060ccc);color:#fff;font-size:14px;line-height:1.4;white-space:nowrap}
+/* 맨 아래를 톡 눌러 막대가 나온 바로 뒤(12-27) */
+.spx #sp,.spx #sp *,.spx #nx{pointer-events:none!important}
+.두{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 9px}#pa{display:none;align-items:center;gap:6px;min-height:48px;margin:0;padding:0 18px 0 13px;border-radius:26px;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;font-size:17px}#pa svg{width:20px;height:20px;fill:currentColor}.jb #pa{display:inline-flex}.hero #pa:hover{background:#ffffff26;color:inherit}
+#ti{position:absolute;z-index:3;left:0;right:0;margin:0 auto;width:max-content;max-width:92%;top:calc(100vh - 62px);top:calc(100svh - 62px);padding:6px 16px 7px;border-radius:19px;background:var(--ov2,#05060ce0);color:#fff;font-size:15px}#ti.on{opacity:1}
+.au #fr,.au #tx{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#fr.f #sp,#fr.f #sm,#fr.f #ti{display:none}
+#rb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:22px;font-size:16px;--rc:currentColor}#rb b{flex-basis:100%;margin-bottom:-2px}#rb .rs{flex:0 1 330px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit}#rb input{--c:var(--rk,#1f1b26);--l:color-mix(in srgb,currentColor 24%,transparent)}#rm{font-size:15px;opacity:.78}
+@media(max-width:345px){#sm{font-size:12.5px;letter-spacing:-.03em;padding:3px 9px 4px}.rs{padding:0 11px;gap:7px}}
+#fr.sd #sp,#fr.sd #sm{--우:calc(clamp(12px,2.4vw,30px) + 52px);--너:min(310px,46vw);top:calc(100svh - 54px)}#fr.sd #sm{top:calc(100svh - 86px)}
+/* 저절로 넘어가기 바로 앞에 글이 아주 살짝 옅어짐(12-25 “밑에 있는 움직이는 막대가 조금 거슬리네요”의 답) */
+.so #fr .b.on .t.on:not(.pa),.so #fr .b.on .g.on,.so #tx .s.on{opacity:.7;transition:opacity .7s linear}
+/* 글이 스크롤을 따라 올라오는 이야기: 단추를 화면에 붙박이로 놓는 칸. 아래 화살표가 없으므로 --화 는 0 */
+#cx{--화:0px;position:fixed;z-index:5;left:0;right:0;top:0;height:0;pointer-events:none}.열림 #cx{display:none}
+/* 세로 휴대폰: 앞 문장은 작아지며 위로 올라가 흐리게 남고, 그 앞의 것은 사라짐(자리 --a 는 글쌓기가 잼) */
+#fr.ly .b:not(.mid):not(.ns) .t,#fr.ly .b:not(.mid):not(.ns) .t+.t{align-self:start;transform-origin:0 0;transform:translateY(calc(var(--a,0px) + 16px));transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}#fr.ly .b:not(.mid):not(.ns) .t.on{transform:translateY(var(--a,0px))}#fr.ly .b:not(.mid):not(.ns) .t.pa{transform:translateY(-34px) scale(.8)}#fr.ly .b:not(.mid):not(.ns) .t.ap{transform:scale(.8);opacity:.68;pointer-events:auto}
+/* 뒷이야기 단추는 그 대목의 마지막 문장에서 나옴. 처음부터 보이면 글과 단추 사이가 비어 보임 */
+#fr.ly .b:not(.mid) .ds{opacity:0;pointer-events:none;transition:opacity .5s .25s}#fr.ly .b:not(.mid) .ds.on{opacity:1;pointer-events:auto}
+/* 앞의 글이 비켜난 뒤에 새 글이 나와서 두 글이 겹쳐 보이지 않게 함(12-25 새벽) */
+#fr.tc .b{transition:opacity .16s,transform .3s,visibility 0s .16s}#fr.tc .b.on{transition:opacity .45s .16s,transform .6s .16s cubic-bezier(.2,.7,.2,1)}#fr.ly .b:not(.mid):not(.ns) .t.on:not(.pa){transition:opacity .4s .2s,transform .5s .2s cubic-bezier(.2,.7,.2,1)}#fr.ly .b:not(.mid):not(.ns) .t.pa{transition:opacity .3s,transform .42s cubic-bezier(.3,.6,.2,1)}
+.so #fr.ly .b:not(.mid):not(.ns) .t.on:not(.pa){opacity:.7;transition:opacity .7s linear}
+@media(prefers-reduced-motion:reduce){#nx,#sp,#sm,#ti{transition:none!important}}
+/*부품 끝*/</style>
+<main>
+<section id="st" aria-label="부활 이야기">
+  <div id="fr"><canvas id="cv" role="img" aria-label="회칠을 바른 벽. 회칠이 떨어진 자리에 옛 그림이 보여요. 그림을 누르면 전체 화면으로 볼 수 있어요"></canvas><canvas id="cv2" aria-hidden="true"></canvas><div id="lb" aria-hidden="true"></div>
+    <div id="tb"><header class="b hero" data-i="0"><p class="k">요한복음 20–21장, 누가복음 24장</p><h1>부활과 <span class="nb">늦게 알아본 얼굴</span></h1><p class="l">1953년, 이스탄불의 <button class="w" data-d="L-코라">오래된 교회</button>예요. 회칠을 걷어 내던 벽에서 얼굴 하나가 나왔어요. 늘 거기 있었는데, 오랫동안 보이지 않았어요.</p><p class="l">아래로 내려가면 이야기가 시작돼요. <span><i>점선이 있는 낱말</i>을 누르면 실제 자료가 열려요.</span></p><button id="start">읽기 시작하기</button></header></div>
+    <button id="nx" aria-label="다음 말로 넘어가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.500 12.800 12 19.300l6.500-6.500"/></svg></button>
+    <div id="ac" aria-live="polite"></div>
+    <button id="x">이야기로 돌아가기</button><p id="hint">끌어서 옮기고, 벌리거나 굴려서 다가가요.</p><div id="pl"><div id="pt" aria-live="polite"></div><div id="pc"></div></div></div>
+</section>
+
+<style>
+/* 한눈에 보기: 하얀 벽. 장면마다 회칠이 떨어진 자리 하나 */
+#all{position:relative;z-index:3;background:#efe9dc;color:#2a1b10;padding:76px 0 70px;--bk:#efe9dc;--ink:#2a1b10;--dim:#5b4631;--door:#883717;--sb:#7f3315;--sc:#fff8ea;--sh:#9b431f}
+#all .in{max-width:1120px;margin:auto;padding:0 clamp(22px,4.6vw,60px)}
+#all h2{font:700 clamp(32px,4.6vw,50px)/1.25 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.02em}#all h3{font-size:22px;line-height:1.4;margin:58px 0 14px}#all .le{margin-top:10px;font-size:18px;max-width:38em}
+#all :focus-visible,#sh :focus-visible{outline-color:#2a1b10}
+#sc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;margin-top:26px}#sc button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;text-align:center;padding:14px 6px 16px;border-radius:18px;transition:background .25s}#sc button:hover{background:#fffdf7}
+#sc i{display:block;width:min(100%,176px);margin:0 auto 12px;filter:drop-shadow(-1.2px -1.4px 0 #fffefa) drop-shadow(1px 1.6px 1.2px #6b523a8a)}#sc img{display:block;width:100%;height:auto;aspect-ratio:1}
+#sc li:nth-child(4n+1) img{clip-path:polygon(9% 13%,24% 5%,41% 8%,57% 3%,75% 7%,92% 12%,96% 29%,92% 46%,97% 63%,91% 82%,78% 95%,59% 91%,43% 97%,23% 93%,7% 87%,4% 67%,8% 49%,3% 31%)}
+#sc li:nth-child(4n+2) img{clip-path:polygon(4% 9%,19% 4%,35% 9%,54% 5%,71% 3%,88% 9%,97% 21%,93% 39%,96% 57%,94% 76%,86% 92%,66% 96%,49% 92%,31% 97%,12% 92%,6% 74%,3% 55%,7% 36%,2% 22%)}
+#sc li:nth-child(4n+3) img{clip-path:polygon(12% 6%,31% 9%,47% 3%,66% 8%,84% 4%,95% 16%,91% 34%,97% 51%,93% 69%,96% 86%,81% 93%,63% 97%,45% 92%,27% 96%,9% 91%,3% 76%,7% 58%,3% 40%,6% 22%)}
+#sc li:nth-child(4n) img{clip-path:polygon(6% 16%,16% 5%,37% 7%,52% 3%,69% 6%,89% 6%,94% 24%,97% 43%,92% 60%,95% 79%,84% 95%,65% 92%,50% 97%,33% 92%,16% 95%,4% 83%,7% 64%,3% 46%,8% 30%)}
+#sc b{display:block;font:700 18.5px/1.4 Hahmlet,"Noto Serif KR",serif;text-wrap:balance}#sc span{display:block;font-size:15px;line-height:1.5;text-wrap:balance;color:#5b4631}
+/* 저마다 알아본 때: 한 줄에 하나씩 */
+#qh+p{font-size:17px;max-width:38em}
+#qa{margin-top:16px;border-radius:20px;overflow:hidden;background:#fffdf7;box-shadow:0 7px 24px #4a35201f}#qa button{display:grid;grid-template-columns:12.5em 11em 1fr;gap:0 16px;align-items:baseline;width:100%;padding:15px 22px;font-size:17px;line-height:1.5;transition:background .2s}#qa>*+*{border-top:1px solid #2a1b101f}#qa button:hover{background:#fff6e3}#qa button b{font-weight:700}#qa button em{font-style:normal;color:#5b4631}#qa button span{font:700 18.5px/1.5 Hahmlet,"Noto Serif KR",serif;color:#883717}
+#pp{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}#pp button{min-height:54px;padding:0 26px;border-radius:27px;background:#7f3315;color:#fff;font-weight:700;font-size:17.5px}#pp button:hover{background:#9b431f}
+#dg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#dg button{min-height:46px;padding:0 20px;border-radius:23px;background:#2a1b1014;font-size:17px;font-weight:500}#dg button:hover{background:#2a1b1026}#dg button[aria-pressed=true]{background:#2a1b10;color:#fff;font-weight:700}
+#dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}#dl button{display:block;min-height:64px;padding:13px 17px 14px;border-radius:16px;background:#fffdf7;font:700 18px/1.4 Hahmlet,"Noto Serif KR",serif}#dl button:hover{background:#fff6e3}#dl em{display:block;font:500 14.5px/1.5 "IBM Plex Sans KR",sans-serif;color:#5b4631}
+.nx{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}.nx a{padding:14px 26px;border-radius:99px;background:#2a1b1016;text-decoration:none;font-weight:500}.nx a.p{background:#2a1b10;color:#fff;font-weight:700}.nx a:hover{background:#7f3315;color:#fff}
+#all .no{margin-top:52px;border-top:1px solid #2a1b103d;padding-top:18px;font-size:16px;max-width:47em}#all .no p+p{margin-top:8px}
+#all .no details{margin-top:12px}#all .no summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700}#all .no summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .25s}#all .no details[open] summary::before{transform:rotate(45deg)}#all .no summary::-webkit-details-marker{display:none}
+@media(max-width:760px){#all{padding-top:66px}#sc{grid-template-columns:1fr 1fr;gap:4px 8px}#sc button{padding:9px 4px 12px}#sc i{width:min(86%,150px);margin-bottom:8px}#sc b{font-size:17px}#sc span{font-size:14.5px}#qa{border-radius:18px}#qa button{display:block;padding:11px 16px 12px;font-size:16.5px}#qa button em{margin-left:8px}#qa button span{display:block;font-size:18px}#dl{grid-template-columns:1fr}#dl button{min-height:58px;padding:11px 15px}#pp button{padding:0 20px;font-size:16.5px}}
+</style>
+<section id="all">
+  <div class="in"><h2>한눈에 보기</h2><p class="le">아직 어두운 무덤에서, 다 적을 수 없는 책까지 읽었어요. 장면을 누르면 그 대목으로 가요.</p>
+    <ol id="sc"></ol>
+    <h3 id="qh">저마다 알아본 때</h3><p>요한복음과 누가복음이 적은 다섯 대목이에요. 누르면 그 대목으로 가요.</p><div id="qa"></div>
+    <div id="pp"><button data-d="놀-회칠">회칠 벗기기</button><button data-d="놀-아침">네 번의 아침</button><button data-d="놀-백쉰셋">일백쉰세 마리</button></div>
+    <h3 id="dn"></h3><div id="dg" role="group" aria-label="자료 갈래"></div><div id="dl"></div>
+    <div class="nx"><a class="p" href="../room/#jhn-020">자료실에서 더 보기</a><a href="../week/">앞의 이야기, 마지막 한 주와 남은 촛불 하나</a><a href="../eden/">처음 숨이 나오는 이야기, 에덴동산과 두 번의 물음</a><a href="../">다른 이야기 고르기</a></div>
+    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/JHN/20" target="_blank" rel="noopener">요한복음 20장</a>과 <a href="https://christculture.net/bible/#book/JHN/21" target="_blank" rel="noopener">21장</a>, <a href="https://christculture.net/bible/#book/LUK/24" target="_blank" rel="noopener">누가복음 24장</a>(개역한글)&#8288;을 따라 쉬운 말로 새로 썼어요. 큰따옴표 속의 말은 모두 개역한글을 그대로 옮긴 말이에요. 세 대목에는 다른 복음서가 나와요. 네 책의 때를 나란히 놓은 대목, 마가복음 16장 8절, 마태복음 28장 16–20절이에요.</p><p>네 복음서는 그날의 때와 사람과 차례를 저마다 다르게 적어요. 하나로 합치지 않고, 어느 책의 말인지 그때그때 밝혔어요.</p><p>그림 위의 회칠은 이 화면이 덮은 거예요. 예수님의 자리를 덮어 두었다가, 저마다 알아본 대목에서 떨어지게 했어요. 누가복음의 저녁은 어느 말에서 알아보았는지 적혀 있지 않아서, 생선을 드신 대목으로 정했어요. 엠마오로 가는 길에서는 끝까지 덮여 있고, 요한복음의 저녁에는 그 자리에 없던 도마를 덮어 두었어요.</p><p>정말로 회칠이나 흰 칠 밑에서 나온 것은 처음의 코라 교회와 끝의 하기아 소피아예요. 두라의 벽화는 땅속에서 나왔어요. 상아판과 돌새김, 유화와 판화와 옛 사진은 회칠 밑에서 나온 것이 아니에요.</p><p>세 번의 물음에서 숯불에 불꽃이 하나씩 살아나는 것도 이 화면이 정한 일이에요. 그 세 물음을, 베드로가 세 번 모른다고 한 밤과 이어 읽는 사람이 많아요. 본문이 그렇게 말하지는 않아요.</p><details><summary>줄이거나 넣지 않은 일</summary><p>요한복음 20장 19절은 제자들이 누구를 두려워했는지 ‘유대인들’&#8288;이라고 적어요. 제자들도 유대 사람이었어요. 유대 사람을 미워하는 데 쓰인 적이 있는 말이라 ‘두려워서’&#8288;라고만 적었어요. 죄를 사하는 일을 말씀하신 23절은 넣지 않았어요. 도마가 한 말(25절)&#8288;은 짧게 줄였어요.</p><p>21장 7절에는 베드로가 벗고 있다가 겉옷을 둘렀다고 적혀 있어요. 베드로가 나중에 어떻게 죽을지 말씀하신 대목(18–19절), 그 제자는 어떻게 되느냐는 물음(20–23절), 이 일을 적은 이가 그 제자라는 말(24절)&#8288;은 넣지 않았어요.</p><p>누가복음 24장에서는 예수님이 갈릴리에서 하신 말씀을 여자들이 떠올린 일(6–8절), 베드로가 무덤에 달려간 일(12절), 예수님을 넘겨준 이가 대제사장들과 관원들이라는 글로바의 말(20절), 베다니에서 축복하시며 떠나 하늘로 올려지신 일(50–53절)&#8288;을 넣지 않았어요. 44–49절은 짧게 줄였고, 온 세상에 회개를 전하라는 말씀(47절)&#8288;과 약속하신 것을 기다리라는 말씀(49절)&#8288;은 넣지 않았어요.</p><p>마태복음 28장에서는 지진과 돌을 굴린 천사와 그 천사의 말(2–7절), 여자들이 길에서 예수님을 만난 일(8–10절), 지키던 군인들과 퍼진 소문(11–15절)&#8288;을 넣지 않았어요. 소문의 대목은 유대 사람을 나쁘게 말하는 데 쓰인 적이 있어요. 18–20절에서는 ‘모든 권세’&#8288;와 ‘모든 족속으로 제자를 삼아’&#8288;와 세례를 말씀하신 것을 줄였어요. 마가복음 16장에서는 1–7절과 9–20절을 넣지 않았어요. 놀이 ‘네 번의 아침’&#8288;에는 네 책의 첫 아침이 조금씩 더 있어요.</p></details><details><summary>생각이 갈리는 곳</summary><p>두라 벽화의 여자들이 무덤으로 가는지 혼인 잔치로 가는지, ‘나를 만지지 말라’&#8288;가 무슨 뜻인지, 마가복음이 왜 16장 8절에서 끝나는지, 엠마오가 어디였는지, 물고기가 왜 일백쉰셋인지는 생각이 갈려요. 여기서는 어느 쪽인지 정하지 않고, 뒷이야기에 여러 생각을 적었어요. 예수님이 사랑하시던 제자가 누구인지는 요한복음이 이름을 적지 않아서, 우리도 적지 않았어요.</p></details><details><summary>그림은 어디서 왔나요?</summary><p>모두 저작권이 없거나 누구나 쓸 수 있게 내놓은 그림과 사진이에요. 옛 그림에는 아무것도 그려 넣지 않았어요. 화면에서는 벽에 드는 빛을 때에 맞추어 어둡게도 밝게도 했어요. 그림을 누르면 본디 빛깔로 볼 수 있어요.</p><p>첫 화면의 코라 교회 사진 두 장은 비잔틴 연구소가 1953년과 1956년에 찍었고, <a href="https://doaks.org/resources/online-exhibits/a-truthful-record/history/kariye-camii" target="_blank" rel="noopener">덤버턴 오크스</a>가 가지고 있어요. 끝의 하기아 소피아 〈데이시스〉&#8288;는 Myrabella라는 사람이 찍어 내놓은 <a href="https://commons.wikimedia.org/wiki/File:Deesis_mosaic_Hagia_Sophia.jpg" target="_blank" rel="noopener">사진</a>이에요. 두라 에우로포스의 벽화는 <a href="https://artgallery.yale.edu/collections/objects/34496" target="_blank" rel="noopener">예일 대학교 미술관</a>에 있어요.</p><p>마리아와 엠마오 길을 함께 새긴 <a href="https://www.metmuseum.org/art/collection/search/464443" target="_blank" rel="noopener">상아판</a>과, 도마를 새긴 바다코끼리 엄니 조각은 메트로폴리탄 미술관에 있어요. 무덤의 여자들을 새긴 상아판은 뮌헨의 바이에른 국립 박물관, 돌새김 둘은 스페인 실로스 수도원에 있어요.</p><p>달려가는 두 제자는 외젠 뷔르낭의 그림이에요. 진짜는 파리 오르세 미술관에 있고, 여기 쓴 것은 갈빛으로 찍은 옛 인쇄물이에요. 무덤 앞의 두 제자(헨리 오사와 태너)&#8288;는 시카고 미술관, 엠마오로 가는 풍경(브뤼헐을 따라 새긴 판화)&#8288;은 <a href="https://www.nga.gov/artworks/57870" target="_blank" rel="noopener">워싱턴 국립미술관</a>, 엠마오의 저녁(렘브란트)&#8288;은 파리 자크마르 앙드레 미술관, 빈 의자의 판화(하우브라컨)&#8288;는 <a href="https://wellcomecollection.org/works/d3p49j8n" target="_blank" rel="noopener">웰컴 컬렉션</a>, 고기잡이(콘라트 비츠)&#8288;는 제네바 미술 역사 박물관에 있어요. 숯불과 떡이 있는 책 그림은 980–993년의 『에그베르트 코덱스』&#8288;로, 트리어 시립 도서관에 있어요. 호수의 배 사진은 미국 의회도서관 매트슨 모음이에요.</p><p>제임스 티소의 그림은 1899년에 나온 책 『우리 구주 예수 그리스도의 생애』&#8288;에 실린 것이에요. 토론토 대학교 도서관의 책을 찍은 사진이 <a href="https://archive.org/details/lifeofoursaviour04tiss" target="_blank" rel="noopener">인터넷 아카이브</a>에 있어요.</p><p>두라 벽화와 상아판과 엄니 조각의 둘레는 사진의 바탕이라서 회칠로 덮었어요. 무덤의 여자들을 새긴 상아판의 오른쪽 위에는 하늘로 오르시는 예수님이 있는데, 아직 나오지 않은 일이라 덮어 두었어요. 하우브라컨의 판화는 위쪽의 쪽 번호를 잘랐어요. 에그베르트 코덱스에서는 왼쪽의 배와 제자들을 잘라 냈어요. 베드로가 윗몸을 벗고 있어서요. 콘라트 비츠는 배 위의 제자들과 물속의 베드로를 한 그림에 함께 그렸어요. 두 저녁의 그림에는 제자들이 본문과 다른 수로 그려져 있기도 해요. 실로스의 돌새김에는 도마까지 열두 사람이 있고, 바울도 들어 있다고 <a href="https://scotland.op.org/the-doubt-of-st-thomas-at-san-domingo-de-silos/" target="_blank" rel="noopener">풀이하는 글</a>이 있어요.</p><p>벽의 회칠 무늬는 하기아 소피아의 회칠 벽 사진에서 가져왔어요. 조각으로 떨어지는 모습과 불꽃은 새로 그렸어요.</p><p>글은 AI가 쓰고, 다른 AI가 본문과 맞춰 보고, 열 수 있는 출처를 열어 견주어 보았어요. 전문가는 아직 보지 않았어요.</p></details></div>
+  </div>
+</section>
+</main>
+
+<style>
+#dr{position:fixed;inset:0;z-index:40;background:#17100aa6}
+#sh{position:absolute;top:0;right:0;bottom:0;width:min(590px,94vw);overflow:auto;background:#f8f3e8;color:#2a1b10;padding:0 clamp(22px,3.6vw,44px) 40px;overscroll-behavior:contain;--door:#883717}
+#dt{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(-1*clamp(22px,3.6vw,44px));padding:14px clamp(22px,3.6vw,44px);background:#f8f3e8}#dt b{font-size:16px;color:#5b4631}#dt button{flex:none;white-space:nowrap;min-height:44px;padding:0 20px;border-radius:22px;background:#2a1b10;color:#fff;font-weight:500;font-size:16px}#dt button:hover{background:#7f3315}
+#sh h2{font:700 clamp(28px,3.5vw,37px)/1.3 Hahmlet,"Noto Serif KR",serif;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}#sh .wn{margin-top:8px;font-size:16px;color:#5b4631}
+#sh .im{margin:20px 0 4px;display:block;width:auto;max-width:100%;height:auto;max-height:56svh;border-radius:6px}#sh .cr{font-size:14px;line-height:1.55;color:#5b4631;margin-top:6px}
+#sh .tx p{margin-top:16px;font-size:20px;line-height:1.7;text-wrap:pretty}#sh .tx p,#sh h2,#sh .wn{animation:up .5s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+#sh details{margin-top:26px;border-top:1px solid #2a1b102e;padding-top:12px;font-size:16px}#sh summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}#sh details li{padding:5px 0;line-height:1.5}#sh details a{color:#2a1b10}
+@media(max-width:760px){#sh{top:auto;left:0;width:100%;height:84svh;border-radius:18px 18px 0 0;padding-bottom:34px}#sh .tx p{font-size:18.5px;margin-top:13px}#sh .im{max-height:40svh}}
+</style>
+<div id="dr" role="dialog" aria-modal="true" aria-labelledby="dh" hidden><div id="sh"><div id="dt"><b id="dk"></b><button id="dx">이야기로 돌아가기</button></div><div id="dy"></div></div></div>
+
+<script src="sheets.js"></script><script src="story.js"></script><script src="doors.js"></script>
+<script>/*부품 시작*/
+/* ══ 넘기기 부품 ══ 이야기 아홉 편이 함께 쓰는 네 가지: 넘김빠르기 · 넘김만들기 · 카메라만들기 · 저절만들기 (그리고 작은 도우미 글쌓기)
+   원본은 /home/claude/부품/넘김부품.js 한 곳에만 있고, 부품넣기.py 가 이야기마다 똑같이 넣음. 여기서 직접 고치지 않음.
+   2026-12-25 새벽, 지훈님 “좋아요. 이대로 쭉 적용시키면 될 것 같아요”(1시 57분): 시내산에서 만든 것을 떼어 내어 모든 이야기에 넣음
+   2026-12-27 낮, 지훈님 11시 02분 말씀: 휴대폰에서 화면 맨 아래를 톡 누르면 사라진 빠르기 막대가 다시 나오게 함(아래 ‘밑자리’) */
+
+// ── 빠르기 ──
+/* 막대 하나로 모두 정함(12-25 새벽 1시 지훈님 “좀 더 세심한 속도 단계 조절을 위해 막대형으로”): 0(느리게)–5(처음)–10(빠르게). 고른 것은 이 기기에 남아 모든 이야기에 똑같이 쓰임.
+   배: 카메라와 저절로 넘기기에 걸리는 시간의 배수. 몫: 손가락을 뗀 뒤 더 미끄러지는 길이(한 문장 걸음의 몇 배, 0 은 누르지 않음) */
+const 넘김빠르기=(()=>{const 열쇠='넘기는 빠르기 막대';let 빠=5;try{const v=localStorage.getItem(열쇠);if(v!==null&&+v>=0&&+v<=10)빠=+v}catch{}
+  return{get 빠(){return 빠},set 빠(v){빠=v;try{localStorage.setItem(열쇠,v)}catch{}},get 배(){return 2.2**((5-빠)/5)},get 몫(){return 빠>=9?0:1.3*2.9**((빠-5)/5)}}})();
+const 넘김수=(v,a,b)=>Math.min(b,Math.max(a,v)),넘김부드=t=>t*t*(3-2*t),넘김느림=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 손가락이 주인인 기기인지. 갤럭시 휴대폰은 손가락 화면인데도 hover:hover 라고 답하므로 hover 로 가리지 않음 */
+const 넘김손=navigator.maxTouchPoints>0&&!matchMedia('(pointer:fine)').matches;
+
+// ── 휴대폰에서 손가락으로 넘기기 (글이 한자리에 붙박이로 있고, 스크롤이 이야기의 자리가 되는 이야기에 씀) ──
+/* 2026-12-24 밤, 지훈님 요청: “휴대폰은 좀만 내려도 휙휙 넘어가 버리거든요. 다음 구절로 지나칠 때도 있고요”(20시 29분), 문장마다 멈추게 한 판을 해 보시고 “뚝뚝 걸리는 느낌이 되게 불편해요 … 감도를 조절할 수 있게 만드는 게 더 나을 것 같은데요. 이전 시안으로 되돌리고요”(22시 43분).
+   휴대폰은 손가락을 떼도 화면이 한참 더 미끄러져서 여러 문장이 지나감. 그래서 손가락이 닿아 있는 동안은 끄는 만큼 그대로 따라가고, 뗀 뒤에 미끄러지는 몫만 눌러서 아무리 세게 밀어도 막대로 고른 만큼만 더 감. 억지로 멈추는 곳은 없음.
+   여기서는 지금 몇째 문장인지만 정하고, 그림이 옮겨 가는 빠르기는 카메라가 따로 정함.
+   - 진짜 스크롤 자리와 이야기의 자리(읽)를 따로 셈. 진짜 자리가 앞서 가도 이야기 칸이 끝나지 않게 칸을 세 배로 늘려 두고, 화면이 멎으면 둘을 다시 맞춤. 그림이 붙박이라 눈에는 안 보임.
+   - 대목의 마지막 문장은 건너뛰지 않음(막대가 거의 끝이면 예전처럼 건너뜀). 대목과 대목 사이에서 멎으면 가던 쪽으로 마저 감.
+   - 컴퓨터(마우스가 주인인 기기)는 스크롤 자리를 그대로 씀.
+   o: 칸 이야기 칸, 높이() 붙박이 화면의 높이, 끝() 이야기의 길이, 걸음() 한 문장의 길이, 자리들() 문장마다 머무는 자리 [{a,b,쉴,첫,끝}], 돌려() 다시 그리기, 밀때() 손가락으로 넘기기 시작했을 때, 잠김() 자료나 큰 그림이 열려 있는지. 길이는 모두 px */
+const 넘김만들기=o=>{
+  const 손=넘김손,길=3,여유=6000,끼=넘김수;
+  let 읽=0,앞Y=0,막=0,댐=0,몰=1,미=0,떠난=0,떠난k=0,밀=0,예약=0,세움=0,끝남=0,한계=null,멎=0,때=0,골=-1,꼭=0,글k=-1,글때=0;
+  const Y=()=>Math.max(0,scrollY),막놓기=y=>{막=y;o.칸.style.height=Math.ceil(y+o.높이())+'px'};
+  /* 자리 v 가 몇째 문장인지(k). 문장과 문장 사이면 틈에 얼마나 지났는지(0–1)를 적음 */
+  const 곳=v=>{const L=o.자리들();let k=0;while(k<L.length-1&&v>=L[k+1].a)k++;const A=L[k],B=L[k+1];return B&&v>A.b?{k,틈:(v-A.b)/(B.a-A.b)}:{k}};
+  const 대목끝=k=>{const L=o.자리들();while(k<L.length-1&&!L[k].끝)k++;return k},대목첫=k=>{const L=o.자리들();while(k>0&&!L[k].첫)k--;return k};
+  /* 지금 보일 문장(골)을 고름. 문장과 문장 사이에서는 조금만 들어가도 다음 글로 바뀌고, 거꾸로 화면의 1/28 넘게 되짚어 가야 다시 앞의 글로 바뀜. 그래야 손가락이 머뭇거려도 글이 왔다 갔다 하지 않음(꼭 은 바뀐 뒤에 가장 멀리 간 자리) */
+  const 고르기=v=>{const {k,틈}=곳(v);if(틈==null){꼭=v;return 골=k}const 문=o.자리들()[k].끝?.12:.05,여=.035*innerHeight;
+    if(골<=k){꼭=Math.min(꼭,v);if(틈>문&&v-꼭>여){꼭=v;return 골=k+1}return 골=k}꼭=Math.max(꼭,v);if(틈<1-문&&꼭-v>여){꼭=v;return 골=k}return 골=k+1};
+  const 멎기=()=>{clearTimeout(멎);멎=setTimeout(쉬기,130)};
+  const 맞추기=()=>{막놓기(o.끝()*길);scrollTo(0,읽*길);앞Y=Y();몰=1};
+  /* 화면이 멎었을 때: 사이에 있으면 가던 쪽 문장(이미 새 글이 보이면 그 글)으로 마저 가고, 늘 같은 자리에서 다시 밀 수 있게 그 문장의 쉴 자리에 둠. 휴대폰이 아직 속으로 미끄러지고 있으면 다 멎은 뒤에 맞춤 */
+  const 쉬기=()=>{if(댐||몰||Y()>=막)return;const q=곳(읽),L=o.자리들(),감=읽-떠난;let k=q.k;if(q.틈!=null){if(감>0&&떠난k===k)k++;else if(!(감<0&&떠난k===k+1)&&(골===k||골===k+1?골>k:감>=0))k++}읽=L[k].쉴;if(performance.now()-때<120){끝남=1;멎기()}else 맞추기();o.돌려()};
+  /* 이야기는 다 갔는데 휴대폰이 속으로 계속 미끄러지는 것을 세움. 그냥 두면 그동안 낱말을 눌러도 안 눌림 */
+  const 풀림=()=>{if(!세움)return;clearTimeout(세움);세움=0;if(!o.잠김())document.documentElement.style.overflow=''},세우기=()=>{if(세움||o.잠김())return;document.documentElement.style.overflow='hidden';세움=setTimeout(풀림,50)};
+  const 흐름=()=>{const y=Y(),전=앞Y,E=o.끝(),now=performance.now();앞Y=y;if(몰){읽=끼(y/길,0,E);return}
+    if(예약&&y!==전){예약=0;if(전<막+1)막놓기(떠난k===o.자리들().length-1?전+E-떠난:전+(E-떠난)*길+여유)}
+    if(y>=막){읽=E;return}
+    const d=y-Math.min(전,막),간=Math.max(1,now-때);때=now;if(!d)return;if(끝남)return 멎기();if(댐){읽=끼(읽+d,0,E);if(!밀&&Math.abs(읽-떠난)>24){밀=1;o.밀때()}return}
+    const M=넘김빠르기.몫*o.걸음();let 더=Math.abs(d);if(M){const a=미;미+=더;더=M*(Math.exp(-a/M)-Math.exp(-미/M))}
+    let v=읽+Math.sign(d)*더;if(M&&한계)v=d>0?Math.max(읽,Math.min(v,한계[1])):Math.min(읽,Math.max(v,한계[0]));읽=끼(v,0,E);
+    /* 거의 다 미끄러졌으면 기다리지 않고 세움 */if(M&&더/간<.12){세우기();if(곳(읽).틈!=null)return 쉬기()}멎기()};
+  if(손){
+    addEventListener('touchstart',x=>{풀림();흐름();clearTimeout(멎);댐=x.touches.length;if(댐>1)return;몰=0;미=0;밀=0;예약=1;끝남=0;떠난=읽;떠난k=곳(읽).k},{passive:true});
+    const 뗌=x=>{흐름();댐=x.touches.length;if(댐||몰)return;미=0;const L=o.자리들(),q=곳(읽),k=q.k,끝k=대목끝(k===떠난k&&L[k].끝||q.틈!=null&&L[k].끝?k+1:k),첫k=대목첫(k===떠난k&&L[k].첫?k-1:k);한계=[L[Math.max(0,첫k)].쉴,L[Math.min(L.length-1,끝k)].쉴];멎기()};
+    addEventListener('touchend',뗌,{passive:true});addEventListener('touchcancel',뗌,{passive:true})}
+  addEventListener('scroll',()=>{if(손)흐름()},{passive:true});
+  const 놓기=v=>{if(!손)return scrollTo(0,v);clearTimeout(멎);읽=끼(v,0,o.끝());맞추기();o.돌려()};
+  return{손,곳,get 배(){return 넘김빠르기.배},get 빠(){return 넘김빠르기.빠},set 빠(v){넘김빠르기.빠=v},
+    /* 지금 이야기의 자리 */자리:()=>손?읽:scrollY,
+    /* 휴대폰에서 지금 보일 문장. 새: 방금 바뀜, 밀림: 너무 빨리 바뀌어서 잠깐 미룸(글은 0.17초에 한 번까지만 바꿈) */
+    글(now){const k0=고르기(읽);let 새=0;if(k0!==글k&&(글k<0||now-글때>170)){글k=k0;글때=now;새=1}return{k:Math.min(글k,o.자리들().length-1),새,밀림:k0!==글k}},
+    /* 창 크기가 바뀌어 길이를 다시 쟀을 때 */
+    맞춤(){if(손){막놓기(Math.max(o.끝()*길,몰?0:막));앞Y=Y();if(몰)읽=끼(앞Y/길,0,o.끝())}else o.칸.style.height=Math.ceil(o.끝()+o.높이())+'px'},
+    /* 그 자리로 감. 휴대폰에서는 바로 옮기고, 부드러움은 카메라가 맡음 */
+    놓기,가기(v,바로){if(손)놓기(v);else scrollTo({top:v,behavior:바로?'auto':'smooth'})},
+    /* 한눈에 보기로 내려가기 전에 */풀기(){if(손&&!몰&&Y()<막){clearTimeout(멎);맞추기()}}}};
+
+/* 세로 휴대폰: 앞 문장 하나를 위에 작고 흐리게 남겨서, 두 문장씩 넘어가도 놓치는 글이 없게 함(12-24 밤 지훈님 “다음 구절로 지나칠 때도 있고요”). 문장마다 자리 --a 를 재고, 글 칸의 높이를 돌려줌 */
+const 글쌓기=(el,g,켬,높이=innerHeight)=>{const ts=el.querySelector('.ts');el.classList.remove('ns');if(ts)ts.style.height='';if(!ts||!켬||g.t.length<2)return el.offsetHeight;
+  const 높=[...ts.children].map(o=>o.offsetHeight),앞=높.map((_,j)=>j?Math.round(높[j-1]*.8)+8:0),찬=높.map((v,j)=>앞[j]+v),풀=g.풀??높.length-1,본=el.offsetHeight;
+  [...ts.children].forEach((o,j)=>o.style.setProperty('--a',앞[j]+'px'));ts.style.height=Math.max(...찬.slice(풀))+'px';const h=Math.max(el.offsetHeight,ts.offsetTop+Math.max(...찬));
+  /* 글이 길어서 그림 자리가 화면의 36% 아래로 줄면 앞 문장을 남기지 않음 */if(h>높이*.64-98&&h>본){el.classList.add('ns');ts.style.height='';return el.offsetHeight}return h};
+
+// ── 휴대폰의 카메라 (요셉·모세·압살롬처럼 ‘시간표’가 있는 이야기에 씀) ──
+/* 2026-12-25 새벽, 지훈님 요청: “마우스 휠에서는 어느정도 자연스럽게 넘어가는데, 모바일에서는 이미지 전환되는 속도가 너무 빨라요 … 자연스럽게 카메라 초점이나 시선이 이동하는 게 아니라 무슨 순간이동하듯이 휙휙 움직이니까 그 부분이 스트레스예요”(0시 34분).
+   컴퓨터에서는 카메라가 스크롤 자리에 묶여 있음(그대로 둠). 휴대폰에서 그렇게 하면 손가락이 미는 빠르기로 끌려가서 눈 깜짝할 사이에 옮겨 감. 그래서 휴대폰에서는 글만 바로 바뀌고, 카메라는 새 글이 가리키는 자리로 제 빠르기로 감.
+   - 같은 그림 안에서: 같은 거르개를 두 번 거친 값이 목표를 따라감. 천천히 떠나서 천천히 멈추고, 가는 중에 또 밀면 튀지 않고 방향만 바꿈. 멀수록 조금 더 오래 걸림.
+   - 다른 그림으로 갈 때: 그 이야기의 넘어가는 연출(책장 넘기기, 양피지 뒤집기, 빛 속으로 들어가기 들)을 시간표에서 꺼내 정한 시간에 걸쳐 보여 줌. 거꾸로 가면 거꾸로 보여 주고, 도중에 되돌아가면 그 자리에서 되감음.
+   o: 줄() 대목들(T 시작, P 머무는 길이, G 넘어가는 길이), 상태(c,now) 그 자리의 화면, 말자리(i,j) 문장의 자리, 같은판(z,N) 두 대목의 그림이 같은지, 시간(z,N) 넘어가는 데 걸리는 시간(ms), 홀(q,쪽) 카메라 c 를 담은 곳(쪽 0 떠나는 그림, 1 닿는 그림), 낱 함께 따라갈 숫자의 이름들, 따로 같은 그림 안에서만 따라갈 숫자(넘어가는 연출이 스스로 바꾸는 각도 따위), 폭() 화면 폭. 돌려주는 q 를 그대로 그리면 됨. 멈: 거의 다 와서 이름표를 내도 됨, 다: 다 옴 */
+const 카메라만들기=o=>{
+  const 끼=넘김수,부드=넘김부드,홀=o.홀||(q=>q),낱=[...(o.낱||['d']),...(o.따로||[])],ε=1e-5,따로=new Set(o.따로||[]);
+  const 읽=(q,쪽)=>{const c=홀(q,쪽).c,l=q.l;return[1/c.s,c.x,c.y,l.x,l.y,Math.log(l.rx),Math.log(l.ry),...낱.map(k=>+q[k]||0)]};
+  const 쓰=(q,쪽,L)=>{홀(q,쪽).c={x:L[1],y:L[2],s:1/L[0]};q.l={...q.l,x:L[3],y:L[4],rx:Math.exp(L[5]),ry:Math.exp(L[6])};낱.forEach((k,i)=>{if(q[k]!==undefined)q[k]=L[7+i]});return q};
+  const 더=(q,쪽,D,k)=>쓰(q,쪽,읽(q,쪽).map((v,i)=>i===0?Math.max(1e-6,v+D[i]*k):v+D[i]*k)),차=(A,B)=>A.map((v,i)=>따로.has(낱[i-7])?0:v-B[i]);
+  const 거름=(S,M,T,a)=>{for(let i=0;i<T.length;i++){M[i]+=(T[i]-M[i])*a;S[i]+=(M[i]-S[i])*a}};
+  let 행=-1,S=null,M=null,늦=.3,넘=null,B=null,Bm=null,덮=0,덮m=0,덮늦=.2,켬=0,뒤=null,뒤다=0;
+  /* 줄 a 에서 줄 b 쪽으로, 그림이 같은 데까지 감 */
+  const 가는데=(줄,a,b)=>{const d=Math.sign(b-a);let r=a;while(r!==b&&o.같은판(줄[d>0?r:r-1],줄[d>0?r+1:r]))r+=d;return r};
+  const 틈끝=(z,끝,now)=>o.상태(z.T+z.P+z.G*(끝?1-ε:ε),now);
+  function 보기([i,j],now,dt,새글){const 줄=o.줄(),T=o.상태(o.말자리(i,j),now),LT=읽(T,0),늦배=넘김빠르기.배**.5,끝덮=T.덮||0;let q,멈=0,다=0;
+    /* 그림 여섯 장을 넘게 건너뛰면(‘한눈에 보기’에서 돌아올 때 따위) 사이의 그림을 다 지나가지 않고, 바탕색에서 천천히 나타나게 함 */
+    if(S&&!넘&&행!==i){let r=행,몇=0;while(r!==i&&몇<7){r=가는데(줄,r,i);if(r!==i){r+=Math.sign(i-r);몇++}}if(몇>5){S=null;켬=1;새글=1}}
+    if(!S||행>=줄.length||넘김느림){행=i;S=[...LT];M=[...LT];넘=null;B=[T.v.a,T.v.x,T.v.y,...T.bg];Bm=[...B];덮=덮m=켬?1:끝덮;켬=0;덮늦=.22*늦배}
+    if(새글)덮늦=(끝덮>덮?.17:.22)*늦배;
+    /* 그림이 바뀌는 곳을 만나면 넘어가기 시작함 */
+    if(!넘&&행!==i){행=가는데(줄,행,i);if(행!==i){const d=Math.sign(i-행),Z=d>0?행:행-1;넘={Z,d,e:0,A:차(S,읽(틈끝(줄[Z],d<0,now),d>0?0:1)),B:null}}}
+    if(넘){const 쪽=i>넘.Z?1:-1;if(쪽!==넘.d){/* 가다가 되돌아감 */넘.d=쪽;넘.e=1-넘.e;[넘.A,넘.B]=[넘.B||넘.A.map(()=>0),넘.A]}
+      const z=줄[넘.Z],N=줄[넘.Z+1],d=넘.d,닿=d>0?넘.Z+1:넘.Z,멀=가는데(줄,닿,i),곧=멀===i;let 남은=0;if(!곧){let r=멀;while(r!==i&&남은<9){r+=d;남은++;r=가는데(줄,r,i)}}
+      const 닿은=곧?LT:읽(o.상태(o.말자리(닿,d>0?0:줄[닿].n-1),now),0);넘.B=차(닿은,읽(틈끝(z,d>0,now),d>0?1:0));
+      넘.e=Math.min(1,넘.e+dt*1000/(o.시간(z,N)*늦배/(1+.7*남은)));const t=넘.e;q=o.상태(z.T+z.P+z.G*(d>0?ε+(1-2*ε)*t:1-ε-(1-2*ε)*t),now);
+      const a=1-부드(끼(t/.35,0,1)),b=부드(끼((t-.65)/.35,0,1));if(a>0)더(q,d>0?0:1,넘.A,a);if(b>0)더(q,d>0?1:0,넘.B,b);for(const k of 낱)if(q[k]<0)q[k]=0;
+      if(t>=1){행=닿;S=[...닿은];M=[...닿은];넘=null;새글=1}}
+    if(!넘){if(새글){const s=1/S[0],c=홀(T,0).c,길=Math.hypot(c.x-S[1],c.y-S[2])*Math.min(s,c.s)/Math.max(o.폭(),1)+Math.abs(Math.log(s/c.s))*.5;늦=.3*늦배*끼(.85+.35*길,.85,1.6)}
+      if(!q){거름(S,M,LT,1-Math.exp(-dt/늦));const s=1/S[0],먼=Math.hypot(LT[1]-S[1],LT[2]-S[2])*s,배=Math.abs(Math.log(S[0]/LT[0]));let 남=0;for(let k=3;k<LT.length;k++)남=Math.max(남,Math.abs(LT[k]-S[k])*(k<5?s/2:k<7?60:120));
+        멈=먼<16&&배<.04&&덮<끝덮+.2;다=먼<.6&&배<.0015&&남<1;if(다){S=[...LT];M=[...LT]}q=쓰(T,0,S)}}
+    /* 글 뒤의 바탕과 빛깔은 새 글을 바로 읽을 수 있게 얼른 따라감. 글이 그림 위에 그냥 놓이는 대목(a 0)에서는 자리를 옮기지 않고 흐려지기만 함 */
+    const L=[T.v.a,T.v.x,T.v.y,...T.bg];if(!T.v.a){L[1]=B[1];L[2]=B[2]}else if(B[0]<.03){B[1]=Bm[1]=L[1];B[2]=Bm[2]=L[2]}거름(B,Bm,L,1-Math.exp(-dt/.13));let 둘=0;for(let k=0;k<L.length;k++)둘=Math.max(둘,Math.abs(L[k]-B[k])*(k?1:200));if(둘<.6){B=[...L];Bm=[...L]}else 다=0;
+    q.v={...T.v,a:B[0],x:B[1],y:B[2]};q.bg=B.slice(3);
+    {const a=1-Math.exp(-dt/덮늦);덮m+=(끝덮-덮m)*a;덮+=(덮m-덮)*a;if(Math.abs(덮-끝덮)<.004&&Math.abs(덮m-끝덮)<.004)덮=덮m=끝덮;else 다=0}q.덮=넘?Math.max(q.덮||0,덮):덮;
+    뒤=q;뒤다=다&&!넘?1:0;return{q,멈,다:뒤다,넘:!!넘}}
+  return{보기,/* 다음에는 그 자리로 바로 감. 켤: 바탕색에서 천천히 나타나게 */놓기(켤){S=null;넘=null;켬=켤?1:0},get q(){return 뒤},get 다(){return !!뒤다},get 넘는중(){return !!넘},/* 넘어간 정도(0–1). 안 넘어가는 중이면 1 */get 넘은(){return 넘?넘.e:1}}};
+
+// ── 카메라가 제 빠르기로 따라가기 (글이 스크롤을 따라 올라오는 이야기: 에스더·리브가·예레미야) ──
+/* 위의 카메라와 같은 거르개를 씀. 스크롤이 아니라 지금 읽는 대목이 정한 자리(T)로 감. T: 숫자 목록이고 맨 앞이 1/배율, x, y. 새: 대목이 바뀜, 폭: 화면 폭 */
+const 넘김따라=()=>{let S=null,M=null,늦=.3;return{놓기(v){S=v?[...v]:null;M=v?[...v]:null},get 있나(){return !!S},
+  가(T,dt,새,폭){if(!S||S.length!==T.length||넘김느림){S=[...T];M=[...T];return{v:[...S],다:1,멈:1}}
+    if(새){const 길=Math.hypot(T[1]-S[1],T[2]-S[2])/Math.max(S[0],T[0])/Math.max(폭,1)+Math.abs(Math.log(S[0]/T[0]))*.5;늦=.3*넘김빠르기.배**.5*넘김수(.85+.35*길,.85,1.8)}
+    const a=1-Math.exp(-dt/늦);for(let i=0;i<T.length;i++){M[i]+=(T[i]-M[i])*a;S[i]+=(M[i]-S[i])*a}
+    const s=1/S[0],먼=Math.hypot(T[1]-S[1],T[2]-S[2])*s,배=Math.abs(Math.log(S[0]/T[0]));let 다=먼<.5&&배<.0012;if(다)for(let i=3;i<T.length;i++)if(Math.abs(T[i]-S[i])>.004*Math.max(1,Math.abs(T[i])))다=false;if(다){S=[...T];M=[...T]}
+    return{v:[...S],다,멈:먼<18&&배<.05}}}};
+/* 스크롤을 정한 시간에 걸쳐 부드럽게 옮김. 손가락이나 휠이 닿으면 그만둠. 절로 를 주면 멈춰 있는 동안 기다림 */
+let 넘김굴림=0;const 넘김미끄럼=(끝,ms,절로)=>{const 번=++넘김굴림,첫=scrollY;let 앞=performance.now(),t=0;if(넘김느림)return scrollTo(0,끝);const f=now=>{if(번!==넘김굴림||절로&&!절로.켬)return;if(!절로?.쉬는중){t=Math.min(1,t+Math.min(60,now-앞)/ms);scrollTo(0,첫+(끝-첫)*넘김부드(t))}앞=now;if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+for(const k of ['touchmove','wheel'])addEventListener(k,()=>{넘김굴림++},{passive:true});
+
+// ── 저절로 넘기기와 단추들 ──
+/* 2026-12-25 새벽 1시, 지훈님 요청: “저절로 넘기기 단추도 좋아보이네요. 아니면 꾹 누르면 저절로 넘어가다가 떼면 멈추는 기능도 좋고요 … 사람마다 글을 읽는 속도도 다르고요. 누군가는 그림을 좀 더 음미하면서 보고 싶은 사람들도 있을 거예요”.
+   ▶ 로 시작함. 꾹 누르고 있기로 넘기면 손가락이 그림을 가리므로 거꾸로 씀: 저절로 넘어가는 동안 꾹 누르면 멈추고 떼면 이어서 감(인스타그램 스토리와 같음). 톡 누르면 그만함. 손으로 밀거나 화살표를 눌러도 거기서부터 이어서 감.
+   자료나 큰 그림을 열면 멈췄다가 닫으면 이어서 가고, 다른 앱으로 가도 멈춤. 저절로 가는 동안에는 화면이 꺼지지 않게 함(그 기능이 있는 기기만).
+   남은 시간을 보여 주던 아래의 가는 줄은 없앰(12-25 1시 57분 지훈님 “밑에 있는 움직이는 막대가 조금 거슬리네요. 좋은 방법 있나요?”). 그 대신 넘어가기 0.7초 앞에 글이 아주 살짝 옅어짐(뿌리의 so).
+   ▶ 와 빠르기 막대와 아래 화살표는 첫 화면에서 보이다가, 넘기기 시작하면 사라짐(12-24 밤 지훈님 “저 빠르기와 밑으로 내리는 화살표 … 제 눈엔 거슬리거든요 … vanishing 같은 거”). 다시 꺼내기: 휴대폰은 글을 톡 누를 때, 컴퓨터는 마우스를 움직일 때 잠깐.
+   o: 틀 누르고 있기를 받는 곳, 곁 단추를 놓을 곳(없으면 틀), 막대뒤 ‘한눈에 보기’에서 막대를 놓을 자리의 바로 앞 것, 수() 넘길 것의 수(첫 화면이 0), 지금() 몇째인지, 머묾(k) 그것에 머무는 시간(ms), 가기(k) 그리로 감, 길가기(k) 컴퓨터에서 저절로 갈 때 천천히 굴려 감(없으면 가기), 첫화면() 단추를 늘 보일 때인지, 잠김() 자료나 큰 그림이 열렸는지, 끝자리() ‘한눈에 보기’가 올라왔는지, 화살 아래 화살표가 있는지, 흐름(k,p) 머무는 동안 부르는 것(긴 글을 천천히 올릴 때, 없어도 됨) */
+const 저절만들기=o=>{
+  const {틀}=o,곁=o.곁||틀,손=넘김손,id=i=>document.getElementById(i),때=()=>performance.now(),막대글=i=>`<label class="rs"><span aria-hidden="true">느리게</span><input id="${i}" type="range" min="0" max="10" step="1" aria-label="빠르기"><span aria-hidden="true">빠르게</span></label>`;
+  곁.insertAdjacentHTML('beforeend',`<p id="sm"></p><div id="sp"><button id="pz"></button>${막대글('rg')}</div><p id="ti" role="status"></p>`);
+  o.막대뒤?.insertAdjacentHTML('afterend',`<div id="rb"><b>빠르기</b>${막대글('rh')}<span id="rm"></span></div>`);
+  let 켬=0,단추로=1,보일때=0,보임표=0,알림표=0,막음=-1e9,깨=null,누=null,모두=1,남=0,떠난=0,도중=0,표=0,옅표=0,굴표=0,밑=null,귀띔한=0,첫이었음=0;const 까닭=new Set,뿌리=document.documentElement;
+  // 단추 보이고 숨기기
+  /* 첫 화면에서 막대가 ‘읽기 시작하기’와 겹치면(작은 휴대폰) 막대를 숨기고, 그 대신 ‘읽기 시작하기’ 옆에 ▶ 저절로 단추를 놓음. 막대는 글을 톡 누르면 나옴 */
+  const 시=id('start');if(시){const 두=document.createElement('span');두.className='두';시.before(두);두.append(시);두.insertAdjacentHTML('beforeend','<button id="pa" aria-label="저절로 넘기기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L19.5 12z"/></svg>저절로</button>');id('pa').onclick=()=>시작()}
+  const 겹침=e=>{const r=e.getBoundingClientRect(),앞=id('start')?.closest('.두')?.parentElement;return !!앞&&[id('start'),...앞.querySelectorAll('h1,p')].some(x=>{const b=x.getBoundingClientRect();return b.width>0&&b.bottom+4>r.top&&b.top<r.bottom&&b.right+4>r.left&&b.left<r.right})};
+  const 단추보임=()=>{const 첫=o.첫화면(),남은=보일때-때(),잠깐=남은>0;if(손&&곁!==틀&&첫이었음&&!첫&&!켬&&!잠깐)귀띔();첫이었음=첫;for(const k of ['sp','sm'])id(k).style.visibility=첫&&겹침(id(k))||k==='sm'&&id('sp').style.visibility?'hidden':'';뿌리.classList.toggle('jb',첫&&!!id('sp').style.visibility);곁.classList.toggle('na',첫||잠깐||!!단추로&&!켬);곁.classList.toggle('sa',첫||잠깐);clearTimeout(보임표);if(잠깐)보임표=setTimeout(단추보임,남은+20)},
+    잠깐보임=ms=>{보일때=ms?때()+ms:0;단추보임()},단추씀=()=>{단추로=1;잠깐보임(0)},
+    알려=(말,ms)=>{id('ti').textContent=말;id('ti').classList.add('on');clearTimeout(알림표);if(ms)알림표=setTimeout(알려끝,ms)},알려끝=()=>{clearTimeout(알림표);id('ti').classList.remove('on')},
+    한번=(k,말)=>{try{if(localStorage.getItem(k))return 0;localStorage.setItem(k,1)}catch{return 0}알려(말,4200);return 1},
+    세번=(k,말)=>{try{const n=+localStorage.getItem(k)||0;if(n>2||귀띔한)return 0;localStorage.setItem(k,n+1)}catch{return 0}귀띔한=1;알려(말,4600);return 1},
+    귀띔=()=>세번('맨 아래를 누르면 막대가 나옴','맨 아래를 누르면 막대가 다시 나와요.'),
+    밀때=()=>{단추로=0;잠깐보임(0);if(!켬)귀띔()};
+  // 시간 재기. 도중: 재는 중, 남: 남은 시간
+  const 옅게=v=>뿌리.classList.toggle('so',!!v),세움=()=>{if(도중){남-=때()-떠난;도중=0}clearTimeout(표);clearTimeout(옅표);cancelAnimationFrame(굴표);옅게(0)},
+    재기=()=>{if(도중||!켬||까닭.size)return;도중=1;떠난=때();표=setTimeout(다음,Math.max(0,남));옅표=setTimeout(()=>옅게(1),Math.max(0,남-700));if(o.흐름){const f=()=>{if(!도중)return;o.흐름(지금(),1-(남-(때()-떠난))/모두);굴표=requestAnimationFrame(f)};굴표=requestAnimationFrame(f)}},
+    머묾=k=>Math.max(600,o.머묾(k)*넘김빠르기.배),지금=()=>Math.max(0,o.지금()),
+    재기시작=비=>{세움();모두=머묾(지금());남=모두*비;재기()},
+    멈춤=w=>{까닭.add(w);세움()},이어=w=>{까닭.delete(w);재기()},새글=()=>{if(켬)재기시작(1)},
+    다음=()=>{세움();const k=지금()+1;if(k>=o.수())return 그만(1);(손?o.가기:o.길가기||o.가기)(k)},
+    깨우기=async()=>{try{깨=await navigator.wakeLock?.request('screen')}catch{}};
+  const 단추모양=()=>{곁.classList.toggle('au',!!켬);뿌리.classList.toggle('au',!!켬);id('pz').setAttribute('aria-label',켬?'저절로 넘기기 멈추기':'저절로 넘기기');id('pz').innerHTML=켬?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L19.5 12z"/></svg>'},
+    시작=()=>{if(켬)return;켬=1;까닭.clear();깨우기();단추모양();잠깐보임(한번('저절로 넘기기를 알렸음',손?'꾹 누르면 잠깐 멈추고, 톡 누르면 그만해요.':'누르고 있으면 잠깐 멈추고, 한 번 누르면 그만해요.')||손&&한번('가는 중에 빠르기를 알렸음','맨 아래를 누르면 빠르기를 바꿀 수 있어요.')?0:1100);const k=지금();if(k===0||k===o.수()-1)(손||k?o.가기:o.길가기||o.가기)(1);else 재기시작(.6)},
+    그만=끝난=>{if(!켬)return;켬=0;세움();까닭.clear();깨?.release?.().catch(()=>{});깨=null;알려끝();단추모양();if(끝난)단추로=1;단추보임()};
+  /* 휴대폰: 막대가 있던 자리(화면 맨 아래)를 톡 누르면 막대가 다시 나옴. 그때는 그림이 커지거나 글이 눌리지 않고, 저절로 가는 중이면 멈추지 않음. 막대가 나와 있을 때 그 둘레를 잘못 눌러도 그림이 커지지 않음
+     (2026-12-27 11시 02분, 지훈님 “vanishing 되고 나서 빠르기를 모바일로 조절하기가 힘들어요 … 클릭으로 찾으려고 해도 그림이 선택되서 이미지가 떠버리거든요”. 컴퓨터는 마우스를 올리면 나오므로 그대로) */
+  const 밑자리=x=>{if(!손||x.pointerType==='mouse'||o.첫화면()||o.끝자리()||o.잠김()||x.target.closest?.('button,a,label,input'))return 0;const r=id('sp').getBoundingClientRect();return r.height>0&&x.clientY>r.top-36};
+  document.addEventListener('pointerdown',x=>{밑=밑자리(x)?{x:x.clientX,y:x.clientY,t:때()}:null},true);document.addEventListener('pointercancel',()=>{밑=null},true);
+  document.addEventListener('pointerup',x=>{const a=밑;밑=null;if(!a||Math.hypot(x.clientX-a.x,x.clientY-a.y)>12||때()-a.t>500)return;막음=때();알려끝();막대맞춤();
+    /* 손을 뗀 바로 뒤에 브라우저가 같은 자리로 보내는 누름이, 방금 나온 막대나 ▶ 나 화살표에 닿지 않게 잠깐 만질 수 없게 둠(12-27 낮, 여호수아를 만들던 에이전트가 찾음) */
+    곁.classList.add('spx');setTimeout(()=>곁.classList.remove('spx'),420);잠깐보임(5200)},true);
+  // 저절로 가는 동안의 손가락과 마우스: 누르고 있으면 멈춤, 톡 누르면 그만
+  const 놓음=x=>{if(!누)return;const n=누;if(x.type==='pointercancel'){n.움=1;if(손)return}누=null;clearTimeout(n.표);if(n.길)알려끝();이어('손');if(n.움)return;막음=때();if(!n.길&&!n.밑){그만();잠깐보임(4600)}};
+  틀.addEventListener('pointerdown',x=>{if(!켬||o.잠김()||x.button||x.target.closest('button,a,label,input'))return;누={x:x.clientX,y:x.clientY,움:0,길:0,밑:!!밑,표:setTimeout(()=>{if(누&&!누.움){누.길=1;알려('잠깐 멈췄어요. 떼면 이어서 가요.',0)}},350)};멈춤('손')},true);
+  틀.addEventListener('pointermove',x=>{if(누&&!누.길&&Math.hypot(x.clientX-누.x,x.clientY-누.y)>12)누.움=1},true);틀.addEventListener('pointerup',놓음,true);틀.addEventListener('pointercancel',놓음,true);
+  addEventListener('touchend',x=>{if(누?.움&&!x.touches.length)놓음(x)},{passive:true});틀.addEventListener('contextmenu',x=>{if(켬)x.preventDefault()});
+  document.addEventListener('visibilitychange',()=>{if(!켬)return;if(document.hidden)멈춤('숨');else{이어('숨');깨우기()}});
+  addEventListener('scroll',()=>{if(켬&&o.끝자리())그만()},{passive:true});
+  addEventListener('keydown',x=>{if(!켬||o.잠김()||x.target.closest?.('button,input'))return;if(x.key===' '||x.key==='Escape'){x.preventDefault();그만();잠깐보임(4600)}else if(/^(Page|Home|End|ArrowUp|ArrowDown)/.test(x.key))그만()});
+  if(!손){틀.addEventListener('pointermove',()=>o.잠김()||잠깐보임(2600),{passive:true});addEventListener('wheel',()=>{if(!o.잠김()){그만();단추로=0;잠깐보임(0)}},{passive:true})}
+  // 빠르기 막대: 화면 아래와 ‘한눈에 보기’에 하나씩 있고 늘 함께 움직임
+  const 초말=()=>{const n=o.수(),a=Math.max(1,지금());let t=0;for(let k=a;k<n;k++)t+=머묾(k);const 한=t/Math.max(1,n-a),분=t/6e4;return`저절로 넘기면 한 ${o.낱이름||'문장'}에 ${Math.max(1,Math.round(한/1000))}초쯤, 끝까지 ${분<1?'1분이 안 걸려요':Math.round(분)+'분쯤 걸려요'}.`};
+  const 막대들=[id('rg'),id('rh')].filter(Boolean),막대맞춤=()=>{const 말=초말();for(const e of 막대들){e.value=넘김빠르기.빠;e.style.setProperty('--v',넘김빠르기.빠*10+'%');e.setAttribute('aria-valuetext',말)}id('sm').textContent=말;if(id('rm'))id('rm').textContent=말;뿌리.style.setProperty('--늦',넘김빠르기.배**.5)};
+  for(const e of 막대들){e.addEventListener('input',()=>{const 앞=머묾(지금());넘김빠르기.빠=+e.value;막대맞춤();if(e===id('rg')&&!o.첫화면()&&때()+3200>보일때)잠깐보임(3200);if(켬){세움();const 새=머묾(지금());남=Math.max(0,남)*새/앞;모두=새;재기()}});e.addEventListener('pointerdown',()=>{if(켬)멈춤('막대');if(e===id('rg')&&!o.첫화면())잠깐보임(6e4)});for(const k of ['pointerup','pointercancel','change'])e.addEventListener(k,()=>{이어('막대');if(e===id('rg')&&!o.첫화면())잠깐보임(3600)})}
+  id('pz').onclick=()=>{if(켬){그만();잠깐보임(4600)}else 시작()};
+  단추모양();막대맞춤();const 다시=()=>{막대맞춤();단추보임()};addEventListener('resize',()=>setTimeout(단추보임,60));document.fonts?.ready.then(()=>setTimeout(다시,60));setTimeout(다시,900);
+  /* 저절로 가는 도중에 다른 장면을 골라 건너뛸 때: 다 옮겨 갈 때까지 시간을 재지 않음 */
+  let 건너표=0;const 건너뜀=f=>{멈춤('건너');clearTimeout(건너표);건너표=setTimeout(()=>이어('건너'),1300);return f()};
+  return{시작,그만,멈춤,이어,건너뜀,새글,단추보임,잠깐보임,단추씀,밀때,알려,막대맞춤,머묾,get 켬(){return !!켬},get 쉬는중(){return 까닭.size>0},get 보이는중(){return 보일때>때()},
+    /* 방금 누른 것이 ‘잠깐 멈추기’나 ‘그만하기’였으면 참. 그때는 그림을 키우거나 낱말을 열지 않음 */get 막음(){return !!켬||때()-막음<500},get 재는중(){return !!도중},get 남은(){return 도중?남-(때()-떠난):남},get 모두(){return 모두}}};
+
+/* 한 문장에 머무는 시간(ms, 막대의 배수를 곱하기 전): 1.7초 + 한 글자에 0.133초(1초에 일곱 글자 반). 새 그림이 나오면 1.2초, 큰 글자면 0.7초, 그림 풀이는 글자만큼, 뒷이야기 단추가 나오면 0.9초를 더함 */
+const 넘김머묾=({글='',새그림=0,큰=0,풀이='',문=0})=>{const 자=t=>t.replace(/[\s{}“”‘’.,?!·…]/g,'').length;return 1700+자(글)*133+(새그림?1200:0)+(큰?700:0)+자(풀이)*110+(문?900:0)};
+
+/* 컴퓨터에서 저절로 갈 때(시간표가 있는 이야기): 카메라가 스크롤에 묶여 있으므로 스크롤을 천천히 굴려서 카메라가 제 빠르기로 옮겨 가게 함. 머무는 구간은 얼른 지나고, 옮겨 가는 구간을 정한 시간에 걸쳐 지남.
+   걸: [지금 자리, 옮겨 가기 시작, 옮겨 가기 끝, 닿을 자리](px), 시간: 옮겨 가는 시간(ms), 절로: 저절만들기가 준 것 */
+const 넘김굴리기=(걸,시간,절로)=>{const 번=++넘김굴림,끼=넘김수,D=[Math.max(0,걸[1]-걸[0])/Math.max(1,innerHeight)/.2*260,시간*넘김빠르기.배**.5,220];let 앞=performance.now(),t=0;
+  const f=now=>{if(!절로.켬||번!==넘김굴림)return;const d=now-앞;앞=now;if(!절로.쉬는중)t+=Math.min(60,d);let u=t,k=0;while(k<2&&u>D[k]){u-=D[k];k++}const p=끼(u/Math.max(1,D[k]),0,1);if(!절로.쉬는중)scrollTo(0,걸[k]+(걸[k+1]-걸[k])*p);if(k<2||p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+/*부품 끝*/</script>
+<script>
+{
+const $=i=>document.getElementById(i),e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/([’”』〉)])(?=[가-힣])/g,'$1\u2060').replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')/* 닫는 따옴표와 바로 뒤의 토씨, ‘12–13절’ 같은 수가 줄이 갈리지 않게 함 */,끼=(v,a,b)=>Math.min(b,Math.max(a,v)),느림=matchMedia('(prefers-reduced-motion:reduce)').matches,폭폰=matchMedia('(max-width:760px),(max-width:900px) and (orientation:portrait)'),폰=()=>폭폰.matches,뿌리=document.documentElement;
+const {장면,글,이음길}=STORY,목=[{꼴:'표지',v:'요한복음 20–21장, 누가복음 24장',빛:'사진',t:[{x:'',눈:'첫'}],o:[]},...글];덮표.unshift([[]]);
+const 부드=t=>t*t*(3-2*t),사이=(a,b,t)=>a+(b-a)*t,배=(a,b,t)=>Math.exp(사이(Math.log(a),Math.log(b),t)),파이=Math.PI;
+// ── 글 놓기 ──
+{const 본문=new Set;
+$('tb').insertAdjacentHTML('beforeend',글.map((g,i)=>{let n=0;const D=(g.o||[]).filter(k=>!k.startsWith('놀-')),
+  낱=x=>e(x).replace(/([^\s{}]+\u00a0)?([‘“『〈(]*)\{(.+?)\}([’”』〉)\u2060]*[가-힣]*[.,?!”’]*)/g,(m,앞='',열,w,z)=>`<span class="nb">${앞}${열}<button class="w" data-d="${D[n++]}">${w}</button>${z}</span>`);
+  /* 뒷이야기 단추는 그 자료가 처음 나온 대목에만 둠(점선 낱말은 어디서나 열림) */const 새=g.단추===0?[]:(g.o||[]).filter(k=>!본문.has(k)),길=(g.이음||[]).map(k=>이음길[k]);if(g.단추!==0)(g.o||[]).forEach(k=>본문.add(k));g.단추수=새.length+길.length;
+  /* 이름 하나만 크게 나오는 대목. 열 자가 넘으면 조금 작게 */const 긴=g.꼴==='이름'&&g.t[0].x.length>9;
+  return`<div class="b${g.꼴?' '+g.꼴:''}${긴?' 긴':''}${g.느?' 느':''}" data-i="${i+1}"><div class="c"><small>${e(g.v)}</small><div class="ts">${g.t.map((t,j)=>`<p class="t${t.말?' 말':''}" data-j="${j}">${t.묻?`<span class="q">${낱(t.묻)}</span>`:''}${t.넷?`<span class="넷줄">${t.넷.map(([a,b])=>`<span><em>${e(a)}</em>${e(b)}</span>`).join('')}</span>`:`<span class="x">${낱(t.x)}</span>${t.뒤?` <span class="뒤">${낱(t.뒤)}</span>`:''}`}</p>`).join('')}</div>${g.g?`<p class="g"><span>${낱(g.g)}</span></p>`:''}</div>${g.단추수?`<div class="ds">${새.map(k=>`<button class="d" data-d="${k}">${e(문[k].h)}</button>`).join('')}${길.map(([u,t])=>`<a class="d" href="${u}">${e(t)}</a>`).join('')}</div>`:''}</div>`}).join(''))}
+const 칸들=[...document.querySelectorAll('#tb .b')];
+$('nav').innerHTML=장면.map((s,i)=>`<button data-s="${i}" style="background-image:url(img/u${i}.webp)" aria-label="${e(s.n)}, ${e(s.l)}" title="${e(s.n)}"></button>`).join('');
+$('sc').innerHTML=장면.map((s,i)=>`<li><button data-s="${i}"><i><img src="img/u${i}.webp" width="300" height="300" alt="" loading="lazy"></i><b>${e(s.n)}</b><span>${e(s.l)}</span></button></li>`).join('');
+/* 자료는 갈래로 나누어 한 갈래씩만 보여 줌: 한꺼번에 늘어놓지 않으려고 */
+const 순=[...new Set(글.flatMap(g=>g.o||[]))].filter(k=>!문[k].놀),갈래차례=['덮였다 나타난 것','옛 그림 속으로','낱말 하나','사람과 곳','글과 숫자'];$('dn').textContent=`이야기 속에 숨은 자료 ${순.length}가지`;
+const 갈래보기=갈=>{$('dg').innerHTML=갈래차례.map(g=>`<button data-g="${e(g)}" aria-pressed="${g===갈}">${e(g)} ${순.filter(k=>문[k].갈===g).length}</button>`).join('');$('dl').innerHTML=순.filter(k=>문[k].갈===갈).map(k=>`<button data-d="${k}"><em>${e(문[k].v)}</em>${e(문[k].h)}</button>`).join('')};갈래보기(갈래차례[0]);
+$('dg').onclick=x=>{const b=x.target.closest('[data-g]');if(b){const g=b.dataset.g;갈래보기(g);[...$('dg').children].find(o=>o.dataset.g===g)?.focus({preventScroll:true})}};
+// ── 그림 부르기 ──
+const fr=$('fr'),cv=$('cv'),cv2=$('cv2'),g2=cv2.getContext('2d',{alpha:false});let cw=1,ch=1,sv=1,dpr=1,밀=1,움질=1,간들=[],번=0,틀수=0,도는=0,앞때=0,마음=0,옆=0,넓=0,세로=0;
+/* 통: 부른 그림들. s 0 부르는 중, 1 받음, −1 없음. i 그림, x 그래픽 장치에 올린 것. 늘: 회칠의 결과 조각판은 늘 남김 */
+const 통=new Map(),올릴=[],늘=new Set(['gyeol','jogak']);
+const 그림=k=>{let t=통.get(k);if(!t){t={k,s:0};통.set(k,t);const i=new Image;i.decoding='async';i.src=`img/${k}.webp`;i.decode().then(()=>{t.i=i;t.s=1;if(gl)올릴.push(t);돌려()},()=>{t.s=-1;돌려()})}t.n=++번;return t};
+/* 그래픽 장치에는 큰 그림을 몇 장만 남겨 둠(휴대폰은 더 적게). 그림 파일은 브라우저가 가지고 있어서 다시 올리면 곧 나옴 */
+const 비우기=()=>{const 많=폰()?5:8,큰=[...통.values()].filter(t=>t.s===1&&t.x&&!늘.has(t.k));if(큰.length<=많)return;큰.sort((a,b)=>a.n-b.n).slice(0,큰.length-많).forEach(t=>{gl.deleteTexture(t.x);통.delete(t.k)})};
+/* 움직이는 동안 기계가 버거워하면(한 장에 22ms 넘게 걸리면) 움직이는 동안만 조금 성기게 그림. 멎으면 다시 곱게 한 번 그리고 쉼 */
+const 빠르기=간=>{if(간>240||간<4)return;간들.push(간);if(간들.length<14)return;const 평=간들.sort((a,b)=>a-b).slice(0,11).reduce((a,b)=>a+b)/11;간들=[];if(평>22)움질=Math.max(.45,움질*.84)};
+const 판크기=q=>{밀=dpr*q;const w=Math.round(cw*밀),h=Math.round(ch*밀);if(gl&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}const w2=Math.round(cw*dpr),h2=Math.round(ch*dpr);if((마음||!gl)&&(cv2.width!==w2||cv2.height!==h2)){cv2.width=w2;cv2.height=h2}};
+// ── 벽에 드는 빛 ──
+/* 벽 회칠의 빛깔(글이 놓이는 데), 밝 빛이 닿는 데서 더해지는 빛, 그 그림의 밝기, 그밝 빛이 닿는 데서 더해지는 그림의 밝기(둘을 더해 1 이면 본디 빛깔), 쪽 빛이 오는 쪽(왼쪽 위가 보통), 결 오돌토돌함, 늘 그늘의 짙기, 넓 빛이 닿는 넓이(그림 칸의 몇 배), 모 모서리의 촛불, 밤 밝은 글자 */
+const 빛들={
+ 사진:{벽:[.845,.825,.79],밝:[.05,.05,.045],그:[.96,.96,.955],그밝:[.05,.05,.05],쪽:[-.55,-.83],결:.75,늘:.62,넓:1,모:0,밤:0},
+ 어둠:{벽:[.088,.060,.040],밝:[0,0,0],그:[.06,.045,.03],그밝:[.1,.08,.05],쪽:[.80,.36],결:1.25,늘:.7,넓:.7,모:1,밤:1},
+ 촛불:{벽:[.100,.068,.045],밝:[.40,.245,.13],그:[.07,.05,.035],그밝:[1.05,.86,.64],쪽:[.62,.48],결:1.2,늘:.75,넓:.74,모:.34,밤:1},
+ 새벽:{벽:[.185,.225,.30],밝:[.22,.235,.25],그:[.42,.47,.56],그밝:[.58,.53,.44],쪽:[-.55,-.83],결:.95,늘:.7,넓:.92,모:0,밤:1},
+ 그늘:{벽:[.735,.735,.72],밝:[.07,.065,.05],그:[.88,.89,.89],그밝:[.12,.11,.10],쪽:[-.55,-.83],결:.8,늘:.62,넓:1,모:0,밤:0},
+ 회칠:{벽:[.905,.880,.835],밝:[.055,.055,.045],그:[.97,.965,.95],그밝:[.05,.05,.04],쪽:[-.55,-.83],결:.8,늘:.62,넓:1,모:0,밤:0},
+ 낮:{벽:[.925,.895,.825],밝:[.05,.05,.03],그:[.985,.97,.94],그밝:[.03,.03,.02],쪽:[-.62,-.78],결:.85,늘:.64,넓:1,모:0,밤:0},
+ 저녁:{벽:[.900,.755,.585],밝:[.09,.075,.04],그:[1.0,.86,.68],그밝:[.09,.07,.03],쪽:[-.86,-.30],결:1.15,늘:.7,넓:1,모:0,밤:0},
+ 등잔:{벽:[.118,.078,.050],밝:[.62,.41,.235],그:[.10,.075,.055],그밝:[1.02,.95,.85],쪽:[.70,-.50],결:1.1,늘:.8,넓:.86,모:0,밤:1},
+ 밤길:{벽:[.072,.086,.128],밝:[.15,.175,.235],그:[.17,.205,.285],그밝:[.56,.61,.72],쪽:[-.40,-.90],결:.8,늘:.8,넓:.9,모:0,밤:1},
+ 등불:{벽:[.170,.112,.070],밝:[.44,.30,.175],그:[.30,.245,.19],그밝:[.76,.73,.68],쪽:[-.35,-.92],결:1.0,늘:.78,넓:1,모:0,밤:1},
+ 밤호수:{벽:[.060,.080,.128],밝:[.13,.165,.235],그:[.14,.175,.26],그밝:[.32,.37,.48],쪽:[-.40,-.90],결:.8,늘:.8,넓:1,모:0,밤:1},
+ 날샘:{벽:[.745,.770,.800],밝:[.09,.075,.05],그:[.80,.83,.87],그밝:[.14,.12,.08],쪽:[.60,-.76],결:.85,늘:.62,넓:1,모:0,밤:0},
+ 해돋이:{벽:[.945,.835,.715],밝:[.05,.055,.045],그:[1.0,.94,.86],그밝:[.05,.05,.03],쪽:[.78,-.52],결:1.0,늘:.66,넓:1,모:0,밤:0},
+ 아침:{벽:[.945,.920,.865],밝:[.045,.045,.035],그:[1.0,.99,.965],그밝:[.02,.02,.01],쪽:[-.55,-.83],결:.8,늘:.6,넓:1,모:0,밤:0},
+ 숯불:{벽:[.840,.790,.715],밝:[.100,.115,.130],그:[.97,.955,.925],그밝:[.05,.05,.05],쪽:[-.55,-.83],결:.8,늘:.62,넓:.92,모:0,밤:0},
+ 금:{벽:[.812,.800,.800],밝:[.02,.015,.0],그:[1,1,1],그밝:[.02,.015,0],쪽:[-.55,-.83],결:.20,늘:.30,넓:1.2,모:0,밤:0},
+ /* 놀이 ‘네 번의 아침’에서만 */
+ 미명:{벽:[.150,.185,.262],밝:[.10,.11,.13],그:[.5,.5,.6],그밝:[.3,.3,.3],쪽:[.7,-.6],결:1,늘:.6,넓:1.2,모:0,밤:1},
+ 새벽녘:{벽:[.760,.775,.800],밝:[.07,.05,.02],그:[1,1,1],그밝:[0,0,0],쪽:[.75,-.55],결:1,늘:.6,넓:1.2,모:0,밤:0}};
+const 빛줄=b=>[...b.벽,...b.밝,...b.그,...b.그밝,...b.쪽,b.결,b.늘,b.넓,b.모];
+// ── 회칠의 셈 ──
+/* 벽의 자리는 ‘칸’ 으로 셈(보통 화면의 한 점). 조각 하나가 30 칸 안팎, 무늬 한 장이 480 칸이고 이어 붙여도 이음매가 없음.
+   조각마다 지금 모습(덮임, 금, 한 덩이, 겹)을 작은 판(S)에 적어 두고, 화면의 점마다 제 조각과 맞닿은 조각의 모습을 읽음.
+   두 번 그림. 첫째(작은 화면): 회칠이 덮인 데만. 둘째(본 화면): 회칠과 그 밑의 그림, 조각의 두께와 그림자. 밑의 옛 그림은 자리가 흔들리거나 일그러지지 않음 */
+/* 판수: 조각판의 크기. 넓은 화면에서 앞 그림과 지금 그림이 함께 있어도 번호가 한 바퀴 돌아 겹치지 않을 만큼 */const 판수=256;let gl=null,셈들={},네모통=null,덮밭=null,상태통=null,날통=null;
+const 머리셈=`#version 300 es
+precision highp float;precision highp int;
+uniform vec4 A,C;uniform vec2 O;uniform sampler2D S,J;
+vec4 st(vec2 g){return texelFetch(S,ivec2(mod(g,${판수}.)),0);}
+/* 이 점의 조각(g)과, 가장 가까운 가장자리 너머의 조각(n) */
+void cell(vec2 w,out vec2 g,out vec2 n){vec2 T=floor(w*2.),q=floor(T/60.);vec3 j=texelFetch(J,ivec2(mod(T,960.)),0).rgb*51.;float a=floor(j.r+.5),b=floor(j.g+.5);g=q+vec2(mod(a,7.)-3.,floor(a/7.)-3.);n=q+vec2(mod(b,7.)-3.,floor(b/7.)-3.);}
+float ha(vec2 v){v=fract(v*vec2(123.34,456.21));v+=dot(v,v+45.32);return fract(v.x*v.y);}
+`,
+네모꼭=`#version 300 es
+in vec2 q;void main(){gl_Position=vec4(q*2.-1.,0.,1.);}`,
+덮셈=`${머리셈}out vec4 o;
+void main(){vec2 s=vec2(gl_FragCoord.x/A.z,A.y-gl_FragCoord.y/A.z),w=(s-O)*C.z+C.xy,g,n;cell(w,g,n);vec4 a=st(g),b=st(n);float d=texture(J,w/480.).b*8.095,sm=step(.002,a.b)*(1.-step(.002,abs(a.b-b.b)));float jo=max(min(1.,b.r/max(a.r,.004)),sm);o=vec4(a.r*mix(smoothstep(.2,1.5,d),1.,jo));}`,
+벽셈=`${머리셈}uniform sampler2D G,F,P0,P1;uniform vec4 M0,M1,B0,B1,K,L,H,V,U,N;uniform vec3 W0,W1,Q0,Q1;uniform vec2 D,R;out vec4 o;
+float bx(vec4 b,vec2 s){vec2 a=step(b.xy,s)*step(s,b.zw);return a.x*a.y;}
+void main(){vec2 s=vec2(gl_FragCoord.x/A.z,A.y-gl_FragCoord.y/A.z),w=(s-O)*C.z+C.xy,t=w/480.,g,n;cell(w,g,n);vec4 a=st(g),b=st(n);float px=C.z/A.z,d=texture(J,t).b*8.095,sm=step(.002,a.b)*(1.-step(.002,abs(a.b-b.b)));
+ float jo=max(min(1.,b.r/max(a.r,.004)),sm),e=smoothstep(.22,.22+1.5*px,d),cv=a.r*mix(e,1.,jo);
+ /* 글 뒤는 늘 고른 회칠 */float wb=(ha(g+.5)-.5)*22.,bd=max(max(1.-smoothstep(V.x,V.y,s.y+wb),smoothstep(V.z,V.w,s.y+wb)),1.-smoothstep(U.x,U.y,s.x+wb))*H.w;float co=max(cv,bd);
+ /* 빛 */vec2 z=(s-L.xy)/L.zw;float f=exp(-dot(z,z)*1.05);vec3 li=W0+W1*f;
+ if(H.x>.002){float r=min(A.x,A.w);vec2 c=(s-vec2(A.x+r*.02,A.w*.955))/vec2(r*.66,r*.52)/K.w;float q=dot(c,c);li+=vec3(.50,.30,.13)*H.x*(.46*exp(-q*2.4)+.54*exp(-sqrt(q)*7.));}
+ if(N.z>.002){vec2 c=(s-N.xy)/N.w;float q=N.z*exp(-dot(c,c)*1.7);li=mix(li,li*vec3(1.08,.90,.68),min(1.,q*1.4))+vec3(.32,.155,.05)*q*(1.-.88*min(1.,li.g*1.15));}
+ /* 회칠: 진짜 회칠 벽의 결. 빛이 비스듬히 들어 오돌토돌함이 보임. 글 뒤에서는 더 잔잔하게 */float tz=max(max(1.-smoothstep(V.x,V.y,s.y),smoothstep(V.z,V.w,s.y)),1.-smoothstep(U.x,U.y,s.x)),lo2=max(0.,log2(px*2.));vec3 al=texture(G,t).rgb;float hl=textureLod(G,t*.23+.37,4.6).g,re=textureLod(G,t,lo2+1.1).g-textureLod(G,t+D*.0052,lo2+1.1).g;
+ vec3 pl=al/vec3(.812,.800,.800);pl=mix(vec3(dot(pl,vec3(.34,.33,.33))),pl,.62);pl=mix(vec3(1.),pl,mix(.72,.42,tz))*(1.+(hl-.80)*.55)*(1.+clamp(re*2.3,-.30,.30)*H.y*mix(1.,.55,tz));
+ /* 조각의 두께: 빛을 받는 쪽 가장자리는 밝고 반대쪽은 어두움 */float lo=(1.-jo)*(1.-bd);vec2 gr=vec2(dFdx(d),-dFdy(d));float gl2=length(gr);vec2 no=gl2>1e-5?gr/gl2:vec2(0.);float be=1.-smoothstep(.2,2.6,d),fa=dot(-no,D);{float gy=.25+.75*min(1.,H.y*1.3);pl*=1.+be*lo*gy*(fa>0.?.30*fa:.62*fa);pl=mix(pl,vec3(1.12,1.09,1.03),(1.-smoothstep(.2,1.25,d))*lo*.34*gy*step(0.,fa));}
+ /* 떨어지기 앞에 먼저 가는 금 */float cr=max(a.g,b.g)*(1.-sm);if(cr>.003){float hp=ha(mod(g+n,512.)*.37+.71),th=smoothstep(.30,.62,hp);float k=(1.-smoothstep(.06,(.26+.52*hp)*(.4+.6*cr)+.45*px,d))*cr*th;pl*=1.-k*.60;}
+ pl*=li;
+ /* 밑의 옛 그림 */float i0=bx(B0,s)*K.x,i1=bx(B1,s)*K.y;vec3 p0=texture(P0,M0.xy+s*M0.zw).rgb,p1=texture(P1,M1.xy+s*M1.zw).rgb;p0=pow(p0,vec3(R.x));p1=pow(p1,vec3(R.y));float m=i1*(K.z>.5?mix(1.-i0,1.,a.a):1.);vec3 un=al*vec3(.40,.34,.28);vec3 pi=mix(mix(un,p0,i0),p1,m);
+ pi*=Q0+Q1*f;if(N.z>.002){vec2 c=(s-N.xy)/N.w;pi*=1.+vec3(.55,.34,.16)*N.z*exp(-dot(c,c)*1.7);}
+ /* 회칠이 드리운 그림자 */vec2 fv=vec2(s.x/A.x,1.-s.y/A.y),fo=vec2(D.x,-D.y)*C.w/A.xy;float s1=textureLod(F,fv+fo*2.4,.6).r,s2=textureLod(F,fv+fo*6.4,1.7).r,s3=textureLod(F,fv,2.6).r;pi*=1.-H.z*clamp(s1*.62+s2*.44,0.,.92);pi*=1.-H.z*.26*s3;
+ vec3 c=mix(pi,pl,co);c+=(ha(gl_FragCoord.xy+.5)-.5)/170.;o=vec4(c,1.);}`,
+/* 떨어지는 조각들: 벽에서 떨어져 나온 바로 그 조각이 제 모양 그대로 떨어짐. p0 조각의 자리(보는 곳에서 잰 칸)와 무늬 안의 자리, p1 조각의 번호·한 덩이·크기, p2 밀린 자리·돌아간 각·배율, p3 짙기·밝기 */
+날꼭=`#version 300 es
+in vec2 q;in vec4 p0,p1,p2;in vec2 p3;uniform vec4 A,C;uniform vec2 O;out vec2 l;flat out vec4 v,x;void main(){vec2 p=(q*2.-1.)*p1.w;l=p+p0.zw;v=p1;x=vec4(p3,p2.zw);float c=cos(p2.z),d=sin(p2.z);vec2 r=vec2(p.x*c-p.y*d,p.x*d+p.y*c)*p2.w,s=(p0.xy+p2.xy+r)*C.w+O;gl_Position=vec4(s.x/A.x*2.-1.,1.-s.y/A.y*2.,0.,1.);}`,
+날셈=`${머리셈}uniform sampler2D G;uniform vec4 L,N;uniform vec3 W0,W1;uniform vec2 D;in vec2 l;flat in vec4 v,x;out vec4 o;
+void main(){vec2 g,n;cell(l,g,n);float ok,sm=0.;if(v.z>.5){float a=st(g).b*255.,b=st(n).b*255.;ok=1.-step(.5,abs(a-v.z));sm=1.-step(.5,abs(b-v.z));}else{vec2 k=abs(mod(g-v.xy+${판수/2}.,${판수}.)-${판수/2}.);ok=1.-step(.5,max(k.x,k.y));}if(ok<.5)discard;
+ float d=texture(J,l/480.).b*8.095,px=C.z/A.z,e=max(sm,smoothstep(.2,.2+1.6*px,d));vec2 s=vec2(gl_FragCoord.x/A.z,A.y-gl_FragCoord.y/A.z),z=(s-L.xy)/L.zw;vec3 li=W0+W1*exp(-dot(z,z)*1.05);if(N.z>.002){vec2 c=(s-N.xy)/N.w;float q=N.z*exp(-dot(c,c)*1.7);li=mix(li,li*vec3(1.08,.90,.68),min(1.,q*1.4))+vec3(.32,.155,.05)*q*(1.-.88*min(1.,li.g*1.15));}
+ vec3 al=texture(G,l/480.).rgb/vec3(.812,.800,.800);al=mix(vec3(1.),mix(vec3(dot(al,vec3(.34,.33,.33))),al,.62),.72);vec2 gr=vec2(dFdx(d),-dFdy(d));float gn=length(gr),fa=gn>1e-5?dot(-gr/gn,D):0.;al*=1.+(1.-smoothstep(.2,2.8,d))*(1.-sm)*(fa>0.?.22*fa:.46*fa);float a=e*x.x;o=vec4(al*li*x.y*a,a);}`,
+/* 불꽃과 숯불. K 1 불꽃, 2 숯불 더미 */
+불꼭=`#version 300 es
+in vec2 q;uniform vec4 A,R;void main(){vec2 s=mix(R.xy,R.zw,q);gl_Position=vec4(s.x/A.x*2.-1.,1.-s.y/A.y*2.,0.,1.);}`,
+불셈=`#version 300 es
+precision highp float;precision highp int;uniform vec4 A,X,Y;uniform int K;uniform sampler2D J;out vec4 o;
+float ha(vec2 v){v=fract(v*vec2(123.34,456.21));v+=dot(v,v+45.32);return fract(v.x*v.y);}
+float nz(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 s=vec2(gl_FragCoord.x/A.z,A.y-gl_FragCoord.y/A.z);
+ if(K==1){vec2 v=(s-X.xy)/X.z;float y=-v.y,t=clamp(y/1.04,0.,1.),wa=(nz(vec2(y*2.1-Y.x*2.3,Y.z))-.5)*.34*t+(nz(vec2(y*4.3-Y.x*3.7,Y.z+9.))-.5)*.16*t,x=v.x-wa;float wd=.235*pow(max(t,1e-4),.40)*pow(max(1.-t,0.),.74)*1.70,f=1.-abs(x)/max(wd,1e-3);float in1=smoothstep(-.12,.38,f)*step(0.,y)*step(y,1.04),co=smoothstep(.16,.95,f)*smoothstep(.02,.22,t)*(1.-smoothstep(.55,1.,t));
+  vec3 c=mix(vec3(1.,.40,.07),vec3(1.,.74,.28),smoothstep(.0,.6,f));c=mix(c,vec3(1.,.95,.72),co);float a=in1*mix(.5,1.,smoothstep(.0,.18,t));float d=length((v-vec2(0.,-.42))*vec2(1.,.8));vec3 h=vec3(1.,.50,.16)*(.34*exp(-d*d*1.9)+.07*exp(-d*1.1));o=vec4((c*a*1.04+h*(1.-a))*X.w,a*X.w*.96);return;}
+ /* 숯불 더미: 숯덩이 열여덟을 낮게 쌓음. 덩이 사이와 밑이 벌겋고, 위는 재가 앉아 희끗함. X 한가운데와 덩이 하나의 크기, Y 때·불의 세기·보임 */{float h=X.z;vec2 v=(s-X.xy)/h;vec3 c=vec3(0.);float a=0.,hot=0.;for(int i=0;i<18;i++){float k=float(i),r1=ha(vec2(k,3.1)),r2=ha(vec2(k,7.7)),r3=ha(vec2(k,11.3));float rw=i<9?0.:i<15?1.:2.,n=i<9?9.:i<15?6.:3.,q=i<9?k:i<15?k-9.:k-15.;vec2 p=vec2((q-(n-1.)*.5)*(.56-.02*rw)+(r1-.5)*.22,-.26*rw+(r2-.5)*.10+.05);vec2 d=v-p;float an=(r3-.5)*1.1,cs=cos(an),sn=sin(an);d=vec2(d.x*cs-d.y*sn,d.x*sn+d.y*cs)/vec2(.36+.10*r1,.215+.07*r2);float ang=atan(d.y,d.x),e=length(d)*(1.+.10*sin(ang*3.+k*2.)+.07*sin(ang*5.+k)),m=1.-smoothstep(.86,1.,e);if(m>0.){float up=clamp(-d.y*.62+.42,0.,1.),pu=.55+.45*nz(vec2(Y.x*.9+k*5.,k));vec3 col=mix(vec3(.105,.078,.066),vec3(.45,.40,.36),up*up*(.35+.65*r3));col+=vec3(1.,.32,.06)*pu*(smoothstep(.50,1.,e)*(.45+.75*clamp(d.y,0.,1.)))*(.55+.75*Y.y);c=mix(c,col,m);a=max(a,m);}}
+  float gr=exp(-pow(abs(v.x)/2.5,4.))*exp(-pow((v.y-.26)/.13,2.))*.42;o=vec4(c*a,max(a,gr*(1.-a)))*Y.w;return;}}`;
+const 짓셈=(꼭,셈,속=['q'])=>{const 짓=(갈,s)=>{const z=gl.createShader(갈);gl.shaderSource(z,s);gl.compileShader(z);if(!gl.getShaderParameter(z,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(z)||'셈');return z},p=gl.createProgram();gl.attachShader(p,짓(gl.VERTEX_SHADER,꼭));gl.attachShader(p,짓(gl.FRAGMENT_SHADER,셈));속.forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p)||'이음');const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace(/\[0\]$/,'')]=gl.getUniformLocation(p,a.name)}return{p,u}};
+const 날많=140,날수=14,날값=new Float32Array(날많*날수);
+function 무대켜기(){try{gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return 정지로();셈들={덮:짓셈(네모꼭,덮셈),벽:짓셈(네모꼭,벽셈),날:짓셈(날꼭,날셈,['q','p0','p1','p2','p3']),불:짓셈(불꼭,불셈)};
+  네모통=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,네모통);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);날통=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,날통);gl.bufferData(gl.ARRAY_BUFFER,날값.byteLength,gl.DYNAMIC_DRAW);
+  gl.disable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  상태통=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,상태통);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,판수,판수,0,gl.RGBA,gl.UNSIGNED_BYTE,상태);for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+  빈통=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,빈통);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([90,76,62,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  덮밭={t:gl.createTexture(),f:gl.createFramebuffer(),w:0,h:0}}catch(z){console.info('정지 그림으로 보여 줘요.',z?.message||'');정지로()}}
+let 빈통=null;
+const 정지로=()=>{gl=null;fr.classList.add('정지')};
+cv.addEventListener('webglcontextlost',x=>{x.preventDefault();통.clear();올릴.length=0;gl=null});cv.addEventListener('webglcontextrestored',()=>{무대켜기();크기()});
+/* 받은 그림을 한 틀에 한 장씩 올림. 파일로 바로 열면(file://) 올릴 수 없으므로 정지 그림으로 바꿈 */
+const 올리기=()=>{if(!gl||!올릴.length)return 0;올릴.sort((a,b)=>(늘.has(b.k)-늘.has(a.k))||b.n-a.n);const t=올릴.shift();if(!통.has(t.k)||t.x)return 1;try{const x=gl.createTexture(),판=t.k==='jogak';gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,t.i);if(!판)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,판?gl.LINEAR:gl.LINEAR_MIPMAP_LINEAR);const 둘=늘.has(t.k)?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,둘);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,둘);t.x=x;t.i=null;비우기()}catch(z){console.info('정지 그림으로 보여 줘요.',z?.message||'');정지로();크기()}return 1};
+// ── 조각들 ──
+/* 상태: 조각마다 네 숫자(덮임, 금, 한 덩이의 번호, 겹). 번호는 벽 위의 자리를 판수로 나눈 나머지. 바뀐 줄만 그래픽 장치에 다시 올림 */
+const 상태=new Uint8Array(판수*판수*4),너비=조각판.칸*조각판.수;for(let i=0;i<판수*판수;i++)상태[i*4]=255;let 줄위=0,줄밑=판수-1;const 줄새=k=>{const y=Math.floor(k/판수);if(y<줄위)줄위=y;if(y>줄밑)줄밑=y};
+const 나머=(a,b)=>((a%b)+b)%b,번호=(gx,gy)=>나머(gy,판수)*판수+나머(gx,판수),섞기=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+/* 조각의 한가운데(벽의 자리)와 둘레 */
+const 조각자리=(gx,gy)=>{const n=조각판.수,i=나머(gx,n),j=나머(gy,n),[x,y]=조각판.가[j*n+i];return[Math.floor(gx/n)*너비+x,Math.floor(gy/n)*너비+y,j*n+i]};
+const 안에=(P,x,y)=>{let c=0;for(let i=0,j=P.length-1;i<P.length;j=i++){const [a,b]=P[i],[d,e2]=P[j];if((b>y)!==(e2>y)&&x<(d-a)*(y-b)/(e2-b)+a)c^=1}return c};
+/* 벽 위에 그림 한 장을 놓음. o 그림의 왼쪽 위(벽의 자리), m 그림의 한 화소가 몇 칸인지. 칸들: 그림이 있는 자리의 조각들 {k 번호, x y 한가운데, u v 그림 안의 비율, 됨 떨어져도 되는지, 사 덮인 사람, 덩 한 덩이, h 제비뽑기} */
+let 덩수=0;
+function 그림놓기(p,o,m){const P=판들[p],[W,H]=P.크,L=[],g0=Math.floor(o[0]/30)-1,g1=Math.floor((o[0]+W*m)/30)+1,h0=Math.floor(o[1]/30)-1,h1=Math.floor((o[1]+H*m)/30)+1,안=P.안,여=3/(W*m),여2=3/(H*m);const 덩=(P.얼||[]).map(f=>({f,번:0,칸:[]}));
+  for(let gy=h0;gy<=h1;gy++)for(let gx=g0;gx<=g1;gx++){const [x,y,n]=조각자리(gx,gy),u=(x-o[0])/(W*m),v=(y-o[1])/(H*m);if(u<-.02||v<-.02||u>1.02||v>1.02)continue;const 둘=조각판.둘[n],점=[];let 왼2=0,위2=0,밑2=0;for(let i=0;i<둘.length;i+=2){점.push([u+둘[i]/2/(W*m),v+둘[i+1]/2/(H*m)]);왼2=Math.min(왼2,둘[i]/2);위2=Math.min(위2,둘[i+1]/2);밑2=Math.max(밑2,둘[i+1]/2)}
+    let 됨=1;for(const [a,b] of 점)if(a<여||b<여2||a>1-여||b>1-여2||안&&!안에(안,a,b)){됨=0;break}
+    const z={k:번호(gx,gy),gx,gy,x,y,왼2,위2,밑2,u,v,됨,사:'',덩:0,h:섞기(gx,gy),h2:섞기(gx+57,gy-91),열:0,때:-1,금:0,겹:0};
+    let 얼=-1;덩.forEach((d,i)=>{const [a,b,rx,ry]=d.f;if(얼<0&&((u-a)/(rx+5/(W*m)))**2+((v-b)/(ry+5/(H*m)))**2<1)얼=i});if(얼>=0&&됨){z.얼=얼;덩[얼].칸.push(z)}
+    if(P.덮)for(const s in P.덮){const Q=P.덮[s],가=z.얼!=null?P.얼[z.얼]:null;if(가&&!안에(Q,가[0],가[1]))continue;if(안에(Q,u,v)||점.filter(([a,b])=>안에(Q,u+(a-u)*.80,v+(b-v)*.80)).length>=점.length*.20){z.사=s;if(가&&안에(Q,가[0],가[1]))break}}
+    L.push(z)}
+  for(const d of 덩)if(d.칸.length>1){d.번=1+덩수++%250;for(const z of d.칸)z.덩=d.번}
+  return{p,o,m,W,H,칸들:L,덩:덩.filter(d=>d.번),R:null,겹:0}}
+/* 이 그림의 조각들을 모두 다시 덮음(벽에서 치울 때) */
+const 그림치우기=s=>{if(!s)return;for(const z of s.칸들){상태[z.k*4]=255;상태[z.k*4+1]=상태[z.k*4+2]=상태[z.k*4+3]=0;줄새(z.k)}};
+const 적기=z=>{const k=z.k*4;상태[k]=Math.round(255*(1-z.열));상태[k+1]=Math.round(255*z.금);상태[k+2]=z.덩;상태[k+3]=Math.round(255*z.겹);줄새(z.k)};
+// ── 그리기 ──
+const 붙임=(자,t,u)=>{gl.activeTexture(gl.TEXTURE0+자);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u,자)};
+/* 날리는 조각과 가루: {x y 한가운데(벽의 자리), 무 그 조각이 본디 있던 자리(무늬를 거기서 떠 옴), gx gy, 덩, 크 반너비, vx, 빙 도는 빠르기, 배 크기, g 떨어지는 빠르기, t 지난 때, 길 남아 있는 때, 늦} */
+let 날들=[];
+/* q: {카:{x,y,Z,X,Y}, 앞, 지금(그림 자리), 겹, 빛:[…18], 자:[x,y,rx,ry], 띠:[6], 띠세, 불:{…}, 때} */
+function 무대그리기(q){틀수++;let 남=0;const J=그림('jogak'),G=그림('gyeol');if(!J.x||!G.x){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(q.빛[0]*.97,q.빛[1]*.97,q.빛[2]*.97,1);gl.clear(gl.COLOR_BUFFER_BIT);return J.s>=0&&G.s>=0?1:0}
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,상태통);if(줄밑>=줄위){gl.texSubImage2D(gl.TEXTURE_2D,0,0,줄위,판수,줄밑-줄위+1,gl.RGBA,gl.UNSIGNED_BYTE,상태,줄위*판수*4);줄위=판수;줄밑=-1}
+  const c=q.카,큰=판수*30,cx=나머(c.x,큰)+큰,cy=나머(c.y,큰)+큰,fw=Math.max(8,Math.round(cw/1.5)),fh=Math.max(8,Math.round(ch/1.5)),B=q.빛;
+  gl.disable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,네모통);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  if(덮밭.w!==fw||덮밭.h!==fh){덮밭.w=fw;덮밭.h=fh;gl.bindTexture(gl.TEXTURE_2D,덮밭.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,fw,fh,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.bindFramebuffer(gl.FRAMEBUFFER,덮밭.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,덮밭.t,0)}
+  {const m=셈들.덮,u=m.u;gl.bindFramebuffer(gl.FRAMEBUFFER,덮밭.f);gl.viewport(0,0,fw,fh);gl.useProgram(m.p);gl.uniform4f(u.A,cw,ch,fw/cw,sv);gl.uniform4f(u.C,cx,cy,1/c.Z,c.Z);gl.uniform2f(u.O,c.X,c.Y);붙임(0,상태통,u.S);붙임(1,J.x,u.J);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,덮밭.t);gl.generateMipmap(gl.TEXTURE_2D)}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);const m=셈들.벽,u=m.u;gl.useProgram(m.p);gl.uniform4f(u.A,cw,ch,밀,sv);gl.uniform4f(u.C,cx,cy,1/c.Z,c.Z);gl.uniform2f(u.O,c.X,c.Y);붙임(0,상태통,u.S);붙임(1,J.x,u.J);붙임(2,덮밭.t,u.F);붙임(3,G.x,u.G);
+  const 놓=(s,자,M,Bb,P)=>{let 있=0;if(s){const t=그림(s.p);if(t.x){const kx=s.W*s.m*c.Z,ky=s.H*s.m*c.Z,l=(s.o[0]-c.x)*c.Z+c.X,t0=(s.o[1]-c.y)*c.Z+c.Y;gl.uniform4f(M,-l/kx,-t0/ky,1/kx,1/ky);const R=s.R;if(R)gl.uniform4f(Bb,Math.max(l,(R[0]-c.x)*c.Z+c.X),Math.max(t0,(R[1]-c.y)*c.Z+c.Y),Math.min(l+kx,(R[2]-c.x)*c.Z+c.X),Math.min(t0+ky,(R[3]-c.y)*c.Z+c.Y));else gl.uniform4f(Bb,l,t0,l+kx,t0+ky);붙임(자,t.x,P);있=1}else if(t.s>=0)남=1}if(!있){gl.uniform4f(M,0,0,1e-6,1e-6);gl.uniform4f(Bb,-9e3,-9e3,-9e3,-9e3);붙임(자,빈통,P)}return 있};
+  const a=놓(q.앞,4,u.M0,u.B0,u.P0),b=놓(q.지금,5,u.M1,u.B1,u.P1);gl.uniform4f(u.K,a,b,q.겹?1:0,q.모넓||1);gl.uniform2f(u.R,q.앞?판들[q.앞.p].굽||1:1,q.지금?판들[q.지금.p].굽||1:1);
+  gl.uniform3f(u.W0,B[0],B[1],B[2]);gl.uniform3f(u.W1,B[3],B[4],B[5]);gl.uniform3f(u.Q0,B[6],B[7],B[8]);gl.uniform3f(u.Q1,B[9],B[10],B[11]);gl.uniform2f(u.D,B[12],B[13]);gl.uniform4f(u.L,...q.자);gl.uniform4f(u.H,B[17]*(q.모세??1),B[14],B[15],q.띠세);gl.uniform4f(u.V,q.띠[0],q.띠[1],q.띠[2],q.띠[3]);gl.uniform4f(u.U,q.띠[4],q.띠[5],0,0);const N=q.온||[0,0,0,1];gl.uniform4f(u.N,...N);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(날들.length){let n=0;for(const f of 날들){if(f.늦>0||n>=날많)continue;const k=f.t/f.길,알=k<.55?1:1-부드((k-.55)/.45),y=.5*f.g*f.t*f.t,o=n*날수;날값[o]=f.x-c.x;날값[o+1]=f.y-c.y;날값[o+2]=나머(f.무[0],큰)+큰;날값[o+3]=나머(f.무[1],큰)+큰;날값[o+4]=나머(f.gx,판수);날값[o+5]=나머(f.gy,판수);날값[o+6]=f.덩;날값[o+7]=f.크;날값[o+8]=f.vx*f.t;날값[o+9]=y;날값[o+10]=f.빙*f.t;날값[o+11]=f.배;날값[o+12]=알*f.짙;날값[o+13]=1.01+.09*Math.sin(f.빙*f.t*3+f.h*6);n++}
+    if(n){const z=셈들.날,v=z.u,F4=4;gl.useProgram(z.p);gl.enable(gl.BLEND);gl.uniform4f(v.A,cw,ch,밀,sv);gl.uniform4f(v.C,cx,cy,1/c.Z,c.Z);gl.uniform2f(v.O,c.X,c.Y);붙임(0,상태통,v.S);붙임(1,J.x,v.J);붙임(3,G.x,v.G);gl.uniform4f(v.L,...q.자);gl.uniform4f(v.N,...N);gl.uniform3f(v.W0,B[0],B[1],B[2]);gl.uniform3f(v.W1,B[3],B[4],B[5]);gl.uniform2f(v.D,B[12],B[13]);gl.bindBuffer(gl.ARRAY_BUFFER,날통);gl.bufferSubData(gl.ARRAY_BUFFER,0,날값.subarray(0,n*날수));[[1,4,0],[2,4,4],[3,4,8],[4,2,12]].forEach(([자,수,뒤])=>{gl.enableVertexAttribArray(자);gl.vertexAttribPointer(자,수,gl.FLOAT,false,날수*F4,뒤*F4);gl.vertexAttribDivisor(자,1)});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);for(let k=1;k<5;k++){gl.vertexAttribDivisor(k,0);gl.disableVertexAttribArray(k)}gl.disable(gl.BLEND)}}
+  if(q.불&&q.불.보>.004)불그리기(q.불,J);return 남}
+/* 벽 앞의 숯불과 불꽃 셋. 옛 그림 위에 그리지 않고, 그림 밑의 맨벽 앞에 둠 */
+function 불그리기(f,J){const z=셈들.불,u=z.u;gl.useProgram(z.p);gl.enable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,네모통);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.uniform4f(u.A,cw,ch,밀,0);붙임(1,J.x,u.J);const h=f.h;
+  gl.uniform1i(u.K,2);gl.uniform4f(u.R,f.x-h*2.5,f.y-h*.75,f.x+h*2.5,f.y+h*.62);gl.uniform4f(u.X,f.x,f.y,h*.80,0);gl.uniform4f(u.Y,f.때,f.L.reduce((a,b)=>a+b,0)/3,0,f.보);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.uniform1i(u.K,1);f.L.forEach((v,i)=>{if(v<.004)return;const x=f.x+[-.98,.96,-.03][i]*h*.98,y=f.y-h*[.05,.06,.26][i],s=h*[1.14,1.20,1.44][i]*(.35+.65*부드(끼(v,0,1)));gl.uniform4f(u.R,x-s*2.4,y-s*3,x+s*2.4,y+s*1.6);gl.uniform4f(u.X,x,y,s,Math.min(1,v*1.6)*f.보);gl.uniform4f(u.Y,f.때,0,i*3.7+1.3,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});gl.disable(gl.BLEND)}
+// ── 편 그림(2D): 크게 보기와, WebGL 이 안 되는 기기 ──
+const 섞=(a,b,t)=>{const s=배(a.s,b.s,t),A=1/a.s,B=1/b.s,q=Math.abs(A-B)<.03*A?t:(A-1/s)/(A-B);return{x:사이(a.x,b.x,q),y:사이(a.y,b.y,q),s}};
+/* 그래픽 장치에 올린 뒤에는 그림을 놓아주므로, 편 그림에서 쓸 때는 따로 부름(이미 받아 둔 것이라 곧바로 옴) */
+const 통2=new Map(),편그림=k=>{const t0=통.get(k);if(t0?.i)return t0;let t=통2.get(k);if(!t){t={s:0};통2.set(k,t);const i=new Image;i.decoding='async';i.src=`img/${k}.webp`;i.decode().then(()=>{t.i=i;t.s=1;돌려()},()=>{t.s=-1});if(통2.size>10)통2.delete(통2.keys().next().value)}return t};
+/* 회칠의 무늬: 칸 하나를 몇 점으로 볼지(z), 벽의 어느 자리가 화면의 (x, y)에 오는지 */
+const 무늬=(z,x,y)=>{const G=편그림('gyeol');if(!G.i)return'rgb(207,204,204)';G.무??=g2.createPattern(G.i,'repeat');G.무.setTransform(new DOMMatrix([z/2,0,0,z/2,x,y]));return G.무};
+/* c: 그림의 화소로 본 화면 가운데(x, y)와 한 화소가 몇 점인지(s). 가: 아직 덮여 있는 사람들. 크게 볼 때에도 그 자리에는 회칠이 남아 있음 */
+function 판놓기(x2,k,c,알=1,가=[]){const [W,H]=판들[k].크,D=cv2.width/cw,S=c.s*D,X=cv2.width/2-c.x*S,Y=cv2.height/2-c.y*S,A=편그림(k);if(!A.i)return A.s>=0?1:0;x2.imageSmoothingEnabled=true;x2.imageSmoothingQuality='high';x2.globalAlpha=알;x2.drawImage(A.i,X,Y,W*S,H*S);
+  for(const s of 가){const P=판들[k].덮[s];if(!P)continue;x2.save();x2.beginPath();P.forEach(([a,b],i)=>{const n=섞기(i*7,k.length*31+i),r=Math.min(W,H)*.012*S;x2.lineTo(X+a*W*S+(n-.5)*r,Y+b*H*S+(섞기(i,3)-.5)*r)});x2.closePath();x2.lineJoin='round';x2.shadowColor='rgba(24,14,6,.62)';x2.shadowBlur=9*D;x2.shadowOffsetX=3*D;x2.shadowOffsetY=4.5*D;x2.fillStyle=무늬(Math.max(.5,S*.55),X,Y);x2.strokeStyle=x2.fillStyle;x2.lineWidth=Math.max(4*D,Math.min(W,H)*.012*S);x2.fill();x2.stroke();x2.shadowColor='transparent';/* 벽의 회칠처럼 따뜻한 빛 */x2.fillStyle=x2.strokeStyle='rgba(255,232,192,.30)';x2.fill();x2.stroke();x2.lineWidth=1.1*D;x2.strokeStyle='rgba(255,250,238,.38)';x2.stroke();x2.restore()}
+  /* 사진의 바탕이나 넣지 않기로 한 장면은 크게 볼 때에도 회칠로 덮음 */if(판들[k].안){const m=3*D;x2.save();x2.beginPath();x2.rect(X-m,Y-m,W*S+m*2,H*S+m*2);판들[k].안.forEach(([a,b],i)=>i?x2.lineTo(X+a*W*S,Y+b*H*S):x2.moveTo(X+a*W*S,Y+b*H*S));x2.closePath();x2.shadowColor='rgba(24,14,6,.62)';x2.shadowBlur=9*D;x2.shadowOffsetX=3*D;x2.shadowOffsetY=4.5*D;x2.fillStyle=무늬(Math.max(.5,S*.55),X,Y);x2.fill('evenodd');x2.shadowColor='transparent';x2.fillStyle='rgba(255,232,192,.30)';x2.fill('evenodd');x2.restore()}
+  x2.globalAlpha=1;return 0}
+/* WebGL 이 안 되는 기기: 문장마다 정지 그림. 옛 그림 위에, 조각의 둘레를 따라 구멍을 낸 회칠을 얹음 */
+const 얹판=document.createElement('canvas'),정지={열:'',앞:null,때:0},찍판=document.createElement('canvas'),겹판=document.createElement('canvas');
+function 정지그림(q,now){틀수++;const D=cv2.width/cw,c=q.카,B=q.빛,W=cv2.width,H=cv2.height,빛깔=(o,f,m=255)=>[0,1,2].map(i=>Math.round(끼(B[o+i]+B[o+3+i]*f,0,1)*m));let 남=0;const X=x=>((x-c.x)*c.Z+c.X)*D,Y=y=>((y-c.y)*c.Z+c.Y)*D;
+  if(q.열!==정지.열){if(정지.열&&!느림){찍판.width=W;찍판.height=H;찍판.getContext('2d').drawImage(cv2,0,0);정지.앞=1}정지.열=q.열;정지.때=now}
+  g2.setTransform(1,0,0,1,0,0);g2.globalAlpha=1;g2.globalCompositeOperation='source-over';g2.fillStyle='rgb(82,70,58)';g2.fillRect(0,0,W,H);
+  const 둥=(o)=>{const [x,y,rx,ry]=q.자,G=g2.createRadialGradient(0,0,0,0,0,1);for(let i=0;i<=8;i++){const r=i/8*2.2;G.addColorStop(i/8,`rgb(${빛깔(o,Math.exp(-r*r*1.05))})`)}return[G,()=>{g2.save();g2.globalCompositeOperation='multiply';g2.translate(x*D,y*D);g2.scale(rx*2.2*D,ry*2.2*D);g2.fillStyle=G;g2.fillRect(-90,-90,180,180);g2.restore()}]};
+  const 겹그림=(s,알)=>{if(!s)return;const t=편그림(s.p);if(!t.i){if(t.s>=0)남=1;return}g2.save();if(s.R){g2.beginPath();g2.rect(X(s.R[0]),Y(s.R[1]),(s.R[2]-s.R[0])*c.Z*D,(s.R[3]-s.R[1])*c.Z*D);g2.clip()}g2.globalAlpha=알;g2.imageSmoothingQuality='high';g2.drawImage(t.i,X(s.o[0]),Y(s.o[1]),s.W*s.m*c.Z*D,s.H*s.m*c.Z*D);g2.restore()};
+  const 조각길=(x,z)=>{const 둘=조각판.둘[조각자리(z.gx,z.gy)[2]],ox=X(z.x),oy=Y(z.y),k=c.Z*D/2;if(ox<-60*D||oy<-60*D||ox>W+60*D||oy>H+60*D)return;x.moveTo(ox+둘[0]*k,oy+둘[1]*k);for(let i=2;i<둘.length;i+=2)x.lineTo(ox+둘[i]*k,oy+둘[i+1]*k);x.closePath()};
+  if(q.겹&&q.앞&&q.지금&&놀?.k==='회칠'){/* 놀이 1: 문지른 조각만 뒤의 사진으로 */겹그림(q.앞,1);겹판.width=W;겹판.height=H;const y=겹판.getContext('2d'),s=q.지금,t=편그림(s.p);if(t.i){y.beginPath();for(const z of s.칸들)if(z.겹>=.5)조각길(y,z);y.fill();y.lineWidth=1.6*D;y.stroke();y.globalCompositeOperation='source-in';y.drawImage(t.i,X(s.o[0]),Y(s.o[1]),s.W*s.m*c.Z*D,s.H*s.m*c.Z*D);g2.drawImage(겹판,0,0)}else if(t.s>=0)남=1}
+  else{if(q.앞&&!q.겹)겹그림(q.앞,1);겹그림(q.지금,1)}둥(6)[1]();
+  /* 회칠: 벽 전체를 덮고, 떨어진 조각만큼 구멍을 냄 */얹판.width=W;얹판.height=H;const x=얹판.getContext('2d'),무=편그림('gyeol');if(무.i){const P=x.createPattern(무.i,'repeat');P.setTransform(new DOMMatrix([c.Z*D/2,0,0,c.Z*D/2,X(0),Y(0)]));x.fillStyle=P}else{x.fillStyle='rgb(207,204,204)';if(무.s>=0)남=1}x.fillRect(0,0,W,H);
+  {const [L,T,R,T2]=[0,0,W,H],[G]=둥(0),[lx,ly,rx,ry]=q.자;x.save();x.globalCompositeOperation='multiply';x.translate(lx*D,ly*D);x.scale(rx*2.2*D,ry*2.2*D);const G2=x.createRadialGradient(0,0,0,0,0,1);for(let i=0;i<=8;i++){const r=i/8*2.2;G2.addColorStop(i/8,`rgb(${빛깔(0,Math.exp(-r*r*1.05),312)})`)}x.fillStyle=G2;x.fillRect(-90,-90,180,180);x.restore();
+    if(B[17]>.02){const r=Math.min(cw,sv)*D,G3=x.createRadialGradient(W+r*.02,sv*.955*D,0,W+r*.02,sv*.955*D,r*.8);for(let i=0;i<=8;i++){const k=i/8*1.35;G3.addColorStop(i/8,`rgba(150,88,36,${(B[17]*(.46*Math.exp(-k*k*2.4)+.54*Math.exp(-k*7))).toFixed(3)})`)}x.globalCompositeOperation='lighter';x.fillStyle=G3;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}}
+  x.globalCompositeOperation='destination-out';x.beginPath();for(const s of [q.앞,q.지금])if(s)for(const z of s.칸들)if(z.열>=.5)조각길(x,z);x.fill();x.lineWidth=1.4*D;x.strokeStyle='#000';x.stroke();x.globalCompositeOperation='source-over';
+  g2.save();g2.shadowColor=`rgba(20,12,6,${(.8*B[15]).toFixed(2)})`;g2.shadowBlur=5*D;g2.shadowOffsetX=-B[12]*5*D;g2.shadowOffsetY=-B[13]*5*D;g2.drawImage(얹판,0,0);g2.restore();
+  if(q.불?.보>.5){const f=q.불,h=f.h*D,x0=f.x*D,y0=f.y*D;g2.fillStyle='rgb(58,42,34)';g2.beginPath();g2.ellipse(x0,y0,h*2.1,h*.30,0,0,7);g2.fill();g2.globalCompositeOperation='lighter';{const G4=g2.createRadialGradient(x0,y0,0,x0,y0,h*2.1);G4.addColorStop(0,'rgba(255,110,30,.7)');G4.addColorStop(1,'rgba(255,90,20,0)');g2.fillStyle=G4;g2.fillRect(x0-h*2.2,y0-h*1.2,h*4.4,h*1.7)}g2.globalCompositeOperation='source-over';f.L.forEach((v,i)=>{if(v<.5)return;const cx=x0+[-1.02,.98,-.02][i]*h*.98,y=y0-h*.05,s=h*[1.02,1.06,1.24][i];const G5=g2.createLinearGradient(0,y-s,0,y);G5.addColorStop(0,'rgb(255,140,40)');G5.addColorStop(.6,'rgb(255,226,150)');G5.addColorStop(1,'rgb(255,190,90)');g2.fillStyle=G5;g2.beginPath();g2.moveTo(cx,y-s);g2.bezierCurveTo(cx+s*.34,y-s*.42,cx+s*.22,y,cx,y);g2.bezierCurveTo(cx-s*.22,y,cx-s*.34,y-s*.42,cx,y-s);g2.fill()})}
+  const f=느림?1:끼((now-정지.때)/650,0,1);if(f<1&&정지.앞){g2.globalAlpha=1-부드(f);g2.drawImage(찍판,0,0);g2.globalAlpha=1;남=1}else 정지.앞=null;return 남}
+// ── 시간표: 스크롤 자리(화면 높이의 몇 배)마다 몇째 문장인지 ──
+/* 글은 스크롤 자리를 따라 바로 바뀌고, 카메라와 회칠과 빛은 새 글이 가리키는 데로 제 빠르기로 감(휴대폰과 컴퓨터가 같음). 머 한 문장, 옮 문장 사이, 틈 대목 사이 */
+const 머=.27,옮=.07,틈=.2;let 줄=[],끝=1,곳들=[],모=[];
+const 넘김=넘김만들기({칸:$('st'),높이:()=>ch,끝:()=>끝*sv,걸음:()=>(머+옮)*sv,자리들:()=>곳들,돌려:()=>돌려(),밀때:()=>절로.밀때(),잠김:()=>마음||!$('dr').hidden});
+const 없띠=[-900,-800,9e3,9.9e3,-900,-800];
+function 재기(){const p=폰();옆=!p||cw>ch*1.1?1:0;넓=옆&&sv>=540?1:0;세로=p&&!옆;fr.classList.toggle('sd',!!옆&&!넓);fr.classList.toggle('ly',!!세로);fr.classList.toggle('tc',넘김.손);fr.style.setProperty('--fs',끼(Math.min(sv*.0262,cw*.0192),17.5,25)+'px');let T=0;
+  const 높이들=목.map((g,i)=>{const el=칸들[i];el.style.removeProperty('--k');if(!i)return el.offsetHeight;let h=/넷|끝/.test(g.꼴||'')?el.offsetHeight:글쌓기(el,g,세로,sv);if(넓)for(const k of [1,.95,.9,.86,.82,.78,.74]){el.style.setProperty('--k',k);h=el.offsetHeight;if(h<=sv-64-30)break}return h});
+  /* 면: 볼 것이 다 들어와야 하는 네모. 글둘: 글이 놓이는 데(회칠이 떨어지지 않음) [위쪽 줄, 왼쪽 줄, 아래쪽 줄]. 띠: 회칠이 다시 덮일 때까지 잠깐 글 뒤를 고르게 하는 띠(위 0·1, 밑 2·3, 왼쪽 4·5) */
+  줄=목.map((g,i)=>{const el=칸들[i],h=높이들[i],w=el.offsetWidth,왼=el.offsetLeft;let ty,면,글둘,띠=[...없띠];const 끝장=g.꼴==='끝',불터=g.꼴==='세번';
+    if(끝장){/* 맨 끝: 모자이크가 위에, 글은 모자이크가 떨어져 나간 아래쪽에. 두 자리가 맞물리게 배율을 함께 정함 */const [W,H]=판들.so.크,N=눈들.소피끝,B=세로&&N.m||N.b,밑=세로?112:넓?46:14,위=세로?58:넓?60:40,남=sv-위-h-밑-10,k=Math.min(cw/((B[2]-B[0])*W),남/((B[3]-B[1])*H)),bh=(B[3]-B[1])*H*k,t=위+Math.max(0,남-bh)*(세로?.30:.42);ty=Math.round(t+bh+10);면=[0,t,cw,t+bh];글둘=[위-(세로?2:4),-1,9e4];띠=[위-24,위-4,9e3,9.9e3,-900,-800]}
+    else if(세로){ty=62;const t=Math.min(ty+h,sv-150),b=sv-(불터?166:94);글둘=[t+9,-1,불터?b+4:9e4];면=[0,t+26,cw,b];띠=[t-14,t+20,불터?b+2:9e3,불터?b+26:9.9e3,-900,-800]}
+    else{ty=Math.max(넓?64:44,(sv-h)/2+(넓?10:14));const X0=왼+w,위=넓?64:42,b=sv-(불터?(넓?150:84):넓?34:10);글둘=[위,X0+(넓?20:7),불터?b+6:9e4];면=[X0+(넓?끼(cw*.045,38,78):16),위+(넓?20:8),cw-(넓?28:8),b];띠=[위-26,위-3,불터?b+4:9e3,불터?b+34:9.9e3,X0-4,X0+(넓?34:14)]}
+    el.style.top=ty+'px';const n=g.t.length;return{g,i,n,면,글둘,띠,ty,h,느:g.느,T:0,P:i?n*머+(n-1)*옮+(i===목.length-1?.3:0):.12,G:틈}});
+  줄.forEach((z,i)=>{z.T=T;T+=z.P+z.G});끝=줄[줄.length-1].T+줄[줄.length-1].P;
+  곳들=줄.flatMap(z=>z.g.t.map((_,j)=>{const a=z.T+j*(머+옮),끝말=j===z.n-1;return{a:a*sv,b:(끝말?z.T+z.P:a+머)*sv,쉴:(z.i?a+머/2:0)*sv,첫:!j,끝:끝말}}));모=모든();불표=불세기();기준.clear();넘김.맞춤()}
+// ── 화면이 갈 곳 ──
+/* 카메라는 벽의 자리로 적음: 벽의 (x, y)를 화면의 (X, Y)에, 한 칸을 몇 점으로(h 는 그 ln) */
+const 카낱=['x','y','h','X','Y'],기준=new Map(),대표={du:'두라여자',br:'길온',sa:'상아온',sw:'위온',yh:'열한온',do:'방온',um:'엄니온',bi:'비츠온',mk:'먹이온',so:'소피온',eg:'에그온',gn:'그물온',jo:'조반온',si:'실로온',re:'식탁온',rai:'라이온',tae:'태너온',dal:'달려온',al:'알림온',mud:'무덤온',gb:'배온'};
+let 뒤넘=0;/* 24장 31절: 읽는 이가 아무것도 하지 않아도 이어지는 뒷말이 나왔는지 */
+const 눈이름=(i,j)=>목[i].꼴==='알아봄'&&뒤넘?'빈의자':목[i].t[j].눈;
+/* 그 문장에서 그림의 어디를 얼마나 크게 볼지. {p, x y 그림의 화소, k 한 화소가 몇 점, X Y 화면의 자리} */
+const 볼곳=(이,z,짝)=>{const N=눈들[이],p=짝?N.짝:N.p,P=판들[p],[W,H]=P.크,[l,t,r,b]=z.면,B=짝?(세로&&N.짝m||N.짝b):(세로&&N.m||N.b),X=(l+r)/2,Y=(t+b)/2;let x=(B[0]+B[2])/2*W,y=(B[1]+B[3])/2*H,k=Math.min((r-l)/((B[2]-B[0])*W),(b-t)/((B[3]-B[1])*H),2.1*Math.max(1,W/1700)/Math.max(1,dpr*.75));
+  /* 그림이 그만큼 넓으면, 볼 자리를 옮기지 않는 만큼만 밀어서 그림이 칸을 채우게 함 */if(!P.안&&!N.끝){const 왼=(X-l)/k,오=(r-X)/k,위=(Y-t)/k,밑=(b-Y)/k;if(W>=왼+오)x=끼(x,왼+2,W-오-2);if(H>=위+밑)y=끼(y,위+2,H-밑-2)}return{p,x,y,k,X,Y}};
+/* 그림마다 벽 위에서의 크기는 하나로 정해 둠(한 화소가 몇 칸인지). 그 그림을 넓게 보는 문장에서 조각 하나가 알맞은 크기가 되게 */
+const 조각배=(p,z)=>{const [l,t,r,b]=z.면;return(세로?.80:넓?끼(Math.min(r-l,b-t)/690,.92,1.28):.74)*(판들[p].잔||1)},벽배율=p=>{let m=기준.get(p);if(!m){const 쓴=모.map(([i,j])=>[목[i].t[j].눈,i]).filter(([n])=>눈들[n].p===p),이=대표[p]||쓴[0]?.[0],i=(쓴.find(([n])=>n===이)||쓴[0]||[0,29])[1],z=줄[i];m=볼곳(이||'빈의자',z).k/조각배(p,z);기준.set(p,m)}return m};
+const 겹앞={su2:'su1',ho:'re',wb:'wa'},겹짝=(a,b)=>겹앞[a]===b?1:겹앞[b]===a?-1:0;
+let 앞그=null,지금그=null,겹중=0,카S={x:0,y:0,h:0,X:0,Y:0},카M={...카S},카T={...카S},늦=.32,눈열='',바로=1,움직임=[],짝자=null,숨늦=-1;
+const 화면네=(T,여=0)=>{const Z=Math.exp(T.h);return[T.x-(T.X+여)/Z,T.y-(T.Y+여)/Z,T.x+(cw-T.X+여)/Z,T.y+(ch-T.Y+여)/Z]},합네=(a,b)=>a?[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]:b,겹치나=(a,b)=>a&&b&&a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+/* 두 그림의 자리가 겹치면 지금 그림의 네모를 앞 그림에 닿지 않게 자름 */
+const 자르네=(a,b)=>{const o=[...a],ax=(a[0]+a[2])/2,bx=(b[0]+b[2])/2,ay=(a[1]+a[3])/2,by=(b[1]+b[3])/2;if(Math.abs(ax-bx)>=Math.abs(ay-by)){if(ax>bx)o[0]=Math.max(o[0],b[2]+4);else o[2]=Math.min(o[2],b[0]-4)}else if(ay>by)o[1]=Math.max(o[1],b[3]+4);else o[3]=Math.min(o[3],b[1]-4);return o};
+const 벽카=(s,V)=>({x:s.o[0]+V.x*s.m,y:s.o[1]+V.y*s.m,h:Math.log(V.k/s.m),X:V.X,Y:V.Y}),걷기중=()=>Math.hypot(카T.x-카S.x,카T.y-카S.y)*Math.exp(카S.h)>60;
+/* 지금까지 열린 조각들이 차지한 네모. 겹쳐 보던 그림은 네모를 정해 두지 않으므로(R 이 비어 있음), 걸어 나가기 앞에 이것으로 채움.
+   2026-12-27 되돌아가기 시험에서 고침: 412×780 에서 글 28 → 27 로 되돌아가면 두 그림의 자리가 겹쳐, 덮여 있어야 할 사람이 앞 그림의 열린 조각으로 보였음 */
+const 열린네=s=>{let r=null;for(const c of s.칸들)if(c.목||c.열>0)r=r?[Math.min(r[0],c.x-20),Math.min(r[1],c.y-20),Math.max(r[2],c.x+20),Math.max(r[3],c.y+20)]:[c.x-20,c.y-20,c.x+20,c.y+20];return r};
+/* 그림 p 를, 볼 곳 V 가 벽의 (x, y)에 오게 놓음 */
+const 놓을자리=(p,V,x,y)=>{const m=벽배율(p);return 그림놓기(p,[x-V.x*m,y-V.y*m],m)};
+const 앞버림=()=>{if(앞그&&!겹중){그림치우기(앞그);움직임=움직임.filter(c=>c.집!==앞그);if(지금그)지금그.칸들.forEach(c=>{if(c.열||c.금)적기(c)})}앞그=null;겹중=0};
+/* 두 저녁: 두 그림을 나란히(넓으면 옆으로, 좁고 길면 위아래로) 놓고 함께 봄 */
+function 두그림(이,z){const V0=볼곳(이,z,1),V1=볼곳(이,z),N=눈들[이],[l,t,r,b]=z.면,네=(m,B,p)=>{const [W,H]=판들[p].크;return[(B[2]-B[0])*W*m,(B[3]-B[1])*H*m]},[w0,h0]=네(벽배율(N.짝),세로&&N.짝m||N.짝b,N.짝),[w1,h1]=네(벽배율(N.p),세로&&N.m||N.b,N.p),간=54,이름=세로?40:46,배1=Math.min((r-l-(세로?24:0))/(w0+간+w1),(b-t-이름)/Math.max(h0,h1)),배2=Math.min((r-l)/Math.max(w0,w1),(b-t-이름*2)/(h0+간+h1)),옆으로=배1>=배2*.92,Z=옆으로?배1:배2;return{V0,V1,Z,옆으로,밀:옆으로?[(w0+w1)/2+간,0]:[0,(h0+h1)/2+간+이름/Z],w0,h0,w1,h1,이름}}
+function 눈정하기(i,j,dir,한칸씩){const 이=눈이름(i,j),N=눈들[이],z=줄[i],열=i+'_'+j+'_'+뒤넘;if(열===눈열&&!바로)return;눈열=열;const 즉=바로||느림,p=N.p,덮=뒤넘?[]:덮표[i][j],일=뒤넘?'':목[i].t[j].일,앞으로=dir>0&&한칸씩;let 연=.16,갈='';
+  if(즉){그림치우기(앞그);그림치우기(지금그);앞그=지금그=null;겹중=0;움직임=[];날들=[]}
+  if(p==='-'){/* 그림이 없는 벽 */const Z0=Math.exp(카T.h),d=dir<0?-1:1;if(지금그){const R0=지금그.R??=열린네(지금그),x0=카T.x+d*cw*1.04/Z0;앞버림();앞그=지금그;지금그=null;카T={x:R0?(d>0?Math.max(x0,R0[2]+cw/2+16):Math.min(x0,R0[0]-cw/2-16)):x0,y:카T.y,h:0,X:cw/2,Y:ch/2};갈='걷기'}else if(즉)카T={x:0,y:0,h:0,X:cw/2,Y:ch/2}}
+  else if(N.짝&&지금그?.p!==p){/* 두 저녁을 함께: 앞의 그림 곁에 새 그림을 놓음 */const q=두그림(이,z);let s0=지금그?.p===N.짝?지금그:앞그?.p===N.짝&&!겹중?앞그:null;if(!s0){앞버림();그림치우기(지금그);움직임=[];지금그=null;s0=놓을자리(N.짝,q.V0,카T.x,카T.y)}if(앞그&&앞그!==s0)앞버림();if(지금그&&지금그!==s0)그림치우기(지금그);앞그=s0;지금그=놓을자리(p,q.V1,s0.o[0]+q.V0.x*s0.m+q.밀[0],s0.o[1]+q.V0.y*s0.m+q.밀[1]);갈='짝'}
+  else if(지금그?.p===p)갈=N.짝?'짝':'같은';
+  else if(지금그&&겹짝(p,지금그.p)){/* 앞의 그림 위에 그대로 겹쳐 놓음 */const g=겹짝(p,지금그.p),[a,b,s]=놀판.겹[g>0?p:지금그.p],o0=지금그.o,m0=지금그.m,m=g>0?s*m0:m0/s,o=g>0?[o0[0]+a*m0,o0[1]+b*m0]:[o0[0]-a*m,o0[1]-b*m];앞버림();const s1=그림놓기(p,o,m),옛=new Map(지금그.칸들.map(c=>[c.k,c]));
+    for(const c of s1.칸들){const d=옛.get(c.k);if(d){c.열=d.열;c.목=d.목;c.겹0=d.됨;옛.delete(c.k)}}/* 새 그림에는 없는 자리는 다시 덮음 */for(const d of 옛.values())if(d.목||d.열)s1.칸들.push({...d,됨:0,덩:0,얼:undefined,사:'',일:'',때:-1,겹0:1});
+    s1.칸들.forEach(c=>{c.겹=c.열>.5&&c.겹0?0:1;c.겹때=-1;적기(c)});움직임=[];앞그=지금그;앞그.R=null;지금그=s1;겹중=1;갈='겹'}
+  else if(앞그?.p===p&&!겹중){[앞그,지금그]=[지금그,앞그];갈='걷기'}
+  else{/* 벽을 따라 옆으로 걸어감. 앞으로 가면 오른쪽, 되돌아가면 왼쪽 */const V=볼곳(이,z),Z1=V.k/벽배율(p),Z0=Math.exp(카T.h),d=dir<0?-1:1,R0=지금그&&(지금그.R??=열린네(지금그)),x0=카T.x+(즉?0:d*(cw*.54/Z0+cw*.54/Z1)),반=(d>0?V.X:cw-V.X)/Z1+16,x1=즉||!R0?x0:d>0?Math.max(x0,R0[2]+반):Math.min(x0,R0[0]-반);앞버림();앞그=지금그;지금그=놓을자리(p,V,x1,카T.y);갈=즉?'':'걷기'}
+  if(지금그){for(const c of 지금그.칸들)c.집=지금그;if(앞그)for(const c of 앞그.칸들)c.집=앞그;
+    if(갈==='짝'){const q=두그림(이,z);if(!앞그||앞그.p!==N.짝){앞버림();앞그=놓을자리(N.짝,q.V0,지금그.o[0]+q.V1.x*지금그.m-q.밀[0],지금그.o[1]+q.V1.y*지금그.m-q.밀[1]);for(const c of 앞그.칸들)c.집=앞그}
+      const a=벽카(앞그,q.V0),b=벽카(지금그,q.V1),Z=q.Z,l=Math.min(a.x-q.w0/2,b.x-q.w1/2),r=Math.max(a.x+q.w0/2,b.x+q.w1/2),t=Math.min(a.y-q.h0/2,b.y-q.h1/2),e2=Math.max(a.y+q.h0/2,b.y+q.h1/2);카T={x:(l+r)/2,y:(t+e2)/2,h:Math.log(Z),X:(z.면[0]+z.면[2])/2,Y:(z.면[1]+z.면[3])/2+q.이름/2};짝자={앞:[(a.x-카T.x)*Z+카T.X,(a.y-q.h0/2-카T.y)*Z+카T.Y],뒤:[(b.x-카T.x)*Z+카T.X,(b.y-q.h1/2-카T.y)*Z+카T.Y]};if(q.옆으로)짝자.앞[1]=짝자.뒤[1]=Math.min(짝자.앞[1],짝자.뒤[1]);
+      const 네0=[a.x-q.w0/2-18,a.y-q.h0/2-18,a.x+q.w0/2+18,a.y+q.h0/2+18],네1=[b.x-q.w1/2-18,b.y-q.h1/2-18,b.x+q.w1/2+18,b.y+q.h1/2+18];앞그.R=네0;지금그.R=네1;조각정하기(앞그,카T,z,[],즉||!앞그.본,'',.1,네0);조각정하기(지금그,카T,z,덮,즉,'',지금그.본?.1:.6,네1);앞그.본=지금그.본=1}
+    else{카T=벽카(지금그,볼곳(이,z));const 네1=화면네(카T,40);if(겹중)지금그.R=null;else{지금그.R=합네(지금그.본&&갈==='같은'?지금그.R??열린네(지금그):null,네1);if(앞그&&겹치나(앞그.R,지금그.R)){if(걷기중()&&갈==='걷기')지금그.R=자르네(지금그.R,앞그.R);else 앞버림()}}
+      if(갈==='걷기')연=.60;else if(갈==='겹')연=.10;조각정하기(지금그,카T,z,덮,즉,앞으로?일:'',연,지금그.R&&앞그&&!겹중?지금그.R:null);if(갈==='겹')겹정하기(지금그,즉||!한칸씩&&!뒤넘);else if(겹앞[p]&&!겹중)for(const c of 지금그.칸들)if(c.겹<1){c.겹=1;적기(c)}지금그.본=1}}
+  if(즉){for(const q of 카낱)카S[q]=카M[q]=카T[q];바로=0}늦=(갈==='걷기'?.335:N.느린?.62:갈==='짝'?.42:.33)*넘김.배**.5;if(일==='숨'&&앞으로&&!느림)숨늦=1.4}
+// ── 회칠이 떨어지고 덮이는 차례 ──
+const 가운데=L=>[L.reduce((a,c)=>a+c.x,0)/L.length,L.reduce((a,c)=>a+c.y,0)/L.length];
+/* 새 문장에서 보일 자리의 조각을 하나씩 정함. T 는 카메라가 닿을 곳. 글이 놓이는 데와, 아직 덮여 있는 사람의 자리와, 그림 밖은 떨어지지 않음. 얼굴은 한 덩이로 함께 정해서 반만 보이지 않게 함 */
+function 조각정하기(s,T,z,덮,즉,일,연,네){const Z=Math.exp(T.h),한=30*Z,[위,왼,밑]=z.글둘,새=[];
+  /* 0 덮임, 1 떨어짐, 2 화면 밖이라 그대로, 3 가장자리에 드문드문 남김 */const 뜻=c=>{if(!c.됨||c.사&&덮.includes(c.사))return 0;const sx=(c.x-T.x)*Z+T.X,sy=(c.y-T.y)*Z+T.Y;if(sx<-한*1.2||sy<-한*1.2||sx>cw+한*1.2||sy>ch+한*1.2)return 2;if(네&&(c.x<네[0]||c.y<네[1]||c.x>네[2]||c.y>네[3]))return 0;
+    const q=Math.min(sy+c.위2*Z-위,왼<0?9e3:sx+c.왼2*Z-왼,밑-sy-c.밑2*Z)/한;if(q<(c.h-.28)*.42)return 0;if(!c.덩&&!c.사&&(q<1.1&&c.h2<.42||q<2&&c.h2<.13))return 3;
+    if(!c.덩&&!c.사&&!판들[s.p].안){const e2=Math.min(c.x-s.o[0],c.y-s.o[1],s.o[0]+s.W*s.m-c.x,s.o[1]+s.H*s.m-c.y)/30;if(e2<1.25&&c.h2>.66)return 3}return 1};
+  const 뜻들=new Map();for(const c of s.칸들)뜻들.set(c,뜻(c));
+  for(const d of s.덩){const L=d.칸.filter(c=>뜻들.has(c)),막=L.filter(c=>뜻들.get(c)===0).length,밖=L.some(c=>뜻들.get(c)===2);if(막/L.length>=.34)L.forEach(c=>{if(뜻들.get(c)!==2)뜻들.set(c,0)});else if(!밖)L.forEach(c=>{if(뜻들.get(c)===3)뜻들.set(c,1)})}
+  for(const c of s.칸들){let w=뜻들.get(c);if(w===2){c.목??=0;continue}c.남=w===3;/* 드문드문 남긴 조각은, 이미 떨어졌으면 그대로 둠 */if(w===3)w=c.목?1:0;if(w===(c.목||0))continue;c.목=w;if(즉){c.열=w;c.금=0;c.때=-1;c.일='';적기(c)}else 새.push(c)}
+  if(!새.length)return;const 열것=새.filter(c=>c.목);for(const c of 새)if(!c.목){c.일='덮';c.때=c.h*.10}
+  if(열것.length){const 사람=일==='열림',얼굴=사람?s.덩.find(d=>d.칸.some(c=>c.사&&c.일!=='덮'&&열것.includes(c))):null,[mx,my]=얼굴?가운데(얼굴.칸):[T.x+((z.면[0]+z.면[2])/2-T.X)/Z,T.y+((z.면[1]+z.면[3])/2-T.Y)/Z],먼=Math.max(1,...열것.map(c=>Math.hypot(c.x-mx,c.y-my)));
+    for(const c of 열것){const d=Math.hypot(c.x-mx,c.y-my)/먼;c.일='열';c.날=0;c.열림=사람;c.이끔=null;c.조용=겹중;/* 알아본 대목: 금이 먼저 가고, 얼굴이 한 덩이로 떨어지고, 나머지가 뒤따라 떨어짐 */if(사람){c.금때=.22+d*.5+c.h*.42;c.때=1.34+d*1.55+c.h*.42}else{c.금때=null;c.때=연+d*.56+c.h*.24}}
+    for(const g of s.덩){const L=g.칸.filter(c=>열것.includes(c));if(L.length<2)continue;const t=사람&&g===얼굴?1.02:Math.min(...L.map(c=>c.때)),번=1+덩수++%250;L.forEach((c,n)=>{c.덩=번;c.때=t;if(c.금때!=null)c.금때=Math.min(c.금때,.30);c.이끔=n?null:L})}}
+  for(const c of 새)if(!움직임.includes(c))움직임.push(c)}
+/* 겹쳐 놓은 새 그림이 조각마다 앞 그림을 대신함. 24장 31절에서는 예수님이 앉으셨던 자리가 맨 나중에 바뀜 */
+function 겹정하기(s,즉){const Z=Math.exp(카T.h),빈=s.p==='ho',mx=카T.x+(빈?-cw*.16/Z:0),my=카T.y,L=s.칸들.filter(c=>c.겹<1),먼=Math.max(1,...L.map(c=>Math.hypot(c.x-mx,c.y-my)));for(const c of L){if(즉||느림){c.겹=1;적기(c);continue}c.겹때=(빈?.15:.45)+Math.hypot(c.x-mx,c.y-my)/먼*(빈?1.5:1.0)+c.h*.4;if(!움직임.includes(c))움직임.push(c)}}
+/* 떨어지는 조각 하나와 부스러기를 만듦. 조금만: 우르르 무너지지 않게 */
+const 떨=o=>{if(날들.length<날많-4)날들.push({t:0,늦:0,덩:0,h:.5,짙:1,크:27,배:1,...o})};
+const 부스=(c,Z,g)=>{for(let n=0;n<(c.열림?2:1);n++){const a=섞기(c.gx+n*13,c.gy+3),b=섞기(c.gx+5,c.gy+n*17);떨({x:c.x+(a-.5)*20,y:c.y+(b-.5)*20,gx:c.gx,gy:c.gy,무:[c.x,c.y],h:c.h,vx:(a-.5)*90/Z,빙:(b-.5)*7,배:.10+a*.17,g:g*(.55+b*.5),길:.7+a*.4,늦:b*.12})}};
+function 떨어뜨리기(c){const Z=Math.exp(카S.h),sx=(c.x-카S.x)*Z+카S.X,sy=(c.y-카S.y)*Z+카S.Y;if(sx<-40||sx>cw+40||sy<-60||sy>ch+20)return 0;const g=1750/Z;
+  if(c.덩){if(!c.이끔)return 1;const L=c.이끔,[x,y]=가운데(L),r=Math.max(...L.map(k=>Math.hypot(k.x-x,k.y-y)))+26;떨({x,y,무:[x,y],gx:c.gx,gy:c.gy,덩:c.덩,크:r,h:c.h,vx:(c.h-.5)*26/Z,빙:(c.h2-.5)*.9,g:g*.92,길:.86});for(const k of L)if(k.h2<.4)부스(k,Z,g);return 1}
+  const 할=c.열림?.42:.13;let 됨=0;if(c.h2<할){떨({x:c.x,y:c.y,무:[c.x,c.y],gx:c.gx,gy:c.gy,h:c.h,vx:(c.h-.5)*46/Z,빙:(섞기(c.gx,7)-.5)*2.4,g:g*(.82+c.h*.4),길:.62+c.h*.22});됨=1}if(섞기(c.gy,c.gx+5)<(c.열림?.34:.09))부스(c,Z,g);return 됨}
+/* 조각들의 때를 나아가게 함 */
+function 조각틱(초){if(!움직임.length)return 0;const 남=[];for(const c of 움직임){let 더=0;if(c.겹때>=0){c.겹때=Math.max(0,c.겹때-초);if(!c.겹때){c.겹=Math.min(1,c.겹+초/.75);if(c.겹>=1)c.겹때=-1}if(c.겹때>=0)더=1}
+    if(c.일==='열'){c.때-=초;if(c.금때!=null){c.금때-=초;c.금=끼(-c.금때/.5,0,1)}else c.금=c.조용?0:끼(1-c.때/.2,0,1);if(c.때<=0){if(!c.날){c.날=1;if(!c.조용&&떨어뜨리기(c))c.열=1}c.열=Math.min(1,c.열+초/(c.조용?.5:.13));if(c.열>=1){c.일='';c.금=0}}if(c.일)더=1}
+    else if(c.일==='덮'){c.때-=초;c.금=0;if(c.때<=0){c.열=Math.max(0,c.열-초/.30);if(!c.열)c.일=''}if(c.일)더=1}
+    적기(c);if(더)남.push(c)}움직임=남;return 1}
+/* 손가락이나 마우스가 지나간 자리: 드문드문 남아 있던 조각이 떨어짐. 덮인 사람과 글 뒤의 회칠은 떨어지지 않음 */
+function 손길(x,y){const s=지금그;if(!s||느림||바로||걷기중())return;const Z=Math.exp(카S.h),wx=(x-카S.X)/Z+카S.x,wy=(y-카S.Y)/Z+카S.y;let 새=0;for(const c of s.칸들)if(c.남&&!c.목&&Math.abs(c.x-wx)<20&&Math.abs(c.y-wy)<20){c.목=1;c.남=false;c.일='열';c.날=0;c.열림=1;c.금때=null;c.때=.05;움직임.push(c);새=1}if(새)돌려()}
+// ── 빛과 불 ──
+let 빛=빛줄(빛들.사진),자=[1,1,1,1],띠=[...없띠],띠세=1,모세=1,모넓=1,불표=[],불L=[0,0,0],불보=0,불때=0,말때=0,말열='',잔빛=0,빛바로=1,밤인가=-1;
+const 뒤때=5.1,빛이름=(i,j)=>목[i].t[j].빛||목[i].빛||'회칠';
+/* 켜져 있어야 할 불꽃의 수: 세 물음의 대목에서만. 대답할 때마다 하나씩 늘어남 */
+const 불세기=()=>{let 앞=0;return 모.map(([i,j])=>{const g=목[i];if(g.꼴!=='세번')return 0;if(!j&&목[i-1]?.꼴!=='세번')앞=0;return 앞=g.t[j].불||앞})};
+const 다가=(v,T,dt,s)=>Math.abs(T-v)<.0006?T:v+(T-v)*(1-Math.exp(-dt/s));
+/* 한 걸음 나아감. 돌려주는 값: 아직 움직이는 중이면 1 */
+function 걸음(i,j,dt,dir,한칸씩){const 초=dt/넘김.배**.5,g=목[i],b=빛들[빛이름(i,j)],z=줄[i];let 남=0;const 열=i+'_'+j;if(말열!==열){말열=열;말때=0;숨늦=-1;/* 24장 31절에 되돌아오거나 건너뛰어 오면 끝난 모습으로, 앞에서부터 오면 처음부터 */뒤넘=g.꼴==='알아봄'&&!느림&&(dir<0||바로||!한칸씩)?1:0}말때+=초;
+  if(g.꼴==='알아봄'&&!뒤넘&&!느림){남=1;if(말때>=뒤때){뒤넘=1;잔빛=1;칸들[i].classList.add('뒤온');눈정하기(i,j,1,1)}else 눈정하기(i,j,dir,한칸씩)}else 눈정하기(i,j,dir,한칸씩);
+  // 카메라: 같은 거르개를 두 번 거침. 천천히 떠나서 천천히 멈춤
+  {const a=느림?1:1-Math.exp(-dt/늦),k=Math.exp(카S.h);for(const q of 카낱){카M[q]+=(카T[q]-카M[q])*a;카S[q]+=(카M[q]-카S[q])*a}const 먼=Math.hypot(카T.x-카S.x,카T.y-카S.y)*k+Math.abs(카T.X-카S.X)+Math.abs(카T.Y-카S.Y),배2=Math.abs(카T.h-카S.h);if(먼<.35&&배2<.001){for(const q of 카낱)카S[q]=카M[q]=카T[q]}else 남=1}
+  if(조각틱(초))남=1;if(겹중&&지금그&&!지금그.칸들.some(c=>c.겹<1)){겹중=0;앞그=null}
+  if(날들.length){for(const f of 날들){if(f.늦>0)f.늦-=초;else f.t+=초}날들=날들.filter(f=>f.t<f.길);남=1}
+  // 빛. 글 뒤의 회칠 빛깔은 글자 빛깔이 바뀔 때 함께 빨리 바뀜
+  {const T=빛줄(b),급=밤인가!==b.밤?.15:.42;for(let k=0;k<T.length;k++){const v=느림||빛바로?T[k]:다가(빛[k],T[k],dt,(k<3?급:.42)*넘김.배**.5);if(v!==T[k])남=1;빛[k]=v}
+    const [l,t,r,e2]=z.면,어=빛이름(i,j)==='어둠',N=어?[cw*.98,sv*.92,cw*.5,sv*.4]:[(l+r)/2,(t+e2)/2,(r-l)*.60*b.넓,(e2-t)*.66*b.넓];for(let k=0;k<4;k++){const v=느림||빛바로?N[k]:자[k]+(N[k]-자[k])*(1-Math.exp(-dt/.36));if(Math.abs(v-N[k])>.5){남=1;자[k]=v}else 자[k]=N[k]}
+    /* 숨겨 두었던 촛불: 모서리에서 새어 나오던 빛이 조금씩 번짐 */const f=부드(끼((말때-.6)/5.2,0,1)),m=어?사이(.80,1.5,f):1,w=어?사이(1,1.62,f):1;if(어&&말때<5.9&&!느림)남=1;모세=느림||빛바로?(어?1.5:1):다가(모세,m,dt,.3);모넓=느림||빛바로?(어?1.62:1):다가(모넓,w,dt,.3)}
+  {const V=z.띠,T=움직임.some(c=>c.일==='덮')||걷기중()?1:0;for(let k=0;k<6;k++)띠[k]=느림||빛바로||Math.abs(V[k]-띠[k])<.6||Math.abs(V[k])>800||Math.abs(띠[k])>800?V[k]:띠[k]+(V[k]-띠[k])*(1-Math.exp(-dt/.10));띠세=느림||빛바로?0:다가(띠세,T,dt,T?.05:.16);if(띠세!==T)남=1}
+  // 숯불과 불꽃
+  {const k=모.findIndex(([a,b2])=>a===i&&b2===j),n=불표[k]||0,보=g.꼴==='세번'?1:0,늦2=불표[k-1]===n?0:1.15;불보=느림||빛바로?보:보&&걷기중()&&불보<.02?불보:다가(불보,보,dt,보?.5:.20);if(불보!==보)남=1;for(let q=0;q<3;q++){const T=q<n?1:0;if(느림||빛바로)불L[q]=T;else if(T>불L[q]){if(q<n-1||말때>늦2)불L[q]=Math.min(1,불L[q]+초/1.5);남=1}else if(T<불L[q]){불L[q]=Math.max(0,불L[q]-초/.3);남=1}}불때+=dt}
+  /* 24장 31절: 예수님이 계시던 자리의 빛만 잠깐 남음 */if(잔빛>0){잔빛=Math.max(0,잔빛-초/(g.꼴==='알아봄'&&뒤넘?4.6:.5));남=1}
+  if(숨늦>0){숨늦-=초;if(숨늦<=0)숨쉬심();남=1}
+  빛바로=0;return 남}
+/* 20장 22절 ‘숨을 내쉬며’: 회칠 가루가 제자들 쪽으로 조금 날림 */
+function 숨쉬심(){const s=지금그;if(!s||s.p!=='do')return;const Z=Math.exp(카S.h),x=s.o[0]+.36*s.W*s.m,y=s.o[1]+.455*s.H*s.m;for(let n=0;n<34;n++){const a=섞기(n,11),b=섞기(n,23),d=섞기(n,37),gx=Math.floor(a*60),gy=Math.floor(b*60),[cx,cy]=조각자리(gx,gy);떨({x:x+(a-.5)*16/Z,y:y+(b-.5)*30/Z,gx,gy,무:[cx,cy],vx:(70+d*150)/Z,빙:(a-.5)*3,배:(.035+b*.055)/Math.sqrt(Z),g:(b*26-9)/Z,길:1.7+a*1.5,늦:a,h:a,짙:.85})}}
+// ── 글 ──
+let 지금=-1,지말=-1;
+function 글맞춤(i,j){if(i===지금&&j===지말)return;칸들.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('go',k<i)});칸들[i].querySelectorAll('.t').forEach((t,k)=>{t.classList.toggle('on',k<=j);t.classList.toggle('pa',k<j);t.classList.toggle('ap',k===j-1)});칸들[i].querySelectorAll('.g,.ds').forEach(o=>o.classList.toggle('on',j>=(줄[i].g.풀??줄[i].n-1)));칸들.forEach((b,k)=>{if(목[k].꼴==='알아봄')b.classList.toggle('뒤온',느림||k===i&&!!뒤넘)});
+  const 밤=빛들[빛이름(i,j)].밤;if(밤!==밤인가){밤인가=밤;fr.classList.toggle('밤',!!밤);$('bar').classList.toggle('밤',!!밤)}
+  if(지금!==i){지금=i;절로.단추보임()}지말=j;절로.새글();const s=줄[i].g.s??0;[...$('nav').children].forEach((x,k)=>x.setAttribute('aria-current',i>0&&k===s));$('nn').textContent=i?장면[s].n:'';$('now').style.backgroundImage=`url(img/u${s}.webp)`;$('now').style.visibility=i?'':'hidden';이름표(i,j)}
+/* 두 저녁의 이름표. 카메라가 닿을 자리에 바로 놓고, 떠오르는 때만 늦춤 */
+function 이름표(i,j){if(!눈들[눈이름(i,j)].짝||!짝자){[...$('lb').children].forEach(o=>o.classList.remove('on'));return}$('lb').innerHTML=[['누가복음',짝자.앞],['요한복음',짝자.뒤]].map(([t,[x,y]])=>`<span class="n" style="left:${Math.round(끼(x,58,cw-58))}px;top:${Math.round(y-(세로?36:44))}px">${t}</span>`).join('');$('lb').offsetWidth;[...$('lb').children].forEach(o=>o.classList.add('on'))}
+// ── 돌리기 ──
+const 돌려=()=>{if(!도는){도는=1;앞때=performance.now();requestAnimationFrame(틱)}},자리=()=>넘김.자리()/sv;
+/* 지금 몇째 문장인지. 휴대폰은 넘기기 부품이 정하고, 컴퓨터는 스크롤 자리에서 바로 셈. 문장과 문장 사이에서는 절반을 넘어가면 바뀜 */
+const 글자리=now=>{if(넘김.손)return 넘김.글(now);const {k,틈:t}=넘김.곳(넘김.자리());return{k:t!=null&&t>.5?k+1:k,새:0,밀림:0}};
+let 글번=-1,안그림=0,때멈=0;
+/* 하우브라컨 판화의 빈 의자 자리(화면의 점), 숯불이 놓이는 자리, 벽을 데우는 따뜻한 빛 */
+const 빈자리=()=>{const Z=Math.exp(카S.h),s=지금그;return[(s.o[0]+.80*s.W*s.m-카S.x)*Z+카S.X,(s.o[1]+.52*s.H*s.m-카S.y)*Z+카S.Y]};
+const 불터=()=>{const [l,,r]=줄[끼(지금,1,목.length-1)].면,밑=줄.find(z=>z.g.꼴==='세번').면[3];return 세로?{x:cw/2,y:밑+62,h:32}:{x:(l+r)/2,y:밑+(넓?98:58),h:넓?52:32}};
+const 온기=()=>{if(불보>.01){const f=불터();return[f.x,f.y-f.h*.7,불보*(.16+.10*(불L[0]+불L[1]+불L[2])),f.h*(세로?4.4:5.6)]}if(잔빛>0&&지금그?.p==='ho'){const [x,y]=빈자리();return[x,y,부드(끼(잔빛*1.25,0,1))*1.25,Math.min(cw,sv)*.30]}return null};
+const 그릴것=()=>({카:{x:카S.x,y:카S.y,Z:Math.exp(카S.h),X:카S.X,Y:카S.Y},앞:앞그,지금:지금그,겹:겹중,빛,자,띠,띠세,모세,모넓,온:온기(),불:불보>.004?{보:불보,L:불L,때:불때,...불터()}:null,열:눈열});
+function 틱(now){const 간=now-앞때,dt=때멈?0:끼(간/1000,0,.05);앞때=now;if(마음)return 마음틱(now,dt);if(document.hidden||!줄.length){도는=0;return}
+  const G=글자리(now),k=끼(G.k,0,모.length-1),[i,j]=모[k],건너=글번<0||Math.abs(k-글번)>1;if(글번<0||Math.abs(k-글번)>14){바로=1;빛바로=1}const 새=k!==글번,옛=글번;글번=k;const 움=걸음(i,j,dt,k>=옛?1:-1,!건너)||G.밀림;글맞춤(i,j);
+  if(움||새)빠르기(간);const 더=올리기();판크기(움?움질:1);let 남=0;
+  if(fr.getBoundingClientRect().bottom>0&&!안그림){남=gl?무대그리기(그릴것()):정지그림(그릴것(),now);$('nx').style.visibility=k===모.length-1&&자리()>끝-.2?'hidden':'';if(!움||새)미리(k)}
+  if(움||남||더||올릴.length)requestAnimationFrame(틱);else{도는=0;비우기();숨쉬기()}}
+/* 불꽃이 있는 동안에는 아주 조금 흔들림(한 장에 70ms, 오래 두면 멎음). 다른 때에는 그리기도 쉼 */
+let 숨쉼=0;const 숨쉬기=()=>{clearTimeout(숨쉼);if(느림||!gl||마음||글번<0||말때>40||document.hidden||때멈||불보<.5||!(불L[0]+불L[1]+불L[2]))return;if(fr.getBoundingClientRect().bottom<=40)return;숨쉼=setTimeout(()=>{불때+=.05;말때+=.05;돌려()},70)};
+/* 다음에 볼 네 문장의 그림을 미리 부름 */
+const 미리=k=>{for(let n=k;n<Math.min(모.length,k+5);n++){const [i,j]=모[n],N=눈들[목[i].t[j].눈],L=[N.p,N.짝];if(목[i].꼴==='알아봄')L.push('ho');for(const p of L)if(p&&p!=='-')gl?그림(p):편그림(p)}};
+/* 창 크기나 휴대폰 방향이 바뀌어도 읽던 대목에 그대로 있게 함. 맨 아래(한눈에 보기)를 보던 때는 아래에 그대로 둠 */
+const 크기=()=>{const 옛위=$('all').getBoundingClientRect().top,옛높=sv,r=fr.getBoundingClientRect(),앞=글번>=0&&모[글번]?[...모[글번]]:null,옛=cw;cw=r.width;ch=r.height;sv=$('sv').offsetHeight||innerHeight;dpr=Math.min(devicePixelRatio||1,cw*ch>2.2e6?1.25:폰()?1.9:1.75);판크기(1);재기();지금=-2;바로=1;빛바로=1;if(앞&&(옛!==cw||옛높!==sv)&&넘김.자리()>4){if(옛위<=옛높*.5)scrollBy(0,$('all').getBoundingClientRect().top-옛위);else 넘김.놓기(말자리(...앞)*sv)}if(마음){놀?놀맞춤():가두기()}돌려()};
+addEventListener('scroll',()=>{$('bar').style.visibility=$('all').getBoundingClientRect().top<60?'hidden':'';if(!마음)돌려()},{passive:true});new ResizeObserver(()=>크기()).observe(fr);const 다시재기=()=>{재기();지금=-2;바로=1;빛바로=1;돌려()};document.fonts?.ready.then(다시재기);document.addEventListener('visibilitychange',()=>document.hidden||돌려());
+// ── 넘기기 ──
+const 말자리=(i,j)=>줄[i].T+(i?j*(머+옮)+(넘김.손?머/2:.07):0),가기=(i,j=0)=>{const c=말자리(i,j),멀=Math.abs(c-자리())>1.9;넘김.가기(c*sv,느림||멀);돌려()};
+const 모든=()=>줄.flatMap(z=>z.g.t.map((_,j)=>[z.i,j])),한칸=d=>{const 때2=performance.now(),번2=때2-칸때<700?칸번:Math.max(0,글번),k=번2+d;if(k<0)return;칸번=k;칸때=때2;if(k>=모.length)한눈에();else 가기(...모[k])};let 칸번=0,칸때=-1e9;
+$('start').onclick=()=>{절로.단추씀();가기(1)};$('nx').onclick=()=>{절로.단추씀();한칸(1)};$('go').onclick=()=>한눈에();const 한눈에=()=>{절로.그만();넘김.풀기();$('all').scrollIntoView({behavior:느림?'auto':'smooth'})};
+/* 저절로 넘기기와 단추들은 넘기기 부품(저절만들기)이 맡음. 머 는 회칠이 떨어지는 것을 다 볼 만큼 더 머무는 시간. 24장 31절은 뒷말까지가 한 문장이라, 저절로 넘겨도 한 번만 머묾 */
+const 절로=저절만들기({틀:fr,막대뒤:document.querySelector('#all .le'),수:()=>모.length,지금:()=>모.findIndex(([i,j])=>i===지금&&j===지말),
+  머묾:k=>{const [i,j]=모[k],g=줄[i].g,t=g.t[j],풀2=j===(g.풀??줄[i].n-1),배2=넘김.배**.5/넘김.배,앞=모[k-1],새그림=!앞||목[앞[0]].t[앞[1]].눈!==t.눈;return Math.max(넘김머묾({글:(t.묻||'')+t.x+(t.뒤||''),새그림:새그림&&!j,큰:0,풀이:풀2&&g.g||'',문:풀2?g.단추수||0:0}),(t.머||0)*배2)},
+  가기:k=>가기(...모[k]),길가기:k=>넘김미끄럼(말자리(...모[k])*sv,k===1?1100:760,절로),
+  첫화면:()=>지금===0,잠김:()=>마음||!$('dr').hidden,끝자리:()=>$('all').getBoundingClientRect().top<sv*.6});
+document.addEventListener('click',x=>{if(절로.막음&&!x.target.closest('button,a,input'))return;const 소=x.target.closest('[data-g][data-j]');if(소)return 가기(+소.dataset.g,+소.dataset.j);const s=x.target.closest('[data-s]');if(s)return 가기(1+글.findIndex(g=>g.s===+s.dataset.s));const d=x.target.closest('[data-d]');if(d){const k=d.dataset.d;return 문[k].놀?놀기(문[k].놀,d):열기(k,d)}const t=x.target.closest('.t[data-j]');if(t&&(!넘김.손||t.classList.contains('pa')))return 가기(+t.closest('.b').dataset.i,+t.dataset.j);if(넘김.손&&지금>0&&x.target.closest('.b.on')&&!x.target.closest('button,a')){절로.막대맞춤();절로.잠깐보임(절로.보이는중?0:4600)}});
+// ── 그림을 마음대로 보기 ──
+/* 크게 볼 때는 벽의 빛 없이 본디 빛깔로. 아직 알아보지 못한 대목에서는 그 자리의 회칠이 크게 볼 때에도 남아 있음 */
+const 보기말='끌어서 옮기고, 벌리거나 굴려서 다가가요.',덮보기말='하얀 자리는 아직 덮여 있어요. 끌어서 옮기고, 벌리거나 굴려서 다가가요.';
+let 온=null,손=null,판='du',점=new Map(),민=0,놀=null,눈끝=null,가림=[];const 칸은=p=>[0,0,...판들[p].크],온판비=(칸=칸은(판))=>Math.min((cw-16)/(칸[2]-칸[0]),(sv-70)/(칸[3]-칸[1])),큰=()=>Math.max(2.2/dpr,온판비());
+const 온판=(칸=칸은(판))=>{const [l,t,r,b]=칸,s=온판비(칸);return{x:(l+r)/2,y:(t+b)/2+(ch/2-(58+sv-12)/2)/s,s}};
+const 가두기=()=>{const [l,t,r,b]=칸은(판),o=온판(),s=끼(손.s,o.s*.92,큰()),여=60/s,X=[l+cw/2/s-여,r-cw/2/s+여],Y=[t+sv/2/s-여,b-sv/2/s+여];손.s=s;손.x=X[0]>X[1]?(l+r)/2:끼(손.x,...X);손.y=Y[0]>Y[1]?(t+b)/2+(ch/2-(58+sv-12)/2)/s:끼(손.y,...Y)};
+const 펼치기=(p,c)=>{if(마음)return;절로.멈춤('문');if(p){판=p;손=c;$('hint').textContent=가림.length?덮보기말:보기말}마음=1;눈끝=null;[...$('lb').children].forEach(o=>o.classList.remove('on'));뿌리.style.overflow='hidden';fr.classList.add('f');판크기(1);$('bar').style.visibility='hidden';fr.style.position='fixed';fr.style.left=0;fr.style.right=0;$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,4600);$('x').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({v:1},'')}catch{}돌려()};
+const 접기=뒤=>{if(!마음)return;마음=0;절로.이어('문');const 놀던=놀;놀=null;눈끝=null;지금=-2;뿌리.style.overflow='';fr.classList.remove('f','p','gb','문지름','판','아침');fr.style.position='';fr.style.left='';fr.style.right='';$('bar').style.visibility=$('all').getBoundingClientRect().top<60?'hidden':'';점.clear();if(놀던){놀끝(놀던);바로=1;빛바로=1}if(!뒤)try{if(history.state?.v)history.back()}catch{}돌려();온?.focus({preventScroll:true});온=null};
+function 맨그림(){틀수++;g2.setTransform(1,0,0,1,0,0);g2.globalAlpha=1;g2.globalCompositeOperation='source-over';g2.fillStyle='rgb(38,29,21)';g2.fillRect(0,0,cv2.width,cv2.height);return 판놓기(g2,판,손,1,가림)}
+function 마음틱(now,dt){판크기(1);let 더=올리기()?1:0;if(눈끝){손=섞(손,눈끝,느림?1:1-Math.exp(-dt*5));if(Math.abs(눈끝.x-손.x)*손.s<.4&&Math.abs(눈끝.y-손.y)*손.s<.4&&Math.abs(눈끝.s/손.s-1)<.002){손={...눈끝};눈끝=null}}
+  더=(놀?놀그림(now,dt):맨그림())||더;if(더||눈끝)requestAnimationFrame(틱);else 도는=0}
+const 곳재=x=>{const r=fr.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},배로=(z,px,py)=>{눈끝=null;const ux=손.x+(px-cw/2)/손.s,uy=손.y+(py-ch/2)/손.s;손.s*=z;가두기();손.x=ux-(px-cw/2)/손.s;손.y=uy-(py-ch/2)/손.s;가두기();돌려()};
+fr.addEventListener('pointerdown',x=>{if(x.target.closest('button,a,#pl,#sp,.b'))return;민=0;점.set(x.pointerId,곳재(x));if(마음){try{fr.setPointerCapture(x.pointerId)}catch{}if(놀)return 놀.닿음?.(곳재(x),1);눈끝=null;fr.classList.add('gb')}});
+fr.addEventListener('pointermove',x=>{if(!마음)손길(...곳재(x));const a=점.get(x.pointerId);if(!a)return;const b=곳재(x);민+=Math.hypot(b[0]-a[0],b[1]-a[1]);const 둘=점.size>1?[...점].find(([k])=>k!==x.pointerId)?.[1]:null,비=둘?Math.hypot(b[0]-둘[0],b[1]-둘[1])/Math.max(8,Math.hypot(a[0]-둘[0],a[1]-둘[1])):1;if(둘)민+=9;if(마음&&놀)놀.닿음?.(b,0,a);else if(마음){if(!둘){손.x-=(b[0]-a[0])/손.s;손.y-=(b[1]-a[1])/손.s;가두기();돌려()}else 배로(비,(b[0]+둘[0])/2,(b[1]+둘[1])/2)}점.set(x.pointerId,b)});
+/* 화면의 그림을 톡 누르면 전체 화면으로. 그림이 없는 벽을 누르면 아무 일도 없음 */
+const 떼기=x=>{const 있=점.delete(x.pointerId);fr.classList.remove('gb');if(놀)놀.뗌?.();if(!있||x.type!=='pointerup'||민>=12||x.button!==0||절로.막음)return;if(놀){놀.톡?.(곳재(x));return}if(마음||글번<0||!지금그)return;const [px,py]=곳재(x),Z=Math.exp(카S.h),wx=(px-카S.X)/Z+카S.x,wy=(py-카S.Y)/Z+카S.y,속=s=>s?.R&&wx>s.R[0]&&wy>s.R[1]&&wx<s.R[2]&&wy<s.R[3];const [i,j]=모[글번],s=눈들[눈이름(i,j)].짝&&속(앞그)&&!속(지금그)?앞그:지금그;가림=s===지금그&&!뒤넘?덮표[i][j]:[];const k=s.m*Z;펼치기(s.p,{x:((cw/2-카S.X)/Z+카S.x-s.o[0])/s.m,y:((ch/2-카S.Y)/Z+카S.y-s.o[1])/s.m,s:k});눈끝=온판();돌려()};fr.addEventListener('pointerup',떼기);fr.addEventListener('pointercancel',떼기);
+fr.addEventListener('wheel',x=>{if(!마음)return;x.preventDefault();if(x.target.closest('#pl')||놀)return;const [px,py]=곳재(x);배로(Math.exp(-x.deltaY*.0016),px,py)},{passive:false});fr.addEventListener('dblclick',x=>{if(마음&&!놀&&!x.target.closest('button')){const [px,py]=곳재(x);배로(1.8,px,py)}});$('x').onclick=()=>접기();
+// ── 놀이 세 가지. 틀리는 일도, 시간도, 점수도 없음 ──
+const 안내=h=>{$('pt').innerHTML=h},한줄=(t,v='')=>안내(`${e(t)}${v?`<small>${e(v)}</small>`:''}`),놀말=놀판.말;
+const 놀셈=()=>({회칠:[회칠글,회칠맞춤,회칠그림],아침:[아침글,아침맞춤,아침그림],백쉰셋:[수글,수맞춤,수그림]})[놀.k],놀맞춤=()=>{놀셈()[1]();돌려()},놀그림=(now,dt)=>놀셈()[2](now,dt),놀바닥=()=>sv-$('pl').offsetHeight-14-(넓?16:10);
+function 놀기(k,o){온=o;그림치우기(앞그);그림치우기(지금그);앞그=지금그=null;겹중=0;움직임=[];날들=[];놀={k,빛:'회칠'};놀셈()[0]();fr.classList.add('p');if(gl)fr.classList.add('판');fr.classList.toggle('문지름',k==='회칠');fr.classList.toggle('아침',k==='아침');펼치기(null);/* 설명 칸이 보인 뒤에 그 높이만큼 비켜서 놓음 */놀맞춤()}
+function 놀끝(z){그림치우기(앞그);그림치우기(지금그);앞그=지금그=null;겹중=0;움직임=[];날들=[];$('ac').innerHTML='';돌판?.remove();돌판=null;밤인가=-1;눈열=''}
+/* 놀이에서도 같은 벽을 씀: 빛만 바꾸고, 글 뒤의 띠와 불꽃은 없음 */
+function 놀벽(now,dt,면){const b=빛들[놀.빛];let 남=0;if(밤인가!==b.밤){밤인가=b.밤;fr.classList.toggle('밤',!!b.밤)}const T=빛줄(b);for(let k=0;k<T.length;k++){const v=느림?T[k]:다가(빛[k],T[k],dt,k<3?.30:.45);if(v!==T[k])남=1;빛[k]=v}const [l,t,r,e2]=면;자=[(l+r)/2,(t+e2)/2,(r-l)*.62,(e2-t)*.68];모세=1.35;모넓=1.5;if(조각틱(dt))남=1;if(날들.length){for(const f of 날들){if(f.늦>0)f.늦-=dt;else f.t+=dt}날들=날들.filter(f=>f.t<f.길);남=1}
+  const q={카:{x:카S.x,y:카S.y,Z:Math.exp(카S.h),X:카S.X,Y:카S.Y},앞:앞그,지금:지금그,겹:겹중,빛,자,띠:놀.k==='아침'?[9e3,9.9e3,9e4,9.9e4,-900,-800]:없띠/* 글이 놓이는 놀이에서는 벽 전체를 글 뒤처럼 잔잔하게 */,띠세:0,모세,모넓,온:null,불:null,열:'놀이'+놀.빛};return(gl?무대그리기(q):정지그림(q,now))||남}
+/* 놀이 1. 회칠 벗기기: 코라 교회의 같은 벽을 찍은 두 사진. 문지른 자리의 조각만 1953년에서 1956년으로 바뀜 */
+const 두사람=[['멜',.888,.755],['이',.117,.640]];
+function 회칠글(){Object.assign(놀,{본:new Set,빛:'회칠',닿음:(p,첫,옛)=>{문지르기(p,첫?null:옛);돌려()}});회칠칸(놀말.회칠[0],놀말.회칠[1])}
+const 회칠칸=(a,b)=>{한줄(a,b);$('pc').className='';$('pc').innerHTML=`<button data-k="다">${e(놀말.회칠[2])}</button><button data-k="덮">${e(놀말.회칠[3])}</button>`};
+function 회칠맞춤(){const 옛=지금그&&new Map(지금그.칸들.map(c=>[Math.round(c.u*40)+'_'+Math.round(c.v*50),c.겹])),위=넓?68:60,밑=놀바닥(),[W,H]=판들.wa.크,k=Math.min((cw-14)/W,(밑-위)/H),Z=세로?.78:넓?1:.7,m=k/Z;그림치우기(지금그);앞그=그림놓기('wa',[0,0],m);지금그=그림놓기('wb',[0,0],m);겹중=1;움직임=[];카S={x:W*m/2,y:H*m/2,h:Math.log(Z),X:cw/2,Y:(위+밑)/2};카M={...카S};카T={...카S};놀.면=[(cw-W*k)/2,위,(cw+W*k)/2,밑];for(const c of 지금그.칸들){c.열=c.목=c.됨;c.집=지금그;c.겹때=-1;c.겹=놀.다?1:옛?.get(Math.round(c.u*40)+'_'+Math.round(c.v*50))||0;적기(c)}빛=빛줄(빛들.회칠)}
+function 문지르기([x,y],옛){const s=지금그,Z=Math.exp(카S.h),곳2=([a,b])=>[(a-카S.X)/Z+카S.x,(b-카S.Y)/Z+카S.y],p=곳2([x,y]),q=옛?곳2(옛):p,R=(넘김.손?30:32)/Z,dx=p[0]-q[0],dy=p[1]-q[1],L=dx*dx+dy*dy;for(const c of s.칸들){if(!c.됨||c.겹>0||c.겹때>=0)continue;const t=L?끼(((c.x-q[0])*dx+(c.y-q[1])*dy)/L,0,1):0;if(Math.hypot(c.x-q[0]-dx*t,c.y-q[1]-dy*t)<R){c.겹때=c.h*.06;c.열림=0;움직임.push(c);if(!느림&&c.h2<.5)부스(c,Z,1500/Z)}}회칠찾기()}
+function 회칠찾기(){for(const [n,u,v] of 두사람){if(놀.본.has(n))continue;const L=지금그.칸들.filter(c=>c.됨&&Math.hypot(c.u-u,(c.v-v)*1.2)<.062);if(L.length&&L.filter(c=>c.겹>0||c.겹때>=0).length/L.length>.7){놀.본.add(n);const 다=놀.본.size>1;회칠칸(놀말.회칠[다?8:n==='멜'?4:6],놀말.회칠[다?9:n==='멜'?5:7]);return}}}
+function 회칠단추(k){const Z=Math.exp(카S.h);놀.다=k==='다'?1:0;if(k==='다'){for(const c of 지금그.칸들)if(c.됨&&!c.겹&&!(c.겹때>=0)){c.겹때=c.v*1.1+c.h*.35;움직임.push(c);if(!느림&&c.h2<.10)부스(c,Z,1500/Z)}놀.본=new Set(['멜','이']);회칠칸(놀말.회칠[8],놀말.회칠[9])}else{움직임=[];for(const c of 지금그.칸들){c.겹=0;c.겹때=-1;적기(c)}놀.본=new Set;회칠칸(놀말.회칠[0],놀말.회칠[1])}if(느림)for(const c of 지금그.칸들){if(c.겹때>=0){c.겹=1;c.겹때=-1}적기(c)}}
+const 회칠그림=(now,dt)=>놀벽(now,dt,놀.면);
+/* 놀이 2. 네 번의 아침: 책을 누르면 벽의 빛과 네 줄의 글이 바뀜. 막달라 마리아의 이름은 네 책에서 늘 같은 자리 */
+function 아침글(){놀.책=놀.책??3;한줄(놀말.아침[0],놀말.아침[1]);$('pc').className='넷칸';$('pc').innerHTML=놀판.아침.map((z,i)=>`<button data-k="${i}" aria-pressed="${i===놀.책}">${e(z.책)}</button>`).join('');아침칸()}
+const 아침칸=()=>{const z=놀판.아침[놀.책],굵=t=>e(t).replace(/\{(.+?)\}/g,'<b>$1</b>');놀.빛=z.빛==='촛불'?'어둠':z.빛;$('ac').innerHTML=`<h3>${e(z.책)}<em>${e(z.장)}</em></h3><dl>${[['그때','때'],['간 사람','간'],['본 이','본'],['그다음','뒤']].map(([a,b])=>`<dt>${a}</dt><dd><span>${굵(z[b])}</span></dd>`).join('')}</dl>`};
+function 아침맞춤(){카S={x:240,y:240,h:0,X:cw/2,Y:ch/2};카M={...카S};카T={...카S};const 위=넓?84:62,밑=놀바닥(),h=$('ac').offsetHeight;$('ac').style.top=Math.round(위+Math.max(0,(밑-위-h)*(세로?.35:.42)))+'px'}
+function 아침단추(k){놀.책=+k;[...$('pc').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===놀.책));if(느림){아침칸();return 아침맞춤()}$('ac').classList.add('바뀜');clearTimeout(놀.표);놀.표=setTimeout(()=>{if(놀?.k!=='아침')return;아침칸();아침맞춤();$('ac').offsetWidth;$('ac').classList.remove('바뀜');돌려()},300)}
+const 아침그림=(now,dt)=>놀벽(now,dt,[0,60,cw,sv]);
+/* 놀이 3. 일백쉰세 마리: 작은 돌 조각 153개. 흩어진 채, 열일곱 줄의 세모, 저마다 다른 빛깔, 물음표 */
+let 돌판=null;
+function 수글(){Object.assign(놀,{꼴:0,빛:'아침',돌:Array.from({length:153},(_,i)=>({x:0,y:0,r:0,i,h:섞기(i,5),h2:섞기(i,19),h3:섞기(i,31),c:null}))});돌판=document.createElement('canvas');돌판.style.cssText='position:absolute;inset:0;width:100%;height:100%';$('lb').innerHTML='';$('lb').append(돌판);수칸()}
+const 수칸=()=>{const z=놀판.수[놀.꼴];한줄(z[1],z[2]);$('pc').className='둘칸';$('pc').innerHTML=놀판.수.map((q,i)=>`<button data-k="${i}" aria-pressed="${i===놀.꼴}">${e(q[0])}</button>`).join('')};
+const 빛깔=(h,s,l)=>{const a=s*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return[f(0),f(8),f(4)].map(v=>v*255)};
+/* 꼴마다 돌이 갈 자리와 빛깔 */
+function 수자리(){const 위=넓?80:66,밑=놀바닥()-6,X=cw/2,Y=(위+밑)/2,w=Math.min(cw-(놀.꼴===1&&세로?70:24),넓?760:520),h=밑-위,L=놀.돌;놀.면=[X-w/2,위,X+w/2,밑];if(놀.꼴===0){const n=153,rx=w*.47,ry=Math.min(h*.46,rx*.8);놀.크=Math.min(w/21,h/17);L.forEach((d,i)=>{const r=Math.sqrt((i+.6)/n),a=i*2.39996;d.X=X+Math.cos(a)*r*rx+(d.h-.5)*8;d.Y=Y+Math.sin(a)*r*ry+(d.h2-.5)*8;d.R=(d.h-.5)*2.4;d.C=빛깔(.55+d.h*.06,.26+d.h2*.22,.36+d.h3*.24)})}
+  else if(놀.꼴===1){const s=Math.min(w/17.4,h/17.6);놀.크=s*.93;let k=0;for(let r=1;r<=17;r++)for(let c=0;c<r;c++){const d=L[k++];d.X=X+(c-(r-1)/2)*s;d.Y=Y+(r-9)*s;d.R=(d.h-.5)*.16;d.C=빛깔(.115+d.h*.02,.58+d.h2*.16,.46+d.h3*.15);d.줄=r}}
+  else if(놀.꼴===2){const 열=w>h*1.15?17:9,행=153/열,s=Math.min(w/열,h/행);놀.크=s*.90;L.forEach((d,i)=>{const c=i%열,r=Math.floor(i/열);d.X=X+(c-(열-1)/2)*s;d.Y=Y+(r-(행-1)/2)*s;d.R=(d.h-.5)*.16;d.C=빛깔((i*.618034)%1,.40+((i*7)%5)*.085,.34+((i*3)%7)*.055)})}
+  else{const s=Math.min(w*.5,h*.53),점=[],두=3;놀.크=s/11.5;/* 물음표: 위의 굽은 줄, 아래로 내려오는 줄, 점 */const 길=[];for(let t=0;t<=1;t+=.004){const a=-파이*1.02+t*파이*1.52;길.push([Math.cos(a)*.30,-.30+Math.sin(a)*.30])}const 끝점=길[길.length-1];for(let t=0;t<=1;t+=.02)길.push([사이(끝점[0],0,부드(t)),사이(끝점[1],.27,t)]);const 총=138,걸=총/두;for(let i=0;i<총;i++){const q=Math.floor(i/두)/(걸-1)*(길.length-1),a=Math.floor(q),p=길[a],n=길[Math.min(길.length-1,a+3)],o=길[Math.max(0,a-3)],dx=n[0]-o[0],dy=n[1]-o[1],l=Math.hypot(dx,dy)||1,e2=(i%두-(두-1)/2)*.078;점.push([p[0]-dy/l*e2,p[1]+dx/l*e2])}for(let i=0;i<15;i++){const r=Math.sqrt((i+.4)/15)*.085,a=i*2.39996;점.push([Math.cos(a)*r,.46+Math.sin(a)*r])}L.forEach((d,i)=>{d.X=X+점[i][0]*s*1.5;d.Y=Y+(점[i][1]-.03)*s*1.5;d.R=(d.h-.5)*.7;d.C=빛깔(.045+d.h*.03,.52+d.h2*.14,.34+d.h3*.14)})}}
+function 수맞춤(){카S={x:240,y:240,h:0,X:cw/2,Y:ch/2};카M={...카S};카T={...카S};const D=dpr;돌판.width=Math.round(cw*D);돌판.height=Math.round(ch*D);수자리();if(!놀.벌){놀.벌=1;놀.크S=놀.크;for(const d of 놀.돌){d.x=d.X;d.y=d.Y;d.r=d.R;d.c=[...d.C]}}}
+function 수단추(k){놀.꼴=+k;수칸();수자리();놀.돌.forEach(d=>{d.늦=느림?0:d.h*.35})}
+function 수그림(now,dt){let 남=놀벽(now,dt,놀.면);const x=돌판.getContext('2d'),D=돌판.width/cw;놀.크S=다가(놀.크S,놀.크,dt,느림?.0001:.25);x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,cw,ch);for(const d of 놀.돌){if(d.늦>0){d.늦-=dt;남=1}else{const a=느림?1:1-Math.exp(-dt/.20);d.x+=(d.X-d.x)*a;d.y+=(d.Y-d.y)*a;d.r+=(d.R-d.r)*a;for(let k=0;k<3;k++)d.c[k]+=(d.C[k]-d.c[k])*a;if(Math.abs(d.X-d.x)+Math.abs(d.Y-d.y)>.3)남=1;else{d.x=d.X;d.y=d.Y;d.r=d.R;d.c=[...d.C]}}
+    const s=놀.크S*.5,c=d.c.map(Math.round);x.save();x.translate(d.x,d.y);x.rotate(d.r);const 네=[[-1+d.h*.18,-1+d.h2*.16],[1-d.h3*.2,-1+d.h*.14],[1-d.h2*.12,1-d.h3*.18],[-1+d.h3*.14,1-d.h*.12]],길=(m,ox,oy)=>{x.beginPath();네.forEach(([a,b],i)=>i?x.lineTo(a*s*m+ox,b*s*m+oy):x.moveTo(a*s*m+ox,b*s*m+oy));x.closePath()};x.lineJoin='round';x.fillStyle='rgba(50,34,20,.36)';길(.90,1.1,1.7);x.fill();x.fillStyle=`rgb(${c})`;길(.88,0,0);x.fill();x.strokeStyle='rgba(255,250,235,.36)';x.lineWidth=.9;x.beginPath();x.moveTo(네[3][0]*s*.82,네[3][1]*s*.82);x.lineTo(네[0][0]*s*.82,네[0][1]*s*.82);x.lineTo(네[1][0]*s*.82,네[1][1]*s*.82);x.stroke();x.restore()}
+  if(놀.꼴===1){x.fillStyle='#5b4631';x.font=`500 ${Math.max(13,놀.크S*.62)}px "IBM Plex Sans KR",sans-serif`;x.textBaseline='middle';x.textAlign='right';for(const r of [1,5,10,17]){const d=놀.돌[r*(r-1)/2];if(Math.abs(d.x-d.X)<2)x.fillText(String(r),d.x-놀.크S*.85,d.y)}}
+  return 남}
+$('pc').onclick=x=>{const b=x.target.closest('[data-k]');if(!b||!놀)return;const k=b.dataset.k;({회칠:회칠단추,아침:아침단추,백쉰셋:수단추})[놀.k](k);돌려();$('pc').querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})};
+// ── 한눈에 보기: 저마다 알아본 때 ──
+{const 찾기=절=>{const [,책,c,n]=/(\S+) (\d+)장 (\d+)절/.exec(절);for(let i=1;i<목.length;i++){const q=/(\S+) (\d+)장 (\d+)(?:–(\d+))?절/.exec(목[i].v);if(q&&q[1]===책&&q[2]===c&&+n>=+q[3]&&+n<=+(q[4]||q[3])){const j=목[i].t.findIndex(t=>t.일==='열림');if(j>=0)return[i,j]}}return[1,0]};
+$('qa').innerHTML=놀판.알아본.map(([절,누,때,말])=>{const [i,j]=찾기(절);return`<button data-g="${i}" data-j="${j}"><b>${e(누)}</b><em>${e(때)}</em><span>“${e(말)}”</span></button>`}).join('')}
+// ── 실제 자료 ──
+let 문온=null;
+function 열기(k,o){절로.멈춤('문');const d=문[k];문온=o;$('dk').textContent=d.갈;
+  $('dy').innerHTML=`<h2 id="dh">${e(d.h)}</h2><p class="wn">${e(d.w)}${d.v?`<br>${e(d.v)}${/절$/.test(d.v)?'과 함께 봐요':''}`:''}</p>${d.im?`<img class="im" src="img/${d.im}.webp" alt="${e(d.c||d.w)}">`:''}${d.c?`<p class="cr">${e(d.c)}</p>`:''}<div class="tx">${d.x.map((t,i)=>`<p style="animation-delay:${Math.min(i,6)*.09+.08}s">${e(t)}</p>`).join('')}</div><details><summary>어디서 읽었어요?</summary><ul>${d.s.map(([t,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a></li>`).join('')}</ul></details>`;
+  $('dr').hidden=false;$('sh').scrollTop=0;뿌리.style.overflow='hidden';
+  if(!느림)$('sh').animate(innerWidth<=760?[{transform:'translateY(100%)'},{transform:'none'}]:[{transform:'translateX(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});$('dx').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({d:1},'')}catch{}}
+function 닫기(뒤){if($('dr').hidden)return;if(!뒤)try{if(history.state?.d)history.back()}catch{}const f=()=>{$('dr').hidden=true;절로.이어('문');뿌리.style.overflow='';문온?.focus({preventScroll:true})};if(느림)return f();const a=$('sh').animate(innerWidth<=760?[{transform:'none'},{transform:'translateY(100%)'}]:[{transform:'none'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});a.onfinish=()=>{f();a.cancel()}}
+$('dx').onclick=()=>닫기();$('dr').onclick=x=>{if(x.target===$('dr'))닫기()};addEventListener('popstate',()=>{닫기(true);접기(true);try{history.scrollRestoration='auto'}catch{}});
+addEventListener('keydown',x=>{if(!$('dr').hidden){if(x.key==='Escape')닫기();else if(x.key==='Tab'){const F=[...$('dr').querySelectorAll('button,a,summary')].filter(o=>o.offsetParent),i=F.indexOf(document.activeElement);if(x.shiftKey?i<=0:i===F.length-1){x.preventDefault();F[x.shiftKey?F.length-1:0].focus()}}return}
+  if(마음){if(x.key==='Escape')return 접기();if(x.key==='Tab'){const F=[$('x'),...(놀?$('pc').querySelectorAll('input,button:not([disabled])'):[])],i=F.indexOf(document.activeElement);x.preventDefault();F[(i+(x.shiftKey?-1:1)+F.length)%F.length].focus();return}if(놀)return;const 살={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[x.key],n=90/손.s;if(살){x.preventDefault();눈끝=null;손.x+=살[0]*n;손.y+=살[1]*n;가두기();돌려()}else if(x.key==='+'||x.key==='=')배로(1.3,cw/2,ch/2);else if(x.key==='-')배로(1/1.3,cw/2,ch/2);return}
+  if((x.key==='ArrowRight'||x.key==='ArrowLeft')&&!x.altKey&&!x.metaKey&&!x.ctrlKey&&$('all').getBoundingClientRect().top>sv*.5){x.preventDefault();한칸(x.key==='ArrowRight'?1:-1)}});
+무대켜기();if(gl){그림('jogak');그림('gyeol')}크기();절로.막대맞춤();절로.단추보임();
+window.시험={get 줄(){return 줄},get 끝(){return 끝},get 현(){return 자리()},get 손(){return 손},get 놀(){return 놀},get 판(){return 판},말자리,통,넘김,가기,절로,눈들,판들,모:()=>모,한칸,목,get 앞그(){return 앞그},get 지금그(){return 지금그},get 겹중(){return 겹중},get 카(){return 카S},get 카T(){return 카T},get 움직임(){return 움직임},get 날들(){return 날들},get 글번(){return 글번},get 도는(){return 도는},get 틀수(){return 틀수},get 말때(){return 말때},get 뒤넘(){return 뒤넘},get gl(){return gl},get 밀(){return[밀,움질,dpr]},get 불L(){return 불L},get 빛(){return 빛},눈이름,놀기,상태,cv,cv2,get 멎음(){return !도는},정지로(){정지로();크기()},
+  /* 시험할 때: 그리지 않고 때만 앞당김. 카메라와 회칠과 빛이 그만큼 나아감 */앞당김(초){if(글번<0||마음)return;const [i,j]=모[글번];for(let n=Math.ceil(초/.033);n>0;n--)걸음(i,j,.033,1,true);지금=-2;글맞춤(i,j);돌려()},안그리기(v){안그림=v;돌려()},때멈추기(v){때멈=v;돌려()}};
+}
+</script>
+</body>
+</html>
