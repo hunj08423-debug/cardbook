@@ -365,6 +365,8 @@ def build(C, repo=REPO, preview=None):
                 f'<button type="button" class="snd1" data-u="{e(cid + "/" + x["u"].split("/")[-1])}" aria-pressed="false"' + (f' data-ev="{e(x["ev"])}"' if x.get('ev') else '') + '>'
                 f'<span class="pb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span><span><b>{e(x["t"])}</b><span>{e(x["d"])}</span></span></button>'
                 for x in s['snds']) + '</div>'
+        # 2026-12-25 지훈 님 승인(8번, 08:35) · 장면 글 곁에 작은 사진 하나(inset). 사람 이야기인데 건물 사진만 보이던 카드에 그 사람들을 보여 주려고 더함
+        ins = ('<div class="sidepair inset">' + fig(s['inset'], 'ph side') + '</div>') if s.get('inset') else ''
         post = quote(s.get('quote'), 'jr big' if k == 'quote' else 'jr') + paras(s.get('text2'))
         if s.get('choose'):                                  # 도우미 ‘고르기’: 장면 끝에
             if 'choose' in AVAIL and (C.get('mods') or {}).get('choose'):
@@ -374,7 +376,7 @@ def build(C, repo=REPO, preview=None):
         kid = f'<div class="k kidwrap"><p class="kidline">{e(s["kid"])}</p><p class="kidq"><b>물어보기</b>{e(s["kidq"])}</p></div>'
         cls = 'sc night' if s.get('night') else 'sc'
         sc_html.append(f'''<section class="{cls}" id="sc-{s["id"]}" data-sc="{s["id"]}"><div class="sc-head"><span class="no">{i}</span><h2>{e(s["label"])}</h2><button type="button" class="fromhere" data-ch="{i}">▶ 여기부터 크게</button></div>
-{('<div class="a">' + pre + '</div>') if pre else ''}{vis}{('<div class="a">' + post + '</div>') if post else ''}{kid}</section>''')
+{('<div class="a">' + pre + '</div>') if pre else ''}{vis}{ins}{('<div class="a">' + post + '</div>') if post else ''}{kid}</section>''')
     deep = []
     for sec in C['deep']:
         inner = ''

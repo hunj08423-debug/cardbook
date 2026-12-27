@@ -300,6 +300,9 @@ html.js .reveal.on{opacity:1;transform:none;max-height:1200px}
 .links li{font:16px/1.6 var(--serif)}
 .links span{font:12.5px var(--sans);color:var(--faint);margin-left:4px}
 .sidepair{float:right;display:flex;flex-direction:column;gap:8px;width:200px;margin:4px 0 12px 18px}
+/* 2026-12-25 지훈 님 승인(8번, 08:35) · 장면 글 곁의 작은 사진(inset): 컴퓨터에서는 글 오른쪽에, 휴대폰과 아이판에서는 글 위에 놓아요 */
+.sc .inset + .a::after{content:'';display:block;clear:both}
+@media (min-width:561px){body.kid .sc .inset{float:none;width:300px;margin:4px 0 14px}}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 10px}
 .gal figure{margin:0;min-width:0}
 .gal a{display:block;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:var(--night)}
