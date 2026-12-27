@@ -1,2 +1,4 @@
 /bible/data/scenes/index.json
   Access-Control-Allow-Origin: https://note.christculture.net
+/stories/room/data.json
+  Access-Control-Allow-Origin: https://note.christculture.net

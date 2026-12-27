@@ -144,7 +144,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#z')){if(e.target.tag
  if('z' in t.dataset)크게(t.querySelector('img'));else if(t.dataset.k){if($('dl').open)$('dl').close();가기(t.dataset.k);$('m').scrollIntoView({behavior:'smooth',block:'start'})}else if(t.dataset.i)열기(t.dataset.i);else if(t.dataset.g){갈=갈===t.dataset.g?'':t.dataset.g;구경()}else if(t.classList.contains('x'))$('dl').close();
  else if('c' in t.dataset){const u=document.createElement('div');u.innerHTML=줄(D.filter(d=>d.ch[장]?.[0]===3).sort(앞),999);t.replaceWith(...u.childNodes)}
  else if('more' in t.dataset){const L=더.get(t),u=t.previousElementSibling,n=u.children.length;u.insertAdjacentHTML('beforeend',L.slice(n,n+24).map(d=>칸(d,장)).join(''));const r=L.length-u.children.length;if(r>0)t.textContent=`${r}점 더 보기`;else t.remove()}});
-const 주소에서=()=>{const k=location.hash.slice(1);if(/^[a-z0-9]{3}-\d{3}$/.test(k)&&이름[k.slice(0,3)])가기(k);else 그리기()};
+/* 2026-12-27 Claude: 주소 끝에 카드 번호를 적으면 그 카드를 바로 엶(예: #q-exo-205). ‘공과책 한 쪽’에서 자료를 누르면 이리로 옴. 지훈님 12-25 11:24 “우리가 모아놓은 자료실쪽으로 연결해줘야 할 수도 잇겠어요” */
+const 주소에서=()=>{const k=location.hash.slice(1);if(/^[a-z0-9]{3}-\d{3}$/.test(k)&&이름[k.slice(0,3)])가기(k);else{그리기();if(D.some(d=>d.id===k))열기(k)}};
 addEventListener('hashchange',주소에서);
 (window.자료실?Promise.resolve(자료실):fetch('data.json').then(r=>r.json())).then(j=>{D=j;장채우기();주소에서()}).catch(()=>{$('m').innerHTML='<p class="no">자료를 열지 못했어요. 새로 고침을 해 주세요.</p>'});}
 </script></body></html>
