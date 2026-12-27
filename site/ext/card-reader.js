@@ -302,6 +302,25 @@ window.CardReader = (() => {
       dispose(){disposed=true;stopMotion()}
     };
   }
+// 2026-12-27 지훈 님 요청. 검토한 카드만 기존 안내와 분류를 본문 뒤에서 펼친다.
+  function cardGuide(c, item, caret) {
+    const tags = IX.cards[c.id]?.tags;
+    if (!item || !tags?.length) return '';
+    const fields = [['원래 이름',item.o],['갈래',item.g],['만든 사람',item.m],['때',item.y],['나라·도시',item.p]];
+    const details = fields.filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+    return `<details class="rc-guide">
+      <summary>자세히 · 분류와 안내 ${caret}</summary>
+      <p class="rc-topics">${tags.map(esc).join(' · ')}</p>
+      <div class="rc-geo"></div>
+      <h3>${esc(item.t)}</h3>
+      <dl class="facts">${details}</dl>
+      ${cautions([...(c.c || []), ...(item.c || [])])}
+      ${item.ac ? `<details class="rc-access"><summary>만나는 법 · 기존 안내</summary>
+        <small>기존 자료에 기록된 내용이에요. 일정과 방문·판매 조건은 달라질 수 있어요.</small>
+        ${para(item.ac)}</details>` : ''}
+      <small>카드 ID　${esc(c.id)}</small>
+    </details>`;
+  }
   function mount(c, chd, d) {
     const id = c.id, ch = chOf(IX.cards[id].ch), set = IX.sets[c.set];
     const deep = IX.deep[id], item = chd.items[c.item], scenes = d.scenes;
@@ -309,6 +328,7 @@ window.CardReader = (() => {
     const svg = path => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`;
     const caret = svg('M5 9l7 7 7-7');
     const book = svg('M12 6.7C9.6 4.9 6.1 4.5 2 5.1v13c4.1-.6 7.6-.2 10 1.6 2.4-1.8 5.9-2.2 10-1.6v-13c-4.1-.6-7.6-.2-10 1.6Zm0 0v13M5 9c1.5-.1 2.7 0 4 .5M5 12.3c1.5-.1 2.7 0 4 .5m6-3.3c1.3-.5 2.5-.6 4-.5m-4 3.8c1.3-.5 2.5-.6 4-.5');
+    const guide = cardGuide(c, item, caret);
     const title = d.title || c.t;
     const credit = d.author + ' · ' + d.licence;
     const links = d.sources.map(([label,note,url]) => `<li>${sourceLink(url,label)}${note ? ' · '+esc(note) : ''}</li>`).join('');
@@ -348,11 +368,12 @@ window.CardReader = (() => {
           <aside class="rc-thought"><h3>생각해 보기</h3><p></p></aside>
           <div class="rc-mark" aria-hidden="true"></div>
           <div id="edSlot"></div><div id="gvSlot"></div>
+          ${guide}
           <details class="rc-foot">
             <summary>사진과 출처 ${caret}</summary>
             <p>${sourceLink(d.creditUrl,c.cr)} · ${sourceLink(d.licUrl,d.licence)}<br>장면에 따라 같은 이미지의 일부를 확대해 보여 줍니다.</p>
             <ul>${links}</ul>
-            <div class="rc-geo"></div>
+            ${guide ? '' : '<div class="rc-geo"></div>'}
             ${item ? link('#i-'+c.item,'기존 안내와 자료 보기 →') : ''}
             <div class="sh-body rc-quote"><p class="line">“${esc(c.line)}”</p></div>
           </details>

@@ -732,7 +732,7 @@ body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame,body.has-c
 <div class="sheet" id="sheet" hidden><div class="sh-panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1"></div></div>
 <div class="gfx" id="gfx" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ext/card-reader.js?v=5"></script>
+<script src="ext/card-reader.js?v=20261227.1"></script>
 
 <script>
 'use strict';
@@ -1292,7 +1292,8 @@ function renderFind(){
 let SIDX = null;
 function buildIdx(){
   SIDX = [];
-  for (const [id, c] of Object.entries(IX.cards)) { const s = IX.sets[c.set]; SIDX.push({k: 'c', id, x: [c.t, c.tag, c.by, c.q, s.k, s.t].join(' ').toLowerCase()}); }
+  // 2026-12-27 지훈 님 요청. 1차 카드 ID와 분류 태그로도 찾기.
+  for (const [id, c] of Object.entries(IX.cards)) { const s = IX.sets[c.set]; SIDX.push({k: 'c', id, x: [c.t, c.tag, c.by, c.q, s.k, s.t, ...(c.tags ? [id, ...c.tags] : [])].join(' ').toLowerCase()}); }
   for (const [id, it] of Object.entries(IX.items)) SIDX.push({k: 'i', id, x: [it.t, it.o, it.m, it.p, it.g].join(' ').toLowerCase()});
   for (const [id, st] of Object.entries(IX.stories)) SIDX.push({k: 's', id, x: [st.t, st.k].join(' ').toLowerCase()});
 }
@@ -1609,7 +1610,7 @@ $('#kid').onclick = () => {
 window.addEventListener('hashchange', route);
 (async () => {
   $('#kid').setAttribute('aria-pressed', String(!!P.kid));
-  try { IX = await getJSON('data/index.json'); }
+  try { IX = await getJSON('data/index.json?v=20261227.1'); }
   catch (e) { view.innerHTML = `<div class="wrap band"><div class="leaf leaf-in"><h1 class="h2">책을 펼치지 못했어요</h1><p class="lede">데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p></div></div>`; return; }
   await Promise.race([loadMy(), new Promise(r => setTimeout(r, 2500))]);
   if (PREVIEW && ssGet('demo')) { DEMO = makeDemo(); demoPill(); }
@@ -1623,8 +1624,8 @@ window.addEventListener('hashchange', route);
 <link rel="stylesheet" href="ext/unified-wing.css?v=1">
 <script defer src="ext/beyond-mods.js?v=8"></script>
 <!-- 2026-12-19 지훈 님 요청 · 실물 사진과 쉼관 읽기 적용 -->
-<link rel="stylesheet" href="ext/card-reader.css?v=3">
-<script defer src="ext/explore-hub.js?v=20261222.1"></script>
+<link rel="stylesheet" href="ext/card-reader.css?v=20261227.1">
+<script defer src="ext/explore-hub.js?v=20261227.1"></script>
 <!-- 2026-12-12 지훈 님 요청 — '아이와 함께'가 꺼지지 않던 문제를 고친 파일을 브라우저가 바로 새로 받도록 v=10 → v=11 -->
 <script defer src="ext/curated-passport.js?v=12"></script>
 <script defer src="ext/exhibit-home.js?v=10"></script>

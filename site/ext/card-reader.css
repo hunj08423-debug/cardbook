@@ -144,3 +144,15 @@
 .lbx .rc-wings-zoom img{display:block;max-width:100vw;max-height:calc(100dvh - 54px);width:auto;height:auto}
 .lbx .rc-wings-zoom button[aria-pressed=true]{cursor:zoom-out}
 .lbx .rc-wings-zoom button[aria-pressed=true] img{width:100%;height:auto;max-height:none;max-width:none}
+/* 2026-12-27 지훈 님 요청. 분류와 기존 안내를 좁은 화면에서도 한 줄씩 펼쳐 읽는다. */
+.rc-panel .rc-guide{max-width:100%;font:14px/1.75 var(--sans);color:var(--ink2);overflow-wrap:anywhere;border-block:1px solid var(--line)}
+.rc-panel .rc-guide summary{display:flex;align-items:center;min-height:52px;cursor:pointer;font-size:15px;font-weight:500;list-style:none}
+.rc-panel .rc-guide summary::-webkit-details-marker{display:none}
+.rc-panel .rc-guide summary svg{margin-left:auto;width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rc-panel .rc-guide[open]>summary svg{transform:rotate(180deg)}
+.rc-panel .rc-guide .rc-topics,.rc-panel .rc-guide h3{font:600 15px/1.65 var(--sans);color:var(--ink);margin:4px 0 12px}
+.rc-panel .rc-guide .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;padding:14px;font-size:14px;margin:8px 0}
+.rc-panel .rc-guide dd{margin:0}
+.rc-panel .rc-guide small{display:block;font-size:13px;margin:0 0 14px}
+.rc-panel .rc-access summary{text-decoration:underline;text-underline-offset:4px}
+.rc-panel .rc-access p{margin:8px 0 12px}

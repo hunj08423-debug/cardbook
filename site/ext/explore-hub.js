@@ -147,7 +147,7 @@
   async function ensureIndexData() {
     if (IX_DATA) return IX_DATA;
     if (window.IX && window.IX.items) { IX_DATA = window.IX; return IX_DATA; }
-    const r = await fetch('data/index.json');
+    const r = await fetch('data/index.json?v=20261227.1');
     if (!r.ok) throw new Error('index.json failed');
     IX_DATA = await r.json();
     return IX_DATA;
@@ -648,7 +648,7 @@
   async function ensureGraph() {
     if (G) return G;
     if (!loadingGraph) {
-      loadingGraph = fetch('data/hub-graph.json?v=5').then(r => {
+      loadingGraph = fetch('data/hub-graph.json?v=20261227.1').then(r => {
         if (!r.ok) throw new Error('hub-graph ' + r.status);
         return r.json();
       }).then(data => {
@@ -819,7 +819,9 @@
       if (STATE.region && n.region !== STATE.region) return false;
       if (STATE.sphere && n.sphere_id !== STATE.sphere) return false;
       if (toks.length) {
-        const hay = `${n.id} ${n.t} ${n.sub} ${n.setName} ${n.place_label || n.place} ${n.culture_sphere || ''} ${n.geo_context || ''} ${n.yearLabel}`.toLowerCase();
+        // 2026-12-27 지훈 님 요청. 본관 색인의 같은 카드 ID에서 분류 태그를 읽는다.
+        const tags = (typeof IX !== 'undefined' ? IX : IX_DATA)?.cards?.[n.id]?.tags || [];
+        const hay = `${tags.join(' ')} ${n.id} ${n.t} ${n.sub} ${n.setName} ${n.place_label || n.place} ${n.culture_sphere || ''} ${n.geo_context || ''} ${n.yearLabel}`.toLowerCase();
         if (!toks.every(t => hay.includes(t))) return false;
       }
       return true;
