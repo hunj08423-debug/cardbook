@@ -2,6 +2,7 @@
 window.CardReader = (() => {
   'use strict';
   const paths = new Map([
+    ['arch-madaba', '/_read/c/data/reader/arch-madaba-08eff138eb78.json'],
     ['bk2-cuthbert', '/_read/c/data/reader/bk2-cuthbert-c45b31f116d9.json'],
     ['art-babel', '/_read/c/data/reader/art-babel-eef99b68b967.json'],
     ['ath-meteora', '/_read/c/data/reader/ath-meteora-86b1de21da77.json'],
