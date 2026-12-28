@@ -204,6 +204,9 @@ dialog.xh-lb button:focus-visible, dialog.xh-lb a:focus-visible { outline: 2px s
   margin-top: 26px; padding-top: 16px; border-top: 3px solid var(--xh-c);
   scroll-margin-top: 76px;
 }
+/* 2026-12-28 지훈님 요청 · 성경 이야기관(stories/band.js 가 채우는 방)은 .xh-story 이름도 함께 써서, 카드 속 이야기 글의 .xh-story { margin: 0 } 이 위 간격을 지워요.
+   바로 위 안내 줄과 붙지 않게 다른 방과 같은 위 간격(26px)을 돌려줘요 */
+[data-byeol] > .xh-hall { margin-top: 26px; }
 .xh-hall.xh-people { --xh-c: var(--xh-people); }
 .xh-hall.xh-arch { --xh-c: var(--xh-arch); }
 .xh-hall.xh-rest { --xh-c: var(--xh-rest); }

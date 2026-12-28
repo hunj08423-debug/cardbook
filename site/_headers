@@ -2,3 +2,6 @@
   Access-Control-Allow-Origin: https://note.christculture.net
 /stories/room/data.json
   Access-Control-Allow-Origin: https://note.christculture.net
+# 2026-12-28 지훈님 요청 · 그림과 질문 노트의 ‘공과책 한 쪽’이 장마다의 성경 이야기 표(where.json)를 불러 써요
+/stories/where.json
+  Access-Control-Allow-Origin: https://note.christculture.net

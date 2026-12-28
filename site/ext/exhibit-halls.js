@@ -42,7 +42,9 @@
   const PEOPLE_SOON = pick('people', 'soon');   // 사람관: 곧 열릴 서재
   const ARCH_LABS = pick('arch', 'labs');       // 고고과학관: 손으로 움직여 보기
   const ARCH_SCENES = pick('arch', 'scenes');   // 고고과학관: 장면과 그림 (영상은 준비된 것만, always 는 늘)
-  const REST = pick('rest', 'rest');            // 쉼관
+  // 2026-12-28 지훈님 요청 · 둘러보기에 ‘성경 이야기관’이 들어오면서, 이름이 같은 쉼관의 옛 ‘별과 모닥불 사이’(journey) 칸은 둘러보기에서 내려요.
+  //   이름이 같은 곳이 둘이면 헷갈려서예요. 전체 보기(exhibits.html)에는 남아 새 이야기(stories/)로 이어지고, bible/ 의 옛 다섯 장면은 지우지 않아요.
+  const REST = pick('rest', 'rest').filter(it => it.id !== 'journey');   // 쉼관
 
   // 첫 화면에는 묶음마다 몇 개만 보여요 (2026-11-30). 나머지는 '전체 보기'(exhibits.html)에 성경 순서로 모두 나와요.
   // 고르는 법: 목록 파일에서 카드에 hub: 1, 2, 3… 을 적으면 그 순서로 먼저 나오고, 남는 자리는 목록 순서대로 채워요.
@@ -228,14 +230,17 @@
       `<div class="xh-grid is-two">${hubPick(REST, 'rest').map(it => cardHTML(it)).join('')}</div>` +
       moreHTML('rest', '쉼관'));
 
+    // 2026-12-28 지훈님 요청 · 둘러보기의 첫 방은 ‘성경 이야기관’이에요. 방의 속(물건 그림 · 한 줄 · 단추)은 stories/band.js 가 아래 빈 자리(data-byeol="방")를 찾아 채워요.
+    //   band.js 를 못 불러오면 빈 자리만 남고 다른 관은 그대로 나와요. 그래서 위 제목도 ‘성경 · 사람 · 옛 기술 · 쉼’으로 바꿨어요.
     return `<div class="xh" data-xh-root>
       <header class="xh-head">
         <p class="xh-kicker">특집 전시 <span class="xh-draft">시안</span></p>
-        <h2 class="xh-h">사람 · 옛 기술 · 쉼</h2>
+        <h2 class="xh-h">성경 · 사람 · 옛 기술 · 쉼</h2>
         <p class="xh-all"><a href="exhibits.html">전시 전체 보기 <small>${DATA.length}개 · 성경 순서</small> <span aria-hidden="true">→</span></a></p>
       </header>
       ${bannerHTML()}
       <p class="xh-hint" data-xh-hint hidden></p>
+      <div data-byeol="방"></div>
       ${people}
       ${arch}
       ${rest}

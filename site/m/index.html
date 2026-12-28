@@ -78,6 +78,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .row h3{margin:0;font:700 17px/1.3 var(--serif)}
 .row .rh small{font:500 12px var(--sans);color:var(--ink3)}
 .row .rh .all{margin-left:auto;align-self:center;min-height:36px;display:inline-flex;align-items:center;padding:4px 6px;border:0;background:none;color:var(--gold);font:600 13px var(--sans);cursor:pointer}
+/* 2026-12-28 지훈님 요청 · ‘이야기로 읽기 ›’는 링크라 밑줄을 지우고, ‘전체 ›’와 함께 있으면 둘이 오른쪽에 나란히 */
+.row .rh a.all{text-decoration:none}
+.row .rh .all~.all{margin-left:0}
 .rail{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .tcard{position:relative;display:block;flex:none;width:128px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#2a2f45,#141827);text-decoration:none;border:0;padding:0;cursor:pointer;text-align:left;scroll-snap-align:start}
@@ -156,7 +159,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 const GROUPS = [
   {id: 'arch', t: '고고과학관'},
   {id: 'carol', t: '성탄 노래'},
-  {id: 'journey', t: '별과 모닥불 사이'}
+  /* 2026-12-28 지훈님 요청 · 줄 머리 오른쪽에 새 성경 이야기(stories/)로 가는 ‘이야기로 읽기 ›’ (go) */
+  {id: 'journey', t: '별과 모닥불 사이', go: {href: '../stories/', t: '이야기로 읽기 ›'}}
 ];
 const ITEMS = [
   {id: 'siloam', g: 'arch', t: '실로암 터널', line: '바위 속에서 서로 부르는 소리를 듣고 만난 물길.', dur: 60, how: 'AI 상상도 영상 · 소리', ai: true, th: 'media/thumbs/siloam.webp'},
@@ -288,7 +292,7 @@ function renderHome(){
     const over = all.length > ROW_MAX;
     const shown = over ? all.slice(0, ROW_MAX - 1) : all;
     const more = over ? `<button type="button" class="tcard more" data-list="${g.id}" aria-label="${esc(g.t)} ${all.length - shown.length}편 더 보기"><span><b>+${all.length - shown.length}편</b><span>더보기 ›</span></span></button>` : '';
-    return `<div class="row"><div class="rh"><h3>${esc(g.t)}</h3><small>${ready}편${soon ? ' · 곧 ' + soon + '편' : ''}</small>${over ? `<button type="button" class="all" data-list="${g.id}">전체 ›</button>` : ''}</div><div class="rail">${shown.map(card).join('')}${more}</div></div>`;
+    return `<div class="row"><div class="rh"><h3>${esc(g.t)}</h3><small>${ready}편${soon ? ' · 곧 ' + soon + '편' : ''}</small>${over ? `<button type="button" class="all" data-list="${g.id}">전체 ›</button>` : ''}${g.go ? `<a class="all" href="${esc(g.go.href)}">${esc(g.go.t)}</a>` : ''}</div><div class="rail">${shown.map(card).join('')}${more}</div></div>`;
   }).join('');
   $('#vHome').innerHTML = `<div class="hd"><a class="logo" href="index.html"><b>한 장면</b><small>처음 만나는 기독교 문화</small></a><span class="sp"></span><button type="button" class="pill gold" data-list="all">골라서 보기</button><button type="button" class="pill" data-how>보는 법</button></div>
   <div class="notice"><b>검수 전</b> · 아직 전문가 검수를 받지 않았어요. 틀린 곳은 맨 아래에서 알려 주세요.</div>
