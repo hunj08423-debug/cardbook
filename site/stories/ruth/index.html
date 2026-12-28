@@ -10,7 +10,7 @@
 <!-- 2026-12-25 저녁, 큰 이야기 ‘룻과 펼친 겉옷’. 총괄 창이 맡긴 다음 이야기(“한 편에 딱 하나씩”)로, 넘기기의 뼈대는 ‘삼손과 손을 붙든 소년’, ‘아브라함과 셀 수 없는 별’과 같음.
      그림은 모두 저작권이 없음: 헨드릭 골치우스의 룻기 동판화 네 장과 렘브란트의 펜 그림(레이크스 박물관), 러시아 『그림 연대기』 네 쪽, 1445년 책(뉴욕 공공도서관), 브레일스·홀바인·라위컨·칼더런의 그림, 루브르에 있는 옛 보리 낟알의 사진.
      이 이야기만의 방식: 비었다가 채워짐. ‘나로 비어 돌아오게’(1장 21절) → ‘네 겉옷을 가져다가 펴서 잡으라 … 보리를 여섯번 되어’(3장 15절) → ‘빈손으로 네 시모에게 가지말라’(17절) → ‘품에 품고’(4장 16절).
-     앞쪽: 본문이 ‘죽고’라고 할 때마다 첫 그림에서 그 사람의 자리만 흰 종이가 되고, 1장 21절에서 흰 종이만 남음. 무너지거나 쓰러지는 모습은 없음.
+     앞쪽(2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로): 그림 속의 사람은 한 사람도 지우지 않음. 본문이 ‘죽고’라고 할 때 카메라가 나오미에게 다가가 곁의 사람이 화면 밖으로 물러나고, 1장 21절 끝에서 그림 한 장이 통째로 넘어가 빈 종이만 남음.
      1장 22절부터 화면 아래에 놓이는 겉옷의 선은 렘브란트가 땅에 펼쳐 그린 겉옷의 먹줄만 떼어 온 것(새로 그은 줄 없음). 3장 15절에서 그 둘레로 보아스와 룻이 나타남.
      낟알은 본문이 ‘보리’라고 할 때만, 룻기에서 꼭 여섯 곳에서만 떨어짐(1장 22절, 2장 17절, 23절, 3장 2절, 15절, 17절). 골치우스의 판화는 끝까지 흑백이고 낟알만 금빛.
      읽는 동안 늘 놓여 있는 겉옷은 움직이지 않음(지훈님은 가장자리에 늘 떠 있는 줄이나 움직이는 막대를 거슬려 하심). 글과 아래 화살표를 가리지 않는 자리에만 둠. 뜻을 풀이하는 말은 쓰지 않음. -->
@@ -51,7 +51,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
 .n i{position:absolute;left:0;bottom:9px;transform:translateX(-50%);padding:2px 11px 3px;border-radius:13px;background:#fffaf0;color:#2b2118;font:700 15px/1.5 "IBM Plex Sans KR",sans-serif;white-space:nowrap;box-shadow:0 2px 9px #2b211866}
 .n i::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fffaf0}
 .n.dn i{bottom:auto;top:9px}.n.dn i::after{bottom:auto;top:-5px;border:6px solid transparent;border-top:0;border-bottom-color:#fffaf0}
-/* 빈자리에 적히는 이름(4장 9절): 풍선 없이, 흰 종이 위에 먹으로 세로로 */.n.빈자 i{bottom:auto;top:0;transform:translate(-50%,-50%);padding:0;background:none;box-shadow:none;border-radius:0;font:700 clamp(15.5px,var(--이,17px),30px)/1.35 Hahmlet,"Noto Serif KR",serif;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em;white-space:pre}.n.빈자 i::after{display:none}.n.빈자{transition:opacity 1.6s}
+/* 그림 아래의 흰 종이에 적히는 이름(4장 9절): 풍선 없이 먹으로. 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로 */.n.밑이름 i{bottom:auto;top:0;transform:translate(-50%,-50%);padding:0;background:none;box-shadow:none;border-radius:0;font:700 clamp(16px,var(--이,17px),30px)/1.35 Hahmlet,"Noto Serif KR",serif;letter-spacing:.02em}.n.밑이름 i::after{display:none}.n.밑이름{transition:opacity 1.6s}
 /* 글: 넓은 화면에서는 왼쪽, 세로 화면에서는 위쪽 */
 #tb{position:absolute;inset:0;z-index:2;pointer-events:none}
 .b{position:absolute;left:var(--gx);width:clamp(320px,34vw,560px);color:var(--ink);visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s,visibility 0s .35s}
@@ -141,7 +141,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
 /*부품 끝*/</style>
 <main>
 <section id="st" aria-label="룻 이야기">
-  <div id="fr"><canvas id="cv" role="img" aria-label="룻 이야기를 그린 옛 그림. 첫 그림에서는 죽은 사람의 자리가 흰 종이로 비고, 화면 아래에는 펜 선으로 그린 펼친 겉옷이 놓여 있어요. 본문이 보리를 말할 때마다 겉옷 위에 낟알이 쌓여요. 그림은 누르면 전체 화면으로 볼 수 있어요"></canvas><div id="lb" aria-hidden="true"></div>
+  <div id="fr"><canvas id="cv" role="img" aria-label="룻 이야기를 그린 옛 그림. 첫 그림에서는 화면이 나오미에게 다가가고, 화면 아래에는 펜 선으로 그린 펼친 겉옷이 놓여 있어요. 본문이 보리를 말할 때마다 겉옷 위에 낟알이 쌓여요. 그림은 누르면 전체 화면으로 볼 수 있어요"></canvas><div id="lb" aria-hidden="true"></div>
     <div id="tb"><header class="b hero" data-i="0"><p class="k">룻기 1–4장</p><h1>룻과 <span class="nb">펼친 겉옷</span></h1><p class="l">한 집안 네 사람이 고향을 떠났어요. 십 년쯤 지나 돌아온 사람은 둘이었어요. 그 가운데 한 사람은, 떠날 때는 없던 사람이에요. 그동안 무슨 일이 있었을까요?</p><p class="l">아래로 내려가면 이야기가 시작돼요. <span><i>점선이 있는 낱말</i>을 누르면 실제 자료가 열려요.</span></p><button id="start">읽기 시작하기</button></header></div>
     <button id="nx" aria-label="다음 말로 넘어가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.500 12.800 12 19.300l6.500-6.500"/></svg></button>
     <button id="x">이야기로 돌아가기</button><p id="hint">끌어서 옮기고, 벌리거나 굴려서 다가가요.</p><div id="gw" aria-live="polite"><p id="ga"></p><div id="gh"></div><p id="gb"></p></div><div id="pl"><div id="pt" aria-live="polite"></div><div id="pc"></div></div></div>
@@ -170,7 +170,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
     <div id="pp"><button data-d="놀-이삭">이삭 줍기</button><button data-d="놀-되기">여섯 번 되어 주기</button><button data-d="놀-낱말">갈라진 낱말 잇기</button></div>
     <h3 id="dn"></h3><div id="dg" role="group" aria-label="자료 갈래"></div><div id="dl"></div>
     <div class="nx"><a class="p" href="../david/">다음 이야기: 다윗과 골리앗</a><a href="../samson/">같은 때의 이야기: 삼손과 손을 붙든 소년</a><!-- 2026-12-27 밤, 지훈님 06:46 “이어서 만들도록 할께요” → 새로 켠 탄생 이야기와 이음(총괄 창) --><a href="../nativity/">룻의 이름이 다시 나오는 이야기: 베들레헴과 두 권의 책</a><a href="../room/#rut-001">자료실에서 더 보기</a><a href="../">다른 이야기 고르기</a></div>
-    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/RUT/1" target="_blank" rel="noopener">룻기 1장</a>부터 <a href="https://christculture.net/bible/#book/RUT/4" target="_blank" rel="noopener">4장</a>까지(개역한글)&#8288;를 따라 쉬운 말로 새로 썼어요. 룻이 나오미에게 한 말(1장 16–17절), 나오미의 탄식(1장 13절 뒷부분, 20–21절), 보아스가 룻에게 복을 빈 말(2장 12절)&#8288;과 이삭을 뽑아 버리라고 한 말(16절), 타작마당에서 주고받은 말(3장 9절), “네 겉옷을 가져다가 펴서 잡으라”(3장 15절), 집에 돌아와 나눈 말(3장 16–17절), 성문에서 한 말의 끝(4장 10절), 열 사람의 이름(4장 18–22절)&#8288;은 개역한글을 그대로 옮겼어요. “이가 나오미냐”, “이는 뉘 소녀냐”, “나오미가 아들을 낳았다”&#8288;도 그래요. 그 밖의 곳에서는 본문의 ‘여호와’&#8288;를 ‘하나님’&#8288;으로 적었어요.</p><details><summary>줄이거나 넣지 않은 일</summary><p>룻기 네 장의 일을 거의 다 담았어요. 엘리멜렉의 집안이 에브랏 사람이라는 말(1장 2절)&#8288;과, 보아스와 룻이 함께 잤다는 말(4장 13절)&#8288;은 적지 않았어요. 주고받은 말은 뜻을 살려 조금씩 줄였어요.</p></details><details><summary>그림과 겉옷과 낟알은 어디서 왔나요?</summary><p>흑백 그림 네 장은 헨드릭 골치우스가 1578–1580년에 새긴 동판화예요. 레이크스 박물관에 있어요(<a href="https://www.rijksmuseum.nl/en/collection/RP-P-1990-156" target="_blank" rel="noopener">첫째</a>, <a href="https://www.rijksmuseum.nl/en/collection/RP-P-1990-157" target="_blank" rel="noopener">둘째</a>, <a href="https://www.rijksmuseum.nl/en/collection/RP-P-1990-158" target="_blank" rel="noopener">셋째</a>, <a href="https://www.rijksmuseum.nl/en/collection/RP-P-1991-111" target="_blank" rel="noopener">넷째</a>). 네 사람이 떠나는 그림과 혼인 그림과 맨 끝의 집안 나무는 1560년대 러시아의 <a href="https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.02%2C_p.619_-_Book_of_Ruth.jpg" target="_blank" rel="noopener">『그림 연대기』</a>, 손을 맞잡은 룻과 보아스는 <a href="https://commons.wikimedia.org/wiki/File:Text_with_rubric%3B_miniature_of_Ruth_and_Boas_%28NYPL_b12455533-426433%29.tif" target="_blank" rel="noopener">1445년에 그린 뉴욕 공공도서관의 책</a>이에요. 모두 저작권이 없는 그림이에요.</p><p>첫 그림과 혼인 그림의 빈자리는 이 화면에서 비운 거예요. 그림을 누르면 원래 그림이 보여요. 혼인 그림은 위쪽만 썼어요. 아래쪽에는 장례를 치르는 모습이 있어요.</p><p>화면 아래의 겉옷은 <a href="https://www.rijksmuseum.nl/en/collection/RP-T-1930-9" target="_blank" rel="noopener">렘브란트의 펜 그림</a>에서, 땅에 펼친 겉옷의 먹줄만 떼어 온 거예요. 낟알은 루브르 박물관에 있는 <a href="https://commons.wikimedia.org/wiki/File:Ancient_barley.jpg" target="_blank" rel="noopener">옛 보리의 사진</a>(Mafarkafut 찍음, CC0)&#8288;에서 한 알씩 오려 냈어요. 쌓인 낟알의 수는 본문이 말하는 양과 상관없어요. 타작마당 바닥의 낟알은 골치우스가 새긴 것이고, 금빛만 입혔어요. 두 번 드리우는 겉옷 자락은 이 화면에서 그렸어요.</p><p>그림 속 작은 것들의 설명은 AI가 보고 적었어요. 글도 AI가 쓰고, 다른 AI가 본문과 출처를 열어 문장마다 맞춰 보았어요. 전문가는 아직 보지 않았어요.</p></details></div>
+    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/RUT/1" target="_blank" rel="noopener">룻기 1장</a>부터 <a href="https://christculture.net/bible/#book/RUT/4" target="_blank" rel="noopener">4장</a>까지(개역한글)&#8288;를 따라 쉬운 말로 새로 썼어요. 룻이 나오미에게 한 말(1장 16–17절), 나오미의 탄식(1장 13절 뒷부분, 20–21절), 보아스가 룻에게 복을 빈 말(2장 12절)&#8288;과 이삭을 뽑아 버리라고 한 말(16절), 타작마당에서 주고받은 말(3장 9절), “네 겉옷을 가져다가 펴서 잡으라”(3장 15절), 집에 돌아와 나눈 말(3장 16–17절), 성문에서 한 말의 끝(4장 10절), 열 사람의 이름(4장 18–22절)&#8288;은 개역한글을 그대로 옮겼어요. “이가 나오미냐”, “이는 뉘 소녀냐”, “나오미가 아들을 낳았다”&#8288;도 그래요. 그 밖의 곳에서는 본문의 ‘여호와’&#8288;를 ‘하나님’&#8288;으로 적었어요.</p><details><summary>줄이거나 넣지 않은 일</summary><p>룻기 네 장의 일을 거의 다 담았어요. 엘리멜렉의 집안이 에브랏 사람이라는 말(1장 2절)&#8288;과, 보아스와 룻이 함께 잤다는 말(4장 13절)&#8288;은 적지 않았어요. 주고받은 말은 뜻을 살려 조금씩 줄였어요.</p></details><details><summary>그림과 겉옷과 낟알은 어디서 왔나요?</summary><p>흑백 그림 네 장은 헨드릭 골치우스가 1578–1580년에 새긴 동판화예요. 레이크스 박물관에 있어요(<a href="https://www.rijksmuseum.nl/en/collection/RP-P-1990-156" target="_blank" rel="noopener">첫째</a>, <a href="https://www.rijksmuseum.nl/en/collection/RP-P-1990-157" target="_blank" rel="noopener">둘째</a>, <a href="https://www.rijksmuseum.nl/en/collection/RP-P-1990-158" target="_blank" rel="noopener">셋째</a>, <a href="https://www.rijksmuseum.nl/en/collection/RP-P-1991-111" target="_blank" rel="noopener">넷째</a>). 네 사람이 떠나는 그림과 혼인 그림과 맨 끝의 집안 나무는 1560년대 러시아의 <a href="https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.02%2C_p.619_-_Book_of_Ruth.jpg" target="_blank" rel="noopener">『그림 연대기』</a>, 손을 맞잡은 룻과 보아스는 <a href="https://commons.wikimedia.org/wiki/File:Text_with_rubric%3B_miniature_of_Ruth_and_Boas_%28NYPL_b12455533-426433%29.tif" target="_blank" rel="noopener">1445년에 그린 뉴욕 공공도서관의 책</a>이에요. 모두 저작권이 없는 그림이에요.</p><p>혼인 그림의 아래쪽에는 장례를 치르는 모습이 함께 그려져 있어요. 그림을 누르면 온 그림이 보여요.</p><p>화면 아래의 겉옷은 <a href="https://www.rijksmuseum.nl/en/collection/RP-T-1930-9" target="_blank" rel="noopener">렘브란트의 펜 그림</a>에서, 땅에 펼친 겉옷의 먹줄만 떼어 온 거예요. 낟알은 루브르 박물관에 있는 <a href="https://commons.wikimedia.org/wiki/File:Ancient_barley.jpg" target="_blank" rel="noopener">옛 보리의 사진</a>(Mafarkafut 찍음, CC0)&#8288;에서 한 알씩 오려 냈어요. 쌓인 낟알의 수는 본문이 말하는 양과 상관없어요. 타작마당 바닥의 낟알은 골치우스가 새긴 것이고, 금빛만 입혔어요. 두 번 드리우는 겉옷 자락은 이 화면에서 그렸어요.</p><p>그림 속 작은 것들의 설명은 AI가 보고 적었어요. 글도 AI가 쓰고, 다른 AI가 본문과 출처를 열어 문장마다 맞춰 보았어요. 전문가는 아직 보지 않았어요.</p></details></div>
   </div>
 </section>
 </main>
@@ -387,10 +387,10 @@ const 부드=t=>t*t*(3-2*t),사이=(a,b,t)=>a+(b-a)*t,배=(a,b,t)=>Math.exp(사�
 const 씨=n=>()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ── 무대 ──
 /* 글이 시키는 대로 바뀌어 이어지는 것들(뜻은 이야기짓기.py 의 머리글). 문장마다 쌓아 둠 */
-const 기본무대={엘:0,들:0,남:0,홀:0,흰:0,이름:0,겉:0,자리:'',낟:0,자락:0,품:0,밤:0,렘:0,금:0,나무:0,별:0},무대=목.map(()=>[]);{let s={...기본무대};목.forEach((g,i)=>g.t.forEach((t,j)=>{s={...s,...t.무};무대[i][j]=s}))}
+const 기본무대={넘:0,이름:0,겉:0,자리:'',낟:0,자락:0,품:0,밤:0,렘:0,금:0,나무:0,별:0},무대=목.map(()=>[]);{let s={...기본무대};목.forEach((g,i)=>g.t.forEach((t,j)=>{s={...s,...t.무};무대[i][j]=s}))}
 const 꼴들=목.map(g=>g.꼴||''),가운데=꼴=>꼴==='빈'||꼴==='맹세'||꼴==='되';
 /* 시간을 따라 바뀌는 것들. 낟 은 떨어지기 시작한 낟알의 수, 겉나 는 겉옷의 선이 그려진 정도, 겉곳 은 겉옷이 놓인 자리 {X,Y,s} */
-const 값={엘:0,들:0,남:0,홀:0,흰:0,이름:0,겉나:0,겉곳:null,낟:0,자락:0,품:0,밤:0,렘:0,금:0,나무:0,별:0,종:null,번:0};
+const 값={넘:0,이름:0,겉나:0,겉곳:null,낟:0,자락:0,품:0,밤:0,렘:0,금:0,나무:0,별:0,종:null,번:0};
 // ── 글 놓기 ──
 {const 본문=new Set;
 $('tb').insertAdjacentHTML('beforeend',글.map((g,i)=>{let n=0;const D=(g.o||[]).filter(k=>!k.startsWith('놀-')),꼴=꼴들[i+1],
@@ -425,8 +425,7 @@ function 판놓기(x2,k,c,now,알=1){const P=판들[k],[S,X,Y]=자리재기(c);l
   if(P.열&&w>P.밑*1.1)for(let i=0;i<P.열;i++){const L=Math.round(x+i*w/P.열),R=Math.round(x+(i+1)*w/P.열);if(L>cv.width||R<0)continue;for(let q=0;q<P.행;q++){const T=Math.round(y+q*h/P.행),B=Math.round(y+(q+1)*h/P.행);if(T>cv.height||B<0)continue;const z=조각(`${k}_${i}${q}`);if(z.s!==1){다=false;continue}const o=끼((now-z.f)/260,0,1);if(o<1){남=1;다=false}큰.push([z.i,L,T,R-L,B-T,o])}}
   (P.덧||[]).forEach(([a,b2,c2,d],n)=>{if(S<P.배*1.12)return;const L=X+a*S,T=Y+b2*S,W=(c2-a)*S,H=(d-b2)*S,밖=Math.max(0,-L)+Math.max(0,L+W-cv.width);if(L>cv.width||L+W<0||T>cv.height||T+H<0||밖>W*.8)return;const z=조각(k+'d'+n);if(z.s!==1)return;const o=끼((now-z.f)/300,0,1);if(o<1)남=1;큰.push([z.i,L,T,W,H,o])});
   if(!다){x2.globalAlpha=f;x2.drawImage(A.i,x,y,w,h)}for(const [i,L,T,W,H,o] of 큰){x2.globalAlpha=o*f;x2.drawImage(i,L,T,W,H)}x2.globalAlpha=1;return 남}
-/* 따로 오린 조각(사람 모양의 흰 종이, 오려 낸 나오미, 금빛 낟알)을 판과 같은 자리에 놓음 */
-function 오린것(k,칸,c,알){if(알<.004)return 0;const A=조각(k);if(A.s!==1)return 1;const [S,X,Y]=자리재기(c),[l,t,r,b]=칸;g2.globalAlpha=알;g2.imageSmoothingQuality='medium';g2.drawImage(A.i,X+l*S,Y+t*S,(r-l)*S,(b-t)*S);g2.globalAlpha=1;return 0}
+/* 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로. 사람 모양의 흰 종이를 그림 위에 놓던 ‘오린것’은 없앰. 그림은 늘 온전하게 그림 */
 // ── 종이 ──
 /* 화면의 바탕은 그때 보는 그림의 종이 빛깔. 그림은 가장자리가 종이에 녹아들어서, 글과 그림이 한 종이 위에 있는 것처럼 보임 */
 const 종이빛=i=>{const p=목[i].p;return p?판들[p].종:꼴들[i]==='되'?[243,235,217]:따로.흰종이},크기맞춤=(c,w,h)=>{if(c.width!==w||c.height!==h){c.width=w;c.height=h;return 1}return 0};
@@ -440,12 +439,9 @@ const 녹임=(l,t,r,b,쪽,n)=>{if(n<=0||r<=l||b<=t)return;const D=밀,G=쪽==='�
 function 그림놓기(q,now,알){const {p,c,R,i}=q,V=값;if(알<.004||!p)return 0;const P=판들[p],[a,b,d,f]=P.칸,sx=x=>cw/2+(x-c.x)*c.s,sy=y=>ch/2+(y-c.y)*c.s,L=Math.max(R[0],sx(a)),T=Math.max(R[1],sy(b)),Rr=Math.min(R[2],sx(d)),B=Math.min(R[3],sy(f));if(Rr<=L||B<=T)return 0;let 남=0;
   g2.save();g2.beginPath();g2.rect(L*밀,T*밀,(Rr-L)*밀,(B-T)*밀);g2.clip();
   if(p==='tr'&&V.나무<9.999)남=나무놓기(c,알,now);else 남=판놓기(g2,p,c,now,알);
-  const N=따로.비움;
-  if(p==='r1'){const 온=알;남=오린것('e1',N.e1.slice(1),c,부드(V.엘)*온)||남;남=오린것('e2',N.e2.slice(1),c,부드(V.들)*온)||남;if(V.홀>.003){g2.globalAlpha=부드(V.홀);g2.fillStyle=빛깔(V.종);g2.fillRect(L*밀,T*밀,(Rr-L)*밀,(B-T)*밀);g2.globalAlpha=1;남=오린것('e3',N.e3.slice(1),c,부드(V.홀)*(1-부드(V.흰))*온)||남}}
-  /* 두 남편은 한 사람씩: 왼쪽이 다 빈 뒤에 오른쪽이 빔 */if(p==='r6'){남=오린것('e4',N.e4.slice(1),c,부드(끼(V.남*2.4,0,1))*알)||남;남=오린것('e5',N.e5.slice(1),c,부드(끼(V.남*2.4-1.4,0,1))*알)||남}
   if(p==='g3'&&V.금>.003)남=금놓기(c,알)||남;
   g2.restore();
-  /* 녹는 너비: 글 쪽은 넓게, 그림의 끝은 좁게 */const 작=노래임?22:34,글쪽=노래임?30:옆&&!넓?34:64;if(L>.5)녹임(L,T,Rr,B,'왼',L>=R[0]-.5&&옆&&i>0?글쪽:작);if(Rr<cw-.5)녹임(L,T,Rr,B,'오',작);if(T>.5)녹임(L,T,Rr,B,'위',작);if(B<ch-.5)녹임(L,T,Rr,B,'밑',B>=R[3]-.5?글쪽*.9:작);return 남}
+  /* 녹는 너비: 글 쪽은 넓게, 그림의 끝은 좁게 */const 작=노래임?22:34,글쪽=노래임?30:옆&&!넓?34:64,발=p==='r1'?사이(작,8,V.이름):작/* 그림 아래의 흰 종이에 이름을 적을 때는 사람의 발이 옅어지지 않게 끝을 아주 좁게 녹임 */;if(L>.5)녹임(L,T,Rr,B,'왼',L>=R[0]-.5&&옆&&i>0?글쪽:작);if(Rr<cw-.5)녹임(L,T,Rr,B,'오',작);if(T>.5)녹임(L,T,Rr,B,'위',작);if(B<ch-.5)녹임(L,T,Rr,B,'밑',B>=R[3]-.5?글쪽*.9:발);return 남}
 /* 셋째 판화의 바닥에 화가가 새긴 낟알이 왼쪽에서 오른쪽으로 하나씩 금빛이 됨 */
 function 금놓기(c,알){const A=조각('gk');if(A.s!==1)return 1;const [S,X,Y]=자리재기(c),[l,t,r,b]=따로.gk.칸,k=부드(값.금),n=k*(r-l),w=A.i.naturalWidth,h=A.i.naturalHeight;g2.imageSmoothingQuality='medium';g2.globalAlpha=알;const 끝=끼(n/(r-l),0,1);if(끝>0)g2.drawImage(A.i,0,0,w*끝,h,X+l*S,Y+t*S,(r-l)*끝*S,(b-t)*S);g2.globalAlpha=1;return 0}
 /* 밤(3장 6–14절): 종이와 그림이 함께 어둑해짐. 겉옷과 낟알은 그대로 */
@@ -504,7 +500,7 @@ function 자락놓기(q,now){const V=값;if(V.자락<.004||!자네모[q.p]||!V.�
   /* t 0 겉옷 – 1 자락의 끝, k 0 안쪽 – 1 바깥쪽. 펼쳐지는 동안에는 폭이 좁다가 넓어짐 */const 폭=.42+.58*부드(끼(T*1.15,0,1)),점=(t,k)=>{const o=휜점(바,t),i=휜점(안,t),m=(k-.42)*폭+.42+Math.sin(t*7+k*11)*.012*Math.sin(k*파이);return[사이(i[0],o[0],m),사이(i[1],o[1],m)]},굵=끼(1.75*z,1.5,4.6),줄2=(k,a,b2,n=46)=>Array.from({length:n},(_,m)=>점(T*사이(a,b2,m/(n-1)),k));
   /* 끝단: 주름과 주름 사이가 둥글게 부풀어, 천의 끝처럼 물결침 */const 끝단=[];for(let n=0;n<=72;n++){const k=n/72,i=Math.max(0,주름목.findIndex(v=>v>=k&&v>0)-1),[a,d]=[주름목[i],주름목[i+1]],[x,y]=점(T,k),[u,v]=점(Math.max(0,T-.03),k),L=Math.hypot(x-u,y-v)||1,물=w*(.012+.036*Math.sqrt(d-a)*Math.sin(끼((k-a)/(d-a),0,1)*파이)**.75)*Math.min(1,T*3);끝단.push([x+(x-u)/L*물,y+(y-v)/L*물])}
   const 길=()=>{g2.beginPath();줄2(1,0,1,자점).forEach(([x,y],n)=>n?g2.lineTo(x,y):g2.moveTo(x,y));for(let n=72;n>=0;n--)g2.lineTo(...끝단[n]);줄2(0,1,0,자점).forEach(p=>g2.lineTo(...p));g2.closePath()};
-  /* 룻만 따로(그림의 아래쪽처럼 끝이 종이에 녹게) */let 룻판=null;if(A.s===1){const [,l,t,r,u]=따로.비움[룻],Y=Math.min(q.R[3],sv),n=노래임?27:옆&&!넓?30:58;크기맞춤(나판,cv.width,cv.height);나x.setTransform(밀,0,0,밀,0,0);나x.globalAlpha=1;나x.globalCompositeOperation='source-over';나x.clearRect(0,0,cw,ch);나x.imageSmoothingQuality='medium';나x.drawImage(A.i,cw/2+(l-c.x)*c.s,ch/2+(t-c.y)*c.s,(r-l)*c.s,(u-t)*c.s);나x.globalCompositeOperation='destination-out';const G=나x.createLinearGradient(0,Y,0,Y-n);for(let k=0;k<=8;k++)G.addColorStop(k/8,`rgba(0,0,0,${(1-부드(k/8)).toFixed(3)})`);나x.fillStyle=G;나x.fillRect(0,Y-n,cw,ch);나x.globalCompositeOperation='source-over';룻판=1}
+  /* 룻만 따로(그림의 아래쪽처럼 끝이 종이에 녹게) */let 룻판=null;if(A.s===1){const [,l,t,r,u]=따로.오림[룻],Y=Math.min(q.R[3],sv),n=노래임?27:옆&&!넓?30:58;크기맞춤(나판,cv.width,cv.height);나x.setTransform(밀,0,0,밀,0,0);나x.globalAlpha=1;나x.globalCompositeOperation='source-over';나x.clearRect(0,0,cw,ch);나x.imageSmoothingQuality='medium';나x.drawImage(A.i,cw/2+(l-c.x)*c.s,ch/2+(t-c.y)*c.s,(r-l)*c.s,(u-t)*c.s);나x.globalCompositeOperation='destination-out';const G=나x.createLinearGradient(0,Y,0,Y-n);for(let k=0;k<=8;k++)G.addColorStop(k/8,`rgba(0,0,0,${(1-부드(k/8)).toFixed(3)})`);나x.fillStyle=G;나x.fillRect(0,Y-n,cw,ch);나x.globalCompositeOperation='source-over';룻판=1}
   g2.save();g2.setTransform(밀,0,0,밀,0,0);g2.save();g2.shadowColor='rgba(38,26,14,.5)';g2.shadowBlur=15*z*밀;g2.shadowOffsetY=5*z*밀;길();g2.fillStyle='#f9f4e6';g2.fill();g2.restore();
   g2.save();길();g2.clip();for(const [k,a,b2,두,너] of 주름들){for(const [n,알] of [[1,.075],[.55,.09],[.25,.08]]){const P=줄2(k,a,b2),Q=줄2(k-너*n*1.5,a,b2);g2.beginPath();P.forEach(([x,y],m)=>m?g2.lineTo(x,y):g2.moveTo(x,y));for(let m=Q.length-1;m>=0;m--){const f=Math.sin(끼(m/(Q.length-1)*.93+.05,0,1)*파이);g2.lineTo(사이(P[m][0],Q[m][0],f),사이(P[m][1],Q[m][1],f))}g2.closePath();g2.fillStyle=`rgba(116,84,46,${알})`;g2.fill()}붓줄(줄2(k,a,b2),굵*두,'rgba(58,40,25,.86)',.5,b2>=1?.7:.12)}
   /* 룻의 그늘이 자락에 짐 */if(룻판){g2.setTransform(1,0,0,1,0,0);g2.shadowColor='rgba(38,26,14,.5)';g2.shadowBlur=11*z*밀;g2.shadowOffsetX=2.5*z*밀;g2.shadowOffsetY=1.5*z*밀;g2.drawImage(나판,0,0)}g2.restore();
@@ -513,12 +509,13 @@ function 자락놓기(q,now){const V=값;if(V.자락<.004||!자네모[q.p]||!V.�
 /* q: p 판(없으면 흰 종이), c 카메라, 꼴, R 그림이 놓이는 네모(화면의 점), 알 짙기.
    차례: 종이 → 그림(가장자리가 종이에 녹음) → 드리우는 자락(룻의 뒤) → 밤 → 겉옷의 선과 낟알 → 별 */
 let 화면q=null,노래임=0;
-function 그리기(q,now){틀수++;let 남=0;바탕();화면q=q;if(q.p)남=그림놓기(q,now,q.알);남=자락놓기(q,now)||남;밤덮기();결놓기();남=겉옷놓기(now)||남;별놓기(q,q.알);return 남}
+function 그리기(q,now){틀수++;let 남=0;바탕();화면q=q;/* 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로. 넘: 그림 한 장이 통째로 넘어가 빈 종이가 됨(1장 21절 끝). 사람만 지우는 일은 없음 */if(q.p)남=그림놓기(q,now,q.알*(q.p==='r1'?1-부드(값.넘):1));남=자락놓기(q,now)||남;밤덮기();결놓기();남=겉옷놓기(now)||남;별놓기(q,q.알);return 남}
 // ── 시간표: 스크롤 자리(화면 높이의 몇 배)마다 어디를 볼지 ──
 const 머=.27,옮=.07,같=.18,지남=.6;let 줄=[],끝=1;
 /* 맞춤: 볼 곳 b 가 면에 다 들어오게. 넣기: 그림이 모자라 빈 데가 생기지 않게 당기고, 그림이 자리보다 작으면 한가운데에(집안 나무는 겉옷 바로 위에) */
-const 맞춤=(b,[l,t,r,u],최)=>{const w=b[2]-b[0],h=b[3]-b[1],s=Math.min((r-l)/w,(u-t)/h,최/dpr);return{x:(b[0]+b[2])/2+(cw/2-(l+r)/2)/s,y:(b[1]+b[3])/2+(ch/2-(t+u)/2)/s,s}};
-const 넣기=(b,면,p,R)=>{const P=판들[p],덧안=(P.덧||[]).some(q=>b[0]>=q[0]-60&&b[1]>=q[1]-60&&b[2]<=q[2]+60&&b[3]<=q[3]+60),c=맞춤(b,면,덧안?1.5:P.최),s=c.s,[a,t,d,f]=P.칸,밑=Math.min(R[3],sv);let{x,y}=c;const 왼=(R[0]-cw/2)/s,오=(R[2]-cw/2)/s,위=(R[1]-ch/2)/s,아=(밑-ch/2)/s;x=(d-a)*s>=R[2]-R[0]-.5?끼(x,a-왼,d-오):(a+d)/2-(왼+오)/2;y=(f-t)*s>=밑-R[1]-.5?끼(y,t-위,f-아):p==='tr'?f-아+4/s:(t+f)/2-(위+아)/2;return{x,y,s}};
+const 맞춤=(b,[l,t,r,u],최)=>{const w=b[2]-b[0],h=b[3]-b[1],s=Math.min((r-l)/w,(u-t)/h,b[4]||최/dpr);return{x:(b[0]+b[2])/2+(cw/2-(l+r)/2)/s,y:(b[1]+b[3])/2+(ch/2-(t+u)/2)/s,s}};
+/* b[4]: 이 자리에서만 늘여도 되는 정도(화면의 점). b[5]: 그림 자리의 오른쪽 끝에 올 그림의 자리, -1이면 b 의 왼쪽과 오른쪽이 그림 자리의 폭에 꼭 맞음. 여: 그림의 아래 끝 밑으로 보여도 되는 흰 종이 */
+const 넣기=(b,면,p,R,여=0)=>{const P=판들[p],덧안=(P.덧||[]).some(q=>b[0]>=q[0]-60&&b[1]>=q[1]-60&&b[2]<=q[2]+60&&b[3]<=q[3]+60),c=맞춤(b,면,덧안?Math.max(1.5,P.최):P.최),[a,t,d,끝f]=P.칸,f=끝f+여,밑=Math.min(R[3],sv);let{x,y,s}=c;if(b[5]){s=b[5]<0?Math.min(b[4],(R[2]-R[0])/(b[2]-b[0])):Math.max(s,(R[2]-R[0])/(b[5]-a));y=(b[1]+b[3])/2+(ch/2-(면[1]+면[3])/2)/s;x=b[5]<0?(b[0]+b[2])/2-((R[0]+R[2])/2-cw/2)/s:b[5]-(R[2]-cw/2)/s}const 왼=(R[0]-cw/2)/s,오=(R[2]-cw/2)/s,위=(R[1]-ch/2)/s,아=(밑-ch/2)/s;x=(d-a)*s>=R[2]-R[0]-.5?끼(x,a-왼,d-오):(a+d)/2-(왼+오)/2;y=(f-t)*s>=밑-R[1]-.5?끼(y,t-위,f-아):p==='tr'?f-아+4/s:(t+f)/2-(위+아)/2;return{x,y,s}};
 /* 문장마다 머무는 자리(px). 쉴 은 휴대폰에서 화면이 멎으면 서는 자리로, 앞뒤 어느 쪽으로 밀어도 똑같이 넘어가게 한가운데에 둠 */
 let 곳들=[],모=[];const 넘김=넘김만들기({칸:$('st'),높이:()=>ch,끝:()=>끝*sv,걸음:()=>(머+옮)*sv,자리들:()=>곳들,돌려:()=>돌려(),밀때:()=>절로.밀때(),잠김:()=>마음||!$('dr').hidden});
 const 눈=카메라만들기({줄:()=>줄,상태:(c,now)=>상태(c,now),말자리:(i,j)=>말자리(i,j),폭:()=>cw,같은판:(z,N)=>z.p===N.p,시간:(z,N)=>z.p&&N.p?1500:1150,낱:['r0','r1','r2','r3']});
@@ -533,11 +530,12 @@ function 재기(){const p=폰();옆=!p||cw>ch*1.1?1:0;넓=옆&&sv>=540?1:0;fr.cl
     else if(꼴==='되'){const 가=el.classList.contains('mid');let L=[0,0,cw,sv];if(가){ty=노래?62:72;L=[노래?2:cw*.04,ty+h+(노래?6:16),노래?cw-2:cw*.96,sv-(노래?끼((sv-ty-h)*.12,8,56):26)]}else{ty=Math.max(넓?64:44,(sv-h)/2+(넓?12:14));const X=el.offsetLeft+el.offsetWidth+(넓?끼(cw*.03,20,50):12);L=[X,넓?70:44,cw-(넓?24:8),sv-(넓?24:6)]}const [,b2,c2,d]=따로.rl.칸,a=70,s=Math.min((L[2]-L[0])/(c2-a+60),(L[3]-L[1])/(d-b2+120));겉={그림:{X:(L[0]+L[2])/2+(겉X-(a+c2)/2)*s,Y:(L[1]+L[3])/2+(겉Y-(b2+Math.max(d,4010))/2)*s,s}};R=L}
     else if(옆){const 위=넓?62:42,틈=넓?끼(cw*.03,20,50):10,X=el.offsetLeft+el.offsetWidth+틈;ty=Math.max(넓?64:44,(sv-H)/2+(넓?12:14));R=[X,위,cw,밑];면=[X+(넓?26:8),위+(넓?26:8),cw-(넓?22:8),Math.min(밑,sv)-(넓?16:4)]}
     else{ty=62;const t=Math.min(ty+(g.무리?H:h)+4,sv-(작은겉?밑칸+126:170));R=[0,t,cw,밑];면=[4,t+18,cw-4,Math.min(밑,sv)-(작은겉?4:8)]}
+    /* 좁: 한 사람에게 다가가는 대목은 넓은 화면에서도 그림 자리를 세로로 길쭉하게 */if(g.좁&&!노래){const 폭=끼((Math.min(R[3],sv)-R[1])*.72,300,540);if(R[2]-R[0]>폭){const 가=(R[0]+R[2])/2;R=[가-폭/2,R[1],가+폭/2,R[3]];면=[R[0]+8,면[1],R[2]-8,면[3]]}}
     if(M.겉&&!겉)겉={'':작게((R[0]+R[2])/2)};
     el.style.top=ty+'px';
     const n=g.t.length,P2=꼴==='표지'?.12:n*머+(n-1)*옮+(i===목.length-1?.3:0),z={g,i,n,p:g.p||null,꼴,면,R,ty,h,H,겉,밑칸,v:{a:0,x:0,y:0},T:0,P:P2,G:0};
-    /* 문장마다 볼 곳. m 세로 휴대폰, l 세로 휴대폰에서 그림 자리가 낮을 때, w 넓은 화면, k 넓은 화면에서 그림 자리가 넓적할 때. 트: 그림 밖의 흰 종이까지 나가도 됨 */const 낮=노래&&Math.min(R[3],sv)-R[1]<236,넓적=옆&&(R[2]-R[0])>(Math.min(R[3],sv)-R[1])*1.15,고름=t=>노래?낮&&t.l||t.m||t.b:넓적&&t.k||t.w||t.b;
-    z.c=g.t.map(t=>!g.p?빈카:t.트?맞춤(고름(t),면,판들[g.p].최):넣기(고름(t),면,g.p,R));z.감=g.t.map(t=>t.감&&g.p?{c:넣기(노래&&t.감[2]||t.감[0],면,g.p,R),ms:t.감[1],늦:t.감[3]??.8}:null);return z});
+    /* 문장마다 볼 곳. m 세로 휴대폰, l 세로 휴대폰에서 그림 자리가 낮을 때, w 넓은 화면, k 넓은 화면에서 그림 자리가 넓적할 때. 트: 그림 아래의 흰 종이까지 보여도 됨 */const 낮=노래&&Math.min(R[3],sv)-R[1]<236,넓적=옆&&(R[2]-R[0])>(Math.min(R[3],sv)-R[1])*1.15,고름=t=>노래?낮&&t.l||t.m||t.b:넓적&&t.k||t.w||t.b;
+    z.c=g.t.map(t=>!g.p?빈카:넣기(고름(t),면,g.p,R,t.트?130:0));z.감=g.t.map(t=>t.감&&g.p?{c:넣기(노래&&t.감[2]||t.감[0],면,g.p,R),ms:t.감[1],늦:t.감[3]??.8}:null);return z});
   줄.forEach((z,i)=>{z.T=T;const N=줄[i+1];if(N){if(z.p!==N.p)z.G=지남;else if(!z.p)z.G=같+.08;else{const a=z.c[z.n-1],b=N.c[0],길2=Math.hypot(a.x-b.x,a.y-b.y)*Math.min(a.s,b.s)/Math.max(cw,1)+Math.abs(Math.log(a.s/b.s))*.35;z.G=같+끼((길2-.35)*.24,0,.5)}}T+=z.P+z.G});
   끝=줄[줄.length-1].T+줄[줄.length-1].P;곳들=줄.flatMap(z=>z.g.t.map((_,j)=>{const a=z.T+j*(머+옮),끝말=j===z.n-1;return{a:a*sv,b:(끝말?z.T+z.P:a+머)*sv,쉴:(z.i?a+머/2:0)*sv,첫:!j,끝:끝말}}));모=모든();넘김.맞춤()}
 /* 다다른 뒤에 천천히 옮겨 가는 문장: 얼마나 갔는지(0–1)를 문장마다 적어 둠. 그 문장을 떠나면 처음으로 */
@@ -558,10 +556,10 @@ const 같은겉=(a,b)=>a&&b&&Math.abs(a.X-b.X)<.4&&Math.abs(a.Y-b.Y)<.4&&Math.ab
 function 시간틱(dt,i,j,now,쉬나,왔나,그i=i){const z=줄[i],t=z.g.t[j],빨=넘김.배**.5,V=값,M=무대[i][j],바=바로||느림;let 남=0;const 열=i+'_'+j,제=k=>t.무&&t.무[k]!==undefined;
   if(말열!==열){말열=열;말때=0;번앞=Math.min(V.낟,M.낟)}
   const 와=그i===i&&(왔나||쉬나);if(와||말때>0||바)말때+=dt;/* 다다른 때부터 잼 */const 때=말때/빨;
-  /* 판: 그 그림이 아직 보이는데 다음 대목은 다른 그림일 때, 빈자리가 도로 채워져 보이지 않게 그림이 다 사라진 뒤에 되돌림 */
+  /* 판: 그 그림이 아직 보이는데 다음 대목은 다른 그림일 때, 넘어간 그림이 도로 나타나 보이지 않게 그 뒤에 되돌림 */
   const 보임=화면q&&그i!==i?화면q.p:null,다가=(k,T,초,내=.7,늦=0,얼=.8,판=null,열쇠=k)=>{const v=V[k];if(v===T)return;남=1;if(바){V[k]=T;return}if(판&&T<v&&보임===판&&목[i].p!==판)return;const 내것=제(열쇠);if(내것&&T>v&&늦&&(!와||때<늦))return;const c=(T>v?(내것?초:얼):내)*빨;V[k]=T>v?Math.min(T,v+dt/c):Math.max(T,v-dt/c)};
   {const T=종이빛(그i);if(!V.종||바)V.종=[...T];else if(T.some((v,k)=>Math.abs(v-V.종[k])>.25)){남=1;const a=1-Math.exp(-dt/.3);V.종=V.종.map((v,k)=>v+(T[k]-v)*a)}else V.종=[...T]}
-  다가('엘',M.엘,3.4,.9,1.5,.8,'r1');다가('들',M.들,3.4,.9,1.5,.8,'r1');다가('남',M.남,8.4,.9,1.5,.8,'r6');다가('홀',M.홀,4.6,.5,1.5,.8,'r1');다가('흰',M.흰,3.6,.6,1.2,.8,'r1');다가('이름',M.이름,1.6,.4,1.6);
+  다가('넘',M.넘,3.8,.6,1.4,.8,'r1');다가('이름',M.이름,1.6,.4,1.6);
   다가('밤',M.밤,3,1.6,.6,1.6);다가('금',M.금,3.8,.6,1.1,.8,'g3');다가('자락',M.자락,2.8,1,1.3);다가('품',M.품,3.4,1.1,.9);다가('별',M.별,2.2,.4,11.4);다가('나무',M.나무,2.3,.09,.7,.12);
   다가('렘',M.렘,2.8,.35,j?.3:1.3,.5);
   // 겉옷: 선이 그려지고, 대목마다 정한 자리로 천천히 옮겨 감
@@ -585,11 +583,11 @@ function 글맞춤(q){const i=q.i,보=q.틈==null?i:q.잇!=='같'?(q.틈<.12||q.
   if(보>=0&&목[보].t[q.j].번&&번칸!==값.번){번칸=값.번;칸들[보].querySelectorAll('.t.번 span').forEach((o,k)=>o.classList.toggle('on',k<번칸))}
   const s=줄[i].g.s??0;if(s!==색칸[0]||(i>0)!==색칸[1]){색칸=[s,i>0];[...$('nav').children].forEach((x,k)=>x.setAttribute('aria-current',i>0&&k===s));$('nn').textContent=i?장면[s].n:'';$('now').style.backgroundImage=`url(img/u${s}.webp)`;$('now').style.visibility=i?'':'hidden'}
   뿌리.classList.toggle('밤',값.밤>.5);fr.classList.toggle('큼',!!크게볼것(i))}
-/* 이름표. 화 1(또는 없음) 위에, 2 아래에, 3 빈자리에 적히는 이름(흰 종이 위에 먹으로) */
+/* 이름표. 화 1(또는 없음) 위에, 2 아래에, 3 그림 아래의 흰 종이에 먹으로 적히는 이름 */
 function 이름표(q){const z=줄[q.i],t=z.g.t[q.j],빈=(t.n||[]).some(n=>n[3]===3),k=q.멈&&q.p&&(!빈||값.이름>.02)&&!(t.표끝&&간길[q.i+'_'+q.j]>.03)?q.i+(빈?'':'_'+q.j):'';if(k!==표칸){표칸=k;[...$('lb').children].forEach(o=>{o.classList.remove('on');setTimeout(()=>o.remove(),420)});
-    if(k)for(const [x,y,n,화] of t.n||[]){const o=document.createElement('span');o.className='n';o.dataset.x=x;o.dataset.y=y;if(화===2)o.classList.add('dn');if(화===3)o.classList.add('빈자');o.innerHTML=`<i>${e(n)}</i>`;$('lb').append(o);o.offsetWidth;o.classList.add('on')}}
+    if(k)for(const [x,y,n,화] of t.n||[]){const o=document.createElement('span');o.className='n';o.dataset.x=x;o.dataset.y=y;if(화===2)o.classList.add('dn');if(화===3)o.classList.add('밑이름');o.innerHTML=`<i>${e(n)}</i>`;$('lb').append(o);o.offsetWidth;o.classList.add('on')}}
   if(k||$('lb').children.length)표놓기(q.c,[Math.max(z.R[0],0),z.R[1],Math.min(z.R[2],cw),Math.min(z.R[3],sv)])}
-const 표놓기=(c,틀)=>{const 놓인=[];for(const o of $('lb').children){const X=(o.dataset.x-c.x)*c.s+cw/2,Y=(o.dataset.y-c.y)*c.s+ch/2;if(o.classList.contains('빈자')){o.style.setProperty('--이',끼(42*c.s,15.5,30).toFixed(1)+'px');o.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;continue}const 반=(o._w??=o.firstChild.offsetWidth/2)+6,왼=틀?틀[0]:0,오=틀?틀[2]:cw,x=끼(X,왼+반+4,오-반-4);let y=Math.max(Y,(틀?틀[1]:40)+36);if(o.classList.contains('dn'))y=Math.min(Y,(틀?틀[3]:sv)-40);for(const [a,b,w] of 놓인)if(Math.abs(a-x)<w+반-8&&Math.abs(b-y)<30)y=b-32<(틀?틀[1]:40)+36?b+32:b-32;const 밖=X<왼-4||X>오+4||Y<(틀?틀[1]-60:0)||Y>(틀?틀[3]:sv)+10;o.style.visibility=밖?'hidden':'';if(!밖)놓인.push([x,y,반]);o.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}};
+const 표놓기=(c,틀)=>{const 놓인=[];for(const o of $('lb').children){const X=(o.dataset.x-c.x)*c.s+cw/2,Y=(o.dataset.y-c.y)*c.s+ch/2;if(o.classList.contains('밑이름')){o.style.setProperty('--이',끼(44*c.s,16,30).toFixed(1)+'px');o.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;continue}const 반=(o._w??=o.firstChild.offsetWidth/2)+6,왼=틀?틀[0]:0,오=틀?틀[2]:cw,x=끼(X,왼+반+4,오-반-4);let y=Math.max(Y,(틀?틀[1]:40)+36);if(o.classList.contains('dn'))y=Math.min(Y,(틀?틀[3]:sv)-40);for(const [a,b,w] of 놓인)if(Math.abs(a-x)<w+반-8&&Math.abs(b-y)<30)y=b-32<(틀?틀[1]:40)+36?b+32:b-32;const 밖=X<왼-4||X>오+4||Y<(틀?틀[1]-60:0)||Y>(틀?틀[3]:sv)+10;o.style.visibility=밖?'hidden':'';if(!밖)놓인.push([x,y,반]);o.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}};
 // ── 돌리기 ──
 const 돌려=()=>{if(!도는){도는=1;앞때=performance.now();requestAnimationFrame(틱)}},자리=()=>넘김.자리()/sv;
 const 쉴틀=now=>쉼&&데우기(now,0)!==1&&(!살||now-그린때<30),안그림=()=>{if(살||데울.length)requestAnimationFrame(틱);else{도는=0;쉼=0;비우기()}};
@@ -607,7 +605,7 @@ function 틱(now){if(넘김.손&&!마음)return 손틱(now);if(!마음&&!documen
   if(안){얹기(q);글맞춤(q);남=그리기(q,now);이름표(q);$('nx').style.visibility=현>끝-.2?'hidden':'';if(현===c)미리(q)}
   쉼=움?0:1;살=남?2:0;if(움||살||데울.length)requestAnimationFrame(틱);else{도는=0;쉼=0;비우기()}}
 /* 쉬는 동안 다음에 볼 조각을 미리 부름 */
-const 미리=q=>{let 본=0;for(const k of ['rc','nk',...(q.i<22?['e1','e2','e3','e4','e5']:[]),...(q.i>24&&q.i<50?['rl','gk']:[]),...(q.i>23&&q.i<43?['k2','k3']:[])])조각(k,1);for(let k=q.i;k<줄.length&&본<3&&k<q.i+5;k++){const z=줄[k];if(!z.p)continue;본++;const P=판들[z.p];조각(z.p+'0',1);if(z.i>q.i+1||!P.열)continue;const [l,t,r,b]=P.칸,w=(r-l)/P.열,h=(b-t)/P.행;[...z.c,...z.감.filter(Boolean).map(d=>d.c)].forEach(c=>{if((r-l)*c.s*dpr<=P.밑*1.1)return;const X=cw/2/c.s,Y=ch/2/c.s;for(let i=0;i<P.열;i++)for(let k2=0;k2<P.행;k2++)if(l+i*w<c.x+X&&l+(i+1)*w>c.x-X&&t+k2*h<c.y+Y&&t+(k2+1)*h>c.y-Y)조각(`${z.p}_${i}${k2}`,1);(P.덧||[]).forEach(([a,b2,c2,d],n)=>{if(c.s*dpr>P.배*1.12&&a<c.x+X&&c2>c.x-X&&b2<c.y+Y&&d>c.y-Y)조각(z.p+'d'+n,1)})})}};
+const 미리=q=>{let 본=0;for(const k of ['rc','nk',...(q.i>24&&q.i<50?['rl','gk']:[]),...(q.i>23&&q.i<43?['k2','k3']:[])])조각(k,1);for(let k=q.i;k<줄.length&&본<3&&k<q.i+5;k++){const z=줄[k];if(!z.p)continue;본++;const P=판들[z.p];조각(z.p+'0',1);if(z.i>q.i+1||!P.열)continue;const [l,t,r,b]=P.칸,w=(r-l)/P.열,h=(b-t)/P.행;[...z.c,...z.감.filter(Boolean).map(d=>d.c)].forEach(c=>{if((r-l)*c.s*dpr<=P.밑*1.1)return;const X=cw/2/c.s,Y=ch/2/c.s;for(let i=0;i<P.열;i++)for(let k2=0;k2<P.행;k2++)if(l+i*w<c.x+X&&l+(i+1)*w>c.x-X&&t+k2*h<c.y+Y&&t+(k2+1)*h>c.y-Y)조각(`${z.p}_${i}${k2}`,1);(P.덧||[]).forEach(([a,b2,c2,d],n)=>{if(c.s*dpr>P.배*1.12&&a<c.x+X&&c2>c.x-X&&b2<c.y+Y&&d>c.y-Y)조각(z.p+'d'+n,1)})})}};
 /* 창 크기나 휴대폰 방향이 바뀌어도 읽던 대목에 그대로 있게 함. 맨 아래(한눈에 보기)를 보던 때는 아래에 그대로 둠 */
 const 크기=()=>{const 옛위=$('all').getBoundingClientRect().top,옛높=sv,r=fr.getBoundingClientRect(),앞=줄.length?상태(현,performance.now()):null,k=앞?앞.i:0,비=앞?(현-줄[k].T)/(줄[k].P||1):0,옛=cw;cw=r.width;ch=r.height;sv=$('sv').offsetHeight||innerHeight;dpr=Math.min(devicePixelRatio||1,2);판크기(1);
   재기();눈.놓기();지금=-2;표칸='';바로=1;펴기그리기();if(앞&&(옛!==cw||옛높!==sv)&&넘김.자리()>4){if(옛위<=옛높*.5)scrollBy(0,$('all').getBoundingClientRect().top-옛위);else 넘김.놓기((줄[k].T+끼(비,0,1)*줄[k].P)*sv)}현=끼(자리(),0,끝+1);if(마음){놀?놀맞춤():가두기()}돌려()};
@@ -623,7 +621,7 @@ const 절로=저절만들기({틀:fr,막대뒤:document.querySelector('#all .le'
   첫화면:()=>지금===0,잠김:()=>마음||!$('dr').hidden,끝자리:()=>$('all').getBoundingClientRect().top<sv*.6});
 document.addEventListener('click',x=>{if(절로.막음&&!x.target.closest('button,a,input'))return;const s=x.target.closest('[data-s]');if(s)return 가기(1+글.findIndex(g=>g.s===+s.dataset.s));const d=x.target.closest('[data-d]');if(d){const k=d.dataset.d;return 문[k].놀?놀기(문[k].놀,d):열기(k,d)}const t=x.target.closest('.t[data-j]');if(t&&(!넘김.손||t.classList.contains('pa')))return 가기(+t.closest('.b').dataset.i,+t.dataset.j);if(넘김.손&&지금>0&&x.target.closest('.b.on')&&!x.target.closest('button,a')){절로.막대맞춤();절로.잠깐보임(절로.보이는중?0:4600)}});
 // ── 그림을 마음대로 보기 ──
-/* 누르면 늘 원래 그림(비우지 않은 네 사람)이 열림. 3장 15절에서는 렘브란트의 그림을 찍은 사진 */
+/* 누르면 늘 온 그림이 열림(혼인 그림은 아래쪽의 장례까지). 3장 15절에서는 렘브란트의 그림을 찍은 사진 */
 const 크게볼것=i=>줄[i]?.꼴==='되'?'rb':줄[i]?.p||null;
 let 온=null,손=null,판='r1',점=new Map(),민=0,놀=null,눈끝=null,벗=0;const 큰=()=>Math.max((판들[판].덧?1.5:판들[판].최||1)*1.35/dpr,온판비()),아래칸=()=>놀?$('pl').offsetHeight+10:0,온판비=(아래=아래칸(),칸=판들[판].칸)=>Math.min((cw-16)/(칸[2]-칸[0]),(sv-70-아래)/(칸[3]-칸[1]));
 const 온판=(아래=0,칸=판들[판].칸)=>{const [l,t,r,b]=칸,s=온판비(아래,칸);return{x:(l+r)/2,y:(t+b)/2+(ch/2-(58+(sv-12-아래))/2)/s,s}};
@@ -684,7 +682,7 @@ const 펴기그리기=()=>{const c=$('hc'),폭=c.parentElement.clientWidth;if(�
 // ── 실제 자료 ──
 let 문온=null;
 /* 판에서 한 자리를 오려 그림판에 놓음(사진 그대로) */
-function 오려(c,p,[a,b,r,s]){const P=판들[p],w=Math.round(Math.min(1100,(r-a)*(P.덧?1:P.최||1))),z=w/(r-a);c.width=w;c.height=Math.round((s-b)*z);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle=빛깔(P.종);x.fillRect(0,0,c.width,c.height);
+function 오려(c,p,[a,b,r,s]){const P=판들[p],w=Math.round(Math.min(1100,(r-a)*Math.max(1,P.최||1))),z=w/(r-a);c.width=w;c.height=Math.round((s-b)*z);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle=빛깔(P.종);x.fillRect(0,0,c.width,c.height);
   const 놓=(src,l,t,R,u)=>l<r&&R>a&&t<s&&u>b?new Promise(f=>{const m=new Image;m.onload=()=>{const L=Math.round((l-a)*z),T=Math.round((t-b)*z);x.drawImage(m,L,T,Math.round((R-a)*z)-L,Math.round((u-b)*z)-T);f()};m.onerror=f;m.src=`img/${src}.webp`}):null;
   const [l,t,R,u]=P.칸,W=(R-l)/(P.열||1),H=(u-t)/(P.행||1),큰2=P.열&&(R-l)*z>P.밑*1.1,조각들=async()=>{const Q=[];for(let i=0;i<P.열;i++)for(let q=0;q<P.행;q++)Q.push(놓(`${p}_${i}${q}`,l+i*W,t+q*H,l+(i+1)*W,t+(q+1)*H));await Promise.all(Q);(P.덧||[]).forEach((q,n)=>{if(z>P.배*1.1)놓(p+'d'+n,...q)})};놓(p+'0',l,t,R,u)?.then(()=>{if(큰2)조각들()})}
 function 열기(k,o){절로.멈춤('문');const d=문[k];문온=o;$('dk').textContent=d.갈;const 비=p=>{const [l,t,r,b]=판들[p].칸;return`width="${r-l}" height="${b-t}"`};
