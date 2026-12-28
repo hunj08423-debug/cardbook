@@ -65,6 +65,7 @@ nav i::before{content:"";width:5px;height:5px;border-radius:9px;background:#cdd6
 nav .li i::before{width:13px;height:13px;background:var(--fire);box-shadow:0 0 18px 5px #ff8a3c99}
 nav .su i::before{width:9px;height:9px;background:#ffc199;box-shadow:0 0 13px 3px #ff8a3c80}nav .su{color:#d8d2c8}nav .li{color:var(--ink);font-weight:500}nav button[aria-current=true] i::before{width:19px;height:19px;background:#ffd2a8;box-shadow:0 0 26px 9px #ff8a3cb3}nav button[aria-current=true]{font-weight:700}
 nav p{margin:14px 0 0;font-size:15px;color:var(--dim)}
+/* 2026-12-28 저녁, 지훈님 18시 45분 “일단 원본을 우선시하고”, 19시 15분 “절때로 허가없이 원본 이미지를 … 훼손하지 마세요” → 휴대폰 첫 화면에서 위아래를 자르거나 흐리게 지우던 그림 열셋을 온 그림이 다 보이게 함 */
 @media(max-width:760px){header{padding:14px 20px}header b{font-size:18px}header s{display:none}header button,header a{min-height:44px;padding:9px 14px}header .hb{gap:6px}
 /* 2026-12-24 06시, 휴대폰에서 ‘읽기 시작하기’가 별 줄에 덮여 눌리지 않아서 그림·글·별 줄을 위에서 아래로 한 칸씩 놓음 */
 #st{display:grid;grid-template:auto minmax(0,1fr) auto auto/100%;background:radial-gradient(ellipse 92% 42% at 50% 30%,var(--g),transparent 78%),#07080a}header,.ob,.tx,nav{position:relative}header{grid-area:1/1}nav{grid-area:4/1}
@@ -73,28 +74,28 @@ nav p{margin:14px 0 0;font-size:15px;color:var(--dim)}
 .ob[data-k="야곱"]{width:118%;margin:0 0 0 -9%;filter:none}
 .ob[data-k="욥"]{width:124%;margin:0 0 0 -12%;filter:none}
 .ob[data-k="노아"]{width:112%;margin:0 0 0 -6%;filter:none}
-.ob[data-k="아브라함"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:0 43%;-webkit-mask:linear-gradient(#0000,#000 9%,#000 78%,#0000);mask:linear-gradient(#0000,#000 9%,#000 78%,#0000)}/* 휴대폰에서는 하늘을 덜 보이고 아브람을 크게 */
+.ob[data-k="아브라함"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
 .gs{display:block;width:max-content;margin:2px 0 0;padding:10px 0}
 /* 12-25 저녁, 총괄 창: 아브라함의 작은 단추 한 줄 때문에 작은 휴대폰에서 모든 이야기의 그림이 60픽셀쯤 작아지던 것을 고침. 그 한 줄만 그림의 흐려지는 아래쪽에 겹쳐 놓음 */
 .tx[data-k="아브라함"]{margin-top:-4px}@media(max-width:400px){.tx[data-k="아브라함"] h1,.tx[data-k="여호수아"] h1,.tx[data-k="에덴동산"] h1{font-size:30px}}/* 좁은 휴대폰에서는 제목을 한 줄로 */
-.ob[data-k="룻"]{width:80%;margin:0 auto;filter:none;object-fit:cover;object-position:50% 47%;-webkit-mask:linear-gradient(#0000,#000 14%,#000 80%,#0000);mask:linear-gradient(#0000,#000 14%,#000 80%,#0000)}
-.ob[data-k="엘리야"]{width:112%;margin:0 0 0 -6%;filter:none;object-fit:cover;object-position:50% 40%;-webkit-mask:linear-gradient(#0000,#000 13%,#000 78%,#0000);mask:linear-gradient(#0000,#000 13%,#000 78%,#0000)}
-.ob[data-k="솔로몬"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:50% 22%;-webkit-mask:linear-gradient(#0000,#000 9%,#000 78%,#0000);mask:linear-gradient(#0000,#000 9%,#000 78%,#0000)}
-.ob[data-k="사울"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:50% 1%;-webkit-mask:linear-gradient(#0000,#000 3%,#000 78%,#0000);mask:linear-gradient(#0000,#000 3%,#000 78%,#0000)}
-.ob[data-k="광야"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:50% 90%;-webkit-mask:linear-gradient(#0000,#000 3%,#000 80%,#0000);mask:linear-gradient(#0000,#000 3%,#000 80%,#0000)}
-.ob[data-k="여호수아"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:50% 41%;-webkit-mask:linear-gradient(#0000,#000 6%,#000 80%,#0000);mask:linear-gradient(#0000,#000 6%,#000 80%,#0000)}
-.ob[data-k="에덴동산"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:50% 44%;-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
-.ob[data-k="돌아온 사람들"]{width:100%;margin:0;filter:none;object-fit:cover;object-position:50% 46%;-webkit-mask:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask:linear-gradient(#0000,#000 14%,#000 84%,#0000)}
-.ob[data-k="히스기야"]{width:100%;height:142%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:42% 0;-webkit-mask:linear-gradient(#000 66%,#0000 82%);mask:linear-gradient(#000 66%,#0000 82%)}/* 휴대폰에서도 기둥의 위아래가 잘리지 않게 */
-.ob[data-k="다니엘"]{width:100%;height:134%;align-self:start;margin:-12px 0 0;filter:none;object-fit:contain;object-position:50% 0;-webkit-mask:linear-gradient(#000 72%,#0000 88%);mask:linear-gradient(#000 72%,#0000 88%)}
+.ob[data-k="룻"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="엘리야"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="솔로몬"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="사울"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="광야"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="여호수아"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="에덴동산"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="돌아온 사람들"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="히스기야"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="다니엘"]{width:100%;height:104%;align-self:start;margin:-4px 0 0;filter:none;object-fit:contain;object-position:50% 0}
 .ob[data-k="예수의 탄생"]{width:100%;height:126%;align-self:start;margin:-18px 0 0;filter:none;object-fit:contain;object-position:50% 0}
 .ob[data-k="갈릴리"]{width:100%;height:133%;align-self:start;margin:-25px 0 0;filter:none;object-fit:contain;object-position:50% 0}
 .ob[data-k="마지막 한 주"]{width:116%;height:112%;margin:-6px -8% 0;align-self:start;filter:none;object-fit:contain;object-position:50% 20%}
 .ob[data-k="부활"]{width:100%;height:118%;align-self:start;margin:-10px 0 0;filter:none;object-fit:contain;object-position:50% 0}
 .ob[data-k="첫 교회"]{width:100%;height:112%;align-self:start;margin:-6px 0 0;filter:none;object-fit:contain;object-position:50% 0}
 .ob[data-k="바울"]{width:100%;height:112%;align-self:start;margin:-6px 0 0;filter:none;object-fit:contain;object-position:50% 0}
-.ob[data-k="요한의 환상"]{width:100%;height:204%;align-self:start;margin:-10px 0 0;filter:none;object-fit:contain;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 38%,transparent 56%);mask-image:linear-gradient(#000 38%,transparent 56%)}
-.ob[data-k="열두 예언자"]{width:100%;height:128%;align-self:start;margin:-26px 0 0;filter:none;object-fit:contain;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 77%,transparent 93%);mask-image:linear-gradient(#000 77%,transparent 93%)}
+.ob[data-k="요한의 환상"]{width:100%;height:116%;align-self:start;margin:-10px 0 0;filter:none;object-fit:contain;object-position:50% 0}
+.ob[data-k="열두 예언자"]{width:100%;height:112%;align-self:start;margin:-10px 0 0;filter:none;object-fit:contain;object-position:50% 0}
 .ob[data-k="시편"]{width:100%;height:106%;align-self:start;margin:0;filter:none;object-fit:contain;object-position:50% 0;-webkit-mask-image:none;mask-image:none}
 nav{padding:0 0 14px;background:none}nav ol{margin:0;padding:44px 20px 0}nav li{flex:0 0 78px}nav p{padding:0 20px;margin-top:4px}}
 @media(max-width:380px){header b{font-size:17px;white-space:nowrap}header button,header a{padding:9px 11px}}
@@ -228,7 +229,9 @@ L.innerHTML=[...별,...책별.filter(b=>b[4]===2)].map(b=>`<li><button type="but
 const Y=[-2,-15,4,-9,7,-4,-16,2,-11,5,-13,-3],길=(o,P)=>P.map((p,i)=>(i?'L':'M')+p.map(v=>v.toFixed(1))).join('');
 $('nav i').forEach((e,i)=>e.style.setProperty('--y',Y[i%12]+'px'));
 const 선=()=>{const r=L.getBoundingClientRect();L.querySelector('svg')?.remove();const P=[...L.querySelectorAll('i')].map(i=>{const q=i.getBoundingClientRect();return [q.left+q.width/2-r.left+L.scrollLeft,q.top+q.height/2-r.top]});L.insertAdjacentHTML('afterbegin',`<svg width="${L.scrollWidth}" aria-hidden="true"><path d="${길(L,P)}"/></svg>`)};
-let 지금='';const 켜기=(n,b=true)=>{지금=n;$('.ob,.tx').forEach(e=>e.classList.toggle('on',e.dataset.k===n));$('nav button').forEach(e=>e.setAttribute('aria-current',e.dataset.n===n));G('st').style.setProperty('--g',빛[n]);const q=L.querySelector('[aria-current=true]').parentNode;L.scrollTo({left:q.offsetLeft-L.clientWidth/2+q.offsetWidth/2,behavior:b?'smooth':'auto'})};
+// 2026-12-28 저녁, 지훈님 “일단 원본을 우선시하고” → 휴대폰에서는 그림을 자르지 않고, 제목 위의 빈 자리만큼 크게 온 그림을 보임
+const 맞춤=()=>{const o=$('.ob.on')[0],t=$('.tx.on')[0],h=G('st').firstElementChild;if(!o||!t)return;o.style.cssText=innerWidth>760?'':`width:100%;height:${Math.max(120,t.offsetTop-h.offsetTop-h.offsetHeight-8)}px;margin:0;align-self:start;object-fit:contain;object-position:50% 50%`};
+let 지금='';const 켜기=(n,b=true)=>{지금=n;$('.ob,.tx').forEach(e=>e.classList.toggle('on',e.dataset.k===n));맞춤();$('nav button').forEach(e=>e.setAttribute('aria-current',e.dataset.n===n));G('st').style.setProperty('--g',빛[n]);const q=L.querySelector('[aria-current=true]').parentNode;L.scrollTo({left:q.offsetLeft-L.clientWidth/2+q.offsetWidth/2,behavior:b?'smooth':'auto'})};
 // 지도
 const 굽=(P,폰)=>P.map((p,i)=>{if(!i)return 'M'+p;const a=P[i-1],m=(a[1]+p[1])/2,x=(a[0]+p[0])/2;return 폰?`C${a[0]},${m} ${p[0]},${m} ${p}`:`C${x},${a[1]} ${x},${p[1]} ${p}`}).join(''),
  별놓기=(o,별들,자,H,폰,집안)=>{o.style.height=H+'px';o.innerHTML=`<svg aria-hidden="true"><path d="${굽(자,폰)}" stroke="#ffffff24" stroke-width="1"/>${집안?`<path d="${굽(자.filter((_,i)=>별들[i][3]),폰)}" stroke="#d98a4e" stroke-width="2"/>`:''}</svg>`+별들.map((b,i)=>`<button type="button" data-n="${b[0]}" class="${b[4]===2?'li':곁(b)?'su':b[4]?'':'z'}" style="left:${자[i][0]}px;top:${자[i][1]}px"><i></i>${b[0]}</button>`).join('')},
@@ -246,5 +249,5 @@ const 유=(k,c)=>{const y=`${k.toLowerCase()}-${c.padStart(3,'0')}`,m=자료수[
 const 답=()=>{const k=G('fk').value,c=G('fc').value,b=책.find(x=>x[0]===k),n=곳[k]?.[c];G('fo').innerHTML=`<p>${n?주소[n]?`여기에는 ‘${제목[n]||n}’ 이야기가 있어요.`:`‘${n}’ 이야기를 만드는 중이에요.`:'아직 이야기가 없는 곳이에요. 본문은 읽을 수 있어요.'}</p><div class="bt">${n&&주소[n]?`<a class="go" href="${주소[n]}">읽기 시작하기</a>`:''}${유(k,c)}<a href="https://christculture.net/bible/#book/${k}/${c}" target="_blank" rel="noopener">${b[1]} ${c}${b[3]} 본문</a><button type="button" class="cl">닫기</button></div>`},장=()=>{const b=책.find(x=>x[0]===G('fk').value);G('fc').innerHTML=Array.from({length:b[2]},(_,i)=>`<option value="${i+1}">${i+1}${b[3]}</option>`).join('');답()};
 G('fk').onchange=장;G('fc').onchange=답;G('fk').value='1SA';장();G('fc').value='17';답();G('fb').onclick=()=>G('fd').showModal();
 $('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('.cl'))d.close()});
-켜기('시편',false);document.fonts.ready.then(()=>{선();지도();켜기(지금,false)});let 틱;addEventListener('resize',()=>{clearTimeout(틱);틱=setTimeout(()=>{선();지도()},120)});}
+켜기('시편',false);document.fonts.ready.then(()=>{선();지도();켜기(지금,false)});let 틱;addEventListener('resize',()=>{clearTimeout(틱);틱=setTimeout(()=>{선();지도();맞춤()},120)});}
 </script></body></html>
