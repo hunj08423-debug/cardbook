@@ -99,7 +99,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
 /*부품 끝*/</style>
 <main>
 <section id="st" aria-label="에스더서 이야기">
-  <div id="fr"><div id="pic" role="img" aria-label="17세기 독일의 에스더 두루마리. 누르면 전체 화면으로 볼 수 있어요"><canvas id="cv"></canvas><p id="cap"></p><button id="x">이야기로 돌아가기</button><p id="hint">끌어서 옮기고, 벌리거나 굴려서 다가가요. 오른쪽에서 왼쪽으로 읽어요.</p></div></div>
+  <div id="fr"><div id="pic" role="img" aria-label="17세기 독일의 에스더 두루마리. 누르면 전체 화면으로 볼 수 있어요"><canvas id="cv"></canvas><p id="cap"></p><button id="x">이야기로 돌아가기</button><p id="hint">끌어서 옮기고, 누르거나 벌리거나 굴려서 다가가요. 오른쪽에서 왼쪽으로 읽어요.</p></div></div>
   <div id="tx">
     <header class="hero" data-n="-1"><p class="k">에스더 1–10장</p><h1>에스더와 잠 못 든 왕</h1><p class="l">17세기에 독일에서 이 이야기를 긴 두루마리에 담았어요. 아래로 내려가면 두루마리가 펴져요. <i>주황색 낱말</i>을 누르면 실제 자료가 열리고, 두루마리를 누르면 마음대로 살펴볼 수 있어요.</p><button id="start">읽기 시작하기</button></header>
   </div>
@@ -124,7 +124,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
     <h3>에스더서의 흐름</h3><ol id="sc"></ol>
     <h3 id="dn"></h3><div id="dl"></div>
     <div class="nx"><a class="p" href="../room/#est-006">자료실에서 더 보기</a><a href="../">다른 이야기 고르기</a></div>
-    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/EST/1" target="_blank" rel="noopener">에스더서(개역한글)</a>를 따라 쉬운 말로 새로 썼어요.</p><p>두루마리는 영국 도서관에 있어요(Or 1047, 17세기 독일). 저작권이 없는 그림이에요. 색을 고치거나 덧그리지 않았어요.</p><p>그림 38대목은 그림에 적힌 히브리어 글씨를 에스더서 본문과 맞춰서 찾았어요. 5장 3–8절과 9–13절은 글씨가 지워져서 옷과 자리로 짐작했어요. 글씨는 AI 둘이 따로 읽었고, 전문가는 아직 보지 않았어요.</p><details id="gs"><summary>그림에 적힌 히브리어 글씨 모두 보기</summary><ol></ol></details><p>글도 AI가 썼어요. 실제 자료는 출처를 열어 문장마다 확인했지만, 역시 전문가는 아직 보지 않았어요.</p></div>
+    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/EST/1" target="_blank" rel="noopener">에스더서(개역한글)</a>를 따라 쉬운 말로 새로 썼어요.</p><p>두루마리는 영국 도서관에 있어요(Or 1047, 17세기 독일). 저작권이 없는 그림이에요. 색을 고치거나 덧그리지 않았어요. 이야기에서는 글이 말하는 곳만 밝게 두고 둘레를 어둡게 했어요. 그림을 누르면 본디 밝기로 두루마리 전체를 볼 수 있어요.<!-- 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로, 화면에서 만든 것은 설명글로 밝힘 --></p><p>그림 38대목은 그림에 적힌 히브리어 글씨를 에스더서 본문과 맞춰서 찾았어요. 5장 3–8절과 9–13절은 글씨가 지워져서 옷과 자리로 짐작했어요. 글씨는 AI 둘이 따로 읽었고, 전문가는 아직 보지 않았어요.</p><details id="gs"><summary>그림에 적힌 히브리어 글씨 모두 보기</summary><ol></ol></details><p>글도 AI가 썼어요. 실제 자료는 출처를 열어 문장마다 확인했지만, 역시 전문가는 아직 보지 않았어요.</p></div>
   </div>
 </section>
 </main>
@@ -140,6 +140,35 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
 @media(max-width:760px){#sh{top:auto;left:0;width:100%;height:84svh;border-radius:18px 18px 0 0;padding-bottom:34px}#sh .tx p{font-size:18.5px;margin-top:14px}}
 </style>
 <div id="dr" role="dialog" aria-modal="true" aria-labelledby="dh" hidden><div id="sh"><div id="dt"><b id="dk"></b><button id="dx">이야기로 돌아가기</button></div><div id="dy"></div></div></div>
+
+<!-- 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로. 다가가서 보여 주던 그림을 누르면 자르지 않은 온 그림이 나오게 함. 처음엔 화면에 다 들어오게, 한 번 더 누르면 크게(끌어서 살펴봄) -->
+<style>
+#og{position:fixed;inset:0;z-index:70;background:#0b0c0f;color:#f3f1ed;overflow:auto;overscroll-behavior:contain}#og[hidden]{display:none}
+#ogi{min-width:100%;width:max-content;min-height:100%;box-sizing:border-box;display:flex;padding:68px 12px 60px}#ogi img{display:block;margin:auto;flex:none;max-width:none;cursor:zoom-in}#ogi.k img{cursor:zoom-out}
+#og button{position:fixed;z-index:1;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#fff;color:#111;font:700 16px/1.4 "IBM Plex Sans KR",sans-serif;cursor:pointer}#ogx{top:12px;right:max(12px,3vw)}#ogn{bottom:12px;right:max(12px,3vw)}#ogn[hidden]{display:none!important}
+#ogc{position:fixed;left:max(14px,3vw);bottom:14px;max-width:min(62vw,46em);margin:0;padding:5px 10px;background:#0b0c0fcc;font:500 14px/1.5 "IBM Plex Sans KR",sans-serif;pointer-events:none}#ogc:empty{display:none}
+.ogb{display:inline-block;min-height:40px;padding:4px 0;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#sh .ogb{display:block;text-align:left}
+</style>
+<div id="og" role="dialog" aria-modal="true" aria-label="온 그림" hidden><div id="ogi"><img alt=""></div><p id="ogc"></p><button id="ogx">닫기</button><button id="ogn" hidden>다음 그림</button></div>
+<script>
+const 온그림=(()=>{const id=i=>document.getElementById(i),판=id('og'),칸=id('ogi'),그=칸.firstChild,뿌리=document.documentElement;let 열림=0,L=[],n=0,곳=null,끝=null,옛='',큼=0,삼=0;
+  const 재기=()=>{const w=그.naturalWidth,h=그.naturalHeight;if(!w)return 1;const W=innerWidth-24,H=innerHeight-128,s=Math.min(W/w,H/h,1.6);return 큼?Math.max(s*2.4,w>2.5*h?H*.92/h:0):s};
+  const 놓기=(fx=.5,fy=.5)=>{const s=재기();그.style.width=그.naturalWidth*s+'px';그.style.height=그.naturalHeight*s+'px';칸.classList.toggle('k',!!큼);if(큼){const q=그.getBoundingClientRect();판.scrollLeft+=q.left+q.width*fx-innerWidth/2;판.scrollTop+=q.top+q.height*fy-innerHeight/2}else 판.scrollTo(0,0)};
+  const 보이기=()=>{큼=0;const z=L[n];그.style.visibility='hidden';그.alt=z[1]||'';그.onload=()=>{놓기();그.style.visibility=''};그.src=z[0];id('ogc').textContent=z[1]||'';id('ogn').hidden=L.length<2};
+  const 닫=뒤=>{if(!열림)return;열림=0;판.hidden=true;그.removeAttribute('src');뿌리.style.overflow=옛;if(!뒤)try{if(history.state?.og){삼=1;history.back()}}catch{}끝?.();곳?.focus({preventScroll:true})};
+  그.onclick=x=>{const q=그.getBoundingClientRect();큼=큼?0:1;놓기((x.clientX-q.left)/q.width,(x.clientY-q.top)/q.height)};id('ogx').onclick=()=>닫();id('ogn').onclick=()=>{n=(n+1)%L.length;보이기()};
+  for(const k of ['click','wheel','touchstart','touchmove','touchend','pointerdown','pointermove','pointerup'])판.addEventListener(k,x=>x.stopPropagation(),{passive:true});
+  addEventListener('popstate',x=>{if(삼){삼=0;x.stopImmediatePropagation()}else if(열림){x.stopImmediatePropagation();닫(1)}},true);
+  addEventListener('keydown',x=>{if(!열림)return;x.stopImmediatePropagation();if(x.key==='Escape')닫();else if(x.key==='Tab'){x.preventDefault();(document.activeElement===id('ogx')&&!id('ogn').hidden?id('ogn'):id('ogx')).focus()}},true);
+  addEventListener('resize',()=>열림&&놓기());
+  /* 목록: [[그림, 이름], …]. 여는: 닫을 때 돌아갈 단추. 다음: 닫힌 뒤 할 일 */
+  const 열기=(목록,여는,다음)=>{if(열림)return;L=목록;n=0;곳=여는||null;끝=다음||null;열림=1;옛=뿌리.style.overflow;뿌리.style.overflow='hidden';판.hidden=false;보이기();id('ogx').focus({preventScroll:true});try{history.pushState({og:1},'')}catch{}};
+  const 단추=(목록,말)=>{const b=document.createElement('button');b.type='button';b.className='ogb';b.textContent=말||'온 그림 보기';b.onclick=x=>{x.stopPropagation();열기(목록(),b)};return b};
+  /* 자료 창의 그림에 달기. 부분: 한 부분만 보이는 그림이면 참(그때만 단추를 둠) */
+  const 달기=(글칸,목록,부분)=>{const M=[...글칸.querySelectorAll('.im,.cl canvas')];if(!M.length)return;const b=부분?단추(목록,'그림의 한 부분이에요. 온 그림 보기'):null;for(const m of M){m.style.cursor='zoom-in';m.onclick=()=>열기(목록(),b)}if(b){const a=M[0].closest('ul')||M[0],뒤=a.nextElementSibling;(뒤?.classList.contains('cr')?뒤:a).after(b)}};
+  return{열기,닫,단추,달기,get 열림(){return !!열림}}})();
+</script>
 
 <script src="story.js"></script><script src="doors.js"></script><script src="labels.js"></script>
 <script>/*부품 시작*/
@@ -374,7 +403,7 @@ function 바랄곳(now){const c=scrollY+초점();let i=0;while(i<줄.length-1&&�
 let 눈=null,빛=0,빛칸=null;
 const 돌려=()=>{더럽=1;if(!도는){도는=1;앞때=performance.now();requestAnimationFrame(틱)}};
 function 틱(now){const dt=Math.min(.05,(now-앞때)/1000);앞때=now;let 더=0;
-  if(펼침){더=그리기(손,0,null,now);더럽=0;if(더||손움)return requestAnimationFrame(틱);도는=0;return}
+  if(펼침){if(목표){const k=느림?1:1-Math.exp(-dt*5);손.x+=(목표.x-손.x)*k;손.y+=(목표.y-손.y)*k;손.s*=Math.exp(Math.log(목표.s/손.s)*k);if(Math.abs(목표.x-손.x)*손.s<.5&&Math.abs(목표.y-손.y)*손.s<.5&&Math.abs(목표.s/손.s-1)<.002)목표=null}더=그리기(손,0,null,now);더럽=0;if(더||손움||목표)return requestAnimationFrame(틱);도는=0;return}
   if(document.hidden){도는=0;return}
   if(넘김손||절로.켬)return 때틱(now,dt);if(따.있나)따.놓기();
   const q=바랄곳(now),g=글[q.n];if(!눈){눈={...q.c}}const k=느림?1:1-Math.exp(-dt*(q.n<0?3:6.5));눈.x+=(q.c.x-눈.x)*k;눈.y+=(q.c.y-눈.y)*k;눈.s=Math.exp(Math.log(눈.s)+(Math.log(q.c.s)-Math.log(눈.s))*k);
@@ -409,21 +438,23 @@ $('start').onclick=()=>{절로.단추씀();가기(0)};$('go').onclick=()=>{절�
 document.addEventListener('click',x=>{if(절로.막음&&!x.target.closest('button,a,input'))return;const s=x.target.closest('[data-s]');if(s)return 절로.건너뜀(()=>가기(글.findIndex(g=>g.s===+s.dataset.s)));const d=x.target.closest('[data-d]');if(d)return 열기(d.dataset.d,d);if(넘김손&&지금?.n>=0&&x.target.closest('.s')&&!x.target.closest('button,a')){절로.막대맞춤();절로.잠깐보임(절로.보이는중?0:4600)}});
 requestAnimationFrame(()=>$('rl').scrollLeft=1e6);
 // ── 두루마리를 마음대로 보기 ──
-let 손=null,손움=0,점=new Map(),벌림=0,민=0;
+let 손=null,목표=null,손움=0,점=new Map(),벌림=0,민=0;
 const 가두기=()=>{const 작=Math.min(cw/W0,ch/H0)*.9,s=끼(손.s,작,4.2),hw=cw/2/s,hh=ch/2/s;손.s=s;손.x=hw*2>W0?W0/2:끼(손.x,hw-120,W0-hw+120);손.y=hh*2>H0?H0/2:끼(손.y,hh-80,H0-hh+80)};
 const 펼치기=()=>{if(펼침||!눈)return;절로.멈춤('문');const c={...눈};펼침=1;손=c;$('fr').classList.add('f');document.documentElement.style.overflow='hidden';$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,4200);$('x').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({v:1},'')}catch{}};
-const 접기=뒤=>{if(!펼침)return;펼침=0;절로.이어('문');$('fr').classList.remove('f');document.documentElement.style.overflow='';점.clear();if(!뒤)try{if(history.state?.v)history.back()}catch{}크기();돌아()};
-const 곳=x=>{const r=pic.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},배로=(z,px,py)=>{const ux=손.x+(px-cw/2)/손.s,uy=손.y+(py-ch/2)/손.s;손.s*=z;가두기();손.x=ux-(px-cw/2)/손.s;손.y=uy-(py-ch/2)/손.s;가두기();돌려()};
-pic.addEventListener('pointerdown',x=>{if(x.target.id==='x')return;민=0;점.set(x.pointerId,곳(x));if(펼침){pic.setPointerCapture(x.pointerId);pic.classList.add('g')}});
+const 접기=뒤=>{if(!펼침)return;펼침=0;목표=null;절로.이어('문');$('fr').classList.remove('f');document.documentElement.style.overflow='';점.clear();if(!뒤)try{if(history.state?.v)history.back()}catch{}크기();돌아()};
+/* 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로 */ // 누르면 두루마리 전체가 먼저 나오고, 두루마리의 한 곳을 누르면 그 자리로 다가감
+const 온판으로=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!펼침||점.size)return;목표={x:W0/2,y:H0/2,s:Math.min(cw/W0,ch/H0)*.94};돌려()})),다가=([px])=>{const s=Math.min(ch*.8/H0,1);if(손.s>s*.7)return;목표={x:끼(손.x+(px-cw/2)/손.s,Math.min(W0/2,cw/2/s-60),Math.max(W0/2,W0-cw/2/s+60)),y:H0/2,s};돌려()};
+const 곳=x=>{const r=pic.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},배로=(z,px,py)=>{목표=null;const ux=손.x+(px-cw/2)/손.s,uy=손.y+(py-ch/2)/손.s;손.s*=z;가두기();손.x=ux-(px-cw/2)/손.s;손.y=uy-(py-ch/2)/손.s;가두기();돌려()};
+pic.addEventListener('pointerdown',x=>{if(x.target.id==='x')return;민=0;점.set(x.pointerId,곳(x));if(펼침){목표=null;pic.setPointerCapture(x.pointerId);pic.classList.add('g')}});
 pic.addEventListener('pointermove',x=>{const a=점.get(x.pointerId);if(!a)return;const b=곳(x);민+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(펼침){if(점.size===1){손.x-=(b[0]-a[0])/손.s;손.y-=(b[1]-a[1])/손.s;가두기();돌려()}else{const [o]=[...점].filter(([k])=>k!==x.pointerId).map(z=>z[1]),d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]);if(d0>8)배로(d1/d0,(b[0]+o[0])/2,(b[1]+o[1])/2)}}점.set(x.pointerId,b)});
-const 떼기=x=>{const 있=점.delete(x.pointerId);pic.classList.remove('g');if(있&&!펼침&&x.type==='pointerup'&&민<9&&x.button===0&&!절로.막음)펼치기()};pic.addEventListener('pointerup',떼기);pic.addEventListener('pointercancel',떼기);
+const 떼기=x=>{const 있=점.delete(x.pointerId);pic.classList.remove('g');if(!있||x.type!=='pointerup'||민>=9||x.button!==0||절로.막음)return;if(!펼침){펼치기();온판으로()}else 다가(곳(x))};pic.addEventListener('pointerup',떼기);pic.addEventListener('pointercancel',떼기);
 pic.addEventListener('wheel',x=>{if(!펼침)return;x.preventDefault();const [px,py]=곳(x);if(Math.abs(x.deltaX)>Math.abs(x.deltaY)){손.x+=x.deltaX/손.s;가두기();돌려()}else 배로(Math.exp(-x.deltaY*.0016),px,py)},{passive:false});
 pic.addEventListener('dblclick',x=>{if(펼침){const [px,py]=곳(x);배로(1.8,px,py)}});$('x').onclick=()=>접기();
 // ── 실제 자료 ──
 let 온=null;
 function 열기(k,o){절로.멈춤('문');const d=문[k];온=o;$('dk').textContent=d.그림속?'그림 속 이야기':'실제 자료';
   $('dy').innerHTML=`<h2 id="dh">${e(d.h)}</h2><p class="wn">${e(d.w)}${d.v?`<br>${e(d.v)}과 함께 봐요`:''}</p>${d.im?`<img class="im" src="img/${d.im}.webp" alt=""><p class="cr">${e(d.c||'')}</p>`:d.b?'<canvas class="im" id="dcv"></canvas>':''}<div class="tx">${d.x.map((t,i)=>`<p style="animation-delay:${Math.min(i,6)*.09+.08}s">${e(t)}</p>`).join('')}</div><details><summary>어디서 읽었어요?</summary><ul>${d.s.map(([t,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a></li>`).join('')}</ul></details>`;
-  $('dr').hidden=false;$('sh').scrollTop=0;document.documentElement.style.overflow='hidden';
+  $('dr').hidden=false;/* 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로 */온그림.달기($('dy'),()=>d.im?[[`img/${d.im}.webp`,d.c]]:[['img/all.webp','에스더 두루마리 전체, 17세기 독일. 영국 도서관 Or 1047']],!d.im);$('sh').scrollTop=0;document.documentElement.style.overflow='hidden';
   if(d.b){const c=$('dcv'),[a,b,r,s]=d.b,w=Math.min(1100,Math.round((r-a)*2)),z=w/(r-a);c.width=w;c.height=Math.round((s-b)*z);const x=c.getContext('2d');for(let i=Math.floor(a/744);i<=Math.floor(r/744);i++)for(let j=Math.floor(b/677.5);j<=Math.min(2,Math.floor(s/677.5));j++){const m=new Image;m.onload=()=>x.drawImage(m,(i*744-a)*z,(j*677.5-b)*z,744*z,677.5*z);m.src=`img/b${i}_${j}.webp`}}
   if(!느림)$('sh').animate(폰()?[{transform:'translateY(100%)'},{transform:'none'}]:[{transform:'translateX(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});$('dx').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({d:1},'')}catch{}}
 function 닫기(뒤){if($('dr').hidden)return;if(!뒤)try{if(history.state?.d)history.back()}catch{}const f=()=>{$('dr').hidden=true;절로.이어('문');document.documentElement.style.overflow='';온?.focus({preventScroll:true})};if(느림)return f();const a=$('sh').animate(폰()?[{transform:'none'},{transform:'translateY(100%)'}]:[{transform:'none'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});a.onfinish=()=>{f();a.cancel()}}

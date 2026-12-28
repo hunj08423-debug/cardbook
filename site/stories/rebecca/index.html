@@ -125,7 +125,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
     <h3 id="dn"></h3><div id="dl"></div>
     <!-- 2026-12-25 아브라함 이야기가 생겨 앞뒤 이야기를 이음. 지훈님 12-23 13시 15분 “연관된 이야기면 이어주고요” -->
 <div class="nx"><a class="p" href="../room/#gen-024">자료실에서 더 보기</a><a href="../abraham/">앞 이야기, 아브라함과 셀 수 없는 별</a><a href="../jacob/">다음 이야기, 야곱과 긴 밤</a><a href="../">다른 이야기 고르기</a></div>
-    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/GEN/24" target="_blank" rel="noopener">창세기 24장(개역한글)</a>을 따라 쉬운 말로 새로 썼어요.</p><p>그림은 오스트리아 국립도서관에 있는 『빈 창세기』 13쪽이에요(Cod. theol. gr. 31, 6세기). 저작권이 끝난 그림이에요. 둘레의 바탕만 지우고 색은 고치지 않았어요.</p><p>글의 첫 줄과 뒷면에서 비친 줄은 AI가 읽고 그리스어 창세기와 맞춰 보았어요. 전문가는 아직 보지 않았어요.</p><p>글도 AI가 썼어요. 실제 자료는 출처를 열어 문장마다 확인했지만, 역시 전문가는 아직 보지 않았어요.</p></div>
+    <div class="no"><p>이야기는 <a href="https://christculture.net/bible/#book/GEN/24" target="_blank" rel="noopener">창세기 24장(개역한글)</a>을 따라 쉬운 말로 새로 썼어요.</p><p>그림은 오스트리아 국립도서관에 있는 『빈 창세기』 13쪽이에요(Cod. theol. gr. 31, 6세기). 저작권이 끝난 그림이에요. 둘레의 바탕만 지우고 색은 고치지 않았어요. 이야기에서는 글이 말하는 곳만 밝게 두고 둘레를 어둡게 했어요. 그림을 누르면 본디 밝기로 온 쪽을 볼 수 있어요.<!-- 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로, 화면에서 만든 것은 설명글로 밝힘 --></p><p>글의 첫 줄과 뒷면에서 비친 줄은 AI가 읽고 그리스어 창세기와 맞춰 보았어요. 전문가는 아직 보지 않았어요.</p><p>글도 AI가 썼어요. 실제 자료는 출처를 열어 문장마다 확인했지만, 역시 전문가는 아직 보지 않았어요.</p></div>
   </div>
 </section>
 </main>
@@ -143,6 +143,35 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}[hidde
 @media(max-width:760px){#sh{top:auto;left:0;width:100%;height:84svh;border-radius:18px 18px 0 0;padding-bottom:34px}#sh .tx p{font-size:18.5px;margin-top:14px}#sh .im{max-height:44svh}#sh .cl li{font-size:17px}}
 </style>
 <div id="dr" role="dialog" aria-modal="true" aria-labelledby="dh" hidden><div id="sh"><div id="dt"><b id="dk"></b><button id="dx">이야기로 돌아가기</button></div><div id="dy"></div></div></div>
+
+<!-- 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로. 다가가서 보여 주던 그림을 누르면 자르지 않은 온 그림이 나오게 함. 처음엔 화면에 다 들어오게, 한 번 더 누르면 크게(끌어서 살펴봄) -->
+<style>
+#og{position:fixed;inset:0;z-index:70;background:#0b0c0f;color:#f3f1ed;overflow:auto;overscroll-behavior:contain}#og[hidden]{display:none}
+#ogi{min-width:100%;width:max-content;min-height:100%;box-sizing:border-box;display:flex;padding:68px 12px 60px}#ogi img{display:block;margin:auto;flex:none;max-width:none;cursor:zoom-in}#ogi.k img{cursor:zoom-out}
+#og button{position:fixed;z-index:1;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#fff;color:#111;font:700 16px/1.4 "IBM Plex Sans KR",sans-serif;cursor:pointer}#ogx{top:12px;right:max(12px,3vw)}#ogn{bottom:12px;right:max(12px,3vw)}#ogn[hidden]{display:none!important}
+#ogc{position:fixed;left:max(14px,3vw);bottom:14px;max-width:min(62vw,46em);margin:0;padding:5px 10px;background:#0b0c0fcc;font:500 14px/1.5 "IBM Plex Sans KR",sans-serif;pointer-events:none}#ogc:empty{display:none}
+.ogb{display:inline-block;min-height:40px;padding:4px 0;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#sh .ogb{display:block;text-align:left}
+</style>
+<div id="og" role="dialog" aria-modal="true" aria-label="온 그림" hidden><div id="ogi"><img alt=""></div><p id="ogc"></p><button id="ogx">닫기</button><button id="ogn" hidden>다음 그림</button></div>
+<script>
+const 온그림=(()=>{const id=i=>document.getElementById(i),판=id('og'),칸=id('ogi'),그=칸.firstChild,뿌리=document.documentElement;let 열림=0,L=[],n=0,곳=null,끝=null,옛='',큼=0,삼=0;
+  const 재기=()=>{const w=그.naturalWidth,h=그.naturalHeight;if(!w)return 1;const W=innerWidth-24,H=innerHeight-128,s=Math.min(W/w,H/h,1.6);return 큼?Math.max(s*2.4,w>2.5*h?H*.92/h:0):s};
+  const 놓기=(fx=.5,fy=.5)=>{const s=재기();그.style.width=그.naturalWidth*s+'px';그.style.height=그.naturalHeight*s+'px';칸.classList.toggle('k',!!큼);if(큼){const q=그.getBoundingClientRect();판.scrollLeft+=q.left+q.width*fx-innerWidth/2;판.scrollTop+=q.top+q.height*fy-innerHeight/2}else 판.scrollTo(0,0)};
+  const 보이기=()=>{큼=0;const z=L[n];그.style.visibility='hidden';그.alt=z[1]||'';그.onload=()=>{놓기();그.style.visibility=''};그.src=z[0];id('ogc').textContent=z[1]||'';id('ogn').hidden=L.length<2};
+  const 닫=뒤=>{if(!열림)return;열림=0;판.hidden=true;그.removeAttribute('src');뿌리.style.overflow=옛;if(!뒤)try{if(history.state?.og){삼=1;history.back()}}catch{}끝?.();곳?.focus({preventScroll:true})};
+  그.onclick=x=>{const q=그.getBoundingClientRect();큼=큼?0:1;놓기((x.clientX-q.left)/q.width,(x.clientY-q.top)/q.height)};id('ogx').onclick=()=>닫();id('ogn').onclick=()=>{n=(n+1)%L.length;보이기()};
+  for(const k of ['click','wheel','touchstart','touchmove','touchend','pointerdown','pointermove','pointerup'])판.addEventListener(k,x=>x.stopPropagation(),{passive:true});
+  addEventListener('popstate',x=>{if(삼){삼=0;x.stopImmediatePropagation()}else if(열림){x.stopImmediatePropagation();닫(1)}},true);
+  addEventListener('keydown',x=>{if(!열림)return;x.stopImmediatePropagation();if(x.key==='Escape')닫();else if(x.key==='Tab'){x.preventDefault();(document.activeElement===id('ogx')&&!id('ogn').hidden?id('ogn'):id('ogx')).focus()}},true);
+  addEventListener('resize',()=>열림&&놓기());
+  /* 목록: [[그림, 이름], …]. 여는: 닫을 때 돌아갈 단추. 다음: 닫힌 뒤 할 일 */
+  const 열기=(목록,여는,다음)=>{if(열림)return;L=목록;n=0;곳=여는||null;끝=다음||null;열림=1;옛=뿌리.style.overflow;뿌리.style.overflow='hidden';판.hidden=false;보이기();id('ogx').focus({preventScroll:true});try{history.pushState({og:1},'')}catch{}};
+  const 단추=(목록,말)=>{const b=document.createElement('button');b.type='button';b.className='ogb';b.textContent=말||'온 그림 보기';b.onclick=x=>{x.stopPropagation();열기(목록(),b)};return b};
+  /* 자료 창의 그림에 달기. 부분: 한 부분만 보이는 그림이면 참(그때만 단추를 둠) */
+  const 달기=(글칸,목록,부분)=>{const M=[...글칸.querySelectorAll('.im,.cl canvas')];if(!M.length)return;const b=부분?단추(목록,'그림의 한 부분이에요. 온 그림 보기'):null;for(const m of M){m.style.cursor='zoom-in';m.onclick=()=>열기(목록(),b)}if(b){const a=M[0].closest('ul')||M[0],뒤=a.nextElementSibling;(뒤?.classList.contains('cr')?뒤:a).after(b)}};
+  return{열기,닫,단추,달기,get 열림(){return !!열림}}})();
+</script>
 
 <script src="story.js"></script><script src="doors.js"></script>
 <script>/*부품 시작*/
@@ -422,10 +451,11 @@ const 무리=()=>{const b=[2560,5560,4860,7340];return{x:(b[0]+b[2])/2,y:(b[1]+b
 function 세기(o){온=o;놀이=new Set;$('fr').classList.add('p');펼치기(무리());적기()}
 $('pn').onclick=()=>{const i=낙타.findIndex((_,i)=>!놀이.has(i));if(i<0)return;놀이.add(i);const [a,b]=낙타[i],px=(a-손.x)*손.s+cw/2,py=(b-손.y)*손.s+ch/2;if(px<60||px>cw-60||py<90||py>ch-150)목표={x:a,y:b,s:손.s};적기()};
 const 찍기=([px,py])=>{const x=손.x+(px-cw/2)/손.s,y=손.y+(py-ch/2)/손.s,한=Math.max(150,30/손.s);let m=한,j=-1;낙타.forEach(([a,b],i)=>{if(놀이.has(i))return;const d=Math.hypot(a-x,b-y);if(d<m){m=d;j=i}});if(j>=0){놀이.add(j);적기()}};
-const 곳=x=>{const r=pic.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},배로=(z,px,py)=>{const ux=손.x+(px-cw/2)/손.s,uy=손.y+(py-ch/2)/손.s;손.s*=z;가두기();손.x=ux-(px-cw/2)/손.s;손.y=uy-(py-ch/2)/손.s;가두기();돌려()};
+const 온판으로=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!펼침||놀이||점.size)return;목표={x:W0/2,y:H0/2,s:Math.min(cw/W0,ch/H0)*.94};돌려()}));/* 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로 */
+const 곳=x=>{const r=pic.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},배로=(z,px,py)=>{목표=null;const ux=손.x+(px-cw/2)/손.s,uy=손.y+(py-ch/2)/손.s;손.s*=z;가두기();손.x=ux-(px-cw/2)/손.s;손.y=uy-(py-ch/2)/손.s;가두기();돌려()};
 pic.addEventListener('pointerdown',x=>{if(x.target.closest('#x,#pl'))return;민=0;점.set(x.pointerId,곳(x));if(펼침){목표=null;pic.setPointerCapture(x.pointerId);pic.classList.add('g')}});
 pic.addEventListener('pointermove',x=>{const a=점.get(x.pointerId);if(!a)return;const b=곳(x);민+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(펼침){if(점.size===1){손.x-=(b[0]-a[0])/손.s;손.y-=(b[1]-a[1])/손.s;가두기();돌려()}else{const [o]=[...점].filter(([k])=>k!==x.pointerId).map(z=>z[1]),d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]);민+=9;if(d0>8)배로(d1/d0,(b[0]+o[0])/2,(b[1]+o[1])/2)}}점.set(x.pointerId,b)});
-const 떼기=x=>{const 있=점.delete(x.pointerId);pic.classList.remove('g');if(!있||x.type!=='pointerup'||민>=9||x.button!==0||절로.막음)return;if(!펼침)펼치기();else if(놀이)찍기(곳(x))};pic.addEventListener('pointerup',떼기);pic.addEventListener('pointercancel',떼기);
+const 떼기=x=>{const 있=점.delete(x.pointerId);pic.classList.remove('g');if(!있||x.type!=='pointerup'||민>=9||x.button!==0||절로.막음)return;if(!펼침){펼치기();온판으로()}else if(놀이)찍기(곳(x))};pic.addEventListener('pointerup',떼기);pic.addEventListener('pointercancel',떼기);
 pic.addEventListener('wheel',x=>{if(!펼침)return;x.preventDefault();const [px,py]=곳(x);배로(Math.exp(-x.deltaY*.0016),px,py)},{passive:false});
 pic.addEventListener('dblclick',x=>{if(펼침&&!놀이){const [px,py]=곳(x);배로(1.8,px,py)}});$('x').onclick=()=>접기();
 // ── 실제 자료 ──
@@ -437,6 +467,7 @@ function 열기(k,o){절로.멈춤('문');const d=문[k];문온=o;$('dk').textCo
   $('dy').innerHTML=`<h2 id="dh">${e(d.h)}</h2><p class="wn">${e(d.w)}${d.v?`<br>${e(d.v)}과 함께 봐요`:''}</p>${그}${d.c?`<p class="cr" id="dc" aria-live="polite">${e(d.c)}</p>`:''}${단}<div class="tx">${쪽(d.x)}</div>${d.색?`<ul class="cl">${d.색.map(c=>`<li><canvas></canvas><span><b>${e(c[1])}</b>${e(c[2])}</span></li>`).join('')}</ul><div class="tx">${쪽(d.y,3)}</div>`:''}<details><summary>어디서 읽었어요?</summary><ul>${d.s.map(([t,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a></li>`).join('')}</ul></details>`;
   $('dr').hidden=false;$('sh').scrollTop=0;document.documentElement.style.overflow='hidden';
   if(d.b)오려($('dcv'),d.b,1500);if(d.색)[...$('dy').querySelectorAll('.cl canvas')].forEach((c,i)=>오려(c,d.색[i][0],420));
+  /* 2026-12-28 지훈님 요청: 가렸던 문화재 그림을 원래대로 */온그림.달기($('dy'),()=>d.앞뒤?[[$('dim').src,d.c]]:[['img/all.webp','『빈 창세기』 13쪽. 오스트리아 국립도서관 Cod. theol. gr. 31']],!d.앞뒤);
   if($('tn'))$('tn').onclick=()=>{if(d.앞뒤){const m=$('dim'),뒤=m.dataset.b!=='1';m.dataset.b=뒤?'1':'';m.src=`img/${d.앞뒤[+뒤]}.webp`;m.alt=`${d.w}, ${뒤?'뒷면':'앞면'}`;$('tn').textContent=뒤?'앞면 보기':'뒷면 보기'}else{const r=$('dcv').classList.toggle('r');$('tn').textContent=r?'처음대로 보기':'뒤집어 보기';$('dc').textContent=r?d.뒤집기:d.c}};
   if(!느림)$('sh').animate(폰()?[{transform:'translateY(100%)'},{transform:'none'}]:[{transform:'translateX(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});$('dx').focus({preventScroll:true});try{history.scrollRestoration='manual';history.pushState({d:1},'')}catch{}}
 function 닫기(뒤){if($('dr').hidden)return;if(!뒤)try{if(history.state?.d)history.back()}catch{}const f=()=>{$('dr').hidden=true;절로.이어('문');document.documentElement.style.overflow='';문온?.focus({preventScroll:true})};if(느림)return f();const a=$('sh').animate(폰()?[{transform:'none'},{transform:'translateY(100%)'}]:[{transform:'none'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});a.onfinish=()=>{f();a.cancel()}}
