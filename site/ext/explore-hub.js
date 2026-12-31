@@ -3794,7 +3794,7 @@
         css.onerror = () => reject(new Error('exhibit-halls styles failed'));
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=20261231.7';
+        s.src = 'ext/exhibit-halls.js?v=20261231.8';
         s.onload = () => {
           if (!window.ExhibitHalls) return reject(new Error('no ExhibitHalls'));
           loaded = true;

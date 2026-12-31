@@ -1106,9 +1106,15 @@
     if (arch) {
       wireZoom(arch, {}, player);
       // 브라우저 뒤로 가기는 이력 항목을, 개별 페이지의 돌아가기 링크는 같은 사이트의 경로를 써요.
-      const ref = document.referrer.split(/[?#]/)[0];
-      const from = ref && DATA.find(it => it.hall === 'arch' && [it.href, it.tryHref].some(path =>
-        path && new URL(path, location.href).href === ref));
+      // 운영 서버는 .html을 뺀 주소로 보내요. 같은 사이트 안에서만 두 주소를 같게 봐요.
+      const routePath = url => url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+      const ref = document.referrer && new URL(document.referrer);
+      const from = ref && ref.origin === location.origin && DATA.find(it =>
+        it.hall === 'arch' && [it.href, it.tryHref].some(path => {
+          if (!path) return false;
+          const target = new URL(path, location.href);
+          return target.origin === ref.origin && routePath(target) === routePath(ref);
+        }));
       const id = history.state?.xhArch || from?.id;
       const card = id && arch.querySelector('[data-id="' + CSS.escape(id) + '"]');
       if (compactView() && card) {

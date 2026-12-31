@@ -232,24 +232,36 @@ for(const mode of ['ok','503']) test('사진 3건과 AI 표시, 출처 앵커 '+
     assert.deepEqual(evidence,[it.alt,true,true,it.films,true]);
   }
 });
-for(const back of ['link','history','photo']) test('개별 전시에서 복귀 '+back,async t=>{
-  const {p}=await open(t);
-  await pick(p,11);
-  await p.locator(title).tap();
-  await p.locator('[data-lb-next]').tap();
-  await p.locator(back==='photo'?'[data-lb-extra] .xh-credit':'[data-lb-go]').tap();
-  await p.waitForURL('**/shekel-scale.html*');
-  if(back==='photo') assert.equal(await p.evaluate(()=>location.hash),'#photos');
-  if(back==='history') await p.goBack();
-  else await p.locator('a.back').tap();
-  await p.waitForURL('**/index.html#hub');
-  await p.waitForSelector('#xh-arch video',{state:'attached'});
-  await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
-  const pos=await p.locator(current).evaluate(c=>[c.dataset.id,scrollY,c.getBoundingClientRect().top]);
-  console.log(back,pos);
-  assert.equal(pos[0],'shekel');
-  assert.ok(pos[2]>=0 && pos[2]<844);
-});
+for (const cleanPath of [false, true]) {
+  for (const back of ['link','history','photo']) {
+    test('개별 전시에서 복귀 '+back+(cleanPath?' · 운영 주소':' · .html'), async t=>{
+      const {p}=await open(t);
+      await pick(p,11);
+      await p.locator(title).tap();
+      await p.locator('[data-lb-next]').tap();
+      await p.locator(back==='photo'?'[data-lb-extra] .xh-credit':'[data-lb-go]').tap();
+      await p.waitForURL('**/shekel-scale.html*');
+      if(back==='photo') assert.equal(await p.evaluate(()=>location.hash),'#photos');
+      if (cleanPath) {
+        // 운영 서버가 307로 .html을 제거한 뒤 돌아갈 때의 document.referrer를 재현한다.
+        await p.evaluate(() => history.replaceState(history.state, '',
+          location.pathname.replace(/\.html$/, '') + location.search + location.hash));
+      }
+      if(back==='history') await p.goBack();
+      else await p.locator('a.back').tap();
+      await p.waitForURL('**/index.html#hub');
+      await p.waitForSelector('#xh-arch video',{state:'attached'});
+      await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+      const pos=await p.locator(current).evaluate(c=>[c.dataset.id,scrollY,c.getBoundingClientRect().top]);
+      console.log(back,pos);
+      if (cleanPath && back !== 'history') {
+        assert.equal(await p.evaluate(()=>document.referrer), origin+'/exhibit/shekel-scale');
+      }
+      assert.equal(pos[0],'shekel');
+      assert.ok(pos[2]>=0 && pos[2]<844);
+    });
+  }
+}
 for(const mode of ['ok','503','404']) test('검색 페이지 '+mode,async t=>{
   const {p}=await open(t,mode,390,'exhibits.html#arch');
   assert.equal(await p.locator('article.h-arch').count(),17);
