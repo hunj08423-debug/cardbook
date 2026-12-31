@@ -480,7 +480,8 @@ html:has(.xh-index[open]) { overflow: hidden; }
     color: var(--xh-c); font: 600 15px/1.3 var(--sans); text-decoration: none;
   }
   .xh-deck .xh-hall-intro, .xh-deck .xh-hint, .xh-deck .xh-group, .xh-deck .xh-more,
-  .xh-deck .xh-card:not(.is-current), .xh-deck .has-preview .xh-body .xh-story { display: none; }
+  .xh-deck .xh-card:not(.is-current), .xh-deck .has-preview .xh-body .xh-story,
+  .xh-deck .has-preview .xh-links, [data-lb-extra] .xh-sim { display: none; }
   .xh-deck .xh-grid:not([hidden]) { display: block; touch-action: pan-y pinch-zoom; }
   .xh-deck .xh-card.is-current {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; border-radius: 15px;
@@ -515,16 +516,16 @@ html:has(.xh-index[open]) { overflow: hidden; }
   .xh-deck .xh-steps button:focus-visible, .xh-deck .xh-zoom:focus-visible { outline-offset: -3px; }
   .xh-current { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .xh-deck .xh-card .xh-body {
-    grid-column: 1 / -1; padding: 11px 15px 5px; gap: 4px; word-break: keep-all; overflow-wrap: anywhere;
+    grid-column: 1 / -1; padding: 12px 15px 14px; gap: 4px; word-break: keep-all; overflow-wrap: anywhere;
   }
+  /* 한 장에는 짧은 소개만 남기고, 그림·실험 등 각 링크는 자세히 보기에서 열어요. */
+  .xh-deck .has-preview .xh-body { flex-flow: row wrap; align-items: baseline; column-gap: 10px; }
+  .xh-deck .has-preview .xh-title, .xh-deck .has-preview .xh-what { flex-basis: 100%; }
+  .xh-deck .has-preview .xh-ref { margin-left: auto; font-size: 13px; }
+  .xh-deck .has-preview .xh-what, .xh-deck .has-preview .xh-fast { order: 1; }
   .xh-deck .xh-card .xh-title { font-size: 20px; }
   .xh-deck .xh-meta { font-size: 13px; }
-  .xh-deck .xh-card .xh-what { margin: 4px 0; color: var(--ink2); font: 15px/1.55 var(--sans); text-wrap: balance; }
-  .xh-deck .xh-links { padding: 0; gap: 0 14px; }
-  .xh-deck .xh-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .xh-deck .xh-go { gap: 6px; font-size: 15px; }
-  .xh-deck .xh-try { font-size: 14px; }
-  .xh-deck .xh-try .xh-sim { display: none; }
+  .xh-deck .xh-card .xh-what { margin: 4px 0 0; color: var(--ink2); font: 15px/1.55 var(--sans); text-wrap: balance; }
 
   /* 세로 화면 상단에 넘김·닫기를 두어 긴 글과 링크를 가리지 않아요. */
   dialog.xh-lb { --control-top: calc(8px + env(safe-area-inset-top, 0px)); background: #10152a; }

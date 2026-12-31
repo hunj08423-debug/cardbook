@@ -487,9 +487,9 @@
       b.type = 'button';
       b.className = 'xh-zoom' + (onlySmall ? ' is-mobile-only' : '');
       const title = host.querySelector('.xh-title, .xh-scene-t')?.textContent || '';
-      b.setAttribute('aria-label', title + ' 크게 보기');
+      b.setAttribute('aria-label', title + ' 자세히 보기');
       b.setAttribute('aria-haspopup', 'dialog');
-      b.innerHTML = ICON_ZOOM + '<span class="xh-zoom-label">크게 보기</span>';
+      b.innerHTML = ICON_ZOOM + '<span class="xh-zoom-label">자세히 보기</span>';
       b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); viewer.open(m, b); });
       host.insertBefore(b, li ? null : m.nextSibling);
     });
@@ -686,7 +686,8 @@
       const go = $('[data-lb-go]');
       if (info.go && info.go.href) {
         go.setAttribute('href', info.go.href);
-        go.innerHTML = `${esc(info.go.label)} <span aria-hidden="true">→</span>`;
+        const label = compactView() ? info.go.label.replace(/^그림으로 (먼저 )?보기$/, '그림 보기') : info.go.label;
+        go.innerHTML = `${esc(label)} <span aria-hidden="true">→</span>`;
         go.hidden = false;
       } else go.hidden = true;
       $('[data-lb-n]').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
