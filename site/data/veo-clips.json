@@ -16,6 +16,27 @@
     }
   },
   "clips": {
+    "object-balance": {
+      "src": "media/veo/object-balance.mp4",
+      "poster": "m/media/shekel-09.webp",
+      "alt": "저울 양쪽 접시에 분동과 은 조각을 올린 모습",
+      "position": "50% 72%",
+      "w": 720, "h": 1280, "sound": false
+    },
+    "object-cistern": {
+      "src": "media/veo/object-cistern.mp4",
+      "poster": "m/media/cistern-12.webp",
+      "alt": "돌 물길을 따라 저수조로 떨어지는 빗물",
+      "position": "50% 82%",
+      "w": 720, "h": 1280, "sound": false
+    },
+    "object-papyrus": {
+      "src": "media/veo/object-papyrus.mp4",
+      "poster": "m/media/papyrus-12.webp",
+      "alt": "등잔 곁에서 겉옷과 두루마리를 챙기는 여행자",
+      "position": "50% 60%",
+      "w": 720, "h": 1280, "sound": false
+    },
     "veo-01": {
       "src": "media/veo/veo-01b.mp4",
       "poster": "media/veo/veo-01b.webp",

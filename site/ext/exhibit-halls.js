@@ -31,7 +31,7 @@
   'use strict';
 
   const IMG = 'img/halls/';
-  const CLIPS_URL = 'data/veo-clips.json?v=20261219.4';
+  const CLIPS_URL = 'data/veo-clips.json?v=20261231.6';
   // 카드 목록은 data/exhibits.json 한 곳에 모아 두었어요 (2026-11-30).
   // explore-hub.js 가 이 파일보다 먼저 목록 파일을 읽어 window.EXHIBIT_DATA 에 넣어 둬요.
   // 카드를 고치거나 더할 때는 data/exhibits.json 만 고치면 돼요.
@@ -132,13 +132,16 @@
     const title = it.href ? `<a href="${esc(it.href)}">${esc(it.title)}</a>` : esc(it.title);
     const links = [];
     if (it.href && it.go) links.push(`<a class="xh-go" href="${esc(it.href)}">${esc(it.go)} <span aria-hidden="true">→</span></a>`);
-    // 2026-12-19 지훈 님 요청 · 실물 사진의 출처와 사용 조건은 전시 안의 사진으로 연결.
-    if (it.photoBy) links.push('<a class="xh-try" href="' + esc(it.href) + '#photos">사진 · ' + esc(it.photoBy) + '</a>');
-    if (it.films) links.push('<a class="xh-try" href="' + esc(it.href) + '#film">AI 상상 영상 ' + it.films + '편</a>');
     if (it.tryHref) {
       const label = esc(it.tryLabel || '직접 해 보기').replace(/ · 시뮬레이터$/, '<span class="xh-sim"> · 시뮬레이터</span>');
       links.push(`<a class="xh-try" href="${esc(it.tryHref)}">${label}</a>`);
     }
+    // 이미 재생 중인 단일 영상의 링크는 반복하지 않아요. 실물 사진은 전시 안의 출처로 연결해요.
+    if (it.films && (!it.clip || it.films > 1)) {
+      const label = it.films > 1 ? `영상 ${it.films}편 모두 보기` : '영상 보기';
+      links.push(`<a class="xh-try" href="${esc(it.href)}#film">${esc(label)}</a>`);
+    }
+    if (it.photoBy) links.push('<a class="xh-try xh-credit" href="' + esc(it.href) + '#photos">실물 사진 출처 · ' + esc(it.photoBy) + '</a>');
     const cls = 'xh-card' + (opt.compact ? ' is-compact' : '') + (it.wide ? ' is-wide' : '');
     return `<article class="${cls}" data-id="${esc(it.id || '')}">
       ${it.scenes ? '' : mediaHTML(it, opt.badge)}
@@ -234,9 +237,10 @@
     const arch = hallHTML('arch', '고고과학관', '성경 속 물건은 어떻게 움직였을까',
       '가죽 부대, 기름틀, 맷돌, 배… 성경에 나오는 물건과 기술을 눈으로 보고 손으로 움직여 봐요.',
       groupHTML('손으로 움직여 보기', '실험 화면 속 설명은 아직 어른 말투예요. 쉬운 말로 고치고 숫자도 다시 확인하는 중이에요.') +
-      `<div class="xh-grid">${hubPick(ARCH_LABS, 'labs').map(it => cardHTML(it, { compact: true })).join('')}</div>` +
+      `<div class="xh-grid" data-xh-labs>${hubPick(ARCH_LABS, 'labs').map(it => cardHTML(it, { compact: true })).join('')}</div>` +
       groupHTML('장면과 그림') +
       `<div class="xh-grid is-compact is-scenes" data-xh-scenes>${sceneCardsHTML({})}</div>` +
+      '<div data-xh-continuation></div>' +
       `<div data-xh-making>${makingHTML({})}</div>` +
       moreHTML('arch', '고고과학관'), '꾸미는 중');
 
@@ -408,6 +412,7 @@
     if (!clip || !clip.src || mediaEl.querySelector('video')) return null;
     const hd = hdPick(clip.hd, cssW(mediaEl, 360) * DPR(), clip.w || 960);
     const v = newVideo(hd ? hd.src : clip.src, clip.poster, 'xh-video', hd ? clip.src : '');
+    if (clip.position) v.style.objectPosition = clip.position;
     v.addEventListener('error', () => { v.remove(); mediaEl.classList.remove('has-clip'); });
     mediaEl.insertBefore(v, mediaEl.querySelector('.xh-badge, .xh-ai'));
     mediaEl.classList.add('has-clip');
@@ -438,6 +443,30 @@
     return v;
   }
 
+  // PC의 대표 전시 순서를 유지하고, 휴대폰에서는 같은 순서 뒤에 나머지를 이어요.
+  // 목록, 슬라이드, 크게 보기에서 같은 카드들을 같은 순서로 읽어요.
+  function completeArchDeck(root, clips) {
+    const tail = root.querySelector('[data-xh-continuation]');
+    if (!tail) return;
+    const arch = tail.closest('.xh-hall');
+    const shown = new Set(Array.from(arch.querySelectorAll('.xh-card'), card => card.dataset.id));
+    for (const group of ['labs', 'scenes']) {
+      const items = pick('arch', group).filter(it => !shown.has(it.id) && (it.img || clips[it.clip]));
+      if (!items.length) continue;
+      const grid = document.createElement('div');
+      grid.className = 'xh-grid';
+      grid.dataset.continues = group;
+      grid.innerHTML = items.map(it => {
+        const clip = it.hubClip && clips[it.hubClip];
+        // 실물 사진에 AI 표시가 붙지 않도록 첫 장면과 대체 설명도 함께 바꿔요.
+        const card = clip ? { ...it, clip: it.hubClip, img: clip.poster, alt: clip.alt,
+          fit: 'cover', ai: true, meta: [it.era, it.place].filter(Boolean).join(' · ') } : it;
+        return cardHTML(card, { compact: true });
+      }).join('');
+      tail.appendChild(grid);
+    }
+  }
+
   function applyClips(root, clips, player) {
     const scenesGrid = root.querySelector('[data-xh-scenes]');
     const making = root.querySelector('[data-xh-making]');
@@ -447,6 +476,7 @@
       scenesGrid.hidden = !html;
     }
     if (making) making.innerHTML = makingHTML(clips);
+    completeArchDeck(root, clips);
     let count = 0;
     root.querySelectorAll('[data-clip]').forEach(m => {
       if (mountClip(m, clips[m.getAttribute('data-clip')], player)) count++;
@@ -551,7 +581,8 @@
           go: a ? { href: a.getAttribute('href'), label: '이 장면 속으로 걸어 들어가기' } : null
         };
       }
-      const grid = m.closest('.xh-grid');
+      const source = m.closest('.xh-grid');
+      const grid = source?.dataset.continues ? hall.querySelector('[data-xh-' + source.dataset.continues + ']') : source;
       const grp = grid && grid.previousElementSibling && grid.previousElementSibling.classList.contains('xh-group')
         ? firstText(grid.previousElementSibling) : '';
       const goEl = card && card.querySelector('.xh-go');
@@ -622,6 +653,7 @@
     document.addEventListener('fullscreenchange', onFull);
     document.addEventListener('webkitfullscreenchange', onFull);
     function setSize(w, h) {
+      fig.classList.toggle('is-portrait', h > w);
       fig.style.setProperty('--lb-w', Math.round(w) + 'px');
       fig.style.setProperty('--lb-ar', String(w / h));
     }
@@ -640,7 +672,7 @@
           : Math.min(window.innerWidth - (window.innerWidth > 640 ? 144 : 24), window.innerHeight * 0.68 * 16 / 9);
         // 크게 보기는 화면이 작아도 큰 판(720p 이상)을 써요. 소리와 원본 길이가 큰 판에만 있어서예요.
         const hd = hdPick(clip.hd, Math.max(box * DPR(), 1100), clip.w || 960);
-        setSize(hd ? hd.w : 960, hd ? hd.h : 540);
+        setSize(hd ? hd.w : clip.w || 960, hd ? hd.h : clip.h || (clip.w || 960) * 9 / 16);
         const v = newVideo(hd ? hd.src : clip.src, clip.poster, 'xh-lb-video', hd ? clip.src : '');
         v._xhClip = clip;
         v.preload = 'auto';

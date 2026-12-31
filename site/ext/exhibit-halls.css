@@ -440,7 +440,8 @@ a.xh-media:not([data-zoom]):hover img { transform: scale(1.03); }
 .xh-more small { font: 500 12px/1 var(--sans); }
 
 /* 모바일의 전체 목록. 전시를 고르면 그 관의 같은 자리에서 한 장씩 이어 봐요. */
-.xh-list-open, .xh-steps, .xh-current, .xh-zoom.is-mobile-only, .xh-lb-story, .xh-lb-note, [data-lb-extra] { display: none; }
+.xh-list-open, .xh-steps, .xh-current, .xh-zoom.is-mobile-only, .xh-lb-story, .xh-lb-note, [data-lb-extra],
+[data-xh-continuation] { display: none; }
 html:has(.xh-index[open]) { overflow: hidden; }
 .xh-index[open] {
   display: flex; flex-direction: column; position: fixed; margin: auto; inset: 0;
@@ -470,6 +471,7 @@ html:has(.xh-index[open]) { overflow: hidden; }
 .xh-index :is(button, a):focus-visible { outline-offset: -3px; }
 @media (max-width: 760px) {
   .xh .xh-hall.xh-deck { border-top: 1px solid var(--rule); padding-top: 19px; margin-top: 26px; }
+  .xh-deck [data-xh-continuation] { display: block; }
   .xh-deck .xh-hall-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     margin: -7px 0 15px; gap: 0 4px;
@@ -520,6 +522,10 @@ html:has(.xh-index[open]) { overflow: hidden; }
   dialog.xh-lb { --control-top: calc(8px + env(safe-area-inset-top, 0px)); background: #10152a; }
   .xh-lb-in { padding: calc(var(--control-top) + 54px) 16px max(22px, env(safe-area-inset-bottom, 0px)); align-items: flex-start; }
   .xh-lb-fig { width: 100%; max-width: 560px; margin: 0 auto; touch-action: pan-y pinch-zoom; }
+  /* 세로 영상은 자르지 않고, 설명과 함께 볼 수 있는 크기로 가운데에 놓아요. */
+  .xh-lb-fig.is-portrait .xh-lb-stage:not(.is-full) {
+    width: min(100%, 35vh); width: min(100%, max(180px, 35svh)); margin-inline: auto;
+  }
   .xh-lb-x, .xh-lb-nav {
     top: var(--control-top); bottom: auto; width: 44px; height: 44px; margin: 0;
     background: transparent; color: #f6efdf;
@@ -556,4 +562,9 @@ html:has(.xh-index[open]) { overflow: hidden; }
   .xh-lb-go, .xh-lb-go:hover { border-radius: 12px; background: #f2ce86; color: #16192d; text-decoration: none; }
   [data-lb-extra]:not(:empty) { display: block; }
   [data-lb-extra] a { text-decoration-color: #8f95aa; }
+  [data-lb-extra]:has(.xh-credit) { display: flex; flex-wrap: wrap; justify-content: center; }
+  [data-lb-extra] .xh-credit {
+    flex-basis: 100%; border-top: 1px solid #373d53; text-wrap: balance;
+    color: #bcc3d8; font: 500 13px/1.5 var(--sans); text-underline-offset: 3px;
+  }
 }

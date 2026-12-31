@@ -1,6 +1,6 @@
 {
   "about": "특집 전시(사람관·고고과학관·쉼관)의 카드 목록이에요. 카드를 고치거나 더할 때는 이 파일 한 곳만 고치면 돼요. ext/exhibit-halls.js 가 이 파일을 읽어서 카드를 그려요.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "fields": {
     "id": "카드 이름표 (영문, 겹치면 안 돼요)",
     "hall": "관: people 사람관 · arch 고고과학관 · rest 쉼관",
@@ -14,7 +14,8 @@
     "sources": "출처: name(기관·글 이름) · url(있으면)",
     "title·meta·img·alt·clip·href·go·tryHref·tryLabel·what·story·ref·fast": "카드에 보이는 글과 그림, 링크 (예전과 같아요)",
     "hub": "첫 화면(특집 전시)에 먼저 보일 순서: 1, 2, 3… (없으면 목록 순서대로 채워요)",
-    "hubLimit": "첫 화면에 묶음마다 보일 개수 (나머지는 전체 보기 exhibits.html 에서 봐요)"
+    "hubLimit": "첫 화면의 묶음별 대표 전시 수. 모바일 고고과학관은 나머지 전시도 뒤에 이어서 넘겨요.",
+    "hubClip": "둘러보기에서 실물 사진 대신 보여 줄 AI 상상 영상. 사진과 출처는 전시와 검색 목록에 그대로 남겨요."
   },
   "hubLimit": {
     "open": 7,
@@ -548,6 +549,7 @@
         }
       ],
       "title": "세겔 분동과 저울",
+      "hubClip": "object-balance",
       "meta": "기원전 8세기 무렵 · 유다",
       "img": "m/media/shekel-05.jpg",
       "alt": "이스라엘 박물관의 유다 분동들",
@@ -726,6 +728,7 @@
         }
       ],
       "title": "빗물 저수조",
+      "hubClip": "object-cistern",
       "meta": "예루살렘의 물 저장법 · 사진은 브엘세바와 마사다",
       "img": "m/media/cistern-06.jpg",
       "alt": "브엘세바에서 물을 길으러 온 사람들",
@@ -1000,6 +1003,7 @@
         }
       ],
       "title": "파피루스와 양피지",
+      "hubClip": "object-papyrus",
       "meta": "이집트와 페르가몬",
       "img": "m/media/papyrus-07.jpg",
       "alt": "파피루스 사본 P46의 고린도후서 한 면",
