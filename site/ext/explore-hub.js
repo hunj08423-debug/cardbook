@@ -3789,12 +3789,12 @@
         // 느린 연결에서도 스타일이 오기 전 카드가 전부 세로로 펼쳐지지 않게 해요.
         let styled = false, loaded = false;
         const ready = () => { if (styled && loaded) resolve(window.ExhibitHalls); };
-        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=20261231.4';
+        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=20261231.5';
         css.onload = () => { styled = true; ready(); };
         css.onerror = () => reject(new Error('exhibit-halls styles failed'));
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=20261231.4';
+        s.src = 'ext/exhibit-halls.js?v=20261231.5';
         s.onload = () => {
           if (!window.ExhibitHalls) return reject(new Error('no ExhibitHalls'));
           loaded = true;

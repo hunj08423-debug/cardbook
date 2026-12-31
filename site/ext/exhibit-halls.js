@@ -489,9 +489,16 @@
       const title = host.querySelector('.xh-title, .xh-scene-t')?.textContent || '';
       b.setAttribute('aria-label', title + ' 자세히 보기');
       b.setAttribute('aria-haspopup', 'dialog');
-      b.innerHTML = ICON_ZOOM + '<span class="xh-zoom-label">자세히 보기</span>';
+      b.innerHTML = ICON_ZOOM;
       b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); viewer.open(m, b); });
       host.insertBefore(b, li ? null : m.nextSibling);
+      // 작은 화면에서는 제목 링크가 설명까지 덮어 사진과 같은 상세 화면을 열어요.
+      const link = !li && host.querySelector('.xh-title a');
+      if (link) link.addEventListener('click', e => {
+        if (!compactView() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        viewer.open(m, link);
+      });
     });
   }
 
@@ -718,7 +725,7 @@
       const card = list[idx]?.closest('.xh-deck .xh-card');
       if (compactView() && card && card.isConnected) {
         card.dispatchEvent(new Event('xh-select', { bubbles: true }));
-        opener = card.querySelector('.xh-zoom');
+        opener = card.querySelector('.xh-title a') || card.querySelector('.xh-zoom');
       }
       if (opener && opener.isConnected) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
       opener = null;
@@ -744,7 +751,7 @@
   function wireSwipe(el, move) {
     let start;
     el.addEventListener('touchstart', e => {
-      start = compactView() && e.touches.length === 1 && !e.target.closest('button, a:not(.xh-media), video[controls], .xh-index')
+      start = compactView() && e.touches.length === 1 && !e.target.closest('button, a:not(.xh-media, .xh-title a), video[controls], .xh-index')
         ? e.touches[0] : null;
     }, { passive: true });
     el.addEventListener('touchcancel', () => { start = null; });
@@ -773,9 +780,7 @@
     nav.className = 'xh-steps';
     nav.innerHTML = `
       <button type="button" aria-label="${name} 이전 전시">${ICON_PREV}</button>
-      <span class="xh-position" aria-hidden="true"></span>
       <button type="button" aria-label="${name} 다음 전시">${ICON_NEXT}</button>`;
-    const position = nav.querySelector('.xh-position');
     const current = document.createElement('span');
     current.className = 'xh-current';
     current.setAttribute('aria-live', 'polite');
@@ -790,15 +795,15 @@
       const focus = nav.contains(document.activeElement) && document.activeElement;
       cards.forEach(card => card.classList.toggle('is-current', card === active));
       const count = (at + 1) + ' / ' + cards.length;
-      // 사진 아래 한 줄에 확대와 넘김을 놓고, 키보드로 넘길 때 같은 단추에 머물러요.
-      if (nav.parentNode !== active) active.insertBefore(nav, active.querySelector('.xh-body'));
+      // 제목 옆에서 넘겨요. 키보드로 넘길 때는 같은 단추에 머물러요.
+      const title = active.querySelector('.xh-title');
+      if (title.nextElementSibling !== nav) title.after(nav);
       if (focus) focus.focus({ preventScroll: true });
-      position.textContent = count;
-      current.textContent = count + ' · ' + active.querySelector('.xh-title').textContent;
+      current.textContent = count + ' · ' + title.textContent;
       if (step && !reduceMotion() && active.animate) {
-        active.querySelectorAll(':scope > .xh-media, :scope > .xh-body').forEach(el => {
-          el.animate([{ transform: 'translateX(' + (step * 22) + 'px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 210, easing: 'ease-out' });
-        });
+        active.querySelector(':scope > .xh-media')?.animate([
+          { transform: 'translateX(' + (step * 12) + 'px)', opacity: .5 }, { transform: 'none', opacity: 1 }
+        ], { duration: 190, easing: 'ease-out' });
       }
     }
     function refresh() {

@@ -440,7 +440,7 @@ a.xh-media:not([data-zoom]):hover img { transform: scale(1.03); }
 .xh-more small { font: 500 12px/1 var(--sans); }
 
 /* 모바일의 전체 목록. 전시를 고르면 그 관의 같은 자리에서 한 장씩 이어 봐요. */
-.xh-list-open, .xh-steps, .xh-zoom-label, .xh-current, .xh-zoom.is-mobile-only, .xh-lb-story, .xh-lb-note, [data-lb-extra] { display: none; }
+.xh-list-open, .xh-steps, .xh-current, .xh-zoom.is-mobile-only, .xh-lb-story, .xh-lb-note, [data-lb-extra] { display: none; }
 html:has(.xh-index[open]) { overflow: hidden; }
 .xh-index[open] {
   display: flex; flex-direction: column; position: fixed; margin: auto; inset: 0;
@@ -469,63 +469,52 @@ html:has(.xh-index[open]) { overflow: hidden; }
 .xh-index .xh-browse { flex: none; border-top: 1px solid var(--rule); justify-content: center; color: var(--xh-c); font-weight: 600; }
 .xh-index :is(button, a):focus-visible { outline-offset: -3px; }
 @media (max-width: 760px) {
+  .xh .xh-hall.xh-deck { border-top: 1px solid var(--rule); padding-top: 19px; margin-top: 26px; }
   .xh-deck .xh-hall-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    margin: -7px 0 13px; gap: 0 4px;
+    margin: -7px 0 15px; gap: 0 4px;
   }
-  .xh-deck .xh-hall-badge { margin-left: 2px; padding: 2px 6px; }
-  .xh .xh-deck .xh-hall-tag { margin: 0; flex-basis: 100%; color: var(--ink2); font-weight: 500; }
+  .xh-deck .xh-hall-badge { margin-left: 3px; padding: 0; background: none; color: var(--ink3); font-weight: 500; }
+  .xh .xh-deck .xh-hall-tag { margin: 0; flex-basis: 100%; color: var(--ink2); font: 400 15px/1.5 var(--sans); }
   .xh-deck .xh-list-open {
-    display: inline-flex; align-items: center; min-height: 44px; gap: 5px;
-    color: var(--xh-c); font: 600 15px/1.3 var(--sans); text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 44px; gap: 6px;
+    color: var(--ink2); font: 500 14px/1.3 var(--sans); text-decoration: none;
   }
+  .xh-deck .xh-list-open svg { width: 16px; height: 16px; }
   .xh-deck .xh-hall-intro, .xh-deck .xh-hint, .xh-deck .xh-group, .xh-deck .xh-more,
   .xh-deck .xh-card:not(.is-current), .xh-deck .has-preview .xh-body .xh-story,
   .xh-deck .has-preview .xh-links, [data-lb-extra] .xh-sim { display: none; }
   .xh-deck .xh-grid:not([hidden]) { display: block; touch-action: pan-y pinch-zoom; }
-  .xh-deck .xh-card.is-current {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; border-radius: 15px;
-    --xh-strip: color-mix(in srgb, var(--xh-c) 6%, var(--leaf));
-  }
-  .xh-deck .xh-media { width: 100%; grid-column: 1 / -1; }
+  .xh-deck .xh-card.is-current { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .xh-deck .xh-media { width: 100%; border-radius: 14px; }
   .xh-deck .xh-media .xh-ai { background: #090b16ac; color: #fff; font-size: 11px; }
   .xh-deck .xh-media .xh-face { width: clamp(40px,12vw,52px); height: clamp(40px,12vw,52px); }
-  /* 사진과 설명 사이에 조작을 모아 사진 위에 단추가 겹치지 않아요. */
-  .xh-deck .xh-card > .xh-zoom, .xh-deck .xh-steps:not([hidden]) {
-    grid-row: 2; display: flex; align-items: center; min-height: 46px;
-    background: var(--xh-strip); border-bottom: 1px solid var(--rule);
-  }
-  .xh-deck .xh-card > .xh-zoom {
-    position: static; grid-column: 1; z-index: auto; gap: 8px; padding: 0 0 0 15px;
-    height: auto; width: 100%; border-radius: 0; box-shadow: none; opacity: 1;
-    color: var(--ink2); font: 600 14px/1.4 var(--sans); white-space: nowrap;
-  }
-  .xh-deck .xh-zoom-label { display: inline; }
-  .xh-deck .xh-steps { grid-column: 2; padding: 0 4px; }
-  .xh-deck .xh-position {
-    width: 54px; text-align: center; white-space: nowrap; color: var(--ink);
-    font: 600 14px/1.45 var(--sans); font-variant-numeric: tabular-nums;
+  /* 사진과 설명은 한 전시로 열고, 넘김만 제목 오른쪽에 둬요. */
+  .xh-deck .xh-card:has(.xh-title a) > .xh-zoom { display: none; }
+  .xh-deck .xh-steps:not([hidden]) {
+    display: flex; position: absolute; z-index: 2; top: 4px; right: -8px;
   }
   .xh-steps button {
     display: grid; place-items: center; width: 44px; min-height: 44px;
-    padding: 0; margin: 0; background: none; color: var(--xh-c); border: 0; cursor: pointer;
+    padding: 0; margin: 0; background: none; color: var(--ink2); border: 0; border-radius: 50%; cursor: pointer;
   }
-  .xh-deck .xh-card > .xh-zoom:active, .xh-steps button:active {
-    background: color-mix(in srgb, var(--xh-c) 15%, var(--leaf)); color: var(--xh-c);
-  }
-  .xh-deck .xh-steps button:focus-visible, .xh-deck .xh-zoom:focus-visible { outline-offset: -3px; }
+  .xh-steps svg path { stroke-width: 1.8; }
+  .xh-steps button:active { background: var(--rule); color: var(--xh-c); }
+  .xh-deck .xh-steps button:focus-visible { outline-offset: -3px; }
   .xh-current { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .xh-deck .xh-card .xh-body {
-    grid-column: 1 / -1; padding: 12px 15px 14px; gap: 4px; word-break: keep-all; overflow-wrap: anywhere;
+    position: relative; padding: 12px 0 0; gap: 4px; word-break: keep-all; overflow-wrap: anywhere;
   }
-  /* 한 장에는 짧은 소개만 남기고, 그림·실험 등 각 링크는 자세히 보기에서 열어요. */
-  .xh-deck .has-preview .xh-body { flex-flow: row wrap; align-items: baseline; column-gap: 10px; }
+  .xh-deck .has-preview .xh-body { flex-flow: row wrap; align-items: baseline; column-gap: 8px; }
   .xh-deck .has-preview .xh-title, .xh-deck .has-preview .xh-what { flex-basis: 100%; }
-  .xh-deck .has-preview .xh-ref { margin-left: auto; font-size: 13px; }
+  .xh-deck .has-preview .xh-title a::after { content: ""; position: absolute; inset: 0; }
+  .xh-deck .has-preview .xh-title a:hover { text-decoration: none; }
+  .xh-deck .has-preview .xh-title a:active { color: var(--xh-c); }
+  .xh-deck .has-preview .xh-ref, .xh-deck .xh-meta { font: 500 13px/1.5 var(--sans); color: var(--ink3); }
+  .xh-deck .has-preview .xh-meta ~ .xh-ref::before { content: "·"; margin-right: 8px; }
   .xh-deck .has-preview .xh-what, .xh-deck .has-preview .xh-fast { order: 1; }
-  .xh-deck .xh-card .xh-title { font-size: 20px; }
-  .xh-deck .xh-meta { font-size: 13px; }
-  .xh-deck .xh-card .xh-what { margin: 4px 0 0; color: var(--ink2); font: 15px/1.55 var(--sans); text-wrap: balance; }
+  .xh-deck .xh-card .xh-title { padding-right: 86px; font-size: 20px; }
+  .xh-deck .xh-card .xh-what { margin: 4px 0 0; color: var(--ink2); font: 15px/1.6 var(--sans); text-wrap: balance; }
 
   /* 세로 화면 상단에 넘김·닫기를 두어 긴 글과 링크를 가리지 않아요. */
   dialog.xh-lb { --control-top: calc(8px + env(safe-area-inset-top, 0px)); background: #10152a; }
