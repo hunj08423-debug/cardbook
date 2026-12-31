@@ -98,7 +98,7 @@
     } catch (e) { return !/(?:^|[?&])find=old(?:&|$)/.test(location.search); }
   })();
   if (FIND_NEW) document.documentElement.classList.add('find-new');
-  // 특집 전시 (2026-11-29): 새 둘러보기(사람관·고고과학관·쉼관, ext/exhibit-halls.js)가 기본이에요.
+  // 특집 전시: 새 둘러보기(성경 이야기관·사람관·고고과학관·쉼관, ext/exhibit-halls.js)가 기본이에요.
   // 예전 화면은 주소에 ?hall=old 를 붙이면 볼 수 있고, ?hall=new 로 다시 새 화면이 돼요.
   const HALL_NEW = (() => {
     try {
@@ -3782,16 +3782,15 @@
     if (hallsLoading) return hallsLoading;
     // 카드 목록(data/exhibits.json)을 먼저 읽고, 그다음 카드를 그리는 파일을 불러와요 (2026-11-30)
     // 2026-12-19 지훈 님 요청 · 쉼관 연결과 사진 출처를 같은 판으로 읽기.
-    // 2026-12-28 지훈님 요청 · 성경 이야기관 자리와 쉼관의 옛 '별과 모닥불 사이' 내리기를 바로 받도록 두 파일 모두 v=20261228.1
     hallsLoading = fetch('data/exhibits.json?v=20261228.1', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error('exhibits ' + r.status); return r.json(); })
       .then(data => new Promise((resolve, reject) => {
         window.EXHIBIT_DATA = data;
         const css = document.createElement('link');
-        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=10';  // 2026-12-28 지훈님 요청 · 성경 이야기관 위 간격 (v=9 → 10)
+        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=20261231.1';
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=20261228.1';
+        s.src = 'ext/exhibit-halls.js?v=20261231.1';
         s.onload = () => (window.ExhibitHalls ? resolve(window.ExhibitHalls) : reject(new Error('no ExhibitHalls')));
         s.onerror = () => reject(new Error('load failed'));
         document.head.appendChild(s);

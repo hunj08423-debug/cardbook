@@ -1,7 +1,7 @@
 /* -*- coding: utf-8 -*-
- * 특집 전시 시안 — 사람관 · 고고과학관 · 쉼관 (exhibit-halls.js, 2026-11-29)
+ * 특집 전시 시안 — 성경 이야기관 · 사람관 · 고고과학관 · 쉼관
  *
- * 둘러보기(#hub) 전시 화면에서 주소에 ?hall=new 를 붙였을 때만 나와요.
+ * 둘러보기(#hub)의 기본 전시 화면이에요.
  * ?hall=old 로 돌아가면 예전 화면(여섯 전시관 + 아홉 전시)이 그대로 나와요.
  *
  * 영상은 data/veo-clips.json 에 이름이 올라간 것만 나와요. 없으면 그림을 보여 줘요.
@@ -12,9 +12,8 @@
  * 영상은 처음엔 멈춰 있어요. 마우스를 올리거나 키보드로 고른 장면 하나만 움직이고, 떠나면 첫 장면으로 돌아가요.
  * 휴대폰·태블릿처럼 마우스가 없거나 '움직임 줄이기'를 켠 화면에는 ▶ 단추가 나와요.
  * 장면이나 그림을 누르면 '크게 보기' 화면이 열려요. 영상·그림을 자르지 않고 통째로, 원래 크기보다 크게 늘리지 않고 보여 줘요.
- * 맨 위 배너(BANNER)는 전시관 세 곳을 8초마다 넘겨 보여 줘요. 마우스를 올리면 멈추고 그 장면이 움직여요.
- * 배너 그림(img/halls/banner-*.webp, 큰 화면은 -2560)은 배너 영상(media/veo/banner-*-1080.mp4)의 첫 장면이에요.
- * 셋 다 Flow 4K 업스케일 원본에서 뽑았어요 (2026-11-29).
+ * 맨 위 배너(BANNER)는 8초마다 넘어가요. 마우스를 올리면 멈추고 그 장면이 움직여요.
+ * 성경 이야기관은 목자들의 모닥불(veo-04), 나머지는 각 관의 배너 영상과 첫 장면을 써요.
  *
  * 고화질 판 (2026-12-01): 4K 원본에서 만든 720p · 1440p · 2160p 판을 media.christculture.net(Cloudflare R2 창고)에 두었어요.
  *   영상이 보일 자리의 실제 화소 수(가로 길이 × 화면 배율, 배율은 2까지만 셈)에 맞는 판을 골라요.
@@ -55,29 +54,36 @@
   }
   const hallCount = hall => DATA.filter(it => it.hall === hall).length;
 
-  // ── 맨 위 배너: 전시관 세 곳 ──
+  // ── 맨 위 배너: 아래 전시관 순서와 같아요 ──
   const KO_NUM = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'];
   const places = n => (KO_NUM[n] ? KO_NUM[n] + ' 곳' : n + '곳');
   const BANNER = [
     {
+      hall: 'story', name: '성경 이야기관', img: 'media/veo/veo-04b.webp', clip: 'media/veo/veo-04b.mp4', hd: 'veo-04', clipWidth: 960,
+      alt: '별이 가득한 밤하늘 아래, 들판에 모닥불이 타고 있어요.',
+      cap: '밤새 양을 지키던 목자들은 무슨 소식을 들었을까요?',
+      chip: '별과 모닥불 사이',
+      title: '물건으로 만나는 성경 이야기'
+    },
+    {
       hall: 'people', name: '사람관', img: 'banner-people.webp', big: 'banner-people-2560.webp', clip: 'media/veo/banner-people-1080.mp4', hd: 'banner-people',
       alt: '촛불 하나를 켜 둔 옛 서재의 책상. 봉인한 편지와 깃펜, 톱니바퀴가 든 상자가 놓여 있어요.',
       cap: '밤늦도록 촛불이 꺼지지 않던 서재. 그들은 무엇을 고민했을까요?',
-      chip: `사람관 · 서재 ${places(PEOPLE_OPEN.length)}이 열려 있어요`,
+      chip: `서재 ${places(PEOPLE_OPEN.length)}이 열려 있어요`,
       title: '질문을 멈추지 않은 그리스도인들'
     },
     {
       hall: 'arch', name: '고고과학관', img: 'banner-arch.webp', big: 'banner-arch-2560.webp', clip: 'media/veo/banner-arch-1080.mp4', hd: 'banner-arch',
       alt: '돌 분향단의 숯불 위에서 유향이 녹으며 하얀 연기가 피어올라요.',
       cap: '숯불 위에서 녹는 유향. 동방 박사들이 가져온 바로 그 향이에요.',
-      chip: '고고과학관 · 꾸미는 중',
+      chip: '꾸미는 중',
       title: '성경 속 물건이 움직이던 모습'
     },
     {
       hall: 'rest', name: '쉼관', img: 'banner-rest.webp', big: 'banner-rest-2560.webp', clip: 'media/veo/banner-rest-1080.mp4', hd: 'banner-rest', pos: '50% 72%',
       alt: '안개 낀 새벽 호숫가. 조약돌 위 숯불 곁에 생선 두 마리와 둥근 빵이 놓여 있어요.',
       cap: '새벽 호숫가의 숯불과 생선. 설명 없이 바라만 봐도 좋아요.',
-      chip: '쉼관 · 그림, 밤하늘, 다섯 장면',
+      chip: '그림과 밤하늘',
       title: '잠시 쉬어 가는 그림과 풍경'
     }
   ];
@@ -179,7 +185,7 @@
   function bannerHTML() {
     const n = BANNER.length;
     const slides = BANNER.map((b, i) => `
-        <div class="xh-bn-slide xh-${b.hall}${i ? '' : ' is-on'}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${n} · ${esc(b.name)}"${b.pos ? ` style="--bn-pos:${esc(b.pos)}"` : ''}>
+        <div class="xh-bn-slide xh-${b.hall}${i ? '' : ' is-on'}" ${i ? 'inert' : ''} role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${n} · ${esc(b.name)}"${b.pos ? ` style="--bn-pos:${esc(b.pos)}"` : ''}>
           <div class="xh-bn-media" data-bn-clip="${esc(b.clip)}" data-bn-hd="${esc(b.hd || '')}">
             <img src="${esc(imgSrc(b.img))}"${b.big ? ` srcset="${esc(imgSrc(b.img))} 1280w, ${esc(imgSrc(b.big))} 2560w" sizes="(min-width: 1360px) 1300px, 100vw"` : ''} alt="${esc(b.alt)}" width="1280" height="720" decoding="async"${i ? '' : ' fetchpriority="high"'}>
             <span class="xh-ai">AI 상상도</span>
@@ -187,13 +193,15 @@
           </div>
           <div class="xh-bn-info">
             <div class="xh-bn-txt">
-              <span class="xh-bn-chip">${esc(b.chip)}</span>
+              <span class="xh-bn-chip"><span class="xh-bn-name">${esc(b.name)} · </span>${esc(b.chip)}</span>
               <p class="xh-bn-title">${esc(b.title)}</p>
             </div>
             <button type="button" class="xh-bn-go" data-xh-jump="xh-${b.hall}">${esc(b.name)} 둘러보기 <span aria-hidden="true">→</span></button>
           </div>
         </div>`).join('');
-    const bars = BANNER.map((b, i) => `<button type="button" class="xh-bn-bar${i ? '' : ' is-on'}" data-bn-go="${i}" aria-label="${esc(b.name)} 보기" aria-current="${i ? 'false' : 'true'}"><span class="xh-bn-track"><i></i></span></button>`).join('');
+    const bars = BANNER.map((b, i) => `<button type="button" class="xh-bn-bar xh-${b.hall}${i ? '' : ' is-on'}" data-bn-go="${i}" aria-label="${esc(b.name)} 보기" aria-current="${i ? 'false' : 'true'}">
+      <span class="xh-bn-label">${esc(b.name)}</span><span class="xh-bn-track"><i></i></span>
+    </button>`).join('');
     return `<section class="xh-bn" data-xh-banner aria-roledescription="넘겨 보는 배너" aria-label="특집 전시관 ${places(n)}">
         <div class="xh-bn-ctrl">
           <button type="button" class="xh-bn-pause" data-bn-pause hidden></button>
@@ -209,6 +217,7 @@
   function renderHTML() {
     const people = hallHTML('people', '사람관', '믿으면서도 묻고 따진 사람들',
       '과학자이자 철학자였던 그리스도인들의 서재예요. 무엇을 알아냈는지와 함께, 무엇 때문에 밤새 고민했는지도 만나 봐요.',
+      '<p class="xh-hint" data-xh-hint hidden></p>' +
       groupHTML('열린 서재') +
       `<div class="xh-grid">${hubPick(PEOPLE_OPEN, 'open').map(it => cardHTML(it)).join('')}</div>` +
       // '미리 해 보기' 실험이 남아 있을 때만 안내 글을 붙여요 (2026-12-06, 케플러·카시니·보일 서재를 열면서)
@@ -236,10 +245,8 @@
       <header class="xh-head">
         <p class="xh-kicker">특집 전시 <span class="xh-draft">시안</span></p>
         <h2 class="xh-h">성경 · 사람 · 옛 기술 · 쉼</h2>
-        <p class="xh-all"><a href="exhibits.html">전시 전체 보기 <small>${DATA.length}개 · 성경 순서</small> <span aria-hidden="true">→</span></a></p>
       </header>
       ${bannerHTML()}
-      <p class="xh-hint" data-xh-hint hidden></p>
       <div data-byeol="방"></div>
       ${people}
       ${arch}
@@ -703,7 +710,16 @@
 
   function jumpTo(root, id) {
     const t = id && root.querySelector('#' + id);
-    if (t) t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    if (!t) {
+      if (id === 'xh-story') location.href = 'stories/';
+      return;
+    }
+    const heading = t.querySelector('h3');
+    if (heading && root.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
   }
 
   // 배너: 8초마다 다음 전시관으로 넘어가요(진행 막대가 다 차면).
@@ -725,7 +741,7 @@
       let v = m.querySelector('video');
       if (!v && !player.tap && m.getAttribute('data-bn-clip')) {
         const base = m.getAttribute('data-bn-clip');
-        const hd = hdPick(m.getAttribute('data-bn-hd'), cssW(m, 1300) * DPR(), 1920);
+        const hd = hdPick(m.getAttribute('data-bn-hd'), cssW(m, 1300) * DPR(), BANNER[i].clipWidth || 1920);
         v = newVideo(hd ? hd.src : base, '', 'xh-bn-video', hd ? base : '');
         v.addEventListener('error', () => v.remove());
         m.insertBefore(v, m.querySelector('.xh-ai'));
@@ -749,9 +765,13 @@
       if (i !== cur) {
         const old = slides[cur].querySelector('video');
         if (old) player.stop(old, true);
+        const moveFocus = slides[cur].contains(document.activeElement);
+        slides[cur].inert = true;
         slides[cur].classList.remove('is-on');
         cur = i;
+        slides[cur].inert = false;
         slides[cur].classList.add('is-on');
+        if (moveFocus) slides[cur].querySelector('.xh-bn-go').focus({ preventScroll: true });
         bars.forEach((b, k) => {
           b.classList.toggle('is-done', k < cur);
           b.classList.toggle('is-on', k === cur);
@@ -801,18 +821,32 @@
       new IntersectionObserver(es => { away = es[0].intersectionRatio < 0.3; paint(); }, { threshold: [0, 0.3, 0.6] }).observe(bn);
     }
     // 손가락으로 옆으로 밀어 넘기기
-    let sx = null, sy = 0;
-    stack.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    let sx = null, sy = 0, tapped = null;
+    stack.addEventListener('pointerdown', e => {
+      swiped = false;
+      tapped = null;
+      if (e.pointerType !== 'mouse' && e.isPrimary) { sx = e.clientX; sy = e.clientY; }
+      else sx = null;
+    });
     stack.addEventListener('pointerup', e => {
       if (sx == null) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
       sx = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        swiped = true; setTimeout(() => { swiped = false; }, 350);
+        swiped = true;
         go(cur + (dx < 0 ? 1 : -1), true);
+      } else if (e.pointerType === 'touch' && Math.hypot(dx, dy) < 10 && e.target.closest('.xh-bn-media')) {
+        tapped = 'xh-' + BANNER[cur].hall;
       }
     });
-    stack.addEventListener('pointercancel', () => { sx = null; });
+    stack.addEventListener('pointercancel', () => { sx = tapped = null; });
+    // 밀어서 넘긴 직후에도 첫 탭을 받고, 같은 터치에서 합성되는 클릭은 막아요.
+    stack.addEventListener('touchend', e => {
+      if (!e.cancelable || e.touches.length) return;
+      if (swiped || tapped) e.preventDefault();
+      if (tapped) jumpTo(root, tapped);
+      tapped = null;
+    }, { passive: false });
     // 그림을 누르면 그 전시관으로 내려가요
     slides.forEach((s, k) => {
       const m = s.querySelector('.xh-bn-media');

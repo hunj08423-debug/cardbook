@@ -1,15 +1,31 @@
 /* -*- coding: utf-8 -*-
- * 특집 전시 시안 — 사람관 · 고고과학관 · 쉼관 (exhibit-halls.css, 2026-11-29)
- * ?hall=new 일 때만 불러와요.
+ * 특집 전시 시안 — 성경 이야기관 · 사람관 · 고고과학관 · 쉼관
  */
 
-.xh { --xh-people: #4b3f8f; --xh-arch: #a0522d; --xh-rest: #2f6f6a; padding-bottom: 8px; }
-:root[data-theme="dark"] .xh { --xh-people: #b2a6ee; --xh-arch: #e39b6c; --xh-rest: #84c9c0; }
+.xh {
+  --xh-story: #86471e; --xh-people: #4b3f8f; --xh-arch: #883f20; --xh-rest: #20605c;
+  --ink3: #685f53; --xh-contrast: #fff;
+  padding-bottom: 8px;
+}
+/* index.html의 자동 모드와 사용자가 고른 모드를 모두 따라가요. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .xh {
+    --xh-story: #f2ce86; --xh-people: #c1b6ff; --xh-arch: #ffb588; --xh-rest: #8bded3;
+    --ink: #f6efdf; --ink2: #d1d2de; --ink3: #b1b6cb; --xh-contrast: #16192d;
+  }
+}
+:root[data-theme="dark"] .xh {
+  --xh-story: #f2ce86; --xh-people: #c1b6ff; --xh-arch: #ffb588; --xh-rest: #8bded3;
+  --ink: #f6efdf; --ink2: #d1d2de; --ink3: #b1b6cb; --xh-contrast: #16192d;
+}
+.xh .xh-story:not(p) { --xh-c: var(--xh-story); }
+.xh .xh-people { --xh-c: var(--xh-people); }
+.xh .xh-arch { --xh-c: var(--xh-arch); }
+.xh .xh-rest { --xh-c: var(--xh-rest); }
 
 /* 머리말 */
 .xh-head { padding: 6px 2px 0; margin-bottom: 12px; }
-.xh-kicker { margin: 0 0 4px; font: 600 12px/1.3 var(--sans); letter-spacing: 0.04em; color: var(--gold-lo); }
-:root[data-theme="dark"] .xh-kicker { color: var(--gold); }
+.xh-kicker { margin: 0 0 4px; font: 600 13px/1.3 var(--sans); letter-spacing: 0.04em; color: var(--xh-story); }
 .xh-draft {
   display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
   border: 1px solid currentColor; font-size: 11px; letter-spacing: 0; vertical-align: 1px;
@@ -22,7 +38,7 @@
 .xh-old:hover { border-color: var(--ink3); }
 .xh button:focus-visible, .xh a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-/* 맨 위 배너: 전시관 세 곳 (넓은 화면 2:1, 태블릿 16:9, 휴대폰 4:3) */
+/* 맨 위 배너 (넓은 화면 2:1, 태블릿 16:9, 휴대폰 4:3) */
 .xh-bn { --bn-ar: 2 / 1; --bn-maxh: min(540px, 66vh); position: relative; margin: 0 0 4px; }
 @media (max-width: 899px) { .xh-bn { --bn-ar: 16 / 9; } }
 @media (max-width: 560px) { .xh-bn { --bn-ar: 4 / 3; } }
@@ -32,9 +48,6 @@
   transition: opacity 0.7s ease, visibility 0s linear 0.7s;
 }
 .xh-bn-slide.is-on { opacity: 1; visibility: visible; transition: opacity 0.7s ease, visibility 0s; }
-.xh-bn-slide.xh-people { --xh-c: var(--xh-people); }
-.xh-bn-slide.xh-arch { --xh-c: var(--xh-arch); }
-.xh-bn-slide.xh-rest { --xh-c: var(--xh-rest); }
 .xh-bn-media {
   position: relative; overflow: hidden; width: 100%; aspect-ratio: var(--bn-ar); max-height: var(--bn-maxh);
   border-radius: 18px; background: #1d1813; cursor: pointer; touch-action: pan-y;
@@ -49,7 +62,7 @@
 .xh-bn-media::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(to top, rgba(12, 9, 6, 0.74) 0%, rgba(12, 9, 6, 0.3) 30%, rgba(12, 9, 6, 0) 55%),
+    linear-gradient(to top, rgba(12, 9, 6, 0.86), rgba(12, 9, 6, 0.46) 24%, transparent 52%),
     linear-gradient(to bottom, rgba(12, 9, 6, 0.45) 0%, rgba(12, 9, 6, 0) 22%);
 }
 .xh-bn-cap {
@@ -57,13 +70,14 @@
   color: #fff; font: 600 clamp(16px, 2.1vw, 23px)/1.5 var(--serif); word-break: keep-all;
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
 }
-.xh-bn-media .xh-ai { top: 36px; right: 18px; left: auto; bottom: auto; }
+.xh-bn-media .xh-ai { top: 36px; right: 18px; left: auto; bottom: auto; background: rgba(12,10,8,.65); color: white; }
 
 .xh-bn-ctrl {
   position: absolute; z-index: 3; top: 0; left: 0; width: 100%;
   aspect-ratio: var(--bn-ar); max-height: var(--bn-maxh); pointer-events: none;
 }
 .xh-bn-ctrl > * { pointer-events: auto; }
+.xh-bn-label { display: none; }
 .xh-bn-bars { position: absolute; top: 9px; left: 58px; right: 18px; display: flex; gap: 6px; }
 .xh-bn-bar { flex: 1 1 0; min-width: 0; height: 22px; padding: 9px 0; border: 0; background: none; cursor: pointer; }
 .xh-bn-track { display: block; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, 0.38); }
@@ -100,21 +114,54 @@
   flex: none; border: 1.5px solid var(--xh-c); background: transparent; color: var(--xh-c);
   border-radius: 999px; padding: 9px 18px; font: 700 14px/1.2 var(--sans); cursor: pointer;
 }
-.xh-bn-go:hover { background: var(--xh-c); color: var(--leaf); }
-.xh-hint { margin: 10px 4px 0; font: 500 12.5px/1.5 var(--sans); color: var(--ink3); }
+.xh-bn-go:hover { background: var(--xh-c); color: var(--xh-contrast); }
+.xh-hint { margin: 10px 4px 0; font: 500 14px/1.5 var(--sans); color: var(--ink3); }
 .xh-hint[hidden] { display: none; }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
+  body:has([data-xh-root]) .tabs a:not([aria-current="page"]) { color: var(--ink2); }
+}
+@media (max-width: 700px) {
+  /* 휴대폰에서는 진행 막대에 이름을 붙여 관을 바로 고를 수 있어요. */
+  .xh-head { padding: 2px 0 0; margin: 0; }
+  .xh-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .xh-bn { --tabs-h: 3.6rem; padding-top: var(--tabs-h); }
+  .xh-bn-ctrl { top: var(--tabs-h); }
+  .xh-bn-bars, .xh-bn-pause[hidden] + .xh-bn-bars {
+    inset: calc(-1 * var(--tabs-h)) 0 auto; gap: 6px;
+  }
+  .xh-bn-bar {
+    flex: 1 1 auto; min-width: 44px; padding: 0 0 6px; height: calc(var(--tabs-h) - 12px); position: relative;
+    font: 600 clamp(13px, 3.88vw, 16px)/1.3 var(--sans); color: var(--ink2);
+  }
+  .xh-bn-label { display: block; }
+  .xh-bn-bar.is-on { color: var(--xh-c); font-weight: 700; }
+  .xh-bn-track { position: absolute; inset: auto 0 0; height: 2px; background: var(--rule); }
+  .xh-bn-bar.is-on .xh-bn-track { height: 4px; background: color-mix(in srgb, var(--xh-c) 38%, var(--rule)); }
+  .xh-bn-track i { background: var(--xh-c); }
+  .xh-bn-bar:not(.is-on) i { visibility: hidden; }
   .xh-bn-media { border-radius: 14px; }
-  .xh-bn-cap { left: 16px; bottom: 14px; max-width: calc(100% - 32px); font-size: 16px; }
-  .xh-bn-media .xh-ai { top: 34px; right: 12px; }
-  .xh-bn-nav { width: 38px; height: 38px; margin-top: -19px; }
+  .xh-bn-cap { left: 16px; bottom: 14px; max-width: calc(100% - 32px); font-size: 16px; text-wrap: balance; }
+  .xh-bn-media .xh-ai { top: 12px; right: 12px; font-size: 11px; }
+  .xh-bn-nav, .xh-bn-pause {
+    width: 44px; height: 44px; background: rgba(13,13,20,.54); color: #fff;
+    border: 1px solid rgba(255,255,255,.24); box-shadow: none;
+  }
+  .xh-bn-nav { margin-top: -22px; }
+  .xh-bn-nav:hover { background: rgba(13,13,20,.75); }
   .xh-bn-nav.is-prev { left: 8px; }
   .xh-bn-nav.is-next { right: 8px; }
-  .xh-bn-bars { left: 52px; right: 12px; }
-  .xh-bn-pause[hidden] + .xh-bn-bars { left: 12px; }
-  .xh-bn-pause { left: 8px; }
-  .xh-bn-go { padding: 8px 14px; font-size: 13.5px; }
+  .xh-bn-pause { top: 8px; left: 8px; }
+  .xh-bn-info { padding: 14px 0 0; gap: 14px; }
+  .xh-bn-txt { flex-basis: 100%; }
+  .xh-bn-chip { background: none; padding: 0; font-size: 14px; }
+  .xh-bn-name { display: none; }
+  .xh-bn-title { margin: 4px 0 0; font-size: clamp(20px, 5.7vw, 24px); text-wrap: balance; }
+  .xh-bn-go {
+    width: 100%; min-height: 46px; font-size: 16px; background: var(--xh-c); color: var(--xh-contrast);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .xh-hint { margin: 10px 0 0; }
 }
 
 /* 크게 보기 단추: 마우스를 올리거나 키보드로 고르면 보이고, 마우스가 없는 화면에서는 늘 보여요 */
@@ -204,12 +251,6 @@ dialog.xh-lb button:focus-visible, dialog.xh-lb a:focus-visible { outline: 2px s
   margin-top: 26px; padding-top: 16px; border-top: 3px solid var(--xh-c);
   scroll-margin-top: 76px;
 }
-/* 2026-12-28 지훈님 요청 · 성경 이야기관(stories/band.js 가 채우는 방)은 .xh-story 이름도 함께 써서, 카드 속 이야기 글의 .xh-story { margin: 0 } 이 위 간격을 지워요.
-   바로 위 안내 줄과 붙지 않게 다른 방과 같은 위 간격(26px)을 돌려줘요 */
-[data-byeol] > .xh-hall { margin-top: 26px; }
-.xh-hall.xh-people { --xh-c: var(--xh-people); }
-.xh-hall.xh-arch { --xh-c: var(--xh-arch); }
-.xh-hall.xh-rest { --xh-c: var(--xh-rest); }
 .xh-hall-head { margin-bottom: 6px; }
 .xh-hall-name { margin: 0; font: 700 clamp(21px, 4.6vw, 25px)/1.3 var(--serif); color: var(--xh-c); }
 .xh-hall-badge {
@@ -219,6 +260,47 @@ dialog.xh-lb button:focus-visible, dialog.xh-lb a:focus-visible { outline: 2px s
 }
 .xh-hall-tag { margin: 2px 0 4px; font: 600 15.5px/1.5 var(--sans); color: var(--ink); }
 .xh-hall-intro { margin: 0; max-width: 46em; font: 14.5px/1.7 var(--sans); color: var(--ink2); }
+
+/* 성경 이야기관 */
+.byl-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin: -6px 0; }
+.byl-find {
+  display: inline-flex; gap: 6px; align-items: center; padding: 0; min-height: 44px;
+  background: none; border: none; color: var(--ink2); font: 600 15px/1.4 var(--sans); cursor: pointer;
+}
+.byl-find[aria-expanded="true"] svg { transform: rotate(180deg); }
+.byl-find:hover, .byl-find[aria-expanded="true"] { color: var(--xh-story); }
+.byl-links {
+  display: flex; gap: 0 24px; justify-content: flex-end; flex-wrap: wrap;
+  margin: 10px 0; padding: 4px 0; border-block: 1px solid var(--rule);
+}
+.byl-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 5px; }
+.xh .byl-m {
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--c) 11%, transparent), transparent);
+}
+.xh .byl-l { border-color: color-mix(in srgb, var(--c) 58%, var(--rule)); }
+.xh .byl-l .on { background: linear-gradient(transparent, color-mix(in srgb, var(--c) 16%, transparent)); box-shadow: 0 3px var(--c); }
+@media (max-width: 700px) {
+  .xh .xh-hall { margin-top: 22px; padding-top: 15px; border-top-width: 2px; scroll-margin-top: calc(var(--barh) + 12px + env(safe-area-inset-top, 0px)); }
+  .xh .xh-hall-name { font-size: 23px; }
+  .xh .xh-hall-tag { margin-top: 3px; font-size: 16px; }
+  .xh .byl-m { height: clamp(140px, 21svh, 204px); margin-top: 6px; }
+  .xh .byl .byl-c { margin-top: 9px; min-height: 0; font-size: 14px; }
+  .xh .byl-l { gap: 3px; }
+  .xh .byl-l button { height: 62px; padding: 3px; border-radius: 8px 8px 0 0; }
+  .xh .byl-l img { max-height: 54px; }
+  .xh .byl-t { margin-top: 18px; min-height: auto; }
+  .xh .byl .byl-o { font-size: 14px; margin-bottom: 5px; }
+  .xh .byl .byl-h { font-size: clamp(20px, 5.7vw, 23px); line-height: 1.48; }
+  .xh .byl .byl-n { margin-top: 8px; font-size: 15px; }
+  .xh .byl .byl-g { margin-top: 14px; }
+  .xh .byl-g .go { width: 100%; justify-content: center; min-height: 46px; font-size: 16px; border-radius: 12px; }
+  .byl-find { font-size: 14px; }
+  .byl-links { flex-direction: column; font-size: 15px; }
+  .byl-links a { text-decoration: none; }
+  .xh .xh-zoom, .xh .xh-more a, .xh .xh-go { min-height: 44px; }
+  .xh .xh-zoom { width: 44px; }
+  .xh .xh-go { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+}
 
 .xh-group {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
@@ -288,7 +370,7 @@ a.xh-media:not([data-zoom]):hover img { transform: scale(1.03); }
 .xh-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .xh-meta { margin: 0; font: 500 12.5px/1.4 var(--sans); color: var(--ink3); }
 .xh-what { margin: 2px 0 0; font: 14.5px/1.65 var(--sans); color: var(--ink); }
-.xh-story { margin: 0; font: 14px/1.65 var(--sans); color: var(--ink2); }
+.xh-body .xh-story { margin: 0; font: 14px/1.65 var(--sans); color: var(--ink2); }
 .xh-card.is-compact .xh-what { font-size: 14px; }
 .xh-card.is-compact .xh-story { font-size: 13.5px; }
 .xh-ref { margin: 0; font: 600 12.5px/1.4 var(--sans); color: var(--xh-c, var(--gold-lo)); }
@@ -347,15 +429,12 @@ a.xh-media:not([data-zoom]):hover img { transform: scale(1.03); }
   .xh-bn-slide, .xh-bn-slide.is-on, .xh-bn-media > video { transition: none; }
 }
 
-/* 전체 보기 (2026-11-30): 머리말의 '전시 전체 보기'와 관마다 맨 끝의 단추 */
-.xh-all { margin: 10px 0 0; }
-.xh-all a, .xh-more a {
+/* 관마다 맨 끝의 전체 보기 */
+.xh-more a {
   display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px; text-decoration: none;
   font: 600 13.5px/1.3 var(--sans);
 }
-.xh-all a { border: 1px solid var(--rule); background: var(--leaf); color: var(--ink); }
-.xh-all a:hover { border-color: var(--ink3); }
 .xh-more { margin: 16px 0 0; display: flex; justify-content: flex-end; }
 .xh-more a { border: 1.5px solid var(--xh-c, var(--ink3)); color: var(--xh-c, var(--ink)); }
-.xh-more a:hover { background: var(--xh-c); color: var(--leaf); }
-.xh-all small, .xh-more small { font: 500 12px/1 var(--sans); opacity: 0.8; }
+.xh-more a:hover { background: var(--xh-c); color: var(--xh-contrast); }
+.xh-more small { font: 500 12px/1 var(--sans); }

@@ -15,38 +15,89 @@ const 꺼냄=x=>x&&{id:x[0],where:x[1],title:x[2],line:x[3],img:x[4]?집+x[4]:''
 const 장=(책,c)=>{const b=String(책).toUpperCase(),q=장표.split('|').map(z=>z.split(' ')).find(([k,r])=>k===b&&(([m,n])=>c>=+m&&c<=+(n||m))(r.split('-')));return q?꺼냄([...L,...곁].find(x=>x[0]===q[2])):null};
 window.byeol={today:()=>꺼냄(오늘()),find:장,all:()=>[...L,...곁].map(꺼냄),home:집,room:집+'room/'};
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* 방: 둘러보기(#hub)에 들어가는 ‘성경 이야기관’. 물건 하나를 크게 세우고 그 이야기의 한 줄을 곁에 적음. 아래 선반에서 다른 물건을 고르면 그 물건이 위로 올라오고, 선반에는 빈 자리가 남음
+/* 방: 둘러보기(#hub)에 들어가는 ‘성경 이야기관’. 물건 하나를 크게 세우고 그 이야기의 한 줄을 곁에 적음. 아래 선반에서 다른 물건을 고르면 그 물건이 위로 올라오고, 선반에는 고른 물건이 표시됨
    2026-12-28 21시 51분, 지훈님 “괜찮네요. 다만 재밌어 보이진 않아요 솔직히... 더 좋은 방안 있나요?” → 세 칸 카드 대신 물건
    2026-12-28 22시 21분, 지훈님 “솔직히 말해서 나빠보이진 않아요 본인이 봤을 땐 어때요?” → 작은 물건 열여섯 개는 눈이 갈 곳이 없고, 까만 바탕에 맞춘 그림은 밝은 종이에서 얼룩으로 보임 → 하나만 크게, 둘레가 깨끗한 물건만
    물건 그림은 바탕만 덜고 그대로 줄인 것. 그림자는 화면에서 만든 것 */
-const 색='#8a4b1f',옷=`.byl{--c:${색}}.byl *{box-sizing:border-box}.byl a{color:var(--c)}.byl p{margin:0}.byl :focus-visible{outline:3px solid var(--c);outline-offset:4px;border-radius:8px}
+const 옷=`.byl{--c:var(--xh-story,#8a4b1f)}.byl *{box-sizing:border-box}.byl a{color:var(--c)}.byl p{margin:0}.byl :focus-visible{outline:3px solid var(--c);outline-offset:4px;border-radius:8px}
 .byl-s{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:clamp(24px,5vw,64px);align-items:center;margin-top:18px}
 .byl-m{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;height:372px;-webkit-tap-highlight-color:transparent}.byl-m img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;filter:drop-shadow(0 15px 13px #3a220c4d);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
-.byl .byl-c{grid-column:1;margin-top:14px;text-align:center;font-size:14.5px;line-height:1.55;color:#665a4b;word-break:keep-all;text-wrap:balance}
-.byl .byl-o{margin-bottom:10px;font-weight:700;font-size:15px;color:var(--c)}.byl-o.없{visibility:hidden}.byl .byl-h{font-family:"Gowun Batang","Noto Serif KR",serif;font-weight:700;font-size:clamp(28px,2.9vw,37px);line-height:1.46;letter-spacing:-.01em;color:#2a221b;word-break:keep-all;text-wrap:balance}.byl-h span{display:block;text-wrap:balance}.byl .byl-n{margin-top:14px;font-size:16.5px;line-height:1.6;color:#5b4f42;word-break:keep-all}
-.byl-n b{font-weight:700}.byl-n i{font-style:normal}.byl .byl-g{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px}.byl-g .go{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:25px;background:var(--c);color:#fff!important;font-weight:700;font-size:17px;text-decoration:none}.byl-g .go:hover{background:#6f3b16}.byl-g button{min-height:50px;padding:0 2px;border:0;background:none;color:var(--c);font-family:inherit;font-weight:700;font-size:16.5px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;cursor:pointer}
-.byl-l{list-style:none;position:relative;margin:30px 0 0;padding:0 4px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-bottom:3px solid #cbbfa7}.byl-l::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:10px;background:linear-gradient(#4a2f122e,#4a2f1200);pointer-events:none}
+.byl .byl-c{grid-column:1;margin-top:14px;text-align:center;font-size:14.5px;line-height:1.55;color:var(--ink3,#665a4b);word-break:keep-all;text-wrap:balance}
+.byl .byl-o{margin-bottom:10px;font-weight:700;font-size:15px;color:var(--c)}.byl-o.없{visibility:hidden}.byl .byl-h{font-family:"Gowun Batang","Noto Serif KR",serif;font-weight:700;font-size:clamp(28px,2.9vw,37px);line-height:1.46;letter-spacing:-.01em;color:var(--ink,#2a221b);word-break:keep-all;text-wrap:balance}.byl-h span{display:block;text-wrap:balance}.byl .byl-n{margin-top:14px;font-size:16.5px;line-height:1.6;color:var(--ink2,#5b4f42);word-break:keep-all}
+.byl-n b{font-weight:700}.byl-n i{font-style:normal}.byl .byl-g{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px}.byl-g .go{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:25px;background:var(--c);color:var(--xh-contrast,#fff);font-weight:700;font-size:17px;text-decoration:none}.byl-g .go:hover{background:color-mix(in srgb,var(--c) 85%,var(--ink,#2a221b))}
+.byl-shelf{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;margin-top:30px}.byl-step{display:grid;place-items:center;padding:0;width:44px;height:44px;border:1px solid var(--rule,#cbbfa7);color:var(--c);background:var(--leaf,#fff);border-radius:50%;cursor:pointer}.byl-step:hover{border-color:currentColor}.byl-step:disabled{visibility:hidden}
+.byl-l{list-style:none;position:relative;margin:0;padding:0 4px;display:grid;grid-template-columns:repeat(var(--slots,8),minmax(0,1fr));border-bottom:3px solid #cbbfa7}.byl-l::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:10px;background:linear-gradient(#4a2f122e,#4a2f1200);pointer-events:none}
 .byl-l button{display:flex;align-items:flex-end;justify-content:center;width:100%;height:112px;padding:0 9px 2px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.byl-l img{display:block;max-width:100%;max-height:100px;width:auto;height:auto;filter:drop-shadow(0 4px 3px #3a220c47);transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .4s;transform-origin:50% 100%}
-.byl-l button:hover img{transform:translateY(-6px)}.byl-l .on{cursor:default}.byl-l .on img,.byl-l .on:hover img{filter:brightness(0);opacity:.1;transform:none}
-.byl-f{margin-top:26px!important;display:flex;flex-wrap:wrap;gap:2px 26px;font-weight:700;font-size:16px}.byl-f a{padding:9px 0}
+.byl-l button:hover img{transform:translateY(-6px)}.byl-l .on{cursor:default}.byl-l .on img,.byl-l .on:hover img{filter:none;opacity:.66;transform:none}
 @keyframes byl{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:no-preference){.byl-t.새>*,.byl-c.새{animation:byl .42s cubic-bezier(.2,.8,.3,1) backwards}.byl-m:hover img{transform:translateY(-4px)}}
 /* 휴대폰: 큰 물건 바로 아래에 선반, 그 아래에 한 줄. 선반의 물건을 누르면 바로 위와 아래에서 바뀌는 것이 보이게 */
-@media(max-width:700px){.byl{display:flex;flex-direction:column}.byl-s{display:contents}.byl-m{order:1;height:226px;margin-top:12px}.byl .byl-c{order:2;margin-top:10px;font-size:14px;line-height:1.5;min-height:42px}.byl-l{order:3;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px;padding:0}.byl-l button{height:76px;padding:0 5px 2px}.byl-l img{max-height:66px}.byl-t{order:4;margin-top:26px;min-height:262px}.byl-o.없{display:none}.byl .byl-f{order:5;margin-top:14px!important}.byl .byl-o{margin-bottom:6px;font-size:14.5px}.byl .byl-h{font-size:24px;line-height:1.45}.byl .byl-n{margin-top:10px;font-size:15.5px}.byl-n b{display:block}.byl-n i{display:none}.byl .byl-g{margin-top:16px;gap:4px 20px}}`;
+@media(max-width:700px){.byl{display:flex;flex-direction:column}.byl-s{display:contents}.byl-m{order:1;height:226px;margin-top:12px}.byl .byl-c{order:2;margin-top:10px;font-size:14px;line-height:1.5;min-height:42px}.byl-shelf{order:3;gap:2px;margin-top:12px}.byl-step{border:none;background:none}.byl-l{padding:0}.byl-l button{height:76px;padding:0 5px 2px}.byl-l img{max-height:66px}.byl-t{order:4;margin-top:26px;min-height:262px}.byl-o.없{display:none}.byl .byl-o{margin-bottom:6px;font-size:14.5px}.byl .byl-h{font-size:24px;line-height:1.45}.byl .byl-n{margin-top:10px;font-size:15.5px}.byl-n b{display:block}.byl-n i{display:none}.byl .byl-g{margin-top:16px;gap:4px 20px}}`;
 let 옷입힘=0;const 옷입히기=()=>{if(옷입힘)return;옷입힘=1;const s=document.createElement('style');s.textContent=옷;document.head.append(s)};
 /* 물건: [방, 이름표, 한 줄(0이면 첫 화면의 한 줄), 그림 설명(0이면 첫 화면의 설명)]. 오늘의 이야기가 맨 앞이고, 나머지는 날마다 한 칸씩 돌아감 */
 const 물건=[["psalms","아폴로 11호가 돌아오는 길에 찍은 달, 1969년",0,0],["samson","상아 놀이말, 1140–1150년 독일. 메트로폴리탄 미술관",0,0],["jonah","대리석 조각, 280–290년 소아시아. 클리블랜드 미술관",0,0],["absalom","그림책에서 빠져나온 양피지 한 장, 1250년쯤 북프랑스. 게티 미술관",0,0],["nativity","아기 예수의 침대, 15세기 남네덜란드. 메트로폴리탄 미술관","침대 한쪽 끝에는 박사들이, 다른 끝에는 목자들이 있어요. 성경에서도 둘은 만나지 않아요.","네 기둥 사이에 작은 종들이 달린 아기 예수의 침대. 붉은 수를 놓은 이불과 베개가 놓여 있어요"],["hezekiah","산헤립의 점토 기둥, 기원전 704–681년. 시카고 대학교 고대 문화 연구소 박물관","앗수르 왕은 히스기야를 ‘새장 속의 새처럼’ 가두었다고 적었어요. 성을 빼앗았다는 말은 없어요.","작은 쐐기 글씨가 가득 적힌 여섯 모 점토 기둥"],["david","비잔틴 은접시, 629–630년. 메트로폴리탄 미술관",0,0],["moses","윌리엄 드 브레일스의 그림책, 1250년쯤 영국. 월터스 미술관",0,0],["joseph","이집트에서 나온 둥근 천, 7세기. 메트로폴리탄 미술관",0,0],["galilee","렘브란트의 그림이 걸려 있던 액자. 1990년에 도둑맞았어요. 보스턴 이저벨라 스튜어트 가드너 미술관",0,0],["saul","이집트의 무덤에서 나온 빵, 기원전 15세기. 메트로폴리탄 미술관",0,"갈색으로 구운 빵 한 덩이. 아래쪽이 떨어져 나가 속이 보여요"],["noah","색유리창 〈대홍수〉, 1531년 프랑스. 메트로폴리탄 미술관",0,0],["easter","상아 판, 1115–1120년쯤 스페인. 메트로폴리탄 미술관",0,"상아 판 한 장. 위에는 길을 가는 세 사람이, 아래에는 두 손을 뻗은 마리아와 예수님이 새겨져 있어요"],["church","로마 별장의 벽에 그린 문, 기원전 50–40년쯤. 문 안의 두 사람은 1475년 아르메니아 책의 그림이에요",0,"활짝 열린 로마 시대의 그림 문. 문 안의 옛 그림에 두 사람이 서 있고, 오른쪽 사람은 개의 머리를 한 것처럼 보여요"],["vision","요한계시록 그림책, 1255–1260년쯤 영국. 게티 미술관",0,0]],하루순서=()=>{const o=오늘(),n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/하루),A=물건.map(z=>{const x=L.find(y=>y[0]===z[0]);return x&&{방:z[0],표:z[1],줄:z[2]||x[3],말:z[3]||x[5],작:집+'img/'+(z[3]?'t-':'s-')+z[0]+'.webp',큰:집+'img/b-'+z[0]+'.webp',곳:x[1],이름:x[2]}}).filter(Boolean),돎=A.map((_,k)=>A[(k+n)%A.length]),i=돎.findIndex(q=>q.방===o[0]);return i<1?돎:[돎[i],...돎.slice(0,i),...돎.slice(i+1)]};
-const 채우기=x=>{if(x.dataset.byl||!L.length||!물건.length)return;x.dataset.byl=1;옷입히기();const S=하루순서(),몇=()=>matchMedia('(max-width:700px)').matches?5:8,느림=matchMedia('(prefers-reduced-motion:reduce)').matches;let 첫=0,골=-1,판=[];
-  x.innerHTML=`<section class="xh-hall xh-story byl" id="xh-story" aria-labelledby="xh-story-t" style="border-top:3px solid ${색}"><header class="xh-hall-head"><h3 class="xh-hall-name" id="xh-story-t" style="color:${색}">성경 이야기관</h3><p class="xh-hall-tag">물건을 고르면 이야기가 시작돼요.</p></header><div class="byl-s"><a class="byl-m"></a><div class="byl-t" aria-live="polite"><p class="byl-o">오늘 꺼내 둔 물건</p><p class="byl-h"></p><p class="byl-n"></p><p class="byl-g"><a class="go">이야기 열기</a><button type="button">다른 물건 꺼내기</button></p></div><p class="byl-c"></p></div><ul class="byl-l"></ul><p class="byl-f"><a href="${집}">밤하늘에서 모두 보기 →</a><a href="${집}room/">자료실에서 장과 절로 찾기 →</a></p></section>`;
+const 채우기=x=>{if(x.dataset.byl||!L.length||!물건.length)return;x.dataset.byl=1;옷입히기();const S=하루순서(),몇=()=>matchMedia('(max-width:359px)').matches?4:matchMedia('(max-width:700px)').matches?5:8,느림=matchMedia('(prefers-reduced-motion:reduce)').matches;let 첫=0,골=-1,판=[];
+  const 화살표=(방향,설명)=>`<button class="byl-step" type="button" data-step="${방향}" aria-label="${설명}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="${방향<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  x.innerHTML=`<section class="xh-hall xh-story byl" id="xh-story" aria-labelledby="xh-story-t">
+    <header class="xh-hall-head">
+      <div class="byl-head">
+        <h3 class="xh-hall-name" id="xh-story-t">성경 이야기관</h3>
+        <button type="button" class="byl-find" aria-controls="byl-links" aria-expanded="false">다른 이야기 찾기
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <nav class="byl-links" id="byl-links" aria-label="다른 이야기 찾기" hidden>
+        <a href="${집}">밤하늘에서 모두 보기 →</a>
+        <a href="${집}room/">자료실에서 장과 절로 찾기 →</a>
+      </nav>
+      <p class="xh-hall-tag">물건을 고르고 큰 그림을 눌러 보세요.</p>
+    </header>
+    <div class="byl-s"><a class="byl-m"></a>
+      <div class="byl-t" aria-live="polite">
+        <p class="byl-o">오늘 꺼내 둔 물건</p><p class="byl-h"></p><p class="byl-n"></p>
+        <p class="byl-g"><a class="go">이야기 열기</a></p>
+      </div>
+      <p class="byl-c"></p>
+    </div>
+    <div class="byl-shelf" role="group" aria-label="이야기 물건 고르기">
+      ${화살표(-1,'이전 선반 보기')}<ul class="byl-l"></ul>${화살표(1,'다음 선반 보기')}
+    </div>
+  </section>`;
   const $=k=>x.querySelector('.byl-'+k),대=$('m'),말=$('t'),선=$('l'),표=$('c');
-  /* 고른 물건은 선반에서 위로 올라가고, 선반에는 옅은 자리만 남음. 손 1: 사람이 고른 것이라 올라가는 모습을 보여 줌 */
+  const 찾기=$('find'),길=$('links');
+  const 펼치기=열림=>{
+    길.hidden=!열림;
+    찾기.setAttribute('aria-expanded',String(열림));
+  };
+  찾기.addEventListener('click',()=>펼치기(길.hidden));
+  x.querySelector('header').addEventListener('keydown',v=>{
+    if(v.key==='Escape'&&!길.hidden){펼치기(false);찾기.focus()}
+  });
+  /* 고른 물건은 선반에서 위로 올라가고, 선반에 표시함. 손 1: 사람이 고른 것이라 올라가는 모습을 보여 줌 */
   const 고르기=(k,손)=>{if(k===골)return;골=k;const q=판[k],작=선.children[k].querySelector('img'),r0=작.getBoundingClientRect(),i=new Image;[...선.children].forEach((l,n)=>{l.firstChild.classList.toggle('on',n===k);l.firstChild.setAttribute('aria-pressed',n===k)});
     i.alt=q.말;i.decoding='async';i.src=q.큰;const 놓기=()=>{if(판[골]!==q)return;대.replaceChildren(i);if(손&&!느림&&r0.width){const r=i.getBoundingClientRect();i.animate([{transform:`translate(${r0.left+r0.width/2-r.left-r.width/2}px,${r0.top+r0.height/2-r.top-r.height/2}px) scale(${r0.height/r.height})`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.22,.7,.2,1)'})}};i.decode().then(놓기,놓기);
     대.href=x.querySelector('.go').href=집+q.방+'/';대.setAttribute('aria-label',q.이름+' 이야기 열기');$('o').classList.toggle('없',첫+k>0);$('h').innerHTML=q.줄.replace(/([.?!])\s+/g,'$1\n').split('\n').map(t=>`<span>${e(t)}</span>`).join(' ');$('n').innerHTML=`<b>${e(q.이름)}</b><i> · </i>${e(q.곳)}`;표.textContent=q.표;if(손)for(const w of[말,표]){w.classList.remove('새');void w.offsetWidth;w.classList.add('새')}};
-  const 차리기=손=>{판=Array.from({length:Math.min(몇(),S.length)},(_,k)=>S[(첫+k)%S.length]);선.innerHTML=판.map(q=>`<li><button type="button" aria-pressed="false" aria-label="${e(q.표+'. '+q.이름)}"><img src="${q.작}" alt="" decoding="async"></button></li>`).join('');골=-1;고르기(0,손)};
+  const 넘김=x.querySelectorAll('.byl-step');
+  const 차리기=(손,번호=0)=>{
+    const 칸=몇();
+    첫=Math.floor(번호/칸)*칸;
+    판=S.slice(첫,첫+칸);
+    선.style.setProperty('--slots',판.length);
+    넘김.forEach(b=>b.disabled=S.length<=칸);
+    선.innerHTML=판.map(q=>`<li><button type="button" aria-pressed="false" aria-label="${e(q.표+'. '+q.이름)}"><img src="${q.작}" alt="" decoding="async"></button></li>`).join('');골=-1;고르기(번호-첫,손)};
   선.addEventListener('pointerover',v=>{const l=v.target.closest('li');if(l)new Image().src=판[[...선.children].indexOf(l)].큰});
   선.addEventListener('click',v=>{const l=v.target.closest('li');if(l)고르기([...선.children].indexOf(l),1)});
-  /* 다음 물건을 차례로 꺼냄. 선반의 끝까지 왔으면 새 물건들로 다시 채움 */
-  x.querySelector('.byl-g button').onclick=()=>{if(골+1<판.length)고르기(골+1,1);else{첫=(첫+판.length)%S.length;차리기(1)}};
-  let 앞=몇();addEventListener('resize',()=>{if(앞!==몇()){앞=몇();차리기()}});차리기()};
+  /* 화살표로 선반을 한 줄씩 넘기고 화면 폭이 바뀌면 고른 물건을 유지해요. */
+  넘김.forEach(b=>b.addEventListener('click',()=>{
+    const 칸=몇(),줄=Math.ceil(S.length/칸);
+    차리기(1,((첫/칸+Number(b.dataset.step)+줄)%줄)*칸);
+  }));
+  let 앞=몇();
+  const 크기변경=()=>{
+    if(!x.isConnected){removeEventListener('resize',크기변경);return}
+    if(앞!==몇()){앞=몇();차리기(0,첫+골)}
+  };
+  addEventListener('resize',크기변경);
+  차리기(0)
+};
 const 살피기=()=>document.querySelectorAll('[data-byeol]').forEach(채우기);
 const 시작=()=>{살피기();new MutationObserver(살피기).observe(document.body,{childList:true,subtree:true})};document.body?시작():addEventListener('DOMContentLoaded',시작)})();
