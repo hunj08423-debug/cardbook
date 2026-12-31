@@ -3781,7 +3781,7 @@
     if (hallsLoading) return hallsLoading;
     // 카드 목록(data/exhibits.json)을 먼저 읽고, 그다음 카드를 그리는 파일을 불러와요 (2026-11-30)
     // 2026-12-19 지훈 님 요청 · 쉼관 연결과 사진 출처를 같은 판으로 읽기.
-    hallsLoading = fetch('data/exhibits.json?v=20261231.6', { cache: 'no-cache' })
+    hallsLoading = fetch('data/exhibits.json?v=20261231.7', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error('exhibits ' + r.status); return r.json(); })
       .then(data => new Promise((resolve, reject) => {
         window.EXHIBIT_DATA = data;
@@ -3789,12 +3789,12 @@
         // 느린 연결에서도 스타일이 오기 전 카드가 전부 세로로 펼쳐지지 않게 해요.
         let styled = false, loaded = false;
         const ready = () => { if (styled && loaded) resolve(window.ExhibitHalls); };
-        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=20261231.6';
+        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=20261231.7';
         css.onload = () => { styled = true; ready(); };
         css.onerror = () => reject(new Error('exhibit-halls styles failed'));
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=20261231.6';
+        s.src = 'ext/exhibit-halls.js?v=20261231.7';
         s.onload = () => {
           if (!window.ExhibitHalls) return reject(new Error('no ExhibitHalls'));
           loaded = true;

@@ -31,7 +31,7 @@
   'use strict';
 
   const IMG = 'img/halls/';
-  const CLIPS_URL = 'data/veo-clips.json?v=20261231.6';
+  const CLIPS_URL = 'data/veo-clips.json?v=20261231.7';
   // 카드 목록은 data/exhibits.json 한 곳에 모아 두었어요 (2026-11-30).
   // explore-hub.js 가 이 파일보다 먼저 목록 파일을 읽어 window.EXHIBIT_DATA 에 넣어 둬요.
   // 카드를 고치거나 더할 때는 data/exhibits.json 만 고치면 돼요.
@@ -40,7 +40,7 @@
   const PEOPLE_OPEN = pick('people', 'open');   // 사람관: 열린 서재
   const PEOPLE_SOON = pick('people', 'soon');   // 사람관: 곧 열릴 서재
   const ARCH_LABS = pick('arch', 'labs');       // 고고과학관: 손으로 움직여 보기
-  const ARCH_SCENES = pick('arch', 'scenes');   // 고고과학관: 장면과 그림 (영상은 준비된 것만, always 는 늘)
+  const ARCH_SCENES = pick('arch', 'scenes');   // 고고과학관: 장면과 그림
   // 2026-12-28 지훈님 요청 · 둘러보기에 ‘성경 이야기관’이 들어오면서, 이름이 같은 쉼관의 옛 ‘별과 모닥불 사이’(journey) 칸은 둘러보기에서 내려요.
   //   이름이 같은 곳이 둘이면 헷갈려서예요. 전체 보기(exhibits.html)에는 남아 새 이야기(stories/)로 이어지고, bible/ 의 옛 다섯 장면은 지우지 않아요.
   const REST = pick('rest', 'rest').filter(it => it.id !== 'journey');   // 쉼관
@@ -181,12 +181,14 @@
     </section>`;
   }
 
-  function sceneCardsHTML(ready) {
-    return hubPick(ARCH_SCENES.filter(s => s.always || ready[s.clip]), 'scenes').map(s => cardHTML(Object.assign({ ai: false }, s), { compact: true })).join('');
+  // 영상 목록은 선택 사항이에요. 공개 전시의 순서는 전시 데이터로만 정해요.
+  const published = it => it.status !== '준비 중' && (it.always || it.img || it.href);
+  function sceneCardsHTML() {
+    return hubPick(ARCH_SCENES.filter(published), 'scenes').map(s => cardHTML(s, { compact: true })).join('');
   }
 
-  function makingHTML(ready) {
-    const left = ARCH_SCENES.filter(s => !s.always && !ready[s.clip]);
+  function makingHTML() {
+    const left = ARCH_SCENES.filter(s => !published(s));
     if (!left.length) return '';
     return `<p class="xh-making"><span class="xh-making-k">만들고 있어요</span>${left.map(s => `<span class="xh-chip">${esc(s.title)}</span>`).join('')}</p>`;
   }
@@ -239,9 +241,9 @@
       groupHTML('손으로 움직여 보기', '실험 화면 속 설명은 아직 어른 말투예요. 쉬운 말로 고치고 숫자도 다시 확인하는 중이에요.') +
       `<div class="xh-grid" data-xh-labs>${hubPick(ARCH_LABS, 'labs').map(it => cardHTML(it, { compact: true })).join('')}</div>` +
       groupHTML('장면과 그림') +
-      `<div class="xh-grid is-compact is-scenes" data-xh-scenes>${sceneCardsHTML({})}</div>` +
+      `<div class="xh-grid is-compact is-scenes" data-xh-scenes>${sceneCardsHTML()}</div>` +
       '<div data-xh-continuation></div>' +
-      `<div data-xh-making>${makingHTML({})}</div>` +
+      `<div data-xh-making>${makingHTML()}</div>` +
       moreHTML('arch', '고고과학관'), '꾸미는 중');
 
     const rest = hallHTML('rest', '쉼관', '천천히 보고 쉬어 가는 곳',
@@ -413,7 +415,15 @@
     const hd = hdPick(clip.hd, cssW(mediaEl, 360) * DPR(), clip.w || 960);
     const v = newVideo(hd ? hd.src : clip.src, clip.poster, 'xh-video', hd ? clip.src : '');
     if (clip.position) v.style.objectPosition = clip.position;
-    v.addEventListener('error', () => { v.remove(); mediaEl.classList.remove('has-clip'); });
+    const stillAI = !!mediaEl.querySelector('.xh-ai');
+    if (stillAI) mediaEl.dataset.stillAi = '1';
+    v.addEventListener('error', () => {
+      v.remove();
+      mediaEl.classList.remove('has-clip');
+      if (!stillAI) mediaEl.querySelector('.xh-ai')?.remove();
+      mediaEl.querySelector('.xh-ff')?.remove();
+      mediaEl.closest('.xh-card')?.querySelector('.xh-fast')?.remove();
+    });
     mediaEl.insertBefore(v, mediaEl.querySelector('.xh-badge, .xh-ai'));
     mediaEl.classList.add('has-clip');
     if (!mediaEl.querySelector('.xh-ai')) {
@@ -445,38 +455,45 @@
 
   // PC의 대표 전시 순서를 유지하고, 휴대폰에서는 같은 순서 뒤에 나머지를 이어요.
   // 목록, 슬라이드, 크게 보기에서 같은 카드들을 같은 순서로 읽어요.
-  function completeArchDeck(root, clips) {
+  function completeArchDeck(root) {
     const tail = root.querySelector('[data-xh-continuation]');
     if (!tail) return;
     const arch = tail.closest('.xh-hall');
     const shown = new Set(Array.from(arch.querySelectorAll('.xh-card'), card => card.dataset.id));
     for (const group of ['labs', 'scenes']) {
-      const items = pick('arch', group).filter(it => !shown.has(it.id) && (it.img || clips[it.clip]));
+      const items = pick('arch', group).filter(it => !shown.has(it.id) && published(it));
       if (!items.length) continue;
       const grid = document.createElement('div');
       grid.className = 'xh-grid';
       grid.dataset.continues = group;
-      grid.innerHTML = items.map(it => {
-        const clip = it.hubClip && clips[it.hubClip];
-        // 실물 사진에 AI 표시가 붙지 않도록 첫 장면과 대체 설명도 함께 바꿔요.
-        const card = clip ? { ...it, clip: it.hubClip, img: clip.poster, alt: clip.alt,
-          fit: 'cover', ai: true, meta: [it.era, it.place].filter(Boolean).join(' · ') } : it;
-        return cardHTML(card, { compact: true });
-      }).join('');
+      grid.innerHTML = items.map(it => cardHTML(it, { compact: true })).join('');
       tail.appendChild(grid);
     }
   }
 
   function applyClips(root, clips, player) {
-    const scenesGrid = root.querySelector('[data-xh-scenes]');
-    const making = root.querySelector('[data-xh-making]');
-    if (scenesGrid) {
-      const html = sceneCardsHTML(clips);
-      scenesGrid.innerHTML = html;
-      scenesGrid.hidden = !html;
+    // 이미 고른 카드, 펼친 목록과 상세창의 노드를 교체하지 않아요.
+    for (const it of ARCH_LABS) {
+      const clip = it.hubClip && clips[it.hubClip];
+      if (!clip?.src || !clip.poster || !clip.alt) continue;
+      const card = root.querySelector('#xh-arch [data-id="' + CSS.escape(it.id) + '"]');
+      const m = card?.querySelector('.xh-media');
+      const photo = m?.querySelector('img');
+      if (!photo) continue;
+      // 새 포스터가 로드되는 동안에도 기존 실물 사진 위에 AI 배지가 겹치지 않게 해요.
+      const img = new Image();
+      img.loading = 'lazy';
+      m.dataset.clip = it.hubClip;
+      m.classList.remove('is-contain');
+      img.src = clip.poster;
+      img.alt = clip.alt;
+      photo.replaceWith(img);
+      img.style.objectPosition = clip.position || 'center';
+      m.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
+      const meta = card.querySelector('.xh-meta');
+      if (meta) meta.textContent = [it.era, it.place].filter(Boolean).join(' · ');
+      if (it.films === 1) card.querySelector('a[href$="#film"]')?.remove();
     }
-    if (making) making.innerHTML = makingHTML(clips);
-    completeArchDeck(root, clips);
     let count = 0;
     root.querySelectorAll('[data-clip]').forEach(m => {
       if (mountClip(m, clips[m.getAttribute('data-clip')], player)) count++;
@@ -497,9 +514,16 @@
   function wireZoom(root, clips, player) {
     const viewer = getViewer(player);
     root.querySelectorAll('.xh-media').forEach(m => {
-      if (m.hasAttribute('data-zoom')) return;
       const key = m.getAttribute('data-clip');
       const clip = key && m.classList.contains('has-clip') ? clips[key] : null;
+      if (m._xhWired) {
+        if (clip) {
+          m._xhClip = clip;
+          m.setAttribute('data-zoom', '');
+          m.parentElement.querySelector('.xh-zoom')?.classList.remove('is-mobile-only');
+        }
+        return;
+      }
       const li = m.closest('.xh-scenes > li');
       const host = li || m.closest('.xh-card');
       if (!host) return;
@@ -508,9 +532,10 @@
       if (onlySmall && (li || !m.querySelector(':scope > img'))) return;
       if (!onlySmall) m.setAttribute('data-zoom', '');
       if (!li) host.classList.add('has-preview');
+      m._xhWired = true;
       m._xhClip = clip || null;
       m.addEventListener('click', e => {
-        if (onlySmall && !compactView()) return;
+        if (!m.hasAttribute('data-zoom') && !compactView()) return;
         e.preventDefault(); viewer.open(m);
       });
       const b = document.createElement('button');
@@ -657,6 +682,24 @@
       fig.style.setProperty('--lb-w', Math.round(w) + 'px');
       fig.style.setProperty('--lb-ar', String(w / h));
     }
+    function showStill(m) {
+      const small = m.querySelector(':scope > img');
+      const src = m.getAttribute('data-big') || small?.src || m._xhClip?.poster;
+      setSize(+m.dataset.bigW || 1280, +m.dataset.bigH || 720);
+      const unavailable = () => {
+        $('[data-lb-fast]').hidden = true;
+        stage.innerHTML = '<span class="xh-unavailable" role="status">그림을 불러오지 못했어요. 아래 설명을 읽어 주세요.</span>';
+      };
+      if (!src) { unavailable(); return; }
+      const im = document.createElement('img');
+      im.className = 'xh-lb-img';
+      im.decoding = 'async';
+      im.alt = small?.alt || '';
+      im.onload = () => { if (im.parentNode === stage) setSize(im.naturalWidth, im.naturalHeight); };
+      im.onerror = () => { if (im.parentNode === stage) unavailable(); };
+      im.src = src;
+      stage.appendChild(im);
+    }
     function show(i) {
       if (!list.length) return;
       idx = (i + list.length) % list.length;
@@ -678,24 +721,25 @@
         v.preload = 'auto';
         if (clip.sound && soundOn) { v.muted = false; v.removeAttribute('muted'); v.volume = 0.85; }
         if (reduceMotion()) v.controls = true;
-        v.addEventListener('loadedmetadata', () => { if (v.videoWidth && v.videoHeight) setSize(v.videoWidth, v.videoHeight); });
+        v.addEventListener('loadedmetadata', () => { if (vid === v && v.videoWidth && v.videoHeight) setSize(v.videoWidth, v.videoHeight); });
+        // newVideo가 고화질에서 기본판으로 재시도한 뒤의 최종 오류만 처리해요.
+        v.addEventListener('error', () => {
+          if (vid !== v) return;
+          if (isFull()) exitFull();
+          clearStage();
+          showStill(m);
+          if (m.dataset.stillAi) stage.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
+          put('[data-lb-fast]', '영상을 재생할 수 없어 그림으로 보여 드려요.');
+        });
         v.addEventListener('click', () => { if (v.paused) playSafe(v); else v.pause(); });
         stage.appendChild(v);
         vid = v;
         if (!reduceMotion()) playLb(v);
       } else {
-        const w = +m.getAttribute('data-big-w') || 1280, h = +m.getAttribute('data-big-h') || 720;
-        setSize(w, h);
-        const im = document.createElement('img');
-        im.className = 'xh-lb-img';
-        im.decoding = 'async';
-        const small = m.querySelector(':scope > img');
-        im.alt = small ? small.alt : '';
-        im.src = m.getAttribute('data-big') || small.src;
-        stage.appendChild(im);
+        showStill(m);
       }
-      if (m.querySelector('.xh-ai')) stage.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
-      const fast = m.getAttribute('data-fast');
+      if (clip || m.querySelector('.xh-ai')) stage.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
+      const fast = clip && m.getAttribute('data-fast');
       if (fast) stage.insertAdjacentHTML('beforeend', '<span class="xh-ff">빨리 감은 장면</span>');
       if (clip && clip.sound) {
         const sb = document.createElement('button');
@@ -768,7 +812,15 @@
     $('[data-lb-prev]').addEventListener('click', () => show(idx - 1));
     $('[data-lb-next]').addEventListener('click', () => show(idx + 1));
     wireSwipe(fig, step => { if (list.length > 1 && !isFull()) show(idx + step); });
-    $('[data-lb-go]').addEventListener('click', () => { setTimeout(close, 0); });
+    dlg.addEventListener('click', e => {
+      if (!e.target.closest('a') || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const card = list[idx]?.closest('#xh-arch .xh-card');
+      if (compactView() && card) {
+        card.dispatchEvent(new Event('xh-select', { bubbles: true }));
+        try { history.replaceState({ ...history.state, xhArch: card.dataset.id }, ''); } catch (err) {}
+      }
+      close();
+    });
     dlg.addEventListener('keydown', e => {
       if (list.length < 2) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
@@ -819,7 +871,8 @@
     current.setAttribute('aria-atomic', 'true');
     hall.querySelector('.xh-hall-head').after(current);
     const [prev, next] = nav.querySelectorAll('button');
-    let cards = [], at = 0;
+    const cards = Array.from(hall.querySelectorAll('.xh-grid > .xh-card'));
+    let at = 0;
     function select(i, step) {
       if (!cards.length) return;
       at = (i + cards.length) % cards.length;
@@ -837,13 +890,6 @@
           { transform: 'translateX(' + (step * 12) + 'px)', opacity: .5 }, { transform: 'none', opacity: 1 }
         ], { duration: 190, easing: 'ease-out' });
       }
-    }
-    function refresh() {
-      const before = cards[at];
-      cards = Array.from(hall.querySelectorAll('.xh-grid > .xh-card'));
-      hall.classList.toggle('xh-deck', cards.length > 0);
-      nav.hidden = cards.length < 2;
-      select(Math.max(0, cards.indexOf(before)));
     }
     function move(step) {
       if (cards.length < 2) return;
@@ -894,8 +940,9 @@
         dlg.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
       });
     }
-    refresh();
-    return refresh;
+    hall.classList.toggle('xh-deck', cards.length > 0);
+    nav.hidden = cards.length < 2;
+    select(0);
   }
 
   function jumpTo(root, id) {
@@ -1053,11 +1100,27 @@
     if (old) old.addEventListener('click', () => { if (opt.toOld) opt.toOld(); });
     const player = makePlayer(root);
     wireBanner(root, player);
-    const refresh = Array.from(root.querySelectorAll('.xh-list-open'), a => wireDeck(a.closest('.xh-hall'), player));
+    completeArchDeck(root);
+    root.querySelectorAll('.xh-list-open').forEach(a => wireDeck(a.closest('.xh-hall'), player));
+    const arch = root.querySelector('#xh-arch');
+    if (arch) {
+      wireZoom(arch, {}, player);
+      // 브라우저 뒤로 가기는 이력 항목을, 개별 페이지의 돌아가기 링크는 같은 사이트의 경로를 써요.
+      const ref = document.referrer.split(/[?#]/)[0];
+      const from = ref && DATA.find(it => it.hall === 'arch' && [it.href, it.tryHref].some(path =>
+        path && new URL(path, location.href).href === ref));
+      const id = history.state?.xhArch || from?.id;
+      const card = id && arch.querySelector('[data-id="' + CSS.escape(id) + '"]');
+      if (compactView() && card) {
+        card.dispatchEvent(new Event('xh-select', { bubbles: true }));
+        requestAnimationFrame(() => {
+          if (card.isConnected) arch.scrollIntoView({ block: 'center', behavior: 'instant' });
+        });
+      }
+    }
     loadClips().then(clips => {
       if (!root.isConnected) return;
       applyClips(root, clips, player);
-      refresh.forEach(update => update());
     });
   }
 

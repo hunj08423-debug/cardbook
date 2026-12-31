@@ -29,7 +29,7 @@
     "2026-12-19 · 스테노 서재 개관, 고고과학관 세 전시의 AI 상상 영상 수(films)와 바로가기.",
     "2026-12-19 지훈 님 요청 · 저수조·세겔·파피루스 실물 사진과 출처(photoBy), 쉼관 전체 그림 읽기 연결.",
     "사람관: 르메트르는 ‘논란 소지가 조금이라도 있으면 뺀다’는 원칙(DRAFTS_HANDOFF.md)에 따라 넣지 않았어요.",
-    "고고과학관 장면과 그림: 영상은 준비된 것만 카드로 나와요. always 는 영상 없이 늘 보여요.",
+    "고고과학관 장면과 그림: 영상 목록이 없어도 공개 전시는 첫 장면 그림과 함께 나와요.",
     "일부 사람관·장면·쉼관 카드의 출처(sources)는 아직 비어 있어요. 차례로 채울 거예요.",
     "첫 화면에는 묶음마다 hubLimit 개수만 보여요. 나머지 카드는 ‘전체 보기’(exhibits.html)에 성경 순서로 모두 나와요."
   ],
@@ -1130,6 +1130,9 @@
         }
       ],
       "clip": "veo-11",
+      "img": "media/veo/veo-11b.webp",
+      "alt": "끈으로 묶은 가죽 부대에서 포도주가 새는 모습",
+      "ai": true,
       "title": "새 포도주와 가죽 부대",
       "meta": "1세기 · 예수님의 비유",
       "href": "exhibit/wineskin.html",
@@ -1232,6 +1235,9 @@
         }
       ],
       "clip": "veo-13",
+      "img": "media/veo/veo-13.webp",
+      "alt": "현무암 맷돌 사이로 흘러나오는 밀가루",
+      "ai": true,
       "title": "현무암 맷돌",
       "meta": "로마 시대 · 갈릴리 현무암",
       "href": "exhibit/millstone.html",
@@ -1310,6 +1316,9 @@
         }
       ],
       "clip": "veo-14",
+      "img": "media/veo/veo-14b.webp",
+      "alt": "뿔고둥에서 나온 즙이 보라색으로 변하는 모습",
+      "ai": true,
       "title": "뿔고둥 보라색",
       "meta": "1세기 · 지중해 바닷가",
       "href": "exhibit/murex.html",
@@ -1405,6 +1414,9 @@
         }
       ],
       "clip": "veo-15",
+      "img": "media/veo/veo-15b.webp",
+      "alt": "진흙 화덕의 자갈 위에서 익는 납작빵",
+      "ai": true,
       "title": "누룩 없는 납작빵",
       "meta": "고대 근동 · 진흙 화덕",
       "href": "exhibit/flatbread.html",
@@ -1438,6 +1450,9 @@
       "title": "갈릴리 배의 이음새",
       "meta": "1세기 · 갈릴리 호수",
       "clip": "veo-16",
+      "img": "media/veo/veo-16.webp",
+      "alt": "갈릴리 배의 판자 사이에 끼우는 나무촉과 나무못",
+      "ai": true,
       "href": "exhibit/galilee-boat.html",
       "go": "그림으로 보기",
       "what": "판자 가장자리 홈에 나무촉을 끼우고 나무못으로 고정해요. 판자끼리는 쇠못 없이 맞물려요.",
@@ -1532,6 +1547,9 @@
         }
       ],
       "clip": "veo-17",
+      "img": "media/veo/veo-17b.webp",
+      "alt": "두 손으로 양털을 짜서 물을 모으는 모습",
+      "ai": true,
       "title": "기드온의 양털",
       "meta": "사사 시대 · 타작마당",
       "href": "exhibit/fleece.html",
@@ -1628,6 +1646,9 @@
         }
       ],
       "clip": "veo-19",
+      "img": "media/veo/veo-19b.webp",
+      "alt": "숯불 위 접시에 남은 은 한 방울",
+      "ai": true,
       "title": "순은 한 방울",
       "meta": "구약 시대 · 은 정련",
       "href": "exhibit/silver.html",
@@ -1715,6 +1736,9 @@
         }
       ],
       "clip": "veo-20",
+      "img": "media/veo/veo-20b.webp",
+      "alt": "돌 분향단의 숯불 위에서 피어오르는 유향 연기",
+      "ai": true,
       "title": "돌 분향단의 유향",
       "meta": "고대 근동 · 향료의 길",
       "href": "exhibit/incense.html",

@@ -134,7 +134,7 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
   function keepBase(v, base) {
     if (v._base) return;
     v._base = base;
-    v.addEventListener('error', function () { if (v.getAttribute('src') !== base) { v.src = base; var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+    v.addEventListener('error', function (e) { if (v.getAttribute('src') !== base) { e.stopImmediatePropagation(); v.src = base; var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
   }
   function onFull() {
     var v = document.fullscreenElement || document.webkitFullscreenElement;
@@ -158,7 +158,7 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
     return b ? [0, ORDER[b.book], b.ch || 0, vStart(b.v)] : [1, eraYear(it), 0, 0];
   }
   function cmp(a, b) { var x = sortKey(a), y = sortKey(b); for (var i = 0; i < 4; i++) { if (x[i] !== y[i]) return x[i] - y[i]; } return 0; }
-  function waiting(it) { return it.status === '준비 중' || (it.group === 'scenes' && !it.always && !clips[it.clip]); }
+  function waiting(it) { return it.status === '준비 중' || (it.group === 'scenes' && !it.always && !it.img && !it.href && !clips[it.clip]); }
   function hay(it) {
     var parts = [it.title, it.meta, it.era, it.place, it.what, it.story, it.ref, HALL[it.hall], (it.kind || []).join(' ')];
     (it.bible || []).forEach(function (b) { parts.push(b.label); if (b.book) parts.push(NAME[b.book]); });
@@ -210,7 +210,7 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
     if (it.photoBy) links.push('<a class="sub" href="' + esc(it.href) + '#photos">사진 · ' + esc(it.photoBy) + '</a>');
     if (it.films) links.push('<a class="sub" href="' + esc(it.href) + '#film">AI 상상 영상 ' + it.films + '편</a>');
     if (it.tryHref) links.push('<a class="sub" href="' + esc(it.tryHref) + '">' + esc(it.tryLabel || '직접 해 보기') + '</a>');
-    if (it.clip && clips[it.clip]) links.push('<button type="button" data-play="' + esc(it.id) + '">▶ 영상 보기' + (it.fast ? ' (빨리 감은 장면)' : '') + '</button>');
+    if (it.clip && clips[it.clip] && clips[it.clip].src) links.push('<button type="button" data-play="' + esc(it.id) + '">▶ 영상 보기' + (it.fast ? ' (빨리 감은 장면)' : '') + '</button>');
     var title = it.href ? '<a href="' + esc(it.href) + '">' + hl(it.title) + '</a>' : hl(it.title);
     var alsoTxt = others.length ? '<p class="also">함께 보는 구절: ' + esc(others.slice(0, 4).join(' · ')) + (others.length > 4 ? ' 외 ' + (others.length - 4) + '곳' : '') + '</p>' : '';
     if (it.scenes) alsoTxt = '<p class="also">장면: ' + it.scenes.map(function (s) { return '<a href="' + esc(s.href) + '">' + esc(s.t + ' (' + s.ref + ')') + '</a>'; }).join(' · ') + '</p>';
@@ -275,6 +275,13 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
       // '영상 보기'는 큰 판(720p 이상)을 써요. 소리(아래 조절 막대로 켜요)와 원본 길이가 큰 판에만 있어서예요.
       var hd = hdPick(c.hd, Math.max((box.getBoundingClientRect().width || 480) * dpr(), 1100));
       if (hd) keepBase(v, c.src);
+      var original = box.cloneNode(true);
+      v.addEventListener('error', function () {
+        if (v.parentNode !== box || v.getAttribute('src') !== c.src || !v.error) return;
+        box.replaceWith(original);
+        p.disabled = false;
+        p.textContent = '영상 다시 시도';
+      });
       v._clip = c;
       v.src = hd ? hd.src : c.src; if (c.poster) v.poster = c.poster;
       v.controls = true; v.playsInline = true; v.muted = true; v.autoplay = true; v.loop = true;
@@ -294,9 +301,8 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
   window.addEventListener('hashchange', function () { if (readHash() && items.length) draw(); });
   try { if (window.matchMedia('(min-width: 561px)').matches) $('jumpbox').open = true; } catch (e) {}
   Promise.all([
-    // 2026-12-28 지훈님 요청 · ‘별과 모닥불 사이’ 칸이 새 성경 이야기(stories/)로 이어진 목록을 바로 받도록 v=20261228.1
-    fetch('data/exhibits.json?v=20261228.1', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    fetch('data/veo-clips.json?v=20261219.4', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    fetch('data/exhibits.json?v=20261231.7', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/veo-clips.json?v=20261231.7', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (res) {
     items = (res[0].items || []).slice().sort(cmp);
     clips = (res[1] && res[1].clips) || {};

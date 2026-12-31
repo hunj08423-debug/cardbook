@@ -568,3 +568,8 @@ html:has(.xh-index[open]) { overflow: hidden; }
     color: #bcc3d8; font: 500 13px/1.5 var(--sans); text-underline-offset: 3px;
   }
 }
+
+.xh-unavailable {
+  display: grid; place-items: center; height: 100%; padding-inline: 18px;
+  text-align: center; color: #f6efdf; background: #20263a;
+}
