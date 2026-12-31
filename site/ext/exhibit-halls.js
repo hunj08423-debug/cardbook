@@ -135,7 +135,10 @@
     // 2026-12-19 지훈 님 요청 · 실물 사진의 출처와 사용 조건은 전시 안의 사진으로 연결.
     if (it.photoBy) links.push('<a class="xh-try" href="' + esc(it.href) + '#photos">사진 · ' + esc(it.photoBy) + '</a>');
     if (it.films) links.push('<a class="xh-try" href="' + esc(it.href) + '#film">AI 상상 영상 ' + it.films + '편</a>');
-    if (it.tryHref) links.push(`<a class="xh-try" href="${esc(it.tryHref)}">${esc(it.tryLabel || '직접 해 보기')}</a>`);
+    if (it.tryHref) {
+      const label = esc(it.tryLabel || '직접 해 보기').replace(/ · 시뮬레이터$/, '<span class="xh-sim"> · 시뮬레이터</span>');
+      links.push(`<a class="xh-try" href="${esc(it.tryHref)}">${label}</a>`);
+    }
     const cls = 'xh-card' + (opt.compact ? ' is-compact' : '') + (it.wide ? ' is-wide' : '');
     return `<article class="${cls}" data-id="${esc(it.id || '')}">
       ${it.scenes ? '' : mediaHTML(it, opt.badge)}
@@ -165,6 +168,9 @@
     return `<section class="xh-hall xh-${key}" id="xh-${key}" aria-labelledby="xh-${key}-t">
       <header class="xh-hall-head">
         <h3 class="xh-hall-name" id="xh-${key}-t">${esc(name)}${badge ? ` <span class="xh-hall-badge">${esc(badge)}</span>` : ''}</h3>
+        <a class="xh-list-open" href="exhibits.html#${key}" aria-label="${esc(name)} 전체 목록">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>전체 목록
+        </a>
         <p class="xh-hall-tag">${esc(tag)}</p>
         <p class="xh-hall-intro">${esc(intro)}</p>
       </header>
@@ -273,6 +279,7 @@
     try { return window.matchMedia(q).matches; } catch (e) { return false; }
   }
   const reduceMotion = () => media('(prefers-reduced-motion: reduce)');
+  const compactView = () => media('(max-width: 760px)');
 
   function playSafe(v) {
     v._xhWant = true;
@@ -463,17 +470,25 @@
       if (m.hasAttribute('data-zoom')) return;
       const key = m.getAttribute('data-clip');
       const clip = key && m.classList.contains('has-clip') ? clips[key] : null;
-      if (!clip && !m.hasAttribute('data-big')) return;
-      m.setAttribute('data-zoom', '');
-      m._xhClip = clip || null;
-      m.addEventListener('click', e => { e.preventDefault(); viewer.open(m); });
       const li = m.closest('.xh-scenes > li');
       const host = li || m.closest('.xh-card');
       if (!host) return;
+      // 작은 화면에서는 영상이 없는 그림도 같은 목록에서 소개와 링크를 열어요.
+      const onlySmall = !clip && !m.hasAttribute('data-big');
+      if (onlySmall && (li || !m.querySelector(':scope > img'))) return;
+      if (!onlySmall) m.setAttribute('data-zoom', '');
+      if (!li) host.classList.add('has-preview');
+      m._xhClip = clip || null;
+      m.addEventListener('click', e => {
+        if (onlySmall && !compactView()) return;
+        e.preventDefault(); viewer.open(m);
+      });
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'xh-zoom';
-      b.setAttribute('aria-label', '크게 보기');
+      b.className = 'xh-zoom' + (onlySmall ? ' is-mobile-only' : '');
+      const title = host.querySelector('.xh-title, .xh-scene-t')?.textContent || '';
+      b.setAttribute('aria-label', title + ' 크게 보기');
+      b.setAttribute('aria-haspopup', 'dialog');
       b.innerHTML = ICON_ZOOM;
       b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); viewer.open(m, b); });
       host.insertBefore(b, li ? null : m.nextSibling);
@@ -495,8 +510,10 @@
             <h3 class="xh-lb-t" id="xhLbTitle" data-lb-t></h3>
             <p class="xh-lb-meta" data-lb-meta></p>
             <p class="xh-lb-what" data-lb-what></p>
+            <p class="xh-lb-story" data-lb-story></p>
             <p class="xh-lb-fast" data-lb-fast></p>
-            <p class="xh-lb-foot"><a class="xh-lb-go" data-lb-go href="#"></a><span class="xh-lb-n" data-lb-n></span></p>
+            <p class="xh-lb-foot"><a class="xh-lb-go" data-lb-go href="#"></a><span data-lb-extra></span><span class="xh-lb-n" data-lb-n></span></p>
+            <p class="xh-lb-note" data-lb-note></p>
           </figcaption>
         </figure>
       </div>
@@ -536,6 +553,9 @@
         t: card ? txt(card.querySelector('.xh-title')) : '',
         meta: card ? [txt(card.querySelector('.xh-meta')), txt(card.querySelector('.xh-ref'))].filter(Boolean).join(' · ') : '',
         what: card ? txt(card.querySelector('.xh-what')) : '',
+        story: card ? txt(card.querySelector('.xh-story')) : '',
+        extra: card ? Array.from(card.querySelectorAll('.xh-try')) : [],
+        note: txt(grid?.previousElementSibling?.querySelector('.xh-note')),
         go: goEl ? { href: goEl.getAttribute('href'), label: txt(goEl) } : null
       };
     }
@@ -603,6 +623,7 @@
       idx = (i + list.length) % list.length;
       const m = list[idx];
       const info = infoOf(m);
+      $('[data-lb-in]').scrollTop = 0;
       clearStage();
       const clip = m._xhClip;
       if (clip) {
@@ -631,7 +652,7 @@
         im.decoding = 'async';
         const small = m.querySelector(':scope > img');
         im.alt = small ? small.alt : '';
-        im.src = m.getAttribute('data-big');
+        im.src = m.getAttribute('data-big') || small.src;
         stage.appendChild(im);
       }
       if (m.querySelector('.xh-ai')) stage.insertAdjacentHTML('beforeend', '<span class="xh-ai">AI 상상도</span>');
@@ -658,6 +679,9 @@
       const put = (sel, s) => { const el = $(sel); el.textContent = s || ''; el.hidden = !s; };
       put('[data-lb-meta]', info.meta);
       put('[data-lb-what]', info.what);
+      put('[data-lb-story]', info.story);
+      put('[data-lb-note]', info.note);
+      $('[data-lb-extra]').replaceChildren(...(info.extra || []).map(link => link.cloneNode(true)));
       put('[data-lb-fast]', fast ? '빨리 감은 장면이에요. ' + fast : '');
       const go = $('[data-lb-go]');
       if (info.go && info.go.href) {
@@ -670,7 +694,8 @@
     }
     function open(m, from) {
       const scope = m.closest('.xh-scenes') || m.closest('.xh-grid') || m.parentNode;
-      list = Array.from(scope.querySelectorAll('.xh-media[data-zoom]'));
+      const gallery = compactView() && scope.classList.contains('xh-grid') && m.closest('.xh-deck');
+      list = Array.from(gallery ? gallery.querySelectorAll('.has-preview > .xh-media') : scope.querySelectorAll('.xh-media[data-zoom]'));
       if (list.indexOf(m) < 0) list = [m];
       const host = m.closest('.xh-card, .xh-scenes > li');
       opener = from || (host && host.querySelector('.xh-zoom')) || null;
@@ -689,6 +714,11 @@
       soundOn = false;
       clearStage();
       document.documentElement.classList.remove('xh-lb-open');
+      const card = list[idx]?.closest('.xh-deck .xh-card');
+      if (compactView() && card && card.isConnected) {
+        card.dispatchEvent(new Event('xh-select', { bubbles: true }));
+        opener = card.querySelector('.xh-zoom');
+      }
       if (opener && opener.isConnected) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
       opener = null;
     }
@@ -697,6 +727,7 @@
     $('[data-lb-x]').addEventListener('click', close);
     $('[data-lb-prev]').addEventListener('click', () => show(idx - 1));
     $('[data-lb-next]').addEventListener('click', () => show(idx + 1));
+    wireSwipe(fig, step => { if (list.length > 1 && !isFull()) show(idx + step); });
     $('[data-lb-go]').addEventListener('click', () => { setTimeout(close, 0); });
     dlg.addEventListener('keydown', e => {
       if (list.length < 2) return;
@@ -706,6 +737,118 @@
     VIEWER = { open, close, use: p => { player = p; } };
     VIEWER.use(p0);
     return VIEWER;
+  }
+
+  // 가로로 민 경우에만 넘겨요. 위아래 스크롤과 두 손가락 확대는 브라우저에 맡겨요.
+  function wireSwipe(el, move) {
+    let start;
+    el.addEventListener('touchstart', e => {
+      start = compactView() && e.touches.length === 1 && !e.target.closest('button, a:not(.xh-media), video[controls], .xh-index')
+        ? e.touches[0] : null;
+    }, { passive: true });
+    el.addEventListener('touchcancel', () => { start = null; });
+    el.addEventListener('touchmove', e => {
+      if (!start || !e.cancelable || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - start.clientX, dy = e.touches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.4) e.preventDefault();
+    }, { passive: false });
+    el.addEventListener('touchend', e => {
+      const point = start;
+      start = null;
+      if (!point || e.touches.length) return;
+      const dx = e.changedTouches[0].clientX - point.clientX, dy = e.changedTouches[0].clientY - point.clientY;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (e.cancelable) e.preventDefault();
+      move(dx < 0 ? 1 : -1);
+    }, { passive: false });
+  }
+
+  // 휴대폰에서는 관마다 한 장만 보여요. PC와 같은 카드를 써서 소개와 링크를 그대로 유지해요.
+  function wireDeck(hall, player) {
+    const listLink = hall.querySelector('.xh-list-open');
+    const key = hall.id.slice(3);
+    const name = hall.querySelector('.xh-hall-name').firstChild.textContent.trim();
+    const nav = document.createElement('div');
+    nav.className = 'xh-steps';
+    nav.innerHTML = `<div>
+      <button type="button" aria-label="${name} 이전 전시">${ICON_PREV}</button>
+      <button type="button" aria-label="${name} 다음 전시">${ICON_NEXT}</button>
+      <span class="xh-current" aria-live="polite" aria-atomic="true"></span>
+    </div>`;
+    hall.querySelector('.xh-hall-head').after(nav);
+    const current = nav.querySelector('.xh-current');
+    const [prev, next] = nav.querySelectorAll('button');
+    let cards = [], at = 0;
+    function select(i, step) {
+      if (!cards.length) return;
+      at = (i + cards.length) % cards.length;
+      const active = cards[at];
+      cards.forEach(card => card.classList.toggle('is-current', card === active));
+      const count = (at + 1) + ' / ' + cards.length;
+      active.querySelector('.xh-title').dataset.position = count;
+      current.textContent = count + ' · ' + active.querySelector('.xh-title').textContent;
+      if (step && !reduceMotion() && active.animate) {
+        active.animate([{ transform: 'translateX(' + (step * 22) + 'px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 210, easing: 'ease-out' });
+      }
+    }
+    function refresh() {
+      const before = cards[at];
+      cards = Array.from(hall.querySelectorAll('.xh-grid > .xh-card'));
+      hall.classList.toggle('xh-deck', cards.length > 0);
+      nav.hidden = cards.length < 2;
+      select(Math.max(0, cards.indexOf(before)));
+    }
+    function move(step) {
+      if (cards.length < 2) return;
+      player.halt();
+      select(at + step, step);
+    }
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    hall.addEventListener('xh-select', e => select(cards.indexOf(e.target)));
+    hall.addEventListener('keydown', e => {
+      if (!compactView() || e.target.closest('dialog') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const step = e.key === 'ArrowLeft' ? -1 : 1;
+      if (cards[at]?.contains(e.target)) (step > 0 ? next : prev).focus({ preventScroll: true });
+      move(step);
+    });
+    wireSwipe(hall, move);
+
+    // 목록에는 대표 슬라이드에 없는 전시도 빠짐없이 연결해요.
+    if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+      listLink.setAttribute('aria-haspopup', 'dialog');
+      listLink.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const shown = new Set(cards.map(card => card.dataset.id));
+        const others = DATA.filter(it => it.hall === key && !shown.has(it.id));
+        const dlg = document.createElement('dialog');
+        dlg.className = 'xh-index';
+        dlg.setAttribute('aria-label', name + ' 전체 목록');
+        dlg.innerHTML = `<header><strong>${esc(name)} 전체 목록 <small>${cards.length + others.length}개</small></strong>
+          <button type="button" autofocus aria-label="목록 닫기">${ICON_CLOSE}</button></header>
+          <div class="xh-index-body">
+            ${cards.map((card, i) => `<button type="button" data-slide="${i}"${i === at ? ' aria-current="true"' : ''}>
+              <span>${i + 1}</span>${esc(card.querySelector('.xh-title').textContent)}${i === at ? '<b aria-hidden="true">✓</b>' : ''}</button>`).join('')}
+            ${others.length ? '<p>다른 전시 바로 가기</p>' + others.map(it =>
+              `<a href="${esc(it.href || listLink.href)}">${esc(it.title)} <span aria-hidden="true">→</span></a>`).join('') : ''}
+          </div>
+          <a class="xh-browse" href="${esc(listLink.href)}">${esc(name)}에서 검색하기 <span aria-hidden="true">→</span></a>`;
+        hall.appendChild(dlg);
+        dlg.addEventListener('click', ev => {
+          const row = ev.target.closest('[data-slide]');
+          if (row) select(Number(row.dataset.slide));
+          if (ev.target === dlg || ev.target.closest('button')) dlg.close();
+        });
+        dlg.addEventListener('close', () => dlg.remove(), { once: true });
+        player.halt();
+        dlg.showModal();
+        dlg.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+      });
+    }
+    refresh();
+    return refresh;
   }
 
   function jumpTo(root, id) {
@@ -863,7 +1006,12 @@
     if (old) old.addEventListener('click', () => { if (opt.toOld) opt.toOld(); });
     const player = makePlayer(root);
     wireBanner(root, player);
-    loadClips().then(clips => { if (root.isConnected) applyClips(root, clips, player); });
+    const refresh = Array.from(root.querySelectorAll('.xh-list-open'), a => wireDeck(a.closest('.xh-hall'), player));
+    loadClips().then(clips => {
+      if (!root.isConnected) return;
+      applyClips(root, clips, player);
+      refresh.forEach(update => update());
+    });
   }
 
   window.ExhibitHalls = { renderHTML, wire, _data: { PEOPLE_OPEN, PEOPLE_SOON, ARCH_LABS, ARCH_SCENES, REST, BANNER } };
