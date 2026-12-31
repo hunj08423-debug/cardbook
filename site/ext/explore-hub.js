@@ -3778,7 +3778,6 @@
   // 특집 전시 시안: 깃발이 켜졌을 때만 파일을 불러와요 (기본 화면은 아무것도 더 불러오지 않아요).
   let hallsLoading = null;
   function loadHallsDraft() {
-    if (window.ExhibitHalls) return Promise.resolve(window.ExhibitHalls);
     if (hallsLoading) return hallsLoading;
     // 카드 목록(data/exhibits.json)을 먼저 읽고, 그다음 카드를 그리는 파일을 불러와요 (2026-11-30)
     // 2026-12-19 지훈 님 요청 · 쉼관 연결과 사진 출처를 같은 판으로 읽기.
@@ -3787,11 +3786,20 @@
       .then(data => new Promise((resolve, reject) => {
         window.EXHIBIT_DATA = data;
         const css = document.createElement('link');
-        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=20261231.2';
+        // 느린 연결에서도 스타일이 오기 전 카드가 전부 세로로 펼쳐지지 않게 해요.
+        let styled = false, loaded = false;
+        const ready = () => { if (styled && loaded) resolve(window.ExhibitHalls); };
+        css.rel = 'stylesheet'; css.href = 'ext/exhibit-halls.css?v=20261231.3';
+        css.onload = () => { styled = true; ready(); };
+        css.onerror = () => reject(new Error('exhibit-halls styles failed'));
         document.head.appendChild(css);
         const s = document.createElement('script');
-        s.src = 'ext/exhibit-halls.js?v=20261231.2';
-        s.onload = () => (window.ExhibitHalls ? resolve(window.ExhibitHalls) : reject(new Error('no ExhibitHalls')));
+        s.src = 'ext/exhibit-halls.js?v=20261231.3';
+        s.onload = () => {
+          if (!window.ExhibitHalls) return reject(new Error('no ExhibitHalls'));
+          loaded = true;
+          ready();
+        };
         s.onerror = () => reject(new Error('load failed'));
         document.head.appendChild(s);
       }))

@@ -440,7 +440,7 @@ a.xh-media:not([data-zoom]):hover img { transform: scale(1.03); }
 .xh-more small { font: 500 12px/1 var(--sans); }
 
 /* 모바일의 전체 목록. 전시를 고르면 그 관의 같은 자리에서 한 장씩 이어 봐요. */
-.xh-list-open, .xh-steps, .xh-zoom.is-mobile-only, .xh-lb-story, .xh-lb-note, [data-lb-extra] { display: none; }
+.xh-list-open, .xh-steps, .xh-zoom-label, .xh-current, .xh-zoom.is-mobile-only, .xh-lb-story, .xh-lb-note, [data-lb-extra] { display: none; }
 html:has(.xh-index[open]) { overflow: hidden; }
 .xh-index[open] {
   display: flex; flex-direction: column; position: fixed; margin: auto; inset: 0;
@@ -482,30 +482,42 @@ html:has(.xh-index[open]) { overflow: hidden; }
   .xh-deck .xh-hall-intro, .xh-deck .xh-hint, .xh-deck .xh-group, .xh-deck .xh-more,
   .xh-deck .xh-card:not(.is-current), .xh-deck .has-preview .xh-body .xh-story { display: none; }
   .xh-deck .xh-grid:not([hidden]) { display: block; touch-action: pan-y pinch-zoom; }
-  .xh-deck .xh-card { border-radius: 15px; }
-  .xh-deck .xh-media { width: 100%; flex: none; }
+  .xh-deck .xh-card.is-current {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; border-radius: 15px;
+    --xh-strip: color-mix(in srgb, var(--xh-c) 6%, var(--leaf));
+  }
+  .xh-deck .xh-media { width: 100%; grid-column: 1 / -1; }
   .xh-deck .xh-media .xh-ai { background: #090b16ac; color: #fff; font-size: 11px; }
   .xh-deck .xh-media .xh-face { width: clamp(40px,12vw,52px); height: clamp(40px,12vw,52px); }
-  .xh-deck .xh-zoom { display: grid; width: 44px; height: 44px; opacity: 1; }
-  .xh-deck .xh-steps:not([hidden]) { display: block; position: relative; height: 0; z-index: 4; }
-  .xh-steps > div {
-    display: flex; position: absolute; inset: 0 0 auto; aspect-ratio: 16 / 9;
-    justify-content: space-between; align-items: center; pointer-events: none;
+  /* 사진과 설명 사이에 조작을 모아 사진 위에 단추가 겹치지 않아요. */
+  .xh-deck .xh-card > .xh-zoom, .xh-deck .xh-steps:not([hidden]) {
+    grid-row: 2; display: flex; align-items: center; min-height: 46px;
+    background: var(--xh-strip); border-bottom: 1px solid var(--rule);
+  }
+  .xh-deck .xh-card > .xh-zoom {
+    position: static; grid-column: 1; z-index: auto; gap: 8px; padding: 0 0 0 15px;
+    height: auto; width: 100%; border-radius: 0; box-shadow: none; opacity: 1;
+    color: var(--ink2); font: 600 14px/1.4 var(--sans); white-space: nowrap;
+  }
+  .xh-deck .xh-zoom-label { display: inline; }
+  .xh-deck .xh-steps { grid-column: 2; padding: 0 4px; }
+  .xh-deck .xh-position {
+    width: 54px; text-align: center; white-space: nowrap; color: var(--ink);
+    font: 600 14px/1.45 var(--sans); font-variant-numeric: tabular-nums;
   }
   .xh-steps button {
-    pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0 8px;
-    background: #090b16a1; color: white; border: 1px solid #ffffff55; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; width: 44px; min-height: 44px;
+    padding: 0; margin: 0; background: none; color: var(--xh-c); border: 0; cursor: pointer;
   }
-  .xh-steps button:active { background: #090b16de; }
-  .xh-current { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .xh-deck .xh-card .xh-body { padding: 12px 15px 6px; gap: 4px; word-break: keep-all; overflow-wrap: anywhere; }
-  .xh-deck .xh-card .xh-title {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 20px;
+  .xh-deck .xh-card > .xh-zoom:active, .xh-steps button:active {
+    background: color-mix(in srgb, var(--xh-c) 15%, var(--leaf)); color: var(--xh-c);
   }
-  .xh-deck .xh-title::after {
-    content: attr(data-position); white-space: nowrap; color: var(--ink3);
-    font: 500 14px/1.4 var(--sans); font-variant-numeric: tabular-nums;
+  .xh-deck .xh-steps button:focus-visible, .xh-deck .xh-zoom:focus-visible { outline-offset: -3px; }
+  .xh-current { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .xh-deck .xh-card .xh-body {
+    grid-column: 1 / -1; padding: 11px 15px 5px; gap: 4px; word-break: keep-all; overflow-wrap: anywhere;
   }
+  .xh-deck .xh-card .xh-title { font-size: 20px; }
   .xh-deck .xh-meta { font-size: 13px; }
   .xh-deck .xh-card .xh-what { margin: 4px 0; color: var(--ink2); font: 15px/1.55 var(--sans); text-wrap: balance; }
   .xh-deck .xh-links { padding: 0; gap: 0 14px; }

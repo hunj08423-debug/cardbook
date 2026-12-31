@@ -489,7 +489,7 @@
       const title = host.querySelector('.xh-title, .xh-scene-t')?.textContent || '';
       b.setAttribute('aria-label', title + ' 크게 보기');
       b.setAttribute('aria-haspopup', 'dialog');
-      b.innerHTML = ICON_ZOOM;
+      b.innerHTML = ICON_ZOOM + '<span class="xh-zoom-label">크게 보기</span>';
       b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); viewer.open(m, b); });
       host.insertBefore(b, li ? null : m.nextSibling);
     });
@@ -770,25 +770,34 @@
     const name = hall.querySelector('.xh-hall-name').firstChild.textContent.trim();
     const nav = document.createElement('div');
     nav.className = 'xh-steps';
-    nav.innerHTML = `<div>
+    nav.innerHTML = `
       <button type="button" aria-label="${name} 이전 전시">${ICON_PREV}</button>
-      <button type="button" aria-label="${name} 다음 전시">${ICON_NEXT}</button>
-      <span class="xh-current" aria-live="polite" aria-atomic="true"></span>
-    </div>`;
-    hall.querySelector('.xh-hall-head').after(nav);
-    const current = nav.querySelector('.xh-current');
+      <span class="xh-position" aria-hidden="true"></span>
+      <button type="button" aria-label="${name} 다음 전시">${ICON_NEXT}</button>`;
+    const position = nav.querySelector('.xh-position');
+    const current = document.createElement('span');
+    current.className = 'xh-current';
+    current.setAttribute('aria-live', 'polite');
+    current.setAttribute('aria-atomic', 'true');
+    hall.querySelector('.xh-hall-head').after(current);
     const [prev, next] = nav.querySelectorAll('button');
     let cards = [], at = 0;
     function select(i, step) {
       if (!cards.length) return;
       at = (i + cards.length) % cards.length;
       const active = cards[at];
+      const focus = nav.contains(document.activeElement) && document.activeElement;
       cards.forEach(card => card.classList.toggle('is-current', card === active));
       const count = (at + 1) + ' / ' + cards.length;
-      active.querySelector('.xh-title').dataset.position = count;
+      // 사진 아래 한 줄에 확대와 넘김을 놓고, 키보드로 넘길 때 같은 단추에 머물러요.
+      if (nav.parentNode !== active) active.insertBefore(nav, active.querySelector('.xh-body'));
+      if (focus) focus.focus({ preventScroll: true });
+      position.textContent = count;
       current.textContent = count + ' · ' + active.querySelector('.xh-title').textContent;
       if (step && !reduceMotion() && active.animate) {
-        active.animate([{ transform: 'translateX(' + (step * 22) + 'px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 210, easing: 'ease-out' });
+        active.querySelectorAll(':scope > .xh-media, :scope > .xh-body').forEach(el => {
+          el.animate([{ transform: 'translateX(' + (step * 22) + 'px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 210, easing: 'ease-out' });
+        });
       }
     }
     function refresh() {
