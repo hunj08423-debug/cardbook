@@ -4,7 +4,7 @@
 .bi-catalog .wrap{max-width:var(--bi-w)}
 .bi-sky{position:relative;isolation:isolate;background:#142b4a;color:#fff7e4;overflow:hidden}
 .bi-sky::before,.bi-sky::after{content:"";position:absolute;inset:0;z-index:-1}
-.bi-sky::before{background:url(scripture-sky.svg) no-repeat calc(50% + min(6vw,90px)) 100%/auto 100%}
+.bi-sky::before{background:url(scripture-sky.svg) no-repeat right bottom/clamp(536px,79vw,690px) 100%}
 .bi-sky::after{background:linear-gradient(90deg,#142b4a 0%,#142b4a80 28%,transparent 62%)}
 .bi-sky .wrap{min-height:clamp(126px,27vw,180px);display:flex;align-items:center;padding-block:1.5rem}
 .bi-title h1{font:700 clamp(1.85rem,6.9vw,2.35rem)/1.38 var(--serif);letter-spacing:-.046em}
@@ -30,6 +30,7 @@
 .bi-label i::before{content:"";position:absolute;top:-2px;left:0;width:5px;height:5px;transform:rotate(45deg);background:#b49054}
 .bi-stories{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
 .bi-stories li{min-width:0}
+.bi-stories li:only-child{grid-column:1/-1}
 .bi-stories li:nth-child(n+3){border-top:1px solid #e6e0d5}
 .bi-story{display:flex;align-items:center;gap:17px;padding-block:16px;scroll-margin-block:64px calc(78px + var(--safe))}
 .bi-art{position:relative;display:grid;place-items:center;flex:none;width:clamp(96px,12vw,112px);aspect-ratio:1.08;border-radius:10px;background:#efe9dc;overflow:hidden;color:var(--gold);isolation:isolate}
@@ -81,7 +82,7 @@
  .bi-books a:hover{outline:1px solid #9fa7b2}
 }
 @media(min-width:1050px){
- .bi-sky::before{background-position:calc(50% + 112px) bottom;mask-image:linear-gradient(90deg,transparent calc(50% - 335px),#000 calc(50% - 200px),#000 calc(50% + 380px),transparent calc(50% + 550px))}
+ .bi-sky::before{background-position:calc(50% + 150px) bottom;mask-image:linear-gradient(90deg,transparent calc(50% - 195px),#000 calc(50% - 40px),#000 calc(50% + 440px),transparent calc(50% + 495px))}
 }
 @media(max-width:760px){
  .bi-sky::before{background-position:right bottom}
@@ -135,7 +136,7 @@
  .bi-sky::after{background:linear-gradient(90deg,#142b4a 10%,#142b4ae0 33%,transparent 83%)}
 }
 @media(min-width:541px) and (max-width:1049px){
- .bi-sky::before{background-position:right bottom;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}
+ .bi-sky::before{background-position:right bottom;mask-image:linear-gradient(90deg,transparent 38%,#000 63%)}
 }
 @media(min-height:551px){
  .bi-kind{gap:10px;margin:7px 0}
