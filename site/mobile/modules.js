@@ -1,6 +1,6 @@
 'use strict';
 const scripts=new Map();
-const typeLib={edition:'Edition',hall:'HallReader',bible:'BibleReader',folio:'Folio',diagrams:'CardDiagrams'};
+const typeLib={scripture:'BibleIndex',edition:'Edition',hall:'HallReader',bible:'BibleReader',folio:'Folio',diagrams:'CardDiagrams'};
 function bundle(name){
  if(!Object.hasOwn(typeLib,name))throw Error('모듈 이름');
  if(window[typeLib[name]])return Promise.resolve(window[typeLib[name]]);

@@ -126,7 +126,7 @@ function sync(force=false){
   const changed=bundle.changed||force;
   if(changed){
    pending=bundle;
-   if(active&&!isReading(active)&&active!=='find'&&ticket===seq&&!sheet.open&&!lb.open){
+   if(active&&!isReading(active)&&active!=='find'&&ticket===seq&&!sheet.open&&!lb.open&&!document.querySelector('#bi-contents[open]')){
     const state=screenState();
     if(active==='home'&&state.y===0)state.slide=slide;
     return render(state)

@@ -1,0 +1,148 @@
+/* Bible gallery. Cover, contents and story illustrations share the book's
+   navy, aged gold and ivory. Only load this sheet on the gallery route. */
+.bi-catalog{--bi-w:880px;--edge:#d7cdb6;--bi-paper:#fcfaf5;--bi-dark:#192f51;background:var(--bi-paper);min-height:70vh}
+.bi-catalog .wrap{max-width:var(--bi-w)}
+.bi-sky{position:relative;isolation:isolate;background:#142b4a;color:#fff7e4;overflow:hidden}
+.bi-sky::before,.bi-sky::after{content:"";position:absolute;inset:0;z-index:-1}
+.bi-sky::before{background:url(scripture-sky.svg) no-repeat calc(50% + min(6vw,90px)) 100%/auto 100%}
+.bi-sky::after{background:linear-gradient(90deg,#142b4a 0%,#142b4a80 28%,transparent 62%)}
+.bi-sky .wrap{min-height:clamp(126px,27vw,180px);display:flex;align-items:center;padding-block:1.5rem}
+.bi-title h1{font:700 clamp(1.85rem,6.9vw,2.35rem)/1.38 var(--serif);letter-spacing:-.046em}
+.bi-title p{font-size:1rem;line-height:1.5;color:#f0d8a3;margin-top:5px;font-weight:450}
+.bi-bar{position:sticky;top:var(--bar);z-index:3;background:#fcfaf5fa;border-bottom:1px solid #dcd8cb;backdrop-filter:blur(14px)}
+.bi-bar nav,.bi-kind{display:flex;align-items:center;gap:clamp(20px,5.6vw,43px);min-height:56px;flex-wrap:wrap;row-gap:0}
+.bi-bar a,.bi-kind a{position:relative;display:inline-flex;align-items:center;gap:5px;color:#505867;min-height:55px;line-height:1.4;white-space:nowrap}
+.bi-bar a span,.bi-kind a span{color:#6e6c68;font-size:.875rem;font-weight:450}
+.bi-bar [aria-current],.bi-kind [aria-current]{color:var(--navy);font-weight:700}
+.bi-bar [aria-current] span,.bi-kind [aria-current] span{color:#845619;font-weight:600}
+.bi-bar [aria-current]::after,.bi-kind [aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px 3px 0 0;background:var(--navy)}
+.bi-open,.bi-intro a{display:inline-flex;gap:6px;min-height:46px;align-items:center;justify-content:center;color:var(--navy);font-weight:550;font-size:.965rem}
+.bi-bar .bi-open{margin-left:auto;padding-inline:6px;margin-right:-5px}
+.bi-bar .bi-open::before{content:"";width:1px;height:1.05rem;background:var(--edge);margin-right:clamp(7px,1.9vw,19px)}
+.bi-body{padding-block:1px 22px}
+.bi-shelf{margin-top:32px}
+.bi-label,.bi-intro>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:0}
+.bi-label{margin-bottom:4px}
+.bi-label h2,.bi-intro h2{font-size:1.65rem;color:var(--navy);letter-spacing:-.05em}
+.bi-label span,.bi-intro span{color:#855d23;font-size:.93rem;white-space:nowrap}
+.bi-label small,.bi-intro small{color:#84602b;font-size:.89rem;line-height:1.6}
+.bi-label i{height:1px;background:var(--edge);flex:1;margin-inline:4px;position:relative}
+.bi-label i::before{content:"";position:absolute;top:-2px;left:0;width:5px;height:5px;transform:rotate(45deg);background:#b49054}
+.bi-stories{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.bi-stories li{min-width:0}
+.bi-stories li:nth-child(n+3){border-top:1px solid #e6e0d5}
+.bi-story{display:flex;align-items:center;gap:17px;padding-block:16px;scroll-margin-block:64px calc(78px + var(--safe))}
+.bi-art{position:relative;display:grid;place-items:center;flex:none;width:clamp(96px,12vw,112px);aspect-ratio:1.08;border-radius:10px;background:#efe9dc;overflow:hidden;color:var(--gold);isolation:isolate}
+.bi-art:has(img) .icon{visibility:hidden}
+.bi-art::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #65512814;border-radius:inherit}
+.bi-art img{position:absolute;inset:0;object-fit:contain;transition:transform .35s}
+.bi-art:is([data-plate="rebecca"],[data-plate="sixdays"],[data-plate="wilderness"],[data-plate="elijah"],[data-plate="jacob"],[data-plate="hezekiah"],[data-plate="solomon"],[data-plate="ruth"],[data-plate="abraham"]) img{object-fit:cover}
+.bi-art[data-plate="rebecca"] img{object-position:50% 100%;transform:scale(1.36);transform-origin:bottom}
+.bi-art[data-plate="sixdays"] img{object-position:22% center}
+.bi-art[data-plate="noah"]{background:#e4e7e4}
+.bi-art[data-plate="eden"]{background:#e7d4bd}
+.bi-art[data-plate="psalms"]{background:#22334c}
+.bi-art[data-plate="week"]{background:#4e3423}
+.bi-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bi-copy small{display:block;color:#865920;font-size:.885rem;line-height:1.48}
+.bi-copy em{display:inline-flex;align-items:center;gap:7px;font-style:normal;color:#376763}
+.bi-copy em::before{content:"";display:inline-block;width:3px;height:3px;background:#a79574;border-radius:50%;margin-left:8px}
+.bi-copy strong{font:700 1.29rem/1.36 var(--serif);letter-spacing:-.043em;text-wrap:pretty}
+.bi-copy>span{color:#555e68;font-size:1rem;line-height:1.56;text-wrap:pretty}
+.bi-intro{padding:26px 0 21px;border-bottom:1px solid var(--edge)}
+.bi-intro a{margin-left:auto;font-size:.94rem;gap:3px;color:#555e68}
+.bi-intro p{line-height:1.75;margin-top:7px;color:#4d5868;text-wrap:pretty;max-width:39em}
+.bi-empty{text-align:center;padding-block:37px}.bi-empty p{margin-bottom:16px}
+.bi-end{border-top:1px solid var(--edge);margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding-top:17px}
+#bi-contents{width:min(100%,530px);max-width:100%;max-height:88vh;max-height:88dvh;border-radius:19px;background:var(--bi-paper);overflow:hidden;color:var(--ink);box-shadow:0 8px 50px #0d1f3440}
+#bi-contents[open]{display:flex;flex-direction:column}
+.bi-top{padding:15px 24px 0;box-shadow:0 1px 0 #d7d2c8;z-index:1}
+.bi-top>div{display:flex;align-items:center;justify-content:space-between}
+.bi-top h2{font-size:1.6rem}
+.bi-top .ib{margin-right:-9px}
+.bi-kind{gap:20px;min-height:auto;margin-bottom:9px}
+.bi-kind a{min-height:44px;font-size:.94rem;gap:5px}
+.bi-top [data-part]{flex:1;padding:12px 3px;min-height:48px;font-size:1.05rem;color:#5c6470;border-bottom:3px solid transparent}
+.bi-top [data-part] small{font-size:.875rem;margin-left:3px}
+.bi-top [aria-pressed=true]{font-weight:650;border-color:var(--navy);color:var(--navy)}
+.bi-scroll{padding:14px 24px calc(30px + var(--safe));overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:10px}
+.bi-scroll p{color:#605f5c;font-size:.91rem;line-height:1.6;text-wrap:pretty}
+.bi-index section{margin-top:23px}
+.bi-index h3{font-weight:650;line-height:1.55;font-family:inherit;font-size:.94rem;color:#895e24;letter-spacing:-.025em;margin-bottom:6px}
+.bi-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.bi-books a{font-size:1rem;display:flex;align-items:center;justify-content:center;min-height:47px;padding:8px 3px;gap:5px;background:#f2f0e9;border-radius:8px;line-height:1.35;text-align:center;color:#545c65;letter-spacing:-.035em}
+.bi-books a:has(span){background:#e6ebf2;color:#173355;font-weight:550}
+.bi-books span{font-size:.83rem;line-height:1;color:#41638a;font-variant-numeric:tabular-nums}
+.bi-books a[aria-current]{background:var(--navy);color:white}
+.bi-books [aria-current] span{color:#f6dfa9}
+@media(hover:hover){
+ .bi-open:hover,.bi-story:hover strong,.bi-bar a:hover,.bi-kind a:hover{color:var(--gold)}
+ .bi-story:hover img{scale:1.06}
+ .bi-books a:hover{outline:1px solid #9fa7b2}
+}
+@media(min-width:1050px){
+ .bi-sky::before{background-position:calc(50% + 112px) bottom;mask-image:linear-gradient(90deg,transparent calc(50% - 335px),#000 calc(50% - 200px),#000 calc(50% + 380px),transparent calc(50% + 550px))}
+}
+@media(max-width:760px){
+ .bi-sky::before{background-position:right bottom}
+ .bi-sky .wrap{min-height:clamp(123px,30vw,155px)}
+ .bi-title p{font-size:.94rem}
+ .bi-shelf{margin-top:24px}
+ .bi-stories{grid-template-columns:minmax(0,1fr)}
+ .bi-stories li:nth-child(n+2){border-top:1px solid #e6e0d5}
+ .bi-label h2,.bi-intro h2{font-size:1.53rem}
+ .bi-story{padding-block:15px;gap:16px}
+ .bi-art{width:clamp(87px,25vw,122px);aspect-ratio:1.04}
+ .bi-copy strong{font-size:1.22rem}
+ .bi-copy>span{font-size:.963rem;line-height:1.52}
+}
+@media(max-width:540px){
+ .bi-sky::before{background-size:112% 100%}
+ .bi-sky::after{background:linear-gradient(90deg,#142b4a 0%,#142b4ae0 22%,#142b4a40 57%,transparent 74%)}
+ .bi-label{margin-bottom:1px;gap:8px}
+ .bi-label small{font-size:.875rem}
+ .bi-art{border-radius:9px}
+ .bi-copy{gap:3px}
+ .bi-bar nav{min-height:53px}.bi-bar a{min-height:53px}
+ #bi-contents{margin:auto 0 0;border-radius:19px 19px 0 0}
+ .bi-top,.bi-scroll{padding-inline:var(--pad)}
+ .bi-top{padding-top:12px}
+}
+@media(max-width:380px){
+ .bi-bar nav{gap:14px}.bi-bar a{gap:3px;font-size:.96rem}
+ .bi-bar .bi-open{gap:4px;padding-inline:3px;margin-right:-3px}
+ .bi-bar .bi-open::before{display:none}
+ .bi-story{gap:12px;padding-block:14px}
+ .bi-copy strong{font-size:1.16rem}
+ .bi-copy>span{font-size:.93rem}
+ .bi-title p{font-size:.875rem}
+ .bi-sky .wrap{min-height:114px}
+ .bi-title h1{font-size:1.74rem}
+ .bi-books a{font-size:.93rem;gap:3px}
+}
+@media(max-height:550px){
+ .bi-bar{position:relative;top:0}
+ #bi-contents{max-height:96dvh}
+ .bi-top{padding-top:5px}
+ .bi-top h2{font-size:1.34rem}
+ .bi-kind{position:absolute;right:74px;top:5px;gap:12px}
+ .bi-top [data-part]{padding-block:6px;min-height:44px}
+}
+@media(max-width:340px){
+ .bi-bar nav{gap:10px}
+ .bi-books{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bi-art{width:76px;aspect-ratio:.9}
+ .bi-sky::after{background:linear-gradient(90deg,#142b4a 10%,#142b4ae0 33%,transparent 83%)}
+}
+@media(min-width:541px) and (max-width:1049px){
+ .bi-sky::before{background-position:right bottom;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}
+}
+@media(min-height:551px){
+ .bi-kind{gap:10px;margin:7px 0}
+ .bi-kind a{padding:0 14px;border:1px solid #ddd7ca;border-radius:20px}
+ .bi-kind a[aria-current]{background:#e7edf4;border-color:#a8b9cd}
+ .bi-kind [aria-current]::after{display:none}
+}
+@media(max-height:550px) and (max-width:380px){
+ .bi-kind{position:static}
+}

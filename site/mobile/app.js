@@ -126,7 +126,7 @@ const act=(a,label,ic,cls='ib')=>'<button type="button" data-action="'+a+'" clas
 const logo='<a class="logo" href="#home"><img src="mark.svg" alt="" width="34" height="34">'+brand+'</a>';
 function header(){
  const inner=active!=='home',reader=isReading(active);
- let target=active.startsWith('ch-')?'toc':/^(walk|hall|stories|diagram|depths|exhibit|deep-)/.test(active)?'hub':active.startsWith('bible-')?'bible':active;
+ let target=active.startsWith('ch-')?'toc':/^(walk|hall|stories|diagram|depths|exhibit|deep-)/.test(active)?'hub':/^bible[-/]/.test(active)?'bible':active;
  $('#bar').innerHTML='<div class="wrap top">'+(inner?act('back','이전 화면','back','ib goback'):'')+logo+'<nav aria-label="주요 메뉴">'+navFor(target,false)+'</nav><div class="tools">'+(reader?'<button class="ib fontbtn" data-action="font" aria-label="글자 크기 조절">가<span>가</span></button>':'<a class="ib" aria-label="찾기" href="#find">'+I('find',24)+'</a>')+act('menu','전체 메뉴','menu')+'</div></div>';
  $('#tabs').innerHTML=navFor(target,true);
  document.body.classList.toggle('reading',reader);
@@ -245,7 +245,7 @@ function search(){
 function results(){
  const q=clean(term);
  if(!q&&!filter)return '<div class="chips">'+['성탄','다윗','스테인드글라스','바흐','한국','레오나르도'].map(k=>'<button data-term="'+k+'">'+k+'</button>').join('')+'</div><section class="block">'+section('추천 카드')+group(['nat-honthorst','lib-admont','hand-adam','gl-chartres','pas-supper','ren-maesta'].filter(k=>C[k]).map(k=>cardTile(k)))+'</section>';
- const cards=ids.filter(k=>C[k].search.includes(q)&&(!filter||C[k].ch===filter)),st=IX.storyOrder.filter(k=>clean([S[k].t,S[k].lead,S[k].k,C[S[k].card].t].join('')).includes(q)&&(!filter||C[S[k].card].ch===filter)),ex=halls().flatMap(h=>h.items.map(it=>({...it,h:h.title,code:(h.id==='bible'?'bible-':'exhibit-')+it.id}))).filter(it=>!filter&&clean([it.title,it.ref,it.desc,it.h].join('')).includes(q));
+ const cards=ids.filter(k=>C[k].search.includes(q)&&(!filter||C[k].ch===filter)),st=IX.storyOrder.filter(k=>clean([S[k].t,S[k].lead,S[k].k,C[S[k].card].t].join('')).includes(q)&&(!filter||C[S[k].card].ch===filter)),ex=halls().flatMap(h=>h.items.map(it=>({...it,h:h.title,code:(h.id==='bible'?'bible-':'exhibit-')+it.id}))).filter(it=>!filter&&clean([it.title,it.ref,it.desc,it.h,it.related].join('')).includes(q));
  const lbs={cards:'카드',stories:'긴 이야기',ex:'전시',deep:'깊이 읽기'},lists={cards,stories:st,ex,deep:cards.filter(k=>IX.deep[k])};
  let on=tab in lists?tab:'cards';if(!lists[on].length)on=Object.keys(lists).find(t=>lists[t].length)||on;
  let a=lists[on];return `<div class="segments">${Object.entries(lbs).map(([k,v])=>`<button data-search="${k}" aria-pressed="${on===k}" ${lists[k].length?'':'disabled'}>${v} ${lists[k].length}</button>`).join('')}</div>
@@ -360,6 +360,7 @@ function editionLinks(path){
 }
 function restoreEditionOrigin(origin,ticket){
  const link=editionLinks(origin.key)[origin.index];if(!link)return;
+ if(origin.key.startsWith('bible-'))link.focus({preventScroll:true});
  let previous=scrollY;
  const adjust=()=>{
   if(ticket!==seq||!link.isConnected||Math.abs(scrollY-previous)>4)return;
@@ -375,7 +376,7 @@ function go(path){
  if(lb.open)lb.close();
  if(location.hash==='#'+path){window.scrollTo(0,0);return}
  const snapshot=screenState();
- if(originalRoute.test(path)){
+ if(originalRoute.test(path)||(/^bible(?:\/|$)/.test(active)&&path.startsWith('bible-'))){
   const links=editionLinks(path);
   const index=links.findIndex(n=>{const r=n.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
   if(index!==-1)snapshot.origin={key:path,index,top:links[index].getBoundingClientRect().top}
@@ -387,6 +388,9 @@ function go(path){
 }
 function routePath(){return location.hash.slice(1)||'home'}
 function goBack(){
+ if(active?.startsWith('bible/')&&!depth&&!sheet.open&&!lb.open){
+  history.replaceState({depth:0,uid:viewKey},'','#bible');return render()
+ }
  if(sheet.open)return sheet.close();if(lb.open)return lb.close();
  if(depth>0)history.back();
  else{history.replaceState({depth:0,uid:viewKey},'','#home');render()}
@@ -464,7 +468,20 @@ async function render(state){
  }
  else if(active==='toc')html=toc();
  else if(active==='hub')html=hub();
- else if(active==='bible')html=hall(halls()[0]);
+ else if(active==='bible'||active.startsWith('bible/')){
+  title='성경 이야기관';
+  try{
+   if(!window.BibleIndex)main.innerHTML='<div class="loading">성경 목차를 펼치고 있어요</div>';
+   const index=await bundle('scripture');if(ticket!==seq)return;
+   const library=await index.index(IX.bible);if(ticket!==seq)return;
+   const page=index.page(library,active.slice(6));
+   html=page.html;mount=page.mount;title=page.title
+  }catch(err){
+   console.warn('성경 목차를 열 수 없습니다',err);
+   if(!['main','side'].includes(exGroup))exGroup='';
+   html=hall(halls()[0])
+  }
+ }
  else if(active==='find')html=search();
  else if(active==='album')html=album();
  else if(active==='notes')html=notes();
@@ -505,6 +522,7 @@ document.addEventListener('click',e=>{
  const href=el.getAttribute('href');
  if(href?.startsWith('#')&&href!=='#main'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();
   const dest=href.slice(1);
+  if(dest==='bible'&&active.startsWith('bible-')&&history.state?.from?.startsWith('bible/'))return goBack();
   if(history.state?.from===dest&&(isReader(active)&&dest===detailFor(active)?.back||active.startsWith('i-')||active.startsWith('diagram-')))return goBack();
   go(dest);return}
  const dt=el.dataset;

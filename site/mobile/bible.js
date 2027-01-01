@@ -97,7 +97,7 @@ async function render({id,item,fetchText,E}){
  const book=await current(id,fetchText);
  const {scenes,notes,extra}=book;
  const count=scenes.length;
- const picture=typeof item.img==='string'&&/^\/stories\/img\/[a-z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(item.img)?item.img:'';
+ const picture=typeof item.img==='string'&&/^\/stories\/(?:(?:sixdays|rebecca)\/)?img\/[a-z0-9_-]+\.(webp|png|jpe?g|avif)$/i.test(item.img)?item.img:'';
  const caption=str(item.alt)||item.title;
  const storageKey='cc-bible:last:'+id;
  let page=0;
