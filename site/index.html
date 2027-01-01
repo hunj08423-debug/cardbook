@@ -15,6 +15,21 @@ if(inMobileBook){
   document.documentElement.dataset.theme='light';
 }
 </script>
+<script>
+/* Only divert supported reading routes. Stay on the original page for custom
+   maps, review links, courses, embeds and explicit desktop requests. */
+(()=>{
+ if(self!==top)return;
+ const q=new URLSearchParams(location.search);
+ if(q.has('view')&&q.get('view')!=='mobile')return;
+ if([...q.keys()].some(k=>!/^(view|utm_.*|fbclid|gclid|ref|from)$/.test(k)))return;
+ if(location.hash&&!/^#(?:home|ch-[\w-]+|[cis]-[\w-]+|toc|all|album|find|stories|notes|deep-[\w-]+|depths|hub|bible|walks|hall-[\w-]+)$/.test(location.hash))return;
+ if(q.get('view')==='mobile'||matchMedia('(max-width: 760px), (max-width: 980px) and (pointer: coarse) and (max-height: 540px)').matches){
+   const url=new URL(location.href);url.pathname='/mobile/';url.searchParams.delete('view');
+   location.replace(url.href);
+ }
+})();
+</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#233A7C">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
