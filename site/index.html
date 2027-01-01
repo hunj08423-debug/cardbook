@@ -761,6 +761,7 @@ body.has-course-stepper .sh-panel:has(#story:not([hidden])) .sh-frame,body.has-c
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="ext/card-reader.js?v=20261227.1"></script>
 
+<script src="story-covers.js"></script>
 <script>
 'use strict';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -959,8 +960,8 @@ function paintToday(tid, keepFocus){
 }
 const yearOf = k => { const m = String(k || '').match(/\d{3,4}/); return m ? m[0] : ''; };
 function storyCard(id){
-  const st = IX.stories[id], c = IX.cards[st.card], ch = chOf(c.ch), pic = !c.typ;
-  return `<a class="sc${pic ? '' : ' plain'}" href="#s-${id}" style="--pc:${ch.color}">${pic ? `<img loading="lazy" decoding="async" src="${img(st.card)}" alt="" style="object-position:${c.cv[0]}% ${c.cv[1]}%">` : `<span class="sc-y" aria-hidden="true">${yearOf(st.k)}</span>`}<span class="sc-in"><span class="sc-k">${esc(st.k)}</span><span class="sc-t">${esc(st.t)}</span><span class="sc-l">${esc(st.lead)}</span><span class="sc-go">이야기 읽기</span></span></a>`;
+  const st = IX.stories[id], c = IX.cards[st.card], ch = chOf(c.ch), cover = window.storyCover?.(id), pic = !!cover || !c.typ;
+  return `<a class="sc${pic ? '' : ' plain'}" href="#s-${id}" style="--pc:${ch.color}">${cover ? window.storyCoverImage(cover,'tile') : pic ? `<img loading="lazy" decoding="async" src="${img(st.card)}" alt="" style="object-position:${c.cv[0]}% ${c.cv[1]}%">` : `<span class="sc-y" aria-hidden="true">${yearOf(st.k)}</span>`}<span class="sc-in"><span class="sc-k">${esc(st.k)}</span><span class="sc-t">${esc(st.t)}</span><span class="sc-l">${esc(st.lead)}</span><span class="sc-go">이야기 읽기</span></span></a>`;
 }
 function chTile(ch){
   const n = chCount(ch), cvc = ch.cover ? IX.cards[ch.cover] : null;
@@ -984,7 +985,7 @@ function albumStrip(got, total){
 let mastRO = null;
 function renderHome(){
   const di = dayInfo(new Date()), s = di.s, total = Object.keys(IX.cards).length, got = totalGot();
-  const {sid, tid} = todayPick(), st = IX.stories[sid], sc = IX.cards[st.card];
+  const {sid, tid} = todayPick(), st = IX.stories[sid], sc = IX.cards[st.card], cover = window.storyCover?.(sid);
   const last = P.last && P.last !== tid && IX.cards[P.last] ? IX.cards[P.last] : null;
   let sea = '';
   if (s.toAdvent || s.k === '대림절' || s.k === '성탄 시기') {
@@ -1013,7 +1014,7 @@ function renderHome(){
       </div>
       <div class="day-grid">
         <section class="feat" aria-labelledby="featT">
-          <a class="plate2" href="#s-${sid}" tabindex="-1" aria-hidden="true"><img src="${img(st.card)}" alt="" style="object-position:${sc.cv[0]}% ${sc.cv[1]}%"></a>
+          <a class="plate2" href="#s-${sid}" tabindex="-1" aria-hidden="true">${cover ? window.storyCoverImage(cover,'hero') : `<img src="${img(st.card)}" alt="" style="object-position:${sc.cv[0]}% ${sc.cv[1]}%">`}</a>
           <p class="feat-k">오늘의 이야기<span>${esc(st.k)}</span></p>
           <h1 class="feat-t" id="featT"><a href="#s-${sid}">${esc(st.t)}</a></h1>
           <p class="feat-l">${esc(st.lead)}</p>
@@ -1531,8 +1532,9 @@ function drawItem(it, c){
 }
 function drawStory(st, c){
   if (!st) { leaveSheet(); return; }
-  const pic = IX.cards[c.id] && !IX.cards[c.id].typ;
-  panel.innerHTML = `${xBtn()}${pic ? `<figure class="sh-fig"><div class="sh-frame"><img src="${img(c.id)}" alt="${esc(c.alt)}"></div><figcaption class="sh-cap">${esc(c.cr)}${c.cru ? ` <a href="${esc(c.cru)}" target="_blank" rel="noopener">사진 정보</a>` : ''}</figcaption></figure>` : ''}<div class="sh-body"${pic ? '' : ' style="padding-top:60px"'}>
+  const cover = window.storyCover?.(st.id), caption = cover || c;
+  const pic = !!cover || (IX.cards[c.id] && !IX.cards[c.id].typ);
+  panel.innerHTML = `${xBtn()}${pic ? `<figure class="sh-fig"><div class="sh-frame">${cover ? window.storyCoverImage(cover,'full') : `<img src="${img(c.id)}" alt="${esc(c.alt)}">`}</div><figcaption class="sh-cap">${esc(caption.cr)}${caption.cru ? ` <a href="${esc(caption.cru)}" target="_blank" rel="noopener">사진 정보</a>` : ''}</figcaption></figure>` : ''}<div class="sh-body"${pic ? '' : ' style="padding-top:60px"'}>
     <p class="crumbs"><a href="#stories">긴 이야기</a> <span aria-hidden="true">›</span> <a href="#c-${c.id}">‘${esc(c.t)}’ 카드</a></p>
     <h2 class="sh-t" id="shTitle">${esc(st.t)}</h2><p class="sh-by">${esc(st.k)}</p>
     <div class="prose" style="margin-top:18px"><p class="lead${/^[0-9]/.test(st.lead) ? '' : ' dcap'}">${esc(st.lead)}</p>${para(st.body)}

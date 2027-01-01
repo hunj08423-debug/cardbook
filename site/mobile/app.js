@@ -157,7 +157,8 @@ function sameFeature(sid,s){
 }
 function hero(){
  const sid=picks[slide], s=S[sid], special=sameFeature(sid,s)?specials[sid]:null, first=sid==='tischendorf-sinaiticus'&&C['egy-sinai'], title=special?.[0]||s.t, code='s-'+sid;
- return `<div class="heroart" data-image="${first?'egy-sinai':s.card}">${photo(first?'egy-sinai':s.card,'',false)}</div>
+ const cover=window.storyCover?.(sid),imageId=first?'egy-sinai':s.card;
+ return `<div class="heroart" ${cover?'':`data-image="${imageId}"`}>${cover?window.storyCoverImage(cover,'hero'):photo(imageId,'',false)}</div>
  <div class="wrap herowrap">
  <div class="story-intro"><div class="eyebrow">${spark}${['오늘의 이야기','추천 이야기','추천 이야기'][slide]}<i></i></div>
  <h1 class="${title.length>23?'long':''}"><a href="#${code}">${E(title)}</a></h1>
@@ -182,7 +183,9 @@ function cardTile(id,context=''){
  let c=C[id];return `<a href="#c-${id}${context}" class="tile cardtile">${pic(id)}${P.got[id]?'<span class="have" aria-label="모은 카드">'+I('check',16)+'</span>':''}<h3>${E(c.t)}</h3><span class="meta">${E(IX.sets[c.set].k)}</span></a>`
 }
 function storyTile(sid){
- const s=S[sid];return `<a href="#s-${sid}" class="row">${pic(s.card)}<span><small>${E(chapters[C[s.card].ch].t)}</small><strong>${E(s.t)}</strong></span></a>`
+ const s=S[sid],cover=window.storyCover?.(sid);
+ const thumb=cover?`<span class="picture">${window.storyCoverImage(cover,'tile')}</span>`:pic(s.card);
+ return `<a href="#s-${sid}" class="row">${thumb}<span><small>${E(chapters[C[s.card].ch].t)}</small><strong>${E(s.t)}</strong></span></a>`
 }
 function resume(){
  if(!P.last||!C[P.last])return '';
@@ -304,11 +307,22 @@ function figure(id,c,focus){
  return `<figure class="painting">${no?fallback(id):`<button data-zoom="${id}" aria-label="그림 크게 보기" data-image="${id}" ${focus?'style="--x:'+focus[0]+'%;--y:'+focus[1]+'%;--scale:'+Math.min(3.5,focus[2])+'"':''}>${photo(id,c.alt,false)}<span>${I('zoom',19)}</span></button>`}
  <figcaption id="caption" data-id="${id}">${credit(id)}</figcaption></figure>`
 }
+function storyCredit(sid,id){
+ const cover=window.storyCover?.(sid);
+ return cover?E(cover.cr)+' '+external(cover.cru,'사진 정보'):credit(id)
+}
+function storyFigure(sid,id,c){
+ const cover=window.storyCover?.(sid);
+ if(!cover)return figure(id,c);
+ const [x,y,scale]=cover.focus||[50,50,1];
+ return `<figure class="painting"><button data-story-zoom="${E(sid)}" aria-label="사진 크게 보기" style="--x:${x}%;--y:${y}%;--scale:${scale}">${window.storyCoverImage(cover,'full')}<span>${I('zoom',19)}</span></button>
+ <figcaption>${storyCredit(sid,id)}</figcaption></figure>`
+}
 function story(sid,d){
  const id=S[sid].card,c=d.cards[id],st=d.stories[sid];
  const kidWarn=P.kid&&!st.a?.includes('아이')?'<aside class="notice">청소년과 어른을 위한 이야기예요. <a href="#c-'+id+'">아이와 읽는 카드 보기</a></aside>':'';
  return pageWrap(`<article>${titleBar(st.t,'s-'+sid,'<a href="#stories">긴 이야기</a> · '+E(chapters[C[id].ch].t))}<p class="dateline">${E(st.k)}</p>${kidWarn}${disclaimer}
- ${figure(id,c)}<div class="prose"><p class="lead">${E(st.lead)}</p>${textParas(st.body)}${block('지금 그 자리',st.after)}${block('확실하지 않은 것',st.unc)}</div>
+ ${storyFigure(sid,id,c)}<div class="prose"><p class="lead">${E(st.lead)}</p>${textParas(st.body)}${block('지금 그 자리',st.after)}${block('확실하지 않은 것',st.unc)}</div>
  ${cautions(st.c||[])}${collectBox(id)}${sources(st.src||[])}
  <div class="actions">${IX.deep[id]?'<a class="btn" href="#deep-'+id+'">'+I('book',19)+' 깊이 읽기</a>':''}<a class="btn pale" href="#c-${id}">카드 자세히 보기</a><a class="btn pale" href="#stories">다른 이야기</a></div></article>`,'narrow reader')
 }
@@ -572,6 +586,11 @@ document.addEventListener('click',e=>{
  }
  if(dt.slide!==undefined)return changeSlide(Number(dt.slide));
  if(dt.collect){if(collect(dt.collect))el.closest('.collectbox').outerHTML=collectBox(dt.collect);return}
+ if(dt.storyZoom){
+  const sid=dt.storyZoom,cover=window.storyCover?.(sid);
+  if(cover)overlay(`<div class="zoomwrap"><span class="big">${window.storyCoverImage(cover,'full')}</span><p>${storyCredit(sid,S[sid].card)}</p></div>`);
+  return
+ }
  if(dt.zoom){
   const id=dt.zoom;
   if(Object.hasOwn(C,id))overlay('<div class="zoomwrap">'+pic(id,'big',C[id].t,false)+'<p>'+credit(id)+'</p></div>');return
@@ -586,7 +605,7 @@ document.addEventListener('click',e=>{
  case 'close':(lb.open?lb:sheet).close();break;
  case 'font':P.font=(P.font+1)%3;save();document.documentElement.style.setProperty('--size',[1,1.125,1.31][P.font]+'rem');toast('글자 크기 · '+['보통','크게','아주 크게'][P.font]);break;
  case 'kid':P.kid=!P.kid;save();el.setAttribute('aria-pressed',String(P.kid));if(isReading(active))render(screenState());if(!sheet.open)toast(P.kid?'아이와 읽는 문장으로 바꿨어요.':'일반 문장으로 바꿨어요.');break;
- case 'credit':overlay('<div class="creditpopup"><h2>표지 그림</h2><p>'+credit(picks[slide]==='tischendorf-sinaiticus'&&C['egy-sinai']?'egy-sinai':S[picks[slide]].card)+'</p></div>');break;
+ case 'credit':overlay('<div class="creditpopup"><h2>표지 그림</h2><p>'+storyCredit(picks[slide],picks[slide]==='tischendorf-sinaiticus'&&C['egy-sinai']?'egy-sinai':S[picks[slide]].card)+'</p></div>');break;
  case 'flip':{
   flipped=true;P.flip=day;save();
   const d=$('.daily');d.classList.add('turning');d.innerHTML=dailyCard();d.querySelector('a').focus({preventScroll:true});break
