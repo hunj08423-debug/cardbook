@@ -1,0 +1,19 @@
+.fc-by,.fc-body small,.fc-credits{color:#666354;font-size:.91rem;line-height:1.63}
+.fc-narrative,.fc-body{font-size:var(--size);line-height:1.82;color:#2e3640}
+.fc-narrative p+p,.fc-body p+p{margin-top:.83em}
+.fc-body h2{font-size:1.44em;line-height:1.38;letter-spacing:-.045em;color:var(--ink);margin:0 0 .68em}
+.fc-body h3{font-size:1.17em;margin:1em 0 .5em}
+.fc-body section{padding:28px 0;border-top:1px solid var(--line)}
+.fc-body .fc-known{border-top:0;padding-top:20px}
+.fc-body .fc-editor,.fc-body .fc-think{background:#f1ebe0;padding:clamp(18px,5vw,28px);border-radius:15px;border:0;margin:20px 0 30px}
+.fc-body summary{padding-block:17px;color:var(--ink);font-size:1.02em;line-height:1.5}
+.fc-body summary small{font-size:.85rem;margin-left:auto;flex:none}
+.fc-body .fc-place small{display:block;margin-top:14px}
+.fc-body details+details{margin:0}
+.fc-facts dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.94em}
+.fc-facts dt{color:var(--gold);font-weight:550}
+.fc-facts dd{margin:0}
+.fc-facts small{display:block;padding-block:12px}
+.fc-guide .fc-back{margin-top:20px}
+ .fc-by,.fc-tag{font-size:.91rem}
+ .fc-body h2{font-size:1.32em}

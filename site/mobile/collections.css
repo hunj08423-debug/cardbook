@@ -1,0 +1,70 @@
+/* The catalogue shares the paper, lettering and rhythm of the card book. */
+.detailtools{max-width:700px;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-top:7px}
+.detailtools a,.backlabel{display:inline-flex;align-items:center;min-height:44px;gap:7px;font-size:.94rem;color:var(--gold);font-weight:550}
+.detailtools .ib{margin-right:-8px}
+.detail-root .page{padding-top:10px}
+.detail-root .hx .hx-head .crumb:empty{display:none}
+.catalogue .backlabel{margin-block:-12px 4px}
+.catalogue .pagehead{margin-bottom:20px}
+.selector{position:relative;display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;margin:0 calc(-1 * var(--pad)) 18px;padding:4px var(--pad) 6px}
+.selector::-webkit-scrollbar{display:none}
+.selector button{font-size:.97rem;flex:none;border-radius:1.7em;padding:9px 16px;min-height:44px;line-height:1.35;border:1px solid #ced0cc;color:#465366}
+.selector button span{font-size:.85rem;margin-left:2px}
+.selector button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white;font-weight:550}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
+.entry{display:flex;align-items:center;gap:21px;padding:19px 0;border-bottom:1px solid var(--line)}
+.selector+.entries{margin-top:-14px}
+.entry-art{flex:none;position:relative;display:grid;place-items:center;overflow:hidden;width:clamp(106px,10.5vw,140px);aspect-ratio:1;border-radius:12px;background:#efe9dd}
+.entry-art img{position:absolute;inset:0;transition:transform .4s}
+.entry-art.drawn{background:#f2e7d3;color:#8d5d1b}
+.entry:nth-child(3n+2) .drawn{background:#e4ecec;color:#2a565a}
+.entry:nth-child(3n) .drawn{background:#e9e6df;color:#585065}
+.drawn svg{width:53%;height:53%}
+.entrytext{display:flex;flex-direction:column;min-width:0;gap:4px}
+.entrytext strong{font:700 1.36rem/1.35 var(--serif);letter-spacing:-.04em}
+.entrytext small{font-size:.88rem;line-height:1.4;color:var(--gold)}
+.entrytext>span{font-size:.98rem;color:#555e68;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+.entry:active .entrytext strong,.backlabel:active{color:var(--gold)}
+.d-tile .picture{aspect-ratio:1.16}
+.edition{background:#f2eee4;border-radius:16px;padding:clamp(19px,5vw,32px)}
+.edition h2{font-size:1.48rem}
+.edition p{line-height:1.75;margin-top:13px}
+.edition .eyeline,.copy-note,.source-label{font-weight:550;color:#755018}
+.edition .eyeline{margin-top:4px;font-size:.92rem}
+.edition .actions{margin-top:22px;gap:8px}
+.copy-note{display:block;width:100%;font-size:.9rem;padding-bottom:10px}
+.copy-note a{text-decoration:underline;text-underline-offset:.3em}
+#results .segments{flex-wrap:nowrap;gap:clamp(9px,2.8vw,26px);overflow:auto;scrollbar-width:thin}
+#results .segments button{white-space:nowrap;flex:none}
+@media(hover:hover){.entry:hover strong,.backlabel:hover,.detailtools a:hover{color:var(--gold)}.entry:hover img{transform:scale(1.055)}.selector button:hover{border-color:var(--navy)}}
+@media(max-width:820px){
+ .entries{grid-template-columns:1fr}
+ .entry{padding:16px 0;gap:15px}
+ .entry-art{width:clamp(91px,26vw,126px)}
+ .entrytext strong{font-size:1.19rem}
+ .entrytext>span{font-size:.94rem}
+ .entrytext small{font-size:.83rem}
+ .selector{gap:7px}.selector button{padding:9px 13px;font-size:.92rem}
+ .selector+.entries{margin-top:-16px}
+ .catalogue .backlabel{margin-block:-13px 0}
+ .detailtools{padding-top:3px;min-height:48px}
+ .detail-root .page{padding-top:6px}
+ .edition .actions .btn{padding-inline:14px}
+}
+@media(max-width:400px){
+ #results .segments{gap:8px;justify-content:space-between}
+ #results .segments button{font-size:.87rem;padding-inline:0}
+ .selector button{padding-inline:12px}
+ .entrytext>span{font-size:.9125rem}
+}
+@media(max-width:350px){
+ .entry{gap:12px}
+ .entry-art{width:80px;aspect-ratio:.86}
+ .entrytext strong{font-size:1.13rem}
+ .edition .actions .btn{flex:1 0 100%}
+}
+
+.plateLink{display:flex;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.plateLink img{width:28%;height:auto;max-width:200px;max-height:110px;object-fit:contain;background:#f4ede1;border-radius:10px}
+.plateLink span{display:grid;gap:5px}.plateLink small{color:var(--gold)}.plateLink b{font:700 1.24rem var(--serif)}.plateLink svg{margin-left:auto;transform:rotate(180deg)}
+.diagramTile .picture{background:#efe9de}.diagramTile img{object-fit:contain}

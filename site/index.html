@@ -7,6 +7,14 @@
      카드 책이 기록을 읽기 전에 옮겨 온 카드를 합치려고 defer 없이 맨 앞에서 불러요. (cc-entry.js) -->
 <script src="cc-entry.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* The mobile shell opens this same card document, never a copy of its text. */
+const inMobileBook=!!window.frameElement?.hasAttribute('data-cc-edition');
+if(inMobileBook){
+  document.documentElement.classList.add('cc-mobile');
+  document.documentElement.dataset.theme='light';
+}
+</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#233A7C">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -822,6 +830,7 @@ async function loadMy(){
     for (const row of rows) {
       const [f0, cr = '', u = '', pos = ''] = row.split('|').map(s => s.trim());
       const file = /\.(jpe?g|png|webp|gif)$/i.test(f0) ? f0 : f0 + '.jpg', id = file.replace(/\.[^.]+$/, '');
+      if (inMobileBook && location.hash !== '#c-' + id) continue;
       const c = IX.cards[id]; if (!c) continue;
       const p = pos.split(/[\s,]+/).map(Number), cv = p.length === 2 && p.every(n => n >= 0 && n <= 100) ? p : [50, 30];
       want.push({id, f: 'img/my/' + encodeURIComponent(file), cr: cr || '사진 출처를 아직 적지 않았어요', u: /^https?:\/\//.test(u) ? u : '', alt: (cr.split(' · ')[0] || c.t + ' 사진'), cv});
@@ -1581,6 +1590,7 @@ function parse(){
 }
 const TITLES = {home: '', toc: '차례', all: '모두 둘러보기', album: '내 카드 책', find: '찾기', stories: '마음을 움직이는 이야기', notes: '만든 이의 노트', pilgrim: '천로역정 특집'};
 function show(v, a, opt = {}){
+  if (inMobileBook && !sheet.hidden) return;
   const same = cur.v === v && cur.a === a;
   if (!same) {
     cur = {v, a};
@@ -1597,7 +1607,7 @@ function show(v, a, opt = {}){
 async function route(){
   const r = parse();
   if (r.v === 'card' || r.v === 'item' || r.v === 'story') {
-    if (!cur.v) {
+    if (!cur.v && !inMobileBook) {
       const cid = r.v === 'card' ? r.a : r.v === 'item' ? (IX.items[r.a] || {}).card : (IX.stories[r.a] || {}).card;
       const st = IX.cards[cid]; show(st ? 'ch' : 'home', st ? st.ch : null);
     }
@@ -1638,5 +1648,12 @@ window.addEventListener('hashchange', route);
 <!-- 2026-12-28 지훈님 요청 · 둘러보기의 ‘성경 이야기관’(data-byeol="방" 자리)을 성경 이야기 쪽(stories/)이 직접 채워요. 이야기가 늘면 band.js 만 새로 올라와요 -->
 <script defer src="stories/band.js?v=20261231.1"></script>
 
+<script>
+if(inMobileBook){
+  const style=document.createElement('link');style.rel='stylesheet';style.href='/mobile/card-skin.css';
+  const adapter=document.createElement('script');adapter.src='/mobile/card-link.js';
+  document.body.append(style,adapter);
+}
+</script>
 </body>
 </html>

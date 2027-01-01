@@ -1761,3 +1761,11 @@ drawStage(false); drawStamp(false); check(); hold($('#lcHold'));
     var s = document.createElement('script'); s.defer = true; s.src = u; document.body.appendChild(s);
   });
 } catch (e) {} })();
+
+/* Standalone mobile deep links use the same typography as the mobile book. */
+if(window.frameElement?.hasAttribute('data-cc-edition') ||
+   (self===top && matchMedia('(max-width: 760px), (max-width: 980px) and (pointer: coarse) and (max-height: 540px)').matches)){
+  const adapter=document.createElement('script');
+  adapter.src='/mobile/deep-link.js';
+  document.body.append(adapter);
+}

@@ -1,0 +1,9 @@
+body.in-edition{overflow:hidden;background:var(--paper);padding:0}
+body.in-edition :is(#bar,#tabs,footer,.skip){display:none!important}
+body.in-edition #main{padding:0;min-height:0;margin:0}
+.edition-holder,.edition-frame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:none;display:block;background:var(--paper)}
+.edition-holder{isolation:isolate}
+.edition-status{position:absolute;top:43%;left:0;right:0;text-align:center;font:700 1.22rem/1.6 var(--serif);padding:1rem}
+.edition-status p{margin-bottom:1rem}
+.edition-holder:not(.is-ready) iframe{opacity:0;pointer-events:none}
+.edition-holder.is-ready .edition-status{display:none}

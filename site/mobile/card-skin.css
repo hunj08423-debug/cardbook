@@ -1,0 +1,154 @@
+/* The parent activates this stylesheet only for a same-site card. */
+@font-face{font-family:CCBook;src:url(/compass/fonts/gowun-700.woff2) format("woff2");font-weight:700;font-display:swap}
+html.cc-mobile[data-theme=light]{
+ --leaf:#fcfaf5;--ground:#efece5;--ink:#1c2d47;--ink2:#555964;--ink3:#676762;--rule:#dfdbd1;
+ --lapis:#1c355d;--lapis2:#1c355d;--gold:#89602a;--gold-hi:#ffedc0;--verm:#906225;
+ --serif:CCBook, "Gowun Batang","Noto Serif KR","Noto Serif CJK KR","AppleMyungjo",Batang,serif;
+ --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+ --read-size:1.125rem;--picture:#10151c;--photo-h:min(55svh,670px);--line:var(--rule);
+ color-scheme:light;letter-spacing:-.025em;overflow-wrap:anywhere;
+}
+html.cc-mobile button,html.cc-mobile a{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:#89602a15}
+html.cc-mobile button{letter-spacing:inherit}
+html.cc-mobile :focus-visible{outline-color:#bf873a;outline-offset:2px}
+html.cc-mobile .sheet{background:var(--ground);align-items:start}
+html.cc-mobile .sh-panel{max-width:740px;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;box-shadow:0 0 45px #1729400d;scroll-padding-block:50px 20px;scrollbar-width:thin}
+html.cc-mobile .sh-panel,html.cc-mobile .sh-panel .sh-fig{min-width:0}
+html.cc-mobile .sh-fig,html.cc-mobile .sh-cap{border-radius:0;background:var(--picture)}
+html.cc-mobile .sh-frame,html.cc-mobile .sh-frame img{max-height:var(--photo-h)}
+html.cc-mobile .sh-frame img{object-fit:contain;width:min(100%,calc(var(--photo-h) * var(--photo-ratio,1)));aspect-ratio:auto var(--photo-ratio,1)}
+html.cc-mobile .sh-fig{padding-top:env(safe-area-inset-top,0px)}
+html.cc-mobile .sh-xw{top:env(safe-area-inset-top,0px)}
+html.cc-mobile .sh-x,html.cc-mobile .sh-zoom,html.cc-mobile .sh-panel:not(.rc-panel):has(#story:not([hidden])) .sh-zoom,html.cc-mobile .lbx-x{
+ font-size:.89rem;font-weight:600;min-height:43px;padding:8px 15px;color:white;
+ background:#0c1520bb;border:1px solid #ffffff61;box-shadow:0 2px 8px #06080c12;
+}
+html.cc-mobile .sh-x{right:max(13px,env(safe-area-inset-right,0px));top:12px}
+html.cc-mobile .sh-zoom{right:max(13px,env(safe-area-inset-right,0px));bottom:13px}
+html.cc-mobile .sh-cap,html.cc-mobile .sh-panel:not(.rc-panel):has(#story:not([hidden])) .sh-cap{
+ display:block;overflow:visible;font-size:.8125rem;line-height:1.6;color:#d9d7cf;
+ padding:10px clamp(16px,5.3vw,30px) 12px;margin:0;word-break:keep-all
+}
+html.cc-mobile .sh-cap a{display:inline-block;white-space:nowrap;margin-left:3px;color:#ffe2a5;text-underline-offset:3px}
+html.cc-mobile .sh-body{padding:19px max(clamp(20px,5.45vw,40px),env(safe-area-inset-right,0px)) max(64px,calc(env(safe-area-inset-bottom,0px) + 26px)) max(clamp(20px,5.45vw,40px),env(safe-area-inset-left,0px))}
+html.cc-mobile .crumbs{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:.89rem;font-weight:550;gap:8px;min-height:42px;margin-top:-6px}
+html.cc-mobile .crumbs a{border-bottom:none;padding:8px 0}
+html.cc-mobile .crumbs a:hover{text-decoration:underline}
+html.cc-mobile .sheet-actions{display:flex;flex:none;margin-right:-8px;align-items:center}
+html.cc-mobile .sheet-actions button{display:flex;align-items:center;justify-content:center;min-width:42px;height:43px;color:var(--lapis);background:none;border:0;border-radius:12px;font:700 1.12rem var(--serif)}
+html.cc-mobile .sheet-actions button small{font-size:.84rem}
+html.cc-mobile .sheet-actions button[aria-pressed=true]{color:var(--gold)}
+html.cc-mobile .sh-t{font-size:clamp(1.84rem,7.7vw,2.5rem);line-height:1.35;letter-spacing:-.05em;margin:3px 0 5px}
+html.cc-mobile .sh-tag{font:500 1.075rem/1.65 var(--sans);color:#4c5260}
+html.cc-mobile .sh-by{color:var(--ink3);font-size:.9rem;line-height:1.65;margin-top:8px}
+html.cc-mobile .sheet-geo-bar{background:transparent;border:0;border-radius:0;gap:0;border-block:1px solid var(--rule);padding:15px 0 17px;margin:19px 0 21px}
+html.cc-mobile .geo-cul-badge{background:transparent;border:0;border-radius:0;padding:0;display:flex;align-items:center;gap:7px;text-decoration:none;font-size:.87rem;line-height:1.48;color:var(--lapis);font-weight:600}
+html.cc-mobile .geo-cul-badge .g-sph{color:var(--gold)}
+html.cc-mobile .geo-cul-badge .g-sep{color:var(--rule)}
+html.cc-mobile .sheet-geo-bar p{font:400 max(1rem,calc(var(--read-size) - .09rem))/1.8 var(--sans);color:#393f49;margin:9px 0 0;text-wrap:pretty}
+html.cc-mobile .sh-q::before{display:none}
+html.cc-mobile .sh-q{font:700 calc(var(--read-size) + .26rem)/1.57 var(--serif);letter-spacing:-.04em}
+html.cc-mobile .acts{align-items:center;gap:12px}
+html.cc-mobile .btn,html.cc-mobile .btn.gold,html.cc-mobile .st-nav button{min-height:48px;border-radius:12px;justify-content:center;font-size:1rem;font-weight:600}
+html.cc-mobile .btn.gold{background:#ffedc0;color:var(--lapis)}
+html.cc-mobile .acts #stGo{flex:1;min-width:120px}
+html.cc-mobile #ccCardKid{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);font-size:.92rem;min-height:47px;padding:6px;background:none;border:0}
+html.cc-mobile #ccCardKid i{display:block;position:relative;width:34px;height:21px;background:#d2d1cc;border-radius:14px}
+html.cc-mobile #ccCardKid i:after{content:'';position:absolute;width:16px;height:16px;top:2.5px;left:3px;border-radius:50%;background:white}
+html.cc-mobile #ccCardKid[aria-pressed=true] i{background:var(--lapis)}
+html.cc-mobile #ccCardKid[aria-pressed=true] i:after{left:15px}
+html.cc-mobile .got-note{font-size:.88rem}
+html.cc-mobile .deepbox{background:var(--lapis);padding:20px 22px;border-radius:15px;margin-top:24px}
+html.cc-mobile .deepbox p{font:400 max(1rem,calc(var(--read-size) - .06rem))/1.7 var(--sans);color:#fffaf2;margin-bottom:16px}
+html.cc-mobile .deepbox .btn{width:100%}
+html.cc-mobile .line{font-size:calc(var(--read-size) + .14rem);color:var(--gold);padding-block:26px 18px}
+html.cc-mobile .pas-quote-bar{margin:14px auto 22px!important;justify-content:center}
+html.cc-mobile .pas-quote-bar .pas-line-btn{font-size:.88rem;min-height:43px;color:var(--lapis);border-color:var(--rule);background:#f4efe4}
+html.cc-mobile .rub,html.cc-mobile .prose .rub{font:700 1.24rem/1.45 var(--serif);color:var(--ink);margin:1.9em 0 .65em}
+html.cc-mobile .prose p,html.cc-mobile .facts dd,html.cc-mobile .warn span{font:400 var(--read-size)/1.86 var(--sans);color:#2d3644}
+html.cc-mobile .facts{grid-template-columns:auto minmax(0,1fr);gap:.5em .8em;background:#f2efe6}
+html.cc-mobile .facts dt{font-size:.9rem;padding-top:2px}
+html.cc-mobile .facts dd,html.cc-mobile .links button,html.cc-mobile .links a{font-size:1rem}
+html.cc-mobile .links a,html.cc-mobile .links button{display:inline-block;padding-block:7px}
+html.cc-mobile .links small,html.cc-mobile .src,html.cc-mobile .warn b{font-size:.9rem}
+html.cc-mobile .src li{padding-block:6px}html.cc-mobile .src a{text-underline-offset:4px}
+html.cc-mobile .sh-panel:not(.rc-panel):has(#story:not([hidden])){--photo-h:clamp(140px,calc(100svh - 393px),51svh)}
+html.cc-mobile .sh-panel:not(.rc-panel):has(#story:not([hidden])) .sh-frame,html.cc-mobile .sh-panel:not(.rc-panel):has(#story:not([hidden])) .sh-frame img{max-height:var(--photo-h)}
+html.cc-mobile .sh-panel .story{background:var(--picture);color:var(--leaf);padding:18px clamp(20px,5vw,36px) 0;border-top:1px solid #ffffff28}
+html.cc-mobile .sh-panel .st-text{min-height:0}
+html.cc-mobile .sh-panel .st-text p{font:400 var(--read-size)/1.75 var(--sans)}
+html.cc-mobile .sh-panel .st-text p.st-lead{font:700 calc(var(--read-size) + .11rem)/1.66 var(--serif)}
+html.cc-mobile .sh-panel .st-text p.st-note{font-size:1rem}
+html.cc-mobile .sh-panel .st-nav{background:linear-gradient(transparent,var(--picture) 18%);padding:18px 0 max(18px,env(safe-area-inset-bottom,0px));gap:8px}
+html.cc-mobile .st-nav button.main{background:#ffedc0;color:var(--ink);border-color:transparent}
+html.cc-mobile .st-dots i.on{background:#ffedc0}
+html.cc-mobile .gfx-in{max-height:calc(100dvh - 48px);padding:22px;overflow:auto}
+html.cc-mobile .go-net-box .go-net-hd{border-top:1px solid var(--rule);padding-top:25px}
+html.cc-mobile .go-net-hd h3{margin:0;color:var(--ink);font-size:1.27rem}
+html.cc-mobile .go-net-hd .hub-jump{display:inline-block;color:var(--gold);font-size:.93rem;padding:6px 0 12px;text-underline-offset:3px}
+html.cc-mobile .go-net-item{border:0;border-radius:0;background:none;display:flex;gap:14px;align-items:center;text-decoration:none;padding:15px 0;border-top:1px solid var(--rule)}
+html.cc-mobile .go-net-th{height:auto;width:72px;aspect-ratio:5/6;background:#efe8d9;color:var(--gold);font:700 1.7rem var(--serif);flex:none;border-radius:9px;overflow:hidden;display:grid;place-items:center}
+html.cc-mobile .go-net-th img{width:100%;height:100%;object-fit:cover}
+html.cc-mobile .go-net-tx{min-width:0;display:grid;font-size:.89rem;gap:3px;color:var(--ink2)}
+html.cc-mobile .go-net-tx b{white-space:normal;font:700 1.1rem/1.48 var(--serif);color:var(--ink)}
+html.cc-mobile .go-dir-tag{color:var(--gold);font-size:.87rem}
+@media(max-width:358px){html.cc-mobile .acts{gap:6px}html.cc-mobile .acts .btn{padding-inline:12px;font-size:.96rem}html.cc-mobile .sheet-actions button{min-width:38px}html.cc-mobile #ccCardKid{font-size:.85rem;padding-inline:0}html.cc-mobile .st-nav button{font-size:.88rem;padding-inline:12px}html.cc-mobile .st-dots{gap:4px}}
+@media(prefers-reduced-motion:reduce){html.cc-mobile *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Keep the host navigation out of the embedded reading surface. */
+html.cc-mobile body{overflow-wrap:anywhere}
+html.cc-mobile body > :is(#bar,.tabs),html.cc-mobile body.lock > #view{display:none!important}
+html.cc-mobile .sh-panel{overflow-anchor:none}
+html.cc-mobile .crumbs>span:first-child{min-width:0}
+html.cc-mobile .sh-panel .sh-x,html.cc-mobile .lbx-x{min-width:54px}
+html.cc-mobile .go-net-box:not(.rc-net){padding:0;border:0}
+html.cc-mobile .go-net-tx span{white-space:normal}
+html.cc-mobile .go-net-tx .go-dir-tag{color:var(--gold)}
+html.cc-mobile .go-net-list{gap:0;grid-template-columns:1fr}
+html.cc-mobile .st-dots{min-width:0;justify-content:center}
+html.cc-mobile .st-nav button{flex:none}
+html.cc-mobile .st-nav button.walk{flex:0 1 auto}
+html.cc-mobile .st-note-b{min-height:30px;font-size:.85rem}
+html.cc-mobile .st-note-b::before{content:"";position:absolute;inset:-6px}
+html.cc-mobile .st-note-b{position:relative}
+html.cc-mobile .sh-frame:has(.cc-photo-desc){min-height:120px;max-height:none}
+html.cc-mobile .cc-photo-desc{display:block;padding:42px 22px 20px;color:#f0eadc;font:400 1rem/1.7 var(--sans);margin:0}
+html.cc-mobile .rc-frame:has(.cc-photo-desc){aspect-ratio:auto;cursor:default}
+/* Some cards use a second native reader with its own edition tabs, photo
+   alignment and hinged paintings. Its controls and transforms stay native. */
+html.cc-mobile .sheet.rc-sheet{background:var(--ground);backdrop-filter:none}
+html.cc-mobile .rc-sheet .rc-panel{--gap:0px;width:min(740px,100%);height:100dvh;max-height:100dvh;overflow:hidden}
+html.cc-mobile .rc-panel .rc-scroll{border-radius:0;scroll-padding-top:12px;scrollbar-width:thin}
+html.cc-mobile .rc-panel .rc-toolbar{background:var(--picture);padding-right:max(10px,env(safe-area-inset-right,0px))}
+html.cc-mobile .rc-panel .rc-toolbar button{min-height:44px;min-width:44px}
+html.cc-mobile .rc-panel .rc-toolbar [aria-pressed=true]{color:var(--gold-hi)}
+html.cc-mobile .rc-panel .rc-hero,html.cc-mobile .rc-panel .rc-picture{background:var(--picture)}
+html.cc-mobile .rc-panel .rc-hero:not(.rc-open) .rc-frame{width:min(100%,calc(var(--photo-h) * var(--ratio)))}
+html.cc-mobile .rc-panel figcaption a{color:#e6ded1}
+html.cc-mobile .rc-panel #stGo{color:var(--gold-hi)}
+html.cc-mobile .rc-panel #story #stNext{background:var(--gold-hi);color:var(--ink)}
+html.cc-mobile .rc-panel #story button{min-height:44px;border-radius:12px;line-height:1.5}
+html.cc-mobile .rc-panel #story nav{grid-template-columns:auto minmax(0,1fr) auto}
+html.cc-mobile .rc-panel #story nav:has(.walk){grid-template-columns:auto minmax(0,1fr)}
+html.cc-mobile .rc-panel #stText{font:400 var(--read-size)/1.72 var(--sans)}
+html.cc-mobile .rc-panel .rc-page .crumbs{color:var(--gold);font:550 .89rem/1.6 var(--sans)}
+html.cc-mobile .rc-panel .rc-question{font:700 calc(var(--read-size) + .26rem)/1.57 var(--serif);letter-spacing:-.04em}
+html.cc-mobile .rc-panel .rc-question:before{display:none}
+html.cc-mobile .rc-panel .rc-prose,html.cc-mobile .rc-panel .rc-thought p{font:400 var(--read-size)/1.86 var(--sans);color:#2d3644}
+html.cc-mobile .rc-panel .rc-quote{padding:0 0 15px}
+html.cc-mobile .rc-panel .rc-deep{background:var(--lapis);color:var(--gold-hi)}
+html.cc-mobile .rc-panel .rc-deep strong{color:var(--leaf)}
+html.cc-mobile .rc-panel .rc-related .go-net-list{grid-template-columns:1fr}
+html.cc-mobile .rc-panel .rc-more{min-height:44px}
+@media(max-width:370px){
+ html.cc-mobile .st-dots{gap:4px}
+ html.cc-mobile .st-dots i{height:6px;width:6px}
+ html.cc-mobile .st-nav button{padding-inline:10px}
+ html.cc-mobile .rc-panel #story button{padding-inline:9px}
+ html.cc-mobile .rc-panel .rc-hero figcaption{flex-wrap:wrap;row-gap:0}
+ html.cc-mobile .rc-panel #stGo{margin-left:auto}
+}
+@media(max-height:525px) and (orientation:landscape){
+ html.cc-mobile .rc-panel #stText{line-height:1.55;font-size:min(1.125rem,var(--read-size))}
+ html.cc-mobile .rc-panel .rc-hero:not(.rc-open) .rc-frame{width:min(100%,calc((100dvh - var(--tools) - 52px) * var(--ratio)))}
+}
