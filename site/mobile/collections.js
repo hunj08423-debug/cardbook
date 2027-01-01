@@ -54,7 +54,8 @@ function detailThumb(hash,cls='entry-art'){
 function entryRow(code,label=''){
  const a=detailFor(code);
  if(!a)return '';
- return `<a class="entry" href="#${code}">${detailThumb(code)}<span class="entrytext"><small>${E(label||a.ref||a.meta||a.label)}</small><strong>${E(a.title)}</strong><span>${E(a.desc)}</span></span></a>`
+ const target=a.kind==='bible'?`href="/stories/${E(a.id)}/" data-original-story="${E(a.id)}"`:`href="#${code}"`;
+ return `<a class="entry" ${target}>${detailThumb(code)}<span class="entrytext"><small>${E(label||a.ref||a.meta||a.label)}</small><strong>${E(a.title)}</strong><span>${E(a.desc)}</span></span></a>`
 }
 const depthIds=()=>IX.chapters.flatMap(ch=>chapterCards(ch)).filter(id=>IX.deep[id]);
 const depthTile=id=>`<a href="#deep-${id}" class="tile d-tile">${detailThumb("deep-"+id,"picture")}<h3>${E(IX.deepInfo[id]?.title||C[id].t)}</h3><span class="meta">${E(IX.deepInfo[id]?.set||IX.sets[C[id].set].k)}</span></a>`;
@@ -139,7 +140,7 @@ function sync(force=false){
  refreshTask=operation;stamp();return operation
 }
 function detailTools(code,d){
- return `<div class="wrap detailtools"><a href="#${d.back}">${I(d.kind==='deep'?'book':'arch',18)}${E(d.label)}</a>${bookmark(code)}</div>`
+ return `<div class="wrap detailtools"><a href="#${d.back}">${I(d.kind==='deep'?'book':'arch',18)}${E(d.label)}</a>${d.kind==='bible'?`<a href="/stories/${E(d.id)}/" data-original-story="${E(d.id)}">그림으로 보기</a>`:''}${bookmark(code)}</div>`
 }
 function missingDetail(d){
  return pageWrap(heading(d.title,d.desc)+'<p>이 자료의 새 형식을 아직 읽을 수 없어요. 원본에서 이어 보실 수 있어요.</p><div class="actions">'+external(d.url,'원본 열기','btn')+'<a class="btn pale" href="#'+d.back+'">목록 보기</a></div>','narrow')

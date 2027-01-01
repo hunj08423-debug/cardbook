@@ -52,7 +52,7 @@ window.BibleIndex = (()=>{
  function story(r,b){
   const type=r.side?'<em>곁이야기</em>':'';
   const image=r.img?`<img src="${E(r.img)}" alt="" loading="lazy" decoding="async">`:'';
-  return `<li><a class="bi-story" href="#bible-${E(r.id)}">
+  return `<li><a class="bi-story" href="/stories/${E(r.id)}/" data-original-story="${E(r.id)}">
    <span class="bi-art" data-plate="${E(r.id)}">${I('book',28)}${image}</span>
    <span class="bi-copy"><small>${E(localRef(r,b)).replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2')}${type}</small><strong>${E(r.title)}</strong>
    <span>${E(r.desc)}</span></span></a></li>`

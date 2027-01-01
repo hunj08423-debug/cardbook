@@ -32,7 +32,7 @@ if(!P.seen||typeof P.seen!=='object')P.seen={};
 if(!P.got||typeof P.got!=='object')P.got={};
 let viewKey=history.state?.uid||'first', cache={}, positions=new Map(), memoryOnly=false;
 history.scrollRestoration='manual';
-history.replaceState({depth,uid:viewKey},'');
+history.replaceState({...history.state,depth,uid:viewKey},'');
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(P))}catch{memoryOnly=true}};
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('.')};
 function pick(seed,arr){let h=2166136261;for(const ch of seed){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return arr[(h>>>0)%arr.length]}
@@ -356,7 +356,8 @@ async function restore(file){
 function screenState(){return {pc:window.Edition?.state(),y:scrollY,x:$$('.rail,.selector').map(v=>v.scrollLeft),deepGroup,exGroup,term,tab,limit,chapterLimit,bmark,slide,scene}}
 const originalRoute=/^(?:deep-[a-z0-9_-]+|c-[a-z0-9_-]+(?:~[a-z0-9_-]+)?)$/;
 function editionLinks(path){
- return [...main.querySelectorAll('a[href]')].filter(n=>n.getAttribute('href')==='#'+path)
+ return [...main.querySelectorAll('a[href]')].filter(n=>n.getAttribute('href')==='#'+path||
+  (n.dataset.originalStory&&'bible-'+n.dataset.originalStory===path))
 }
 function restoreEditionOrigin(origin,ticket){
  const link=editionLinks(origin.key)[origin.index];if(!link)return;
@@ -369,6 +370,31 @@ function restoreEditionOrigin(origin,ticket){
   window.scrollBy({top:box.top-origin.top,behavior:'instant'});previous=scrollY
  };
  adjust();requestAnimationFrame(adjust);document.fonts?.ready.then(adjust)
+}
+// A native navigation gives the original story the full viewport. Save the
+// catalogue entry in its own history record, even when the browser evicts it.
+function openOriginalStory(id,link){
+ const code='bible-'+id;
+ if(!detailFor(code))return;
+ const route=routePath();
+ rememberDetail(code);
+ if(link){
+  const snap=screenState();
+  snap.origin={key:code,index:Math.max(0,editionLinks(code).indexOf(link)),top:link.getBoundingClientRect().top};
+  positions.set(viewKey,snap);
+  try{history.replaceState({...history.state,storyOrigin:{route,snap}},'')}catch{}
+ }
+ try{sessionStorage.setItem('cc-story-origin',JSON.stringify({id,route,back:!!link,time:Date.now()}))}catch{}
+ if(!link)location.replace('/stories/'+id+'/')
+}
+function savedStoryOrigin(state){
+ const s=state?.storyOrigin;
+ return s?.route===routePath()?s.snap:undefined
+}
+function fromIllustratedStory(id){
+ if(depth||!id||history.length<2||!document.referrer)return false;
+ const ref=new URL(document.referrer);
+ return ref.origin===location.origin&&ref.pathname==='/stories/'+id+'/'
 }
 function go(path){
  if(!path||path==='main')return;
@@ -392,7 +418,8 @@ function goBack(){
   history.replaceState({depth:0,uid:viewKey},'','#bible');return render()
  }
  if(sheet.open)return sheet.close();if(lb.open)return lb.close();
- if(depth>0)history.back();
+ if(depth>0||routePath().startsWith('text-')&&fromIllustratedStory(active.slice(6)))history.back();
+ else if(active.startsWith('bible-')){history.replaceState({depth:0,uid:viewKey},'','#bible');render()}
  else{history.replaceState({depth:0,uid:viewKey},'','#home');render()}
 }
 window.addEventListener('popstate',ev=>{
@@ -400,7 +427,7 @@ window.addEventListener('popstate',ev=>{
  positions.set(viewKey,screenState());
  if(sheet.open)sheet.close();if(lb.open)lb.close();
  depth=ev.state?.depth||0;viewKey=ev.state?.uid||'first';
- render(positions.get(viewKey))
+ render(positions.get(viewKey)||savedStoryOrigin(ev.state))
 });
 async function chapterData(k){
  if(cache[k]&&Date.now()-cache[k].time<300000)return cache[k].data;
@@ -427,6 +454,9 @@ async function render(state){
  if(pending){const b=pending;pending=null;useBook(b)}
  deepGroup=state?.deepGroup||'';exGroup=state?.exGroup||'';
  active=routePath();
+ // Old bookmarks follow the illustrated story. Only #text- opts into the reader.
+ if(active.startsWith('bible-')&&detailFor(active))return openOriginalStory(active.slice(6));
+ if(active.startsWith('text-')&&detailFor('bible-'+active.slice(5)))active='bible-'+active.slice(5);
  if(today()!==day)daily();
  if(active==='all')active='find';
 
@@ -520,6 +550,13 @@ function overlay(html){
 document.addEventListener('click',e=>{
  const el=e.target.closest('button,a');if(!el){if(e.target===sheet||e.target===lb){const box=e.target.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)e.target.close()}return}
  const href=el.getAttribute('href');
+ const storyId=el.dataset.originalStory;
+ if(storyId&&!e.defaultPrevented&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  if(routePath()==='text-'+storyId&&fromIllustratedStory(storyId)){
+   e.preventDefault();history.back();return
+  }
+  openOriginalStory(storyId,el);return
+ }
  if(href?.startsWith('#')&&href!=='#main'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();
   const dest=href.slice(1);
   if(dest==='bible'&&active.startsWith('bible-')&&history.state?.from?.startsWith('bible/'))return goBack();
@@ -592,7 +629,7 @@ async function boot(){
  try{
   const bundle=await CardSource.checkNow();
   useBook(bundle);checked=Date.now();
-  await render()
+  await render(savedStoryOrigin(history.state))
  }catch(err){
   console.error(err);
   main.innerHTML='<div class="empty">카드 책을 불러오지 못했어요.<p><button class="btn" data-action="retry">다시 시도</button> <a class="btn pale" href="/?view=pc">PC 화면 열기</a></p></div>'

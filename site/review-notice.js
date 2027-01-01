@@ -218,3 +218,14 @@
   script.src = new URL('view-media.js?v=1', here.src).href;
   (document.head || document.documentElement).appendChild(script);
 })();
+
+/* 모바일 이야기관에서 들어온 경우에만 원본의 메뉴에 돌아가기를 연결합니다. */
+;(function () {
+  if (self !== top || !/^\/stories\/[a-z0-9][\w-]*\/(?:index\.html)?$/.test(location.pathname)) return;
+  var mobile = document.referrer.indexOf(location.origin + '/mobile/') === 0;
+  try { mobile = mobile || !!(history.state && history.state.mobileStory) || !!sessionStorage.getItem('cc-story-origin'); } catch (e) {}
+  if (!mobile) return;
+  var script = document.createElement('script');
+  script.src = '/mobile/story-return.js';
+  document.head.appendChild(script);
+})();

@@ -81,7 +81,7 @@ function normalize(s,d){
    });
  }
  if(!scenes.length||scenes.some(a=>!a.title||!a.groups.length)||!notes.length) throw Error('본문 형식');
- return {scenes,notes,extra:notes.map((_,i)=>i).filter(i=>!used.has(i))};
+ return {scenes,notes,sceneForParagraph:s.글.map(g=>g.s),extra:notes.map((_,i)=>i).filter(i=>!used.has(i))};
 }
 async function current(id,fetchText){
  if(!validId(id))throw Error('잘못된 이야기 주소');
@@ -105,9 +105,17 @@ async function render({id,item,fetchText,E}){
    const saved=JSON.parse(localStorage.getItem(storageKey));
    if(saved&&scenes[saved.page]?.title===saved.title&&Number.isInteger(saved.page))page=saved.page;
  }catch{}
+ // A handoff from an open picture takes priority over the old text bookmark.
+ try{
+   const pos=JSON.parse(sessionStorage.getItem('cc-story-reading'));
+   if(pos?.id===id){
+    sessionStorage.removeItem('cc-story-reading');
+    const index=pos.scene!==undefined?Number(pos.scene):book.sceneForParagraph[Number(pos.paragraph)-1];
+    if(Date.now()-pos.time<120000&&Number.isInteger(index)&&scenes[index])page=index
+   }
+ }catch{}
  const link=(url,txt,cls='')=>remote(url)?'<a class="'+cls+'" href="'+E(remote(url))+'" target="_blank" rel="noopener noreferrer">'+E(txt)+'</a>':E(txt);
- const original=remote(item.url)||'https://christculture.net/stories/'+id+'/';
- const source=label=>link(original,label,'br-source');
+ const source=label=>'<a class="br-source" href="/stories/'+E(id)+'/" data-original-story="'+E(id)+'">'+E(label)+'</a>';
  const image=picture?'<img class="br-img" decoding="async" src="'+E(picture)+'" alt="'+E(caption)+'">':'';
  const noteButton=i=>{
     const n=notes[i];
@@ -127,7 +135,7 @@ async function render({id,item,fetchText,E}){
        (t?'<p'+(quote?' class="br-quote"':'')+'>'+mark(t)+'</p>':'')).join('')+
       g.refs.slice(cursor).map(noteButton).join('')+
       (g.aside?'<details class="br-gloss"><summary>원문 해설</summary><p>'+text(g.aside)+'</p>'+source('원문에서 그림과 함께 보기')+'</details>':'')+
-      g.links.map(([to,title])=>'<a href="#bible-'+E(to)+'" class="br-related">'+E(title)+'</a>').join('')+'</div>';
+      g.links.map(([to,title])=>'<a href="/stories/'+E(to)+'/" data-original-story="'+E(to)+'" class="br-related">'+E(title)+'</a>').join('')+'</div>';
  }
  function content(){
     const scene=scenes[page], end=page===count-1;
