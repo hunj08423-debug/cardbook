@@ -1,3 +1,58 @@
+/* 새 카드 책과 그 책에서 별도 문서로 열리는 이야기·카드의 공통 설정.
+   첫 안내창을 닫은 뒤에도, 또는 읽기용 프레임에서도 색상은 맞춰야 한다. */
+(function () {
+  'use strict';
+  if (window.CCBookTheme) return;
+  const html = document.documentElement;
+  const page = location.pathname;
+  const story = /^\/stories(?:\/|$)/.test(page);
+  const book = /^\/mobile(?:\/|$)/.test(page);
+  const reader = html.classList.contains('cc-mobile') ||
+    /^\/deep\//.test(page) && document.querySelector('script[src*="deep3.js"]') &&
+    (window.frameElement?.hasAttribute('data-cc-edition') ||
+     matchMedia('(max-width: 760px), (max-width: 980px) and (pointer: coarse) and (max-height: 540px)').matches);
+  if (!book && !reader && !story && !/^\/bible\/scenes\//.test(page)) return;
+  const key = 'cc-book-theme';
+  function saved() {
+    try { return localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function apply(value) {
+    const theme = value === 'dark' ? 'dark' : 'light';
+    if (reader) html.dataset.theme = theme;
+    if (html.dataset.bookTheme === theme) return;
+    html.dataset.bookTheme = theme;
+    const meta = book && document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'dark' ? '#101d30' : '#fffcf6';
+    document.dispatchEvent(new Event('bookthemechange'));
+  }
+  window.CCBookTheme = {
+    choose(value) {
+      apply(value);
+      try { localStorage.setItem(key, html.dataset.bookTheme); } catch (_) {}
+    }
+  };
+  apply(saved());
+  window.addEventListener('storage', e => { if (e.key === key || e.key === null) apply(saved()); });
+  window.addEventListener('pageshow', e => { if (e.persisted) apply(saved()); });
+
+  // 본문 그림과 영상의 밤·낮 연출은 보존하고, 글이 담긴 설명창만 맞춘다.
+  if (story) {
+    const style = document.createElement('style');
+    style.textContent = `
+      html[data-book-theme=dark] #dr #sh {
+        color-scheme:dark;--door:#f1cb88;background:#17283e;color:#faf5e9
+      }
+      html[data-book-theme=dark] #sh #dt {background:#17283e}
+      html[data-book-theme=dark] #sh :is(.wn,.cr,#dk) {color:#c6cfde}
+      html[data-book-theme=dark] #sh #dt button {color:#122139;background:#f1d19a}
+      html[data-book-theme=dark] #sh details {border-color:#43536a}
+      html[data-book-theme=dark] #sh details a {color:#f1d19a}
+      html[data-book-theme=dark] #sh :focus-visible {outline-color:#f1d19a}
+    `;
+    document.head.appendChild(style);
+  }
+})();
+
 /*
  * 검수 전 안내 창 · review-notice.js (2026-11-30)
  *
@@ -112,6 +167,49 @@
     '.crn-fbk{position:fixed;inset:0;z-index:2147483000;background:rgba(20,16,12,.56)}',
     '@media print{.crn,.crn-fbk{display:none!important}}'
   ].join('\n');
+
+  // 모바일 홈의 종이·잉크와 동일한 안내창을 공유 주소로 바로 들어와도 사용한다.
+  if (window.CCBookTheme) CSS += `
+    #cbReviewNotice {
+      color-scheme:light;
+      --crn-leaf:#fcfaf5;--crn-ink:#1c2d47;--crn-ink2:#505c6d;--crn-rule:#dfdbd1;
+      --crn-main:#1c355d;--crn-main-ink:#fff;--crn-gold:#b78d4c;--crn-gold-ink:#805922;
+      --crn-link:#1c355d;--crn-seal:#975536;--crn-seal-blend:normal;--crn-dim:rgba(14,27,49,.48);
+      --crn-title:#1c355d;--crn-border:#c8c7c1;
+      font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"IBM Plex Sans KR","Malgun Gothic",sans-serif;
+      font-size:1rem;line-height:1.7;letter-spacing:-.025em;border-radius:18px;
+      box-shadow:0 14px 48px rgba(11,29,52,.18);overscroll-behavior:contain
+    }
+    [data-book-theme=dark] #cbReviewNotice {
+      color-scheme:dark;--crn-leaf:#17283e;--crn-ink:#f2eee6;--crn-ink2:#c6cfde;--crn-rule:#384a61;
+      --crn-main:#f1d19a;--crn-main-ink:#122139;--crn-gold:#c59f62;--crn-gold-ink:#f1cb88;
+      --crn-link:#f1d19a;--crn-seal:#ff9782;--crn-dim:rgba(4,11,23,.7);
+      --crn-title:#fff8ea;--crn-border:#60728b
+    }
+    #cbReviewNotice::backdrop,.crn-fbk {background:rgba(14,27,49,.48)}
+    [data-book-theme=dark] #cbReviewNotice::backdrop,[data-book-theme=dark] .crn-fbk {background:rgba(4,11,23,.7)}
+    #cbReviewNotice .crn-k {font-size:.84rem;letter-spacing:.02em}
+    #cbReviewNotice .crn-k,#cbReviewNotice .crn-t {padding-right:54px}
+    #cbReviewNotice .crn-t {font-family:Gowun,"Gowun Batang",Hahmlet,"Noto Serif KR",Batang,serif;color:var(--crn-title);font-size:1.32rem;letter-spacing:-.04em;word-break:keep-all}
+    #cbReviewNotice .crn-seal {width:48px;height:48px;top:23px}
+    #cbReviewNotice .crn-p b {color:var(--crn-title);font-weight:700}
+    #cbReviewNotice .crn-s {font-size:.9rem}
+    #cbReviewNotice .crn-btn {border-radius:12px;min-height:48px;letter-spacing:-.025em}
+    #cbReviewNotice .crn-btn.is-later {color:var(--crn-title);border-color:var(--crn-border)}
+    @media screen and (min-height:480px) {
+      #cbReviewNotice[open]{display:flex;flex-direction:column}
+      #cbReviewNotice .crn-in{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+      #cbReviewNotice .crn-b{flex:none}
+    }
+    @media(max-width:465px) {
+      #cbReviewNotice .crn-b{flex-direction:column-reverse;padding:12px 20px 18px}
+      #cbReviewNotice .crn-btn{width:100%}
+    }
+    @media(max-width:355px) {
+      #cbReviewNotice .crn-in{padding-inline:16px}
+      #cbReviewNotice .crn-t{font-size:1.22rem}
+    }
+  `;
 
   var dlg = null, fbk = null, prevOverflow = '', onFbKey = null;
 

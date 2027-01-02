@@ -1,6 +1,6 @@
 /* The parent activates this stylesheet only for a same-site card. */
 @font-face{font-family:CCBook;src:url(/compass/fonts/gowun-700.woff2) format("woff2");font-weight:700;font-display:swap}
-html.cc-mobile[data-theme=light]{
+html.cc-mobile[data-theme]{
  --leaf:#fcfaf5;--ground:#efece5;--ink:#1c2d47;--ink2:#555964;--ink3:#676762;--rule:#dfdbd1;
  --lapis:#1c355d;--lapis2:#1c355d;--gold:#89602a;--gold-hi:#ffedc0;--verm:#906225;
  --serif:CCBook, "Gowun Batang","Noto Serif KR","Noto Serif CJK KR","AppleMyungjo",Batang,serif;
@@ -44,7 +44,7 @@ html.cc-mobile .sh-by{color:var(--ink3);font-size:.9rem;line-height:1.65;margin-
 html.cc-mobile .sheet-geo-bar{background:transparent;border:0;border-radius:0;gap:0;border-block:1px solid var(--rule);padding:15px 0 17px;margin:19px 0 21px}
 html.cc-mobile .geo-cul-badge{background:transparent;border:0;border-radius:0;padding:0;display:flex;align-items:center;gap:7px;text-decoration:none;font-size:.87rem;line-height:1.48;color:var(--lapis);font-weight:600}
 html.cc-mobile .geo-cul-badge .g-sph{color:var(--gold)}
-html.cc-mobile .geo-cul-badge .g-sep{color:var(--rule)}
+html.cc-mobile .geo-cul-badge .g-sep{color:var(--ink3)}
 html.cc-mobile .sheet-geo-bar p{font:400 max(1rem,calc(var(--read-size) - .09rem))/1.8 var(--sans);color:#393f49;margin:9px 0 0;text-wrap:pretty}
 html.cc-mobile .sh-q::before{display:none}
 html.cc-mobile .sh-q{font:700 calc(var(--read-size) + .26rem)/1.57 var(--serif);letter-spacing:-.04em}
@@ -152,3 +152,19 @@ html.cc-mobile .rc-panel .rc-more{min-height:44px}
  html.cc-mobile .rc-panel #stText{line-height:1.55;font-size:min(1.125rem,var(--read-size))}
  html.cc-mobile .rc-panel .rc-hero:not(.rc-open) .rc-frame{width:min(100%,calc((100dvh - var(--tools) - 52px) * var(--ratio)))}
 }
+
+/* 새 모바일 카드 책에서 선택한 야간 화면. 사진과 영상에는 필터를 씌우지 않는다. */
+html.cc-mobile[data-theme=dark]{
+ color-scheme:dark;
+ --leaf:#101d30;--ground:#0c1829;--ink:#faf5e9;--ink2:#e0e5eb;--ink3:#bac6d6;
+ --rule:#384a61;--lapis:#c4deff;--lapis2:#304c70;--gold:#f1cb88;--gold-hi:#f1d19a;
+ --verm:#ffad91;--gold-lo:#f1cb88;--rb:#95d7b1;--rb2:#95d7b1;--picture:#0b1523
+}
+html.cc-mobile[data-theme=dark] :is(.sh-tag,.sheet-geo-bar p,.prose p,.facts dd,.warn span,.rc-panel .rc-prose,.rc-panel .rc-thought p){color:var(--ink2)}
+html.cc-mobile[data-theme=dark] :is(.facts,.pas-quote-bar .pas-line-btn,.go-net-th,.deepbox,.rc-panel .rc-deep){background:#1d324d}
+html.cc-mobile[data-theme=dark] :is(.rc-panel .rc-deep strong,.sh-panel .story){color:var(--ink)}
+html.cc-mobile[data-theme=dark] :is(.btn.gold,.st-nav button.main,.rc-panel #story #stNext){color:#122139;background:var(--gold-hi)}
+html.cc-mobile[data-theme=dark] #ccCardKid i{background:#566780}
+html.cc-mobile[data-theme=dark] #ccCardKid[aria-pressed=true] i{background:var(--gold-hi)}
+html.cc-mobile[data-theme=dark] #ccCardKid[aria-pressed=true] i:after{background:#122139}
+html.cc-mobile[data-theme=dark] :focus-visible{outline-color:var(--gold)}

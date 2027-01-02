@@ -7,7 +7,7 @@
   font-display: swap;
   src: url("/compass/fonts/gowun-700.woff2") format("woff2");
 }
-html.cc-mobile[data-theme="light"] {
+html.cc-mobile[data-theme] {
   --bg: #fbf9f3;
   --paper: #fffefa;
   --ink: #1c2d47;
@@ -154,3 +154,14 @@ main .rv .rv-tag.tap:after {content:"";position:absolute;inset:-3px}
 }
 .deep-pin button{display:grid;place-items:center;background:transparent;border:0;color:var(--navy);cursor:pointer;width:44px;height:44px}
 .deep-pin button[aria-pressed=true]{color:var(--gold)}
+
+/* Night reading retains the original art, film and discovery effects. */
+html.cc-mobile[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#101d30;--paper:#17283e;--ink:#faf5e9;--muted:#c6cfde;--faint:#bac6d6;
+  --line:#384a61;--navy:#f1d19a;--gold:#f1cb88;--accent:var(--navy);
+  --accent-ink:#122139;--soft:#223751;--shadow:#050b1480;--stamp:#ff9782;
+  --lapis:#b8d9ff;--verm:#ffad91;--leaf:#95d7b1;
+}
+html.cc-mobile[data-theme=dark] :focus-visible{outline-color:var(--gold)}
+html.cc-mobile[data-theme=dark] .hero .lcard.lv0{background:linear-gradient(145deg,#31455e,#1d3047)}

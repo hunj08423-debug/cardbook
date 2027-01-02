@@ -1973,15 +1973,28 @@ function makeReader(ctx,page) {
  return {html,live:true,mount(mainRoot){
   const root=q(mainRoot,'.hx');
   if(!root)return;
+  // The original activities carry their own contrast and diagram colours.
+  // Switch those rules with the book without replacing any activity state.
+  const labSheets=[];
+  function labTheme(){
+   const dark=document.documentElement.dataset.bookTheme==='dark';
+   const css=labStyles.replace(/@media\s*\(prefers-color-scheme:\s*dark\)/gi,dark?'@media all':'@media not all');
+   const palette=dark
+    ? ':host{color-scheme:dark;--ground:#101d30;--leaf:#17283e;--ink:#faf5e9;--ink2:#c6cfde;--ink3:#bac6d6;--rule:#43536a;--gold:#f1cb88;--gold-lo:#f1cb88;--acc:#f1d19a}.steps button[aria-pressed=true],.try{color:#122139}'
+    : ':host{color-scheme:light}';
+   for(const sheet of labSheets)sheet.textContent=css+(people?'':palette);
+  }
   const labRoots=many(root,'[data-hx-slot]').map(host=>{
    const n=Number(host.dataset.hxSlot);
    const r=host.attachShadow({mode:'open'});
    const style=document.createElement('style');
-   style.textContent=labStyles;
+   labSheets.push(style);
    r.append(style,copyActivity(currentLabs[n],canonical,id));
    return r;
   });
   if(labRoots.length){
+   labTheme();
+   document.addEventListener('bookthemechange',labTheme);
    try{setupLab(id,labRoots);}catch(e){
     for(const r of labRoots){
      const a=document.createElement('a');a.href=canonical;a.target='_blank';a.rel='noopener noreferrer';a.textContent='기존 사이트에서 이 활동 보기';r.replaceChildren(a);
@@ -2026,6 +2039,7 @@ function makeReader(ctx,page) {
    else if('hxSky' in d){const pause=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(pause));btn.textContent=pause?'별 움직이기':'별 멈추기';q(root,'.hx-sky').classList.toggle('hx-paused',pause);}
   });
   const dialog=q(root,'.hx-dialog');dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  return ()=>document.removeEventListener('bookthemechange',labTheme);
  }};
 }
 async function render(ctx){

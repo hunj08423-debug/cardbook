@@ -5,7 +5,7 @@
   if (document.querySelector('link[data-cc-deep-skin]')) return;
   const html = document.documentElement;
   html.classList.add('cc-mobile');
-  html.dataset.theme = 'light';
+  html.dataset.theme = html.dataset.bookTheme || 'light';
   const frame = window.frameElement;
   const host = frame?.hasAttribute('data-cc-edition') && parent.Edition?.connect(frame);
   const cover = document.querySelector('#lcard .lc-in > img');

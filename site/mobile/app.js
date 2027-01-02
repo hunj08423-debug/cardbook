@@ -16,6 +16,7 @@ const paths={
  flip:'M8 13V3.4h8V13M16 18.8v1.8H8v-1.8M5 10c-2 .7-3 1.7-3 3 0 2.1 5 3.8 10 3.8s10-1.7 10-3.8c0-1.3-1-2.3-3-3m-1 4-3 2.7 3 2.3',
  check:'M4 12.5 9.5 18 20 6', zoom:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
  arch:'M2 9 12 3l10 6H2Zm3 3v6m4.5-6v6m5-6v6m4.5-6v6M2 21h20',
+ moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
  sun:'M12 2v2m7.07.93-1.42 1.42M22 12h-2m-.93 7.07-1.42-1.42M12 22v-2m-7.07-.93 1.42-1.42M2 12h2m.93-7.07 1.42 1.42M16.8 12a4.8 4.8 0 1 1-9.6 0 4.8 4.8 0 1 1 9.6 0',
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 16v-5m0-3v.3',
  stack:'M9 6h11v15H9zM5 17 2 4l11-2',
@@ -132,11 +133,23 @@ function header(){
  document.body.classList.toggle('reading',reader);
  document.documentElement.style.setProperty('--size',[1,1.125,1.31][P.font]+'rem');
 }
+function themeButton(){
+ const dark=document.documentElement.dataset.bookTheme==='dark';
+ const label=dark?'기본 테마로 변경':'다크 모드로 변경';
+ return '<button type="button" class="ib theme-toggle" data-action="theme" title="'+label+'" aria-label="'+label+'">'+I(dark?'sun':'moon')+'</button>'
+}
+document.addEventListener('bookthemechange',()=>{
+ const button=sheet.querySelector('.theme-toggle');
+ if(!button)return;
+ const focus=button===document.activeElement;
+ button.outerHTML=themeButton();
+ if(focus)sheet.querySelector('.theme-toggle').focus({preventScroll:true});
+});
 function menu(){
- sheet.innerHTML='<div class="sheet-head">'+logo+act('close','메뉴 닫기','close')+'</div><button class="switchrow" data-action="kid" aria-pressed="'+P.kid+'">'+I('child')+'아이와 함께 <span class="switch"></span></button><nav>'+[...nav,['find','찾기','find'],['depths','깊이 읽기','stack'],['diagrams','그림으로 보는 원리','toc'],['walks','테마 산책','sun'],['stories','긴 이야기','toc'],['notes','이 책에 대하여','info'],['sync','PC 원본 연동','flip']].map(([k,t,i])=>'<a href="#'+k+'">'+I(i)+' '+t+'</a>').join('')+'</nav><div class="minor">'+external(original+'compass/','그림 나침반')+'<a href="/?view=pc">PC 화면 보기</a>'+'</div>';
+ sheet.innerHTML='<div class="sheet-head">'+logo+themeButton()+act('close','메뉴 닫기','close')+'</div><button class="switchrow" data-action="kid" aria-pressed="'+P.kid+'">'+I('child')+'아이와 함께 <span class="switch"></span></button><nav>'+[...nav,['find','찾기','find'],['depths','깊이 읽기','stack'],['diagrams','그림으로 보는 원리','toc'],['walks','테마 산책','sun'],['stories','긴 이야기','toc'],['notes','이용 안내','info'],['sync','PC 원본 연동','flip']].map(([k,t,i])=>'<a href="#'+k+'">'+I(i)+' '+t+'</a>').join('')+'</nav><div class="minor">'+external(original+'compass/','그림 나침반')+'<a href="/?view=pc">PC 화면 보기</a>'+'</div>';
  sheet.showModal()
 }
-const pages={diagrams:'그림으로 보는 원리',depths:'깊이 읽기',sync:'PC 원본 연동',home:brand,toc:'차례',hub:'둘러보기',bible:'성경 이야기',find:'찾기',album:'내 카드 책',walks:'테마 산책',stories:'긴 이야기',notes:'이 책에 대하여'};
+const pages={diagrams:'그림으로 보는 원리',depths:'깊이 읽기',sync:'PC 원본 연동',home:brand,toc:'차례',hub:'둘러보기',bible:'성경 이야기',find:'찾기',album:'내 카드 책',walks:'테마 산책',stories:'긴 이야기',notes:'이용 안내'};
 function bookmark(code,hero=false){
  const yes=P.saved.includes(code);
  return '<button aria-label="'+(yes?'책갈피 해제':'책갈피에 저장')+'" aria-pressed="'+yes+'" class="ib bm '+(hero?'over':'')+'" data-bookmark="'+code+'">'+I('save',22,yes)+'</button>'
@@ -271,7 +284,7 @@ function album(){
  <div class="actions"><button class="btn" data-action="export">파일로 저장</button><button class="btn pale" data-action="import">기록 불러오기</button><input id="upload" type="file" accept=".json,application/json" hidden></div></details>`)
 }
 function notes(){
- return pageWrap(heading('이 책에 대하여')+`<article class="prose"><p>「처음 만나는 기독교 문화」는 그림과 노래, 성당과 책, 사람들의 이야기를 하루 한 편씩 읽고 그림 카드를 모으는 책이에요.</p>
+ return pageWrap(heading('이용 안내')+`<article class="prose"><p>전체 메뉴 위쪽의 달을 누르면 다크 모드로, 해를 누르면 밝은 기본 화면으로 바뀌어요.</p><h2>이 책에 대하여</h2><p>「처음 만나는 기독교 문화」는 그림과 노래, 성당과 책, 사람들의 이야기를 하루 한 편씩 읽고 그림 카드를 모으는 책이에요.</p>
  <a class="btn pale" href="#sync">PC 원본 연동 확인</a><h2>아이와 함께 읽을 때</h2><p>메뉴나 카드에서 ‘아이와 함께’를 켜면 카드의 질문과 장면이 쉬운 문장으로 바뀌어요. 긴 이야기와 상세 자료는 어른이 먼저 읽어 주세요.</p>
  <h2>아직 전문가 검수 전이에요</h2><p>이 책은 AI의 도움을 받아 초안을 썼어요. 잘못된 내용이 있을 수 있으니 이름, 연도, 인용 등은 각 글에 표시된 출처와 함께 살펴보세요. </p>
  <h2>글과 그림의 출처</h2><p>${external(original,brand)}의 글과 교회력, 카드 선정을 모바일용으로 편집했습니다. 원문과 편집한 글은 ${external('https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko','CC BY-NC-SA 4.0')} 조건으로 나눌 수 있어요. 그림은 각 작품에 표시된 조건을 따릅니다. 화면에 맞게 크기와 표시 범위를 조정했어요.</p>
@@ -546,7 +559,7 @@ async function render(state){
  main.innerHTML=html;
  if(mount)try{viewCleanup=mount($('.detail-root'))}catch(e){console.error(e);if(detailFor(active))main.innerHTML=missingDetail(detailFor(active))}
  document.title=title&&title!==brand?title+' · '+brand:brand;
- $('body > footer').innerHTML=`<div class="wrap">${paperNotice()}<p>${brand}</p><a href="#sync" class="source-label">${syncLabel()}</a><a href="#notes">AI 초안 · 전문가 검수 전</a><a href="#notes">이 책과 출처</a>${'<a href="/?view=pc">PC 화면 보기</a>'}</div>`;
+ $('body > footer').innerHTML=`<div class="wrap">${paperNotice()}<p>${brand}</p><a href="#sync" class="source-label">${syncLabel()}</a><a href="#notes">AI 초안 · 전문가 검수 전</a><a href="#notes">이용 안내 · 출처</a>${'<a href="/?view=pc">PC 화면 보기</a>'}</div>`;
  if(state?.x)$$('.rail,.selector').forEach((r,i)=>r.scrollLeft=state.x[i]||0);
  const selected=$('.selector [aria-pressed=true]');
  if(selected&&!state?.origin)selected.parentElement.scrollLeft=Math.max(0,selected.offsetLeft-35);
@@ -600,6 +613,7 @@ document.addEventListener('click',e=>{
  if(dt.album){bmark=dt.album;limit=12;main.innerHTML=album();return}
  switch(dt.action){
  case 'menu':menu();break;
+ case 'theme':window.CCBookTheme.choose(document.documentElement.dataset.bookTheme==='dark'?'light':'dark');break;
  case 'sync':sync(true);break;
  case 'back': goBack();break;
  case 'close':(lb.open?lb:sheet).close();break;
