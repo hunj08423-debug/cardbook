@@ -60,6 +60,8 @@
   const BANNER = [
     {
       hall: 'story', name: '성경 이야기관', img: 'media/veo/veo-04b.webp', pcPoster: 'banner-story', clip: 'media/veo/veo-04b.mp4', hd: 'veo-04', clipWidth: 960,
+      // 첫 배너는 영상 목록이 도착하기 전에도 바로 재생할 수 있게 두 주소를 둔다.
+      pcVideo: { full: 'media/veo/banner-story-1080.mp4', large: 'https://media.christculture.net/veo/veo-04-1440.mp4' },
       alt: '별이 가득한 밤하늘 아래, 들판에 모닥불이 타고 있어요.',
       cap: '밤새 양을 지키던 목자들은 무슨 소식을 들었을까요?',
       chip: '별과 모닥불 사이',
@@ -193,9 +195,11 @@
     return `<p class="xh-making"><span class="xh-making-k">만들고 있어요</span>${left.map(s => `<span class="xh-chip">${esc(s.title)}</span>`).join('')}</p>`;
   }
 
+  const pcBanner = () => media('(min-width: 761px) and (pointer: fine)') && !slowNet();
+
   // 모닥불은 640px 카드용 표지와 PC 배너용 표지를 구분한다.
   function bannerSources(b) {
-    if (b.pcPoster && media('(min-width: 761px) and (pointer: fine)') && !slowNet()) {
+    if (b.pcPoster && pcBanner()) {
       const set = [1280, 1920, 2560].map(w => imgSrc(b.pcPoster + '-' + w + '.webp') + ' ' + w + 'w');
       return ` srcset="${esc(set.join(', '))}" sizes="(min-width: 1080px) 1048px, calc(100vw - 32px)" data-pc-poster`;
     }
@@ -994,11 +998,29 @@
 
     function clipOf(i) {
       const m = slides[i].querySelector('.xh-bn-media');
+      const base = m.getAttribute('data-bn-clip');
+      if (player.tap || !base) return null;
+      const need = cssW(m, 1300) * DPR();
+      const pc = BANNER[i].pcVideo;
+      let src, fallback;
+      if (pc && pcBanner()) {
+        // 한쪽 서버에서 읽지 못해도 PC에서는 다른 쪽의 고화질 영상으로 이어진다.
+        [src, fallback] = need > 1280 ? [pc.large, pc.full] : [pc.full, pc.large];
+      } else {
+        const hd = hdPick(m.getAttribute('data-bn-hd'), need, BANNER[i].clipWidth || 1920);
+        src = hd ? hd.src : base;
+        fallback = hd ? base : '';
+      }
       let v = m.querySelector('video');
-      if (!v && !player.tap && m.getAttribute('data-bn-clip')) {
-        const base = m.getAttribute('data-bn-clip');
-        const hd = hdPick(m.getAttribute('data-bn-hd'), cssW(m, 1300) * DPR(), BANNER[i].clipWidth || 1920);
-        v = newVideo(hd ? hd.src : base, '', 'xh-bn-video', hd ? base : '');
+      // 배율이나 데이터 절약 설정이 바뀌면 다음 재생부터 새 판을 고른다.
+      if (v && pc && v.dataset.requested !== src) {
+        player.stop(v, false);
+        v.remove();
+        v = null;
+      }
+      if (!v) {
+        v = newVideo(src, '', 'xh-bn-video', fallback);
+        v.dataset.requested = src;
         v.addEventListener('error', () => v.remove());
         m.insertBefore(v, m.querySelector('.xh-ai'));
         player.track(v);
