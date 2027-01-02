@@ -133,7 +133,9 @@ function header(){
  document.body.classList.toggle('reading',reader);
  document.documentElement.style.setProperty('--size',[1,1.125,1.31][P.font]+'rem');
 }
+const guideTitle=window.CCBookTheme?'이용 안내':'이 책에 대하여';
 function themeButton(){
+ if(!window.CCBookTheme)return '';
  const dark=document.documentElement.dataset.bookTheme==='dark';
  const label=dark?'기본 테마로 변경':'다크 모드로 변경';
  return '<button type="button" class="ib theme-toggle" data-action="theme" title="'+label+'" aria-label="'+label+'">'+I(dark?'sun':'moon')+'</button>'
@@ -146,10 +148,10 @@ document.addEventListener('bookthemechange',()=>{
  if(focus)sheet.querySelector('.theme-toggle').focus({preventScroll:true});
 });
 function menu(){
- sheet.innerHTML='<div class="sheet-head">'+logo+themeButton()+act('close','메뉴 닫기','close')+'</div><button class="switchrow" data-action="kid" aria-pressed="'+P.kid+'">'+I('child')+'아이와 함께 <span class="switch"></span></button><nav>'+[...nav,['find','찾기','find'],['depths','깊이 읽기','stack'],['diagrams','그림으로 보는 원리','toc'],['walks','테마 산책','sun'],['stories','긴 이야기','toc'],['notes','이용 안내','info'],['sync','PC 원본 연동','flip']].map(([k,t,i])=>'<a href="#'+k+'">'+I(i)+' '+t+'</a>').join('')+'</nav><div class="minor">'+external(original+'compass/','그림 나침반')+'<a href="/?view=pc">PC 화면 보기</a>'+'</div>';
+ sheet.innerHTML='<div class="sheet-head">'+logo+themeButton()+act('close','메뉴 닫기','close')+'</div><button class="switchrow" data-action="kid" aria-pressed="'+P.kid+'">'+I('child')+'아이와 함께 <span class="switch"></span></button><nav>'+[...nav,['find','찾기','find'],['depths','깊이 읽기','stack'],['diagrams','그림으로 보는 원리','toc'],['walks','테마 산책','sun'],['stories','긴 이야기','toc'],['notes',guideTitle,'info'],['sync','PC 원본 연동','flip']].map(([k,t,i])=>'<a href="#'+k+'">'+I(i)+' '+t+'</a>').join('')+'</nav><div class="minor">'+external(original+'compass/','그림 나침반')+'<a href="/?view=pc">PC 화면 보기</a>'+'</div>';
  sheet.showModal()
 }
-const pages={diagrams:'그림으로 보는 원리',depths:'깊이 읽기',sync:'PC 원본 연동',home:brand,toc:'차례',hub:'둘러보기',bible:'성경 이야기',find:'찾기',album:'내 카드 책',walks:'테마 산책',stories:'긴 이야기',notes:'이용 안내'};
+const pages={diagrams:'그림으로 보는 원리',depths:'깊이 읽기',sync:'PC 원본 연동',home:brand,toc:'차례',hub:'둘러보기',bible:'성경 이야기',find:'찾기',album:'내 카드 책',walks:'테마 산책',stories:'긴 이야기',notes:guideTitle};
 function bookmark(code,hero=false){
  const yes=P.saved.includes(code);
  return '<button aria-label="'+(yes?'책갈피 해제':'책갈피에 저장')+'" aria-pressed="'+yes+'" class="ib bm '+(hero?'over':'')+'" data-bookmark="'+code+'">'+I('save',22,yes)+'</button>'
@@ -284,7 +286,8 @@ function album(){
  <div class="actions"><button class="btn" data-action="export">파일로 저장</button><button class="btn pale" data-action="import">기록 불러오기</button><input id="upload" type="file" accept=".json,application/json" hidden></div></details>`)
 }
 function notes(){
- return pageWrap(heading('이용 안내')+`<article class="prose"><p>전체 메뉴 위쪽의 달을 누르면 다크 모드로, 해를 누르면 밝은 기본 화면으로 바뀌어요.</p><h2>이 책에 대하여</h2><p>「처음 만나는 기독교 문화」는 그림과 노래, 성당과 책, 사람들의 이야기를 하루 한 편씩 읽고 그림 카드를 모으는 책이에요.</p>
+ const intro=window.CCBookTheme?'<p>전체 메뉴 위쪽의 달을 누르면 다크 모드로, 해를 누르면 밝은 기본 화면으로 바뀌어요.</p><h2>이 책에 대하여</h2>':'';
+ return pageWrap(heading(guideTitle)+`<article class="prose">${intro}<p>「처음 만나는 기독교 문화」는 그림과 노래, 성당과 책, 사람들의 이야기를 하루 한 편씩 읽고 그림 카드를 모으는 책이에요.</p>
  <a class="btn pale" href="#sync">PC 원본 연동 확인</a><h2>아이와 함께 읽을 때</h2><p>메뉴나 카드에서 ‘아이와 함께’를 켜면 카드의 질문과 장면이 쉬운 문장으로 바뀌어요. 긴 이야기와 상세 자료는 어른이 먼저 읽어 주세요.</p>
  <h2>아직 전문가 검수 전이에요</h2><p>이 책은 AI의 도움을 받아 초안을 썼어요. 잘못된 내용이 있을 수 있으니 이름, 연도, 인용 등은 각 글에 표시된 출처와 함께 살펴보세요. </p>
  <h2>글과 그림의 출처</h2><p>${external(original,brand)}의 글과 교회력, 카드 선정을 모바일용으로 편집했습니다. 원문과 편집한 글은 ${external('https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko','CC BY-NC-SA 4.0')} 조건으로 나눌 수 있어요. 그림은 각 작품에 표시된 조건을 따릅니다. 화면에 맞게 크기와 표시 범위를 조정했어요.</p>
@@ -559,7 +562,7 @@ async function render(state){
  main.innerHTML=html;
  if(mount)try{viewCleanup=mount($('.detail-root'))}catch(e){console.error(e);if(detailFor(active))main.innerHTML=missingDetail(detailFor(active))}
  document.title=title&&title!==brand?title+' · '+brand:brand;
- $('body > footer').innerHTML=`<div class="wrap">${paperNotice()}<p>${brand}</p><a href="#sync" class="source-label">${syncLabel()}</a><a href="#notes">AI 초안 · 전문가 검수 전</a><a href="#notes">이용 안내 · 출처</a>${'<a href="/?view=pc">PC 화면 보기</a>'}</div>`;
+ $('body > footer').innerHTML=`<div class="wrap">${paperNotice()}<p>${brand}</p><a href="#sync" class="source-label">${syncLabel()}</a><a href="#notes">AI 초안 · 전문가 검수 전</a><a href="#notes">${window.CCBookTheme?'이용 안내 · 출처':'이 책과 출처'}</a>${'<a href="/?view=pc">PC 화면 보기</a>'}</div>`;
  if(state?.x)$$('.rail,.selector').forEach((r,i)=>r.scrollLeft=state.x[i]||0);
  const selected=$('.selector [aria-pressed=true]');
  if(selected&&!state?.origin)selected.parentElement.scrollLeft=Math.max(0,selected.offsetLeft-35);
@@ -613,7 +616,7 @@ document.addEventListener('click',e=>{
  if(dt.album){bmark=dt.album;limit=12;main.innerHTML=album();return}
  switch(dt.action){
  case 'menu':menu();break;
- case 'theme':window.CCBookTheme.choose(document.documentElement.dataset.bookTheme==='dark'?'light':'dark');break;
+ case 'theme':window.CCBookTheme?.choose(document.documentElement.dataset.bookTheme==='dark'?'light':'dark');break;
  case 'sync':sync(true);break;
  case 'back': goBack();break;
  case 'close':(lb.open?lb:sheet).close();break;

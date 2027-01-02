@@ -1988,13 +1988,16 @@ function makeReader(ctx,page) {
    const n=Number(host.dataset.hxSlot);
    const r=host.attachShadow({mode:'open'});
    const style=document.createElement('style');
-   labSheets.push(style);
+   if(window.CCBookTheme)labSheets.push(style);
+   else style.textContent=labStyles;
    r.append(style,copyActivity(currentLabs[n],canonical,id));
    return r;
   });
   if(labRoots.length){
-   labTheme();
-   document.addEventListener('bookthemechange',labTheme);
+   if(labSheets.length){
+    labTheme();
+    document.addEventListener('bookthemechange',labTheme);
+   }
    try{setupLab(id,labRoots);}catch(e){
     for(const r of labRoots){
      const a=document.createElement('a');a.href=canonical;a.target='_blank';a.rel='noopener noreferrer';a.textContent='기존 사이트에서 이 활동 보기';r.replaceChildren(a);

@@ -5,6 +5,13 @@
   if (window.CCBookTheme) return;
   const html = document.documentElement;
   const page = location.pathname;
+  // 같은 주소라도 PC는 저장된 모바일 테마를 읽거나 변경 이벤트를 받지 않는다.
+  // 카드 프레임의 폭은 PC에서도 좁을 수 있으므로 상위 책의 선택을 따른다.
+  const frame = window.frameElement?.hasAttribute('data-cc-edition');
+  const mobile = frame ? !!parent.CCBookTheme :
+    matchMedia('(pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-width: 980px) and (max-height: 540px)').matches ||
+    navigator.userAgentData?.mobile === true;
+  if (!mobile || new URLSearchParams(location.search).get('view') === 'pc') return;
   const story = /^\/stories(?:\/|$)/.test(page);
   const book = /^\/mobile(?:\/|$)/.test(page);
   const reader = html.classList.contains('cc-mobile') ||
@@ -168,8 +175,26 @@
     '@media print{.crn,.crn-fbk{display:none!important}}'
   ].join('\n');
 
-  // 모바일 홈의 종이·잉크와 동일한 안내창을 공유 주소로 바로 들어와도 사용한다.
-  if (window.CCBookTheme) CSS += `
+  // PC는 예전 안내창 모양을 유지한다. 일반 모드 색은 카드 책과 같은 변수를 쓰고
+  // :root[data-theme]와 OS의 어두운 모드 규칙이 위에서처럼 우선한다.
+  if (/^\/(?:index\.html)?$/.test(location.pathname)) CSS += `
+    :root .crn {
+      --crn-leaf:var(--leaf);--crn-ink:var(--ink);--crn-ink2:var(--ink2);--crn-rule:var(--rule);
+      --crn-main:var(--lapis2);--crn-gold:var(--gold);--crn-gold-ink:var(--gold-lo);
+      --crn-link:var(--lapis);--crn-seal:var(--verm);--crn-dim:var(--dim)
+    }
+  `;
+  // PC 성경 이야기와 장면 카드는 원래 그림마다 글자색이 달라 안내창의 밝은 색만 지정한다.
+  if (!window.CCBookTheme && /^\/(stories|bible\/scenes)(?:\/|$)/.test(location.pathname)) CSS += `
+    :root .crn {
+      --crn-leaf:#fcfaf5;--crn-ink:#1c2d47;--crn-ink2:#505c6d;--crn-rule:#dfdbd1;
+      --crn-main:#1c355d;--crn-gold:#b78d4c;--crn-gold-ink:#805922;
+      --crn-link:#1c355d;--crn-seal:#975536;--crn-dim:rgba(14,27,49,.48)
+    }
+  `;
+
+  // /mobile/은 PC에서 직접 열 때에도 원래의 밝은 안내창을 사용한다.
+  if (window.CCBookTheme || /^\/mobile\//.test(location.pathname)) CSS += `
     #cbReviewNotice {
       color-scheme:light;
       --crn-leaf:#fcfaf5;--crn-ink:#1c2d47;--crn-ink2:#505c6d;--crn-rule:#dfdbd1;

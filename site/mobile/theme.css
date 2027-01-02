@@ -1,6 +1,6 @@
 /* The theme switch shares the menu's existing top row. */
 #sheet .theme-toggle{margin:0 4px 0 0}
-#sheet .sheet-head .logo{min-width:0;font-size:clamp(.96rem,4.57vw,1.16rem)}
+[data-book-theme] #sheet .sheet-head .logo{min-width:0;font-size:clamp(.96rem,4.57vw,1.16rem)}
 #lightbox:has(.creditpopup){background:var(--paper);color:var(--ink)}
 #lightbox:has(.creditpopup)>.ib{background:transparent;color:var(--navy)}
 #lightbox .creditpopup a{color:var(--gold);text-underline-offset:4px}
@@ -8,11 +8,11 @@
 [data-book-theme=dark] #lightbox:has(.creditpopup){background:var(--panel)}
 [data-book-theme=dark] .bi-art:not(:has(img)){background:var(--raised)}
 @media(max-width:365px){
- #sheet .sheet-head .logo{font-size:clamp(.9rem,4.5vw,1.02rem);gap:6px}
- #sheet .sheet-head .logo img{width:25px;height:25px}
+ [data-book-theme] #sheet .sheet-head .logo{font-size:clamp(.9rem,4.5vw,1.02rem);gap:6px}
+ [data-book-theme] #sheet .sheet-head .logo img{width:25px;height:25px}
  #sheet .theme-toggle{margin-right:0}
 }
-@media(max-width:319px){#sheet .sheet-head .logo{white-space:normal}}
+@media(max-width:319px){[data-book-theme] #sheet .sheet-head .logo{white-space:normal}}
 /* Explicit choice only. Artwork, diagrams and film controls keep their original colours. */
 :root[data-book-theme=light]{color-scheme:only light}
 :root[data-book-theme=dark]{
