@@ -59,7 +59,7 @@
   const places = n => (KO_NUM[n] ? KO_NUM[n] + ' 곳' : n + '곳');
   const BANNER = [
     {
-      hall: 'story', name: '성경 이야기관', img: 'media/veo/veo-04b.webp', clip: 'media/veo/veo-04b.mp4', hd: 'veo-04', clipWidth: 960,
+      hall: 'story', name: '성경 이야기관', img: 'media/veo/veo-04b.webp', pcPoster: 'banner-story', clip: 'media/veo/veo-04b.mp4', hd: 'veo-04', clipWidth: 960,
       alt: '별이 가득한 밤하늘 아래, 들판에 모닥불이 타고 있어요.',
       cap: '밤새 양을 지키던 목자들은 무슨 소식을 들었을까요?',
       chip: '별과 모닥불 사이',
@@ -193,12 +193,21 @@
     return `<p class="xh-making"><span class="xh-making-k">만들고 있어요</span>${left.map(s => `<span class="xh-chip">${esc(s.title)}</span>`).join('')}</p>`;
   }
 
+  // 모닥불은 640px 카드용 표지와 PC 배너용 표지를 구분한다.
+  function bannerSources(b) {
+    if (b.pcPoster && media('(min-width: 761px) and (pointer: fine)') && !slowNet()) {
+      const set = [1280, 1920, 2560].map(w => imgSrc(b.pcPoster + '-' + w + '.webp') + ' ' + w + 'w');
+      return ` srcset="${esc(set.join(', '))}" sizes="(min-width: 1080px) 1048px, calc(100vw - 32px)" data-pc-poster`;
+    }
+    return b.big ? ` srcset="${esc(imgSrc(b.img))} 1280w, ${esc(imgSrc(b.big))} 2560w" sizes="(min-width: 1360px) 1300px, 100vw"` : '';
+  }
+
   function bannerHTML() {
     const n = BANNER.length;
     const slides = BANNER.map((b, i) => `
         <div class="xh-bn-slide xh-${b.hall}${i ? '' : ' is-on'}" ${i ? 'inert' : ''} role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${n} · ${esc(b.name)}"${b.pos ? ` style="--bn-pos:${esc(b.pos)}"` : ''}>
           <div class="xh-bn-media" data-bn-clip="${esc(b.clip)}" data-bn-hd="${esc(b.hd || '')}">
-            <img src="${esc(imgSrc(b.img))}"${b.big ? ` srcset="${esc(imgSrc(b.img))} 1280w, ${esc(imgSrc(b.big))} 2560w" sizes="(min-width: 1360px) 1300px, 100vw"` : ''} alt="${esc(b.alt)}" width="1280" height="720" decoding="async"${i ? '' : ' fetchpriority="high"'}>
+            <img src="${esc(imgSrc(b.img))}"${bannerSources(b)} alt="${esc(b.alt)}" width="1280" height="720" decoding="async"${i ? '' : ' fetchpriority="high"'}>
             <span class="xh-ai">AI 상상도</span>
             <p class="xh-bn-cap">${esc(b.cap)}</p>
           </div>
@@ -965,6 +974,16 @@
   function wireBanner(root, player) {
     const bn = root.querySelector('[data-xh-banner]');
     if (!bn) return;
+    const poster = bn.querySelector('img[data-pc-poster]');
+    if (poster) {
+      const fallback = () => {
+        if (!poster.isConnected) return;
+        poster.srcset = poster.src + ' 1x';
+        poster.removeAttribute('sizes');
+      };
+      if (poster.complete && !poster.naturalWidth) fallback();
+      else poster.addEventListener('error', fallback, { once: true });
+    }
     const slides = Array.from(bn.querySelectorAll('.xh-bn-slide'));
     const bars = Array.from(bn.querySelectorAll('[data-bn-go]'));
     const stack = bn.querySelector('.xh-bn-stack');
